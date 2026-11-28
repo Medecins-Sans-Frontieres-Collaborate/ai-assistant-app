@@ -1,6 +1,7 @@
 import { StandardChatService } from '@/lib/services/chat/StandardChatService';
 import { StandardChatHandler } from '@/lib/services/chat/handlers/StandardChatHandler';
 import { ChatContext } from '@/lib/services/chat/pipeline/ChatContext';
+import { DocumentsUnreadableError } from '@/lib/services/chat/processors/documentFailure';
 
 import { Message, MessageType } from '@/types/chat';
 import { ErrorCode, PipelineError } from '@/types/errors';
@@ -532,5 +533,82 @@ describe('StandardChatHandler — attachment reader', () => {
     );
     const without = handler.buildFinalMessages(summarized(MISTRAL));
     expect(without[0].content as string).toContain('cannot be passed to you');
+  });
+});
+
+describe('StandardChatHandler: attachments that could not be read', () => {
+  const failed = [{ filename: 'locked.docx', reason: 'protected' as const }];
+
+  it('tells the model which file is missing, ahead of the files it has', () => {
+    const [message] = createHandler().buildFinalMessages(
+      createTestChatContext({
+        messages: [
+          {
+            role: 'user',
+            content: 'Compare the plans',
+            messageType: MessageType.TEXT,
+          },
+        ],
+        processedContent: {
+          inlineFiles: [{ filename: 'a.docx', content: 'Plan A text' }],
+          failedDocuments: failed,
+        },
+      }),
+    );
+    const content = message.content as string;
+    expect(content).toContain('- locked.docx: it is password protected');
+    expect(content).toContain('Plan A text');
+    expect(content.indexOf('locked.docx')).toBeLessThan(
+      content.indexOf('Plan A text'),
+    );
+  });
+
+  it('still tells the model when no file was read (a follow-up turn)', () => {
+    const [message] = createHandler().buildFinalMessages(
+      createTestChatContext({
+        messages: [
+          {
+            role: 'user',
+            content: 'Which file failed?',
+            messageType: MessageType.TEXT,
+          },
+        ],
+        processedContent: { failedDocuments: failed },
+      }),
+    );
+    expect(message.content as string).toContain('Which file failed?');
+    expect(message.content as string).toContain('- locked.docx:');
+  });
+
+  /** An upload turn as the pipeline leaves it when the file stage failed. */
+  const failedUpload = (error: Error): ChatContext => ({
+    ...createTestChatContext({
+      messages: [
+        { role: 'user', content: 'Read this', messageType: MessageType.FILE },
+      ],
+      processedContent: { metadata: { fileProcessingFailed: true } },
+    }),
+    errors: [error],
+  });
+
+  it('answers an upload turn that read nothing with each file and its reason', async () => {
+    const result = await createHandler().executeStage(
+      failedUpload(new DocumentsUnreadableError(failed)),
+    );
+    const body = await result.response!.text();
+    expect(body).toContain('The attached file could not be read:');
+    expect(body).toContain('- locked.docx: it is password protected');
+    expect(body).not.toContain('We were unable to process');
+  });
+
+  it('keeps the general reply for a failure with no file named', async () => {
+    const result = await createHandler().executeStage(
+      failedUpload(
+        new Error('Stage FileProcessor exceeded timeout of 180000ms'),
+      ),
+    );
+    expect(await result.response!.text()).toContain(
+      'We were unable to process the uploaded file.',
+    );
   });
 });

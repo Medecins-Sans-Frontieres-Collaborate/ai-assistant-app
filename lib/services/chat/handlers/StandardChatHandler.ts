@@ -1,6 +1,11 @@
 import { ServiceContainer } from '@/lib/services/ServiceContainer';
 import { attachmentToolsAvailable } from '@/lib/services/chat/processors/attachmentAccess';
 import {
+  DocumentsUnreadableError,
+  failedDocumentsMessage,
+  failedDocumentsNote,
+} from '@/lib/services/chat/processors/documentFailure';
+import {
   ATTACHMENT_SERVER_ID,
   buildAttachmentServer,
   createAttachmentReader,
@@ -255,7 +260,13 @@ export class StandardChatHandler extends BasePipelineStage {
             const encoder = new TextEncoder();
             // Map known error patterns to user-friendly messages
             let errorMessage: string;
-            if (
+            const unreadable = context.errors.find(
+              (e): e is DocumentsUnreadableError =>
+                e instanceof DocumentsUnreadableError,
+            );
+            if (unreadable) {
+              errorMessage = failedDocumentsMessage(unreadable.failed);
+            } else if (
               fileError?.message.includes('does not contain an audio track')
             ) {
               errorMessage =
@@ -724,10 +735,14 @@ export class StandardChatHandler extends BasePipelineStage {
       return this.stripUnsupportedContentTypes(baseMessages);
     }
 
-    const { fileSummaries, inlineFiles, transcripts, images } =
+    const { fileSummaries, inlineFiles, transcripts, images, failedDocuments } =
       context.processedContent;
 
     const processedTextParts: string[] = [];
+
+    // Named first, so the model reads what is missing before what is there.
+    const failedNote = failedDocumentsNote(failedDocuments ?? []);
+    if (failedNote) processedTextParts.push(failedNote);
 
     if (fileSummaries && fileSummaries.length > 0) {
       // The preamble matters: without it, models given only a condensed

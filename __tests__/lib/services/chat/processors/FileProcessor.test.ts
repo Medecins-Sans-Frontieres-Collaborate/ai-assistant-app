@@ -1,5 +1,6 @@
 import { FileProcessingService } from '@/lib/services/chat/FileProcessingService';
 import { FileProcessor } from '@/lib/services/chat/processors/FileProcessor';
+import { DocumentsUnreadableError } from '@/lib/services/chat/processors/documentFailure';
 import { MOUNTED_FILES_INLINE_BUDGET_TOKENS } from '@/lib/services/chat/processors/mountedFileExcerpt';
 import { InputValidator } from '@/lib/services/chat/validators/InputValidator';
 
@@ -322,8 +323,8 @@ describe('FileProcessor', () => {
         ],
       });
 
-      // Both files download fine; the first fails during processing.
-      mockLoadDocument.mockRejectedValueOnce(new Error('corrupt document'));
+      // Both files download fine; neither can be read.
+      mockLoadDocument.mockRejectedValue(new Error('corrupt document'));
 
       // BasePipelineStage.execute converts stage failures into context.errors.
       const result = await fileProcessor.execute(context);
@@ -350,6 +351,107 @@ describe('FileProcessor', () => {
       const shouldRun = fileProcessor.shouldRun(context);
 
       expect(shouldRun).toBe(false);
+    });
+  });
+
+  describe('a document that cannot be read', () => {
+    let fileProcessor: FileProcessor;
+
+    const upload = (names: string[], hasFiles = true) =>
+      createTestChatContext({
+        hasFiles,
+        messages: [
+          {
+            role: 'user',
+            content: [
+              { type: 'text', text: 'Compare these' },
+              ...names.map((name) => ({
+                type: 'file_url' as const,
+                url: `https://blob.com/${name}`,
+                originalFilename: name,
+              })),
+            ],
+            messageType: MessageType.FILE,
+          },
+          ...(hasFiles
+            ? []
+            : [
+                {
+                  role: 'user' as const,
+                  content: 'Which file failed?',
+                  messageType: MessageType.TEXT,
+                },
+              ]),
+        ],
+      });
+
+    beforeEach(() => {
+      vi.clearAllMocks();
+      mockLoadDocument.mockReset();
+      fileProcessor = new FileProcessor(
+        {
+          getTempFilePath: vi.fn((url: string) => {
+            const id = url.split('/').pop();
+            return [id, `/tmp/${id}`];
+          }),
+          getFileSize: vi.fn(async () => 1024),
+          downloadFile: vi.fn(async () => {}),
+          readFile: vi.fn(async () => Buffer.from('bytes')),
+          cleanupFile: vi.fn(async () => {}),
+        } as any,
+        { validateFileSize: vi.fn(async () => {}) } as any,
+        undefined,
+        textCompletionProvider,
+      );
+    });
+
+    it('is left out, with its reason, while the other files are read', async () => {
+      mockLoadDocument
+        .mockResolvedValueOnce('first plan')
+        .mockRejectedValueOnce(
+          Object.assign(new Error('encrypted'), { code: 'DOCUMENT_PROTECTED' }),
+        )
+        .mockResolvedValueOnce('third plan');
+
+      const result = await fileProcessor.execute(
+        upload(['a.docx', 'locked.docx', 'c.docx']),
+      );
+
+      expect(result.errors ?? []).toHaveLength(0);
+      expect(
+        result.processedContent?.inlineFiles?.map((f) => f.filename),
+      ).toEqual(['a.docx', 'c.docx']);
+      expect(result.processedContent?.failedDocuments).toEqual([
+        { filename: 'locked.docx', reason: 'protected' },
+      ]);
+      expect(result.attachmentUrlsProcessedThisTurn).toEqual([
+        'https://blob.com/a.docx',
+        'https://blob.com/c.docx',
+      ]);
+    });
+
+    it('stops an upload turn in which no file could be read, naming them', async () => {
+      mockLoadDocument.mockRejectedValue(new Error('corrupt'));
+
+      const result = await fileProcessor.execute(upload(['a.docx', 'b.docx']));
+
+      expect(result.errors).toHaveLength(1);
+      expect(result.errors?.[0]).toBeInstanceOf(DocumentsUnreadableError);
+      expect((result.errors?.[0] as DocumentsUnreadableError).failed).toEqual([
+        { filename: 'a.docx', reason: 'unreadable' },
+        { filename: 'b.docx', reason: 'unreadable' },
+      ]);
+    });
+
+    it('never stops a follow-up turn that re-reads earlier attachments', async () => {
+      mockLoadDocument.mockRejectedValue(new Error('corrupt'));
+
+      const result = await fileProcessor.execute(upload(['a.docx'], false));
+
+      expect(result.errors ?? []).toHaveLength(0);
+      expect(result.processedContent?.failedDocuments).toEqual([
+        { filename: 'a.docx', reason: 'unreadable' },
+      ]);
     });
   });
 
