@@ -1,3 +1,5 @@
+import { DocumentSignatureError } from '@/lib/services/documents/render/libreOfficeInputs';
+
 import {
   NoExtractableTextError,
   PPT_PDF_WITH_HIDDEN_SLIDES,
@@ -24,6 +26,19 @@ const renderConvertMock = vi.fn();
 vi.mock('@/lib/services/documents/render/renderService', () => ({
   getRenderService: () => ({ convert: renderConvertMock }),
 }));
+
+// The container check reads the file's first bytes; the paths here are not
+// on disk, so it stands in and passes unless a test says otherwise.
+const signatureCheckMock = vi.fn();
+vi.mock('@/lib/services/documents/render/libreOfficeInputs', async () => {
+  const actual = await vi.importActual<
+    typeof import('@/lib/services/documents/render/libreOfficeInputs')
+  >('@/lib/services/documents/render/libreOfficeInputs');
+  return {
+    ...actual,
+    checkLibreOfficeInput: (...args: unknown[]) => signatureCheckMock(...args),
+  };
+});
 
 vi.mock('child_process', () => ({
   spawn: (cmd: string, args: readonly string[], opts: unknown) =>
@@ -636,5 +651,44 @@ describe('countPdfPages', () => {
     await expect(countPdfPages(Buffer.from('%PDF'))).rejects.toThrow(
       /pdfinfo exited with 1: Syntax Error/,
     );
+  });
+});
+
+describe('a Word file that is not the container its type needs', () => {
+  const DOCX =
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+
+  beforeEach(() => {
+    execFileMock.mockReset();
+    signatureCheckMock.mockReset();
+    readFileMock.mockResolvedValue('text');
+    execFileMock.mockResolvedValue({ stdout: '', stderr: '' });
+  });
+
+  it('is refused with the reason before pandoc is run', async () => {
+    signatureCheckMock.mockRejectedValue(
+      new DocumentSignatureError('docx', 'cfb'),
+    );
+    await expect(
+      loadDocumentFromPath('/input/plan.docx', DOCX, 'Plan.DOCX'),
+    ).rejects.toMatchObject({ code: 'DOCUMENT_PROTECTED' });
+    expect(signatureCheckMock).toHaveBeenCalledWith('/input/plan.docx', 'docx');
+    expect(execFileMock).not.toHaveBeenCalled();
+  });
+
+  it('goes to pandoc when the container is right', async () => {
+    signatureCheckMock.mockResolvedValue(undefined);
+    await loadDocumentFromPath('/input/plan.docx', DOCX, 'plan.docx');
+    expect(execFileMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('leaves a type with no known container to pandoc unchecked', async () => {
+    await loadDocumentFromPath(
+      '/input/note.rtf',
+      'application/rtf',
+      'note.rtf',
+    );
+    expect(signatureCheckMock).not.toHaveBeenCalled();
+    expect(execFileMock).toHaveBeenCalledTimes(1);
   });
 });

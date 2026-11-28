@@ -1,3 +1,4 @@
+import { checkLibreOfficeInput } from '@/lib/services/documents/render/libreOfficeInputs';
 import { RenderLane } from '@/lib/services/documents/render/renderQueue';
 import { getRenderService } from '@/lib/services/documents/render/renderService';
 
@@ -796,6 +797,40 @@ async function docToText(
 }
 
 /**
+ * Extensions whose container pandoc is given unchecked and whose wrong
+ * container has a known meaning: a zip-based document that is a compound
+ * file instead is password protected or label-encrypted. Pandoc reports
+ * that only as "couldn't unpack docx container".
+ */
+const SIGNATURE_CHECKED_PANDOC_TYPES = ['docx', 'odt'] as const;
+
+/**
+ * Refuses a file pandoc cannot open because it is not the container its
+ * type needs, with the reason, and removes it (convertWithPandoc, which
+ * otherwise removes its input, never runs).
+ *
+ * @param filePath - The file on disk.
+ * @param lowerName - Its original name, lowercased.
+ * @throws DocumentSignatureError when the file is protected or is not the
+ *   type its name says.
+ */
+async function assertPandocInput(
+  filePath: string,
+  lowerName: string,
+): Promise<void> {
+  const type = SIGNATURE_CHECKED_PANDOC_TYPES.find((extension) =>
+    lowerName.endsWith(`.${extension}`),
+  );
+  if (!type) return;
+  try {
+    await checkLibreOfficeInput(filePath, type);
+  } catch (error) {
+    retryRemoveFile(filePath).catch(() => {});
+    throw error;
+  }
+}
+
+/**
  * Extracts text content from a document file on disk.
  * Handles PDF, DOCX, XLSX, PPTX, EPUB, and plain text files.
  *
@@ -834,6 +869,7 @@ export async function loadDocumentFromPath(
       // buildTempFilePath preserves. Legacy binary `.doc` is handled above
       // (LibreOffice → docx → pandoc); it must never reach the raw UTF-8
       // default, which would hand back mojibake as if it were text.
+      await assertPandocInput(filePath, lowerName);
       text = await convertWithPandoc(filePath, 'markdown', options);
       break;
     case mimeType.startsWith(
