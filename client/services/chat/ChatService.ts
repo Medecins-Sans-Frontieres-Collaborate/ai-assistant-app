@@ -171,6 +171,8 @@ export class ChatService {
       /** "Summarize from headlines" echo — replaces a fresh search. */
       precomputedSearchResults?: PrecomputedSearchResults;
       interpreterMode?: InterpreterMode;
+      /** Filter labels of the stop this send retries (see chatStore). */
+      filterRetry?: string[];
       hostedRegion?: 'US' | 'EU';
       forcedAgentType?: string;
       isEditorOpen?: boolean;
@@ -234,6 +236,7 @@ export class ChatService {
       webSearchOptions: options?.webSearchOptions,
       precomputedSearchResults: options?.precomputedSearchResults,
       interpreterMode: options?.interpreterMode,
+      filterRetry: options?.filterRetry,
       hostedRegion: options?.hostedRegion,
       forcedAgentType: options?.forcedAgentType,
       isEditorOpen: options?.isEditorOpen,
