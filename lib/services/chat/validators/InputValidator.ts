@@ -1,6 +1,10 @@
 import { Session } from 'next-auth';
 
 import {
+  FILTER_LABEL_PATTERN,
+  MAX_FILTER_LABELS,
+} from '@/lib/services/chat/contentFilterVerdict';
+import {
   SkillReferenceIdSchema,
   UserSkillsRequestSchema,
 } from '@/lib/services/skills/types';
@@ -458,6 +462,12 @@ const ChatBodySchema = z
       })
       .optional(),
     interpreterMode: z.nativeEnum(InterpreterMode).optional(),
+    // The one retry of a turn a content filter stopped: the filter labels
+    // the server reported, written into the model's instructions.
+    filterRetry: z
+      .array(z.string().regex(FILTER_LABEL_PATTERN))
+      .max(MAX_FILTER_LABELS)
+      .optional(),
     // MCP turn plan echoed on approval resume (stateless server). Bounded
     // here; StandardChatService re-sanitizes before use.
     mcpPlan: z
@@ -673,6 +683,7 @@ export class InputValidator {
     webSearchOptions?: WebSearchOptions;
     precomputedSearchResults?: PrecomputedSearchResults;
     interpreterMode?: InterpreterMode;
+    filterRetry?: string[];
     threadId?: string;
     forcedAgentType?: string;
     tone?: Tone;
@@ -702,6 +713,7 @@ export class InputValidator {
         webSearchOptions?: WebSearchOptions;
         precomputedSearchResults?: PrecomputedSearchResults;
         interpreterMode?: InterpreterMode;
+        filterRetry?: string[];
         threadId?: string;
         forcedAgentType?: string;
         extraction?: ExtractionRequest;

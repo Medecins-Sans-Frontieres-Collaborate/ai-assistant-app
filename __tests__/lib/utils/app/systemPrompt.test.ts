@@ -578,3 +578,23 @@ describe('systemPrompt', () => {
     });
   });
 });
+
+describe('the retry of a turn a content filter stopped', () => {
+  it('tells the model which filter stopped it, only on that retry', () => {
+    const retry = buildSystemPrompt({
+      codeInterpreterAvailable: true,
+      filterRetry: ['protected material code (completion)'],
+    });
+    expect(retry).toContain('## Previous attempt stopped by a content filter');
+    expect(retry).toContain('protected material code (completion)');
+    expect(buildSystemPrompt({ codeInterpreterAvailable: true })).not.toContain(
+      'stopped by a content filter',
+    );
+  });
+
+  it('still says a filter stopped it when none was named', () => {
+    expect(buildSystemPrompt({ filterRetry: [] })).toContain(
+      'The provider did not say which filter.',
+    );
+  });
+});

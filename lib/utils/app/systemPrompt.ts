@@ -13,6 +13,8 @@
  * - Current date/time (always included)
  * - User information (optional, controlled by settings)
  */
+import { filterRetryNote } from '@/lib/services/chat/contentFilterVerdict';
+
 import {
   FILE_OR_CHAT_DELIVERABLE_RULE,
   GENERATED_DOCUMENT_LAYOUT_RULE,
@@ -281,6 +283,12 @@ export interface SystemPromptOptions {
    * data this turn — don't fabricate currency or claim to have browsed).
    */
   webSearchActive?: boolean;
+  /**
+   * Set on the one retry of a turn a content filter stopped: the labels of
+   * the filters that stopped it (possibly none named). Adds the section
+   * telling the model to take another route (filterRetryNote).
+   */
+  filterRetry?: string[];
 }
 
 /**
@@ -549,6 +557,10 @@ function buildDynamicContext(options: SystemPromptOptions): string {
     parts.push('\n' + CODE_INTERPRETER_PROMPT_SECTION);
   } else {
     parts.push('\n' + NO_FILE_GENERATION_PROMPT_SECTION);
+  }
+
+  if (options.filterRetry) {
+    parts.push('\n' + filterRetryNote(options.filterRetry));
   }
 
   // Compaction summary + memories sections (same block RAGEnricher re-appends

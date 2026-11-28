@@ -219,6 +219,7 @@ export const requestParsingMiddleware: Middleware = async (req) => {
       webSearchOptions,
       precomputedSearchResults,
       interpreterMode,
+      filterRetry,
       hostedRegion,
       threadId,
       forcedAgentType,
@@ -312,6 +313,7 @@ export const requestParsingMiddleware: Middleware = async (req) => {
       webSearchOptions,
       precomputedSearchResults,
       interpreterMode,
+      filterRetry,
       hostedRegion,
       threadId,
       forcedAgentType,
@@ -395,6 +397,7 @@ export const createSystemPromptMiddleware = (
     // Capability awareness: with the interpreter on, models should OFFER
     // code execution and file generation (e.g. "export this conversation's
     // data as a spreadsheet") instead of claiming they can't produce files.
+    filterRetry: context.filterRetry,
     codeInterpreterAvailable:
       env.CODE_INTERPRETER_ENABLED &&
       (context.interpreterMode === InterpreterMode.INTELLIGENT ||
