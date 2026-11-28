@@ -113,6 +113,19 @@ export interface StreamMetadata {
      * retried may be.
      */
     kind?: import('@/lib/services/chat/providerErrors').ProviderErrorKind;
+    /** The content filters that blocked, as labels (content_filter only). */
+    filters?: string[];
+    /**
+     * Text at the END of the streamed answer that is the provider's block
+     * notice, not the model's words; the client takes it off the answer.
+     */
+    discard?: string;
+    /**
+     * The turn may be sent once more to the SAME model: the stop depended
+     * on what the model wrote, not on the request. Never a reason to send
+     * it to another model.
+     */
+    retrySame?: boolean;
   };
   /**
    * Retrieved chunk text per citation number, shipped by the server so the
@@ -144,6 +157,9 @@ export interface ParsedMetadata {
     retry?: boolean;
     fileUrl?: string;
     kind?: import('@/lib/services/chat/providerErrors').ProviderErrorKind;
+    filters?: string[];
+    discard?: string;
+    retrySame?: boolean;
   };
   mcpPlan?: import('@/types/mcp').McpPlan;
   /**
@@ -366,6 +382,19 @@ export function parseMetadataFromContent(content: string): ParsedMetadata {
               : {}),
             ...(typeof parsedData.streamError.kind === 'string'
               ? { kind: parsedData.streamError.kind }
+              : {}),
+            ...(Array.isArray(parsedData.streamError.filters)
+              ? {
+                  filters: parsedData.streamError.filters.filter(
+                    (filter): filter is string => typeof filter === 'string',
+                  ),
+                }
+              : {}),
+            ...(typeof parsedData.streamError.discard === 'string'
+              ? { discard: parsedData.streamError.discard }
+              : {}),
+            ...(parsedData.streamError.retrySame === true
+              ? { retrySame: true }
               : {}),
           };
         }
