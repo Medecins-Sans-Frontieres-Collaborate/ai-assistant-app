@@ -180,6 +180,8 @@ export class ChatService {
       signal?: AbortSignal;
       streamingSpeed?: StreamingSpeedConfig;
       includeUserInfoInPrompt?: boolean;
+      /** Whether the prompt may mention Microsoft 365 (chatStore). */
+      m365Available?: boolean;
       preferredName?: string;
       userContext?: string;
       displayNamePreference?: DisplayNamePreference;
@@ -243,6 +245,7 @@ export class ChatService {
       tone: options?.tone,
       streamingSpeed: options?.streamingSpeed,
       includeUserInfoInPrompt: options?.includeUserInfoInPrompt,
+      m365Available: options?.m365Available,
       preferredName: options?.preferredName,
       userContext: options?.userContext,
       displayNamePreference: options?.displayNamePreference,
@@ -316,6 +319,8 @@ export class ChatService {
       userSkills?: import('@/lib/services/skills/types').UserSkill[];
       tone?: Tone;
       includeUserInfoInPrompt?: boolean;
+      /** Whether the prompt may mention Microsoft 365 (chatStore). */
+      m365Available?: boolean;
       preferredName?: string;
       userContext?: string;
       displayNamePreference?: DisplayNamePreference;
@@ -343,6 +348,7 @@ export class ChatService {
       forcedAgentType: options?.forcedAgentType,
       tone: options?.tone,
       includeUserInfoInPrompt: options?.includeUserInfoInPrompt,
+      m365Available: options?.m365Available,
       preferredName: options?.preferredName,
       userContext: options?.userContext,
       displayNamePreference: options?.displayNamePreference,

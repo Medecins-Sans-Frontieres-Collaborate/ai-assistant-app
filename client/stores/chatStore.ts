@@ -1789,6 +1789,10 @@ export const useChatStore = create<ChatStore>((set, get) => ({
       signal: abortController?.signal, // Pass abort signal
       streamingSpeed: settings.streamingSpeed, // Pass streaming speed configuration
       includeUserInfoInPrompt: settings.includeUserInfoInPrompt,
+      // Only a user who has Microsoft 365 hears about it in the prompt.
+      m365Available:
+        (settings.m365InterfaceFlagEnabled && settings.m365Connected) ||
+        undefined,
       preferredName: settings.preferredName,
       userContext: settings.userContext,
       displayNamePreference: settings.displayNamePreference,
