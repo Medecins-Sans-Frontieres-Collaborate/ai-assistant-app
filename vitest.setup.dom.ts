@@ -512,11 +512,13 @@ const mockMessages: Record<string, unknown> = {
         askedOfMe: 'Asked of me',
         waitingOnOthers: 'Waiting on others',
         scheduling: 'Scheduling',
+        noReplyNeeded: 'No reply needed',
         companyUpdates: 'Company and project updates',
         fyi: 'FYI',
         bulk: 'Automated and bulk',
       },
       companyUpdatesHint: 'important, rarely urgent',
+      noReplyNeededHint: 'sent to you, worth a glance',
       markDone: 'Mark {title} as handled',
       badge: {
         unanswered: 'unanswered',
