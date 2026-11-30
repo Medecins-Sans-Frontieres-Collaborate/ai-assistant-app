@@ -47,4 +47,47 @@ describe('StreamParser streamError.kind', () => {
     expect(error.kind).toBe('content_filter');
     expect(error.retry).toBe(false);
   });
+
+  it('carries what the server said about a content-filter stop', () => {
+    const parser = new StreamParser();
+    const streamError = {
+      message: 'Stopped by the filter. Filter: violence (completion).',
+      code: 'MODEL_CONTENT_FILTERED',
+      kind: 'content_filter',
+      filters: ['violence (completion)'],
+      discard: 'Sorry.',
+      retrySame: true,
+    };
+    parser.processChunk(
+      new TextEncoder().encode(
+        `Partial\n\n<<<METADATA_START>>>${JSON.stringify({ streamError })}<<<METADATA_END>>>`,
+      ),
+      { stream: false },
+    );
+    parser.finalize();
+    expect(parser.getStreamError()).toEqual(streamError);
+  });
+
+  it('drops filter fields of the wrong type', () => {
+    const parser = new StreamParser();
+    const payload = JSON.stringify({
+      streamError: {
+        message: 'Stopped',
+        filters: ['hate', 7, null],
+        discard: 5,
+        retrySame: 'yes',
+      },
+    });
+    parser.processChunk(
+      new TextEncoder().encode(
+        `x\n\n<<<METADATA_START>>>${payload}<<<METADATA_END>>>`,
+      ),
+      { stream: false },
+    );
+    parser.finalize();
+    expect(parser.getStreamError()).toEqual({
+      message: 'Stopped',
+      filters: ['hate'],
+    });
+  });
 });

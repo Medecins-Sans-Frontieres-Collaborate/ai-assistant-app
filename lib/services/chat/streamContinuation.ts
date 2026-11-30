@@ -18,9 +18,16 @@
  * the filter and the user needs to know why the answer stopped.
  */
 import {
+  FilterVerdict,
+  describeFilter,
+  trailingBlockNotice,
+} from '@/lib/services/chat/contentFilterVerdict';
+import {
   ProviderErrorKind,
   describeProviderError,
 } from '@/lib/services/chat/providerErrors';
+
+import type { StreamMetadata } from '@/lib/utils/app/metadata';
 
 export type ContinuationReason = 'interrupted' | 'length';
 
@@ -188,6 +195,37 @@ export const CONTENT_FILTER_STREAM_ERROR = {
   message:
     'The response was stopped by the content safety filter. Rephrase the request, or remove the part that may have triggered it.',
 };
+
+/**
+ * The client-facing failure for a response the provider's filter stopped
+ * while it was being written, saying what is known about it.
+ *
+ * @param detail.filters - The filters that blocked (contentFilterVerdict).
+ * @param detail.answer - The answer streamed so far; a provider notice at
+ *   its end is reported as `discard` for the client to take off.
+ * @returns CONTENT_FILTER_STREAM_ERROR plus the filter names in the
+ *   message and in `filters`, `discard` when the answer ends with the
+ *   provider's notice, and `retrySame`: an output-side stop depends on
+ *   what the model happened to write, so the client may send the turn to
+ *   the SAME model once more (never to another model).
+ */
+export function contentFilterStreamError(detail: {
+  filters?: readonly FilterVerdict[];
+  answer?: string;
+}): NonNullable<StreamMetadata['streamError']> {
+  const filters = (detail.filters ?? []).map(describeFilter);
+  const discard = trailingBlockNotice(detail.answer ?? '');
+  return {
+    ...CONTENT_FILTER_STREAM_ERROR,
+    message:
+      filters.length > 0
+        ? `${CONTENT_FILTER_STREAM_ERROR.message} Filter: ${filters.join(', ')}.`
+        : CONTENT_FILTER_STREAM_ERROR.message,
+    ...(filters.length > 0 ? { filters } : {}),
+    ...(discard ? { discard } : {}),
+    retrySame: true,
+  };
+}
 
 /** Client-facing failure when the output limit was hit with NO visible text. */
 export const OUTPUT_LIMIT_STREAM_ERROR = {

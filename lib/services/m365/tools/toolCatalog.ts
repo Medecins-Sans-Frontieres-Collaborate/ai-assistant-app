@@ -512,9 +512,88 @@ export const M365_TOOL_SPECS: M365ToolSpec[] = [
     },
   },
   {
+    name: 'files_search',
+    description:
+      'Find files in the user\'s OneDrive and the SharePoint sites they can open, by words from the name or content. Returns up to 8 matches with name, location, who modified it and when. Search with the few most distinctive words, not a sentence. When the user describes a file only by recency or type ("the deck I was working on"), leave query out to list their recently used files.',
+    scopes: ['Files.ReadWrite.All'],
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: {
+          type: 'string',
+          description: 'Distinctive words; omit to list recent files',
+        },
+        fileType: {
+          type: 'string',
+          enum: ['document', 'spreadsheet', 'presentation', 'pdf', 'any'],
+        },
+        sharedBy: {
+          type: 'string',
+          description: 'Name of the person who wrote or last modified it',
+        },
+        modifiedAfter: {
+          type: 'string',
+          description: 'Only files modified on or after (ISO 8601 date)',
+        },
+        modifiedBefore: {
+          type: 'string',
+          description: 'Only files modified on or before (ISO 8601 date)',
+        },
+      },
+    },
+  },
+  {
+    name: 'files_read',
+    description:
+      'Read the text of ONE file found by files_search into this conversation. Use it when the user asked to use, summarise or answer from a file and one match is clearly the one; when several matches are plausible, show them and let the user choose instead. Long files come in parts.',
+    scopes: ['Files.ReadWrite.All'],
+    inputSchema: {
+      type: 'object',
+      properties: {
+        fileId: { type: 'string', description: 'fileId from files_search' },
+        from: {
+          type: 'number',
+          description: 'Character to continue from (default 0)',
+        },
+      },
+      required: ['fileId'],
+    },
+  },
+  {
+    name: 'comms_triage',
+    description:
+      'One pass over everything that reached the user in a period (inbox, junk folder, Teams chats, invitations): what needs their reply, what is asked of them, what is waiting on others, what is spam and what looks suspicious. Use for "triage", "what did I miss", "what do I need to answer", "any phishing?". Give `since` when the user states or implies a period ("since Monday", "while I was away last week"); leave it out to cover since their last working day. Do not ask which period first.',
+    scopes: ['Mail.Read'],
+    budgetKey: 'feature.m365.mail.deepScansPerDay',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        since: {
+          type: 'string',
+          description: 'Start of the period (ISO 8601)',
+        },
+        until: {
+          type: 'string',
+          description: 'End of the period (ISO 8601, default now)',
+        },
+        sources: {
+          type: 'array',
+          items: { type: 'string', enum: ['mail', 'chat', 'calendar'] },
+          description: 'Limit to these sources (default all)',
+        },
+        focus: {
+          type: 'string',
+          enum: ['all', 'respond', 'suspicious', 'spam'],
+          description:
+            'Only one part of the result (default all); suspicious and spam read mail only',
+        },
+      },
+    },
+  },
+  {
     name: 'mail_digest',
     description:
-      'Inbox rollup for a period (overnight / today / this week): conversations grouped and classified (needs action / awaiting someone / FYI / bulk) with counts, top items and reasons. Works on a configured shared mailbox too — the triage digest.',
+      'Mail-only rollup of one mailbox for a period (overnight / today / this week): conversations grouped and classified (needs action / awaiting someone / FYI / bulk) with counts, top items and reasons. Use when the user asks for an inbox digest or names a shared mailbox. For "triage", "what did I miss", chats, invitations, spam or suspicious mail use comms_triage.',
     scopes: ['Mail.Read'],
     budgetKey: 'feature.m365.mail.deepScansPerDay',
     inputSchema: {

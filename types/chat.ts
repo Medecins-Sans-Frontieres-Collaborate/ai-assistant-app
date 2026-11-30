@@ -131,6 +131,8 @@ export interface Message extends MessageToolArtifacts {
   thinking?: string;
   transcript?: TranscriptMetadata;
   error?: boolean; // Indicates if the message generation failed
+  /** Why it failed, when the server said (see MessageErrorInfo). */
+  errorInfo?: MessageErrorInfo;
   toneId?: string | null; // Custom tone/voice profile to apply
   promptId?: string | null; // Saved prompt that was used
   /** Browser-only one-shot skill references, replayed for retry/regeneration. */
@@ -232,6 +234,21 @@ export type Role = 'system' | 'assistant' | 'user';
 export type ChatInputSubmitTypes = 'TEXT' | 'IMAGE' | 'FILE' | 'MULTI_FILE';
 
 /**
+ * Why a failed assistant message failed, as the server classified it. Kept
+ * on the saved message so the cause survives the error banner: a
+ * conversation exported for a bug report then says what stopped the turn.
+ * Names only, never content.
+ */
+export interface MessageErrorInfo {
+  /** The structured error code, such as `MODEL_CONTENT_FILTERED`. */
+  code?: string;
+  /** The failure class (lib/services/chat/providerErrors.ts). */
+  kind?: string;
+  /** The content filters that blocked, when a filter stopped the turn. */
+  filters?: string[];
+}
+
+/**
  * Represents a single assistant message version.
  * Used when the user regenerates responses - each regeneration creates a new version.
  */
@@ -250,6 +267,8 @@ export interface AssistantMessageVersion extends MessageToolArtifacts {
   thinking?: string;
   transcript?: TranscriptMetadata;
   error?: boolean;
+  /** See Message.errorInfo. */
+  errorInfo?: MessageErrorInfo;
   createdAt: string; // ISO timestamp for when this version was generated
 }
 
@@ -336,6 +355,8 @@ export interface ChatBody {
   tone?: Tone; // Full tone object (if tone is selected)
   streamingSpeed?: StreamingSpeedConfig; // Smooth streaming speed configuration
   includeUserInfoInPrompt?: boolean; // Include user name/title/dept in system prompt
+  /** Microsoft 365 is enabled for the organization and connected by this user. */
+  m365Available?: boolean;
   preferredName?: string; // User's preferred name (overrides profile displayName)
   userContext?: string; // Additional user context for the AI
   displayNamePreference?: DisplayNamePreference; // For deriving name fallback
@@ -801,6 +822,14 @@ export interface ToolRouterRequest {
    * unaffected.
    */
   hasUserProvidedContent?: boolean;
+  /**
+   * The chat model can look up the user's own Microsoft 365 account this
+   * turn (the built-in toolset is on). The classifier then leaves requests
+   * about their mail, calendar, chats, files, colleagues and tasks to it,
+   * instead of answering "find the deck I edited" with a web search or a
+   * code run. Absent or false: the classifier is not told about it.
+   */
+  hasAccountTools?: boolean;
   /**
    * The search is already decided (Search Mode ALWAYS) but the backend is a
    * keyword engine that needs PLANNED queries — the raw user prompt makes a

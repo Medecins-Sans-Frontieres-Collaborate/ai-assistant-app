@@ -69,6 +69,7 @@ import {
   ConsentRequest,
   Conversation,
   Message,
+  MessageErrorInfo,
   MessageType,
   ToolCallRecord,
 } from '@/types/chat';
@@ -126,6 +127,48 @@ function clampContextWindowSize(size: number | undefined): number {
     Math.max(size ?? VALIDATION_LIMITS.CLIENT_MAX_MESSAGES, 20),
     VALIDATION_LIMITS.MAX_API_MESSAGES,
   );
+}
+
+/** The key of a conversation's current turn: its id and message count. */
+function turnKeyOf(conversation: Conversation): string {
+  return `${conversation.id}:${conversation.messages.length}`;
+}
+
+/**
+ * The filter labels to send with this request when it is the pending retry
+ * of a filter-stopped turn of `conversation`; clears the pending retry
+ * either way, so no later request carries it.
+ */
+function takeFilterRetry(conversation: Conversation): string[] | undefined {
+  const pending = useChatStore.getState().pendingFilterRetry;
+  if (!pending) return undefined;
+  useChatStore.setState({ pendingFilterRetry: null });
+  return pending.turn === turnKeyOf(conversation) ? pending.filters : undefined;
+}
+
+/** `text` without `suffix` at its end (and the space before it). */
+function withoutSuffix(text: string, suffix: string | undefined): string {
+  return suffix && text.endsWith(suffix)
+    ? text.slice(0, text.length - suffix.length).trimEnd()
+    : text;
+}
+
+/**
+ * What a failure says about its cause, for the saved partial message.
+ *
+ * @returns The code, class and blocking filters the server reported, or
+ *   undefined when the failure carried none of them.
+ */
+function errorInfoOf(error: unknown): MessageErrorInfo | undefined {
+  if (!(error instanceof StreamInterruptedError)) return undefined;
+  const info: MessageErrorInfo = {
+    ...(error.code ? { code: error.code } : {}),
+    ...(error.kind ? { kind: error.kind } : {}),
+    ...(error.filterStop?.filters?.length
+      ? { filters: error.filterStop.filters }
+      : {}),
+  };
+  return Object.keys(info).length > 0 ? info : undefined;
 }
 
 /**
@@ -315,6 +358,17 @@ interface ChatStore {
    * the switch prompt and acceptModelSwitch must reference this model, not
    * the first entry of the chain, since the chain may have advanced.
    */
+  /**
+   * The turn (conversation id and message count) already sent a second
+   * time after a content-filter stop, so it is not sent a third.
+   */
+  filterRetriedTurn: string | null;
+  /**
+   * The retry about to be sent for a filter-stopped turn: the filters the
+   * server named, which travel with that one request so the model is told
+   * what stopped it. Taken (and cleared) when the request is built.
+   */
+  pendingFilterRetry: { turn: string; filters: string[] } | null;
   successfulFallbackModelId: string | null;
   showModelSwitchPrompt: boolean;
   failedConversation: Conversation | null;
@@ -731,6 +785,8 @@ export const useChatStore = create<ChatStore>((set, get) => ({
   // Retry-related initial state
   isRetrying: false,
   retryWithFallback: false,
+  filterRetriedTurn: null,
+  pendingFilterRetry: null,
   originalModelId: null,
   successfulFallbackModelId: null,
   showModelSwitchPrompt: false,
@@ -1726,11 +1782,17 @@ export const useChatStore = create<ChatStore>((set, get) => ({
           : undefined,
       precomputedSearchResults: pendingPrecomputedSearchResults ?? undefined,
       interpreterMode: interpreterModeForRequest,
+      // Present only on the one retry of a filter-stopped turn.
+      filterRetry: takeFilterRetry(conversation),
       hostedRegion,
       tone, // Pass the full tone object
       signal: abortController?.signal, // Pass abort signal
       streamingSpeed: settings.streamingSpeed, // Pass streaming speed configuration
       includeUserInfoInPrompt: settings.includeUserInfoInPrompt,
+      // Only a user who has Microsoft 365 hears about it in the prompt.
+      m365Available:
+        (settings.m365InterfaceFlagEnabled && settings.m365Connected) ||
+        undefined,
       preferredName: settings.preferredName,
       userContext: settings.userContext,
       displayNamePreference: settings.displayNamePreference,
@@ -2077,6 +2139,11 @@ export const useChatStore = create<ChatStore>((set, get) => ({
         streamError.retry === true,
         streamError.fileUrl,
         streamError.kind,
+        {
+          filters: streamError.filters,
+          discard: streamError.discard,
+          retrySame: streamError.retrySame,
+        },
       );
     }
 
@@ -2449,6 +2516,42 @@ export const useChatStore = create<ChatStore>((set, get) => ({
           dynamicFallbackOpts(conversation),
         )
       : null;
+    // A response the provider's content filter stopped while it was being
+    // written depends on what the model happened to write, so the same
+    // request often goes through the second time. It is sent again ONCE,
+    // to the SAME model (a filtered turn is never moved to another model),
+    // and the stopped partial is dropped rather than saved beside it.
+    const filterStop =
+      error instanceof StreamInterruptedError ? error.filterStop : undefined;
+    const turnKey = conversation ? turnKeyOf(conversation) : null;
+    const retryMessage = conversation
+      ? trailingUserMessage(conversation)
+      : undefined;
+    if (
+      filterStop?.retrySame &&
+      options?.allowFallback !== false &&
+      !isRetrying &&
+      conversation &&
+      retryMessage &&
+      turnKey &&
+      turnKey !== get().filterRetriedTurn
+    ) {
+      console.log('[chatStore] Content filter stop: one same-model retry');
+      get().clearStreamingState();
+      set({
+        filterRetriedTurn: turnKey,
+        pendingFilterRetry: {
+          turn: turnKey,
+          filters: filterStop.filters ?? [],
+        },
+        error: null,
+        errorCode: null,
+      });
+      toast('The content filter stopped the response. Trying once more.');
+      void get().sendMessage(retryMessage, conversation, searchMode);
+      return;
+    }
+
     // "Prefer my selected model" (issue #130): the user opted out of silent
     // model switching. The failure surfaces with the manual "Try with
     // <model>" action still on the card.
@@ -2578,9 +2681,10 @@ export const useChatStore = create<ChatStore>((set, get) => ({
     if (hasPartialState && conversation) {
       const partialMessage: Message = {
         role: 'assistant',
-        content: partialContent,
+        content: withoutSuffix(partialContent, filterStop?.discard),
         messageType: MessageType.TEXT,
         error: true,
+        errorInfo: errorInfoOf(error),
         toolCalls: partialToolCalls.length > 0 ? partialToolCalls : undefined,
         consentRequests:
           partialConsentRequests.length > 0

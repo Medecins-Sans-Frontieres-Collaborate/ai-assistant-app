@@ -1,4 +1,5 @@
 import { createBlobStorageClient } from '@/lib/services/blobStorageFactory';
+import { partitionBuiltinMcpEntries } from '@/lib/services/chat/handlers/builtinM365Server';
 import { consumeToolBudget } from '@/lib/services/limits/toolBudget';
 import { getAzureMonitorLogger } from '@/lib/services/observability';
 import { recordTokenUsage } from '@/lib/services/observability/tokenUsageRecorder';
@@ -744,6 +745,8 @@ export class ToolRouterEnricher extends BasePipelineStage {
         hasUserProvidedContent:
           undecidedSearch &&
           this.hasUserProvidedContent(context, rawUserPrompt),
+        hasAccountTools: partitionBuiltinMcpEntries(context.mcpServers)
+          .builtinRequested,
         searchDecided: planForcedSearch,
         searchFanOut: plansQueries,
         ...(skillCatalog.length

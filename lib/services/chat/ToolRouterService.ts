@@ -627,6 +627,7 @@ When either is true: set targetValue and targetUnit. When both are false: target
             hasPriorSearchCitations,
             hasPriorSearchState,
             hasUserProvidedContent,
+            hasAccountTools,
             searchDecided,
             searchFanOut,
             agentGuidance,
@@ -711,6 +712,12 @@ IMPORTANT: Always provide codeTask in your response:
 CRITICAL: The user supplied their own source material this turn (uploaded files and/or a large pasted text block) that they want processed. Default to needsWebSearch=false — pulling in web results would dilute the sources they provided. Set needsWebSearch=true ONLY when the message EXPLICITLY asks to search the web or bring in external/up-to-date information (e.g. "search for...", "look this up online", "find recent news about...", "compare this with current data"). Summarizing, analyzing, translating, rewriting, extracting from, or answering questions about the provided material is NOT a search request, even when that material mentions current events.`
               : '';
 
+            const accountToolsPromptSection = hasAccountTools
+              ? `
+
+The assistant can itself look things up in the user's own Microsoft 365 account this turn: their email, calendar, Teams chats, OneDrive and SharePoint files, colleagues and tasks. A request to find, read, check or summarise something of theirs there ("find the deck I edited last week", "did Ana reply?", "what's on my calendar?") needs NEITHER tool: needsWebSearch=false${considerCodeExecution ? ' and needsCodeExecution=false' : ''}. Decide as usual only for a part of the message that separately asks for web information${considerCodeExecution ? ' or for a computation, chart or file to be produced' : ''}.`
+              : '';
+
             const followUpPromptSection = hasPriorSearchCitations
               ? `
 
@@ -774,7 +781,7 @@ Also tune the search when needsWebSearch is true:
 - searchRecency: "day" for breaking news/live data, "week" or "month" for recent developments, "none" when age doesn't matter
 - searchComprehensive: true for research-style questions wanting breadth (comparisons, overviews, "what are my options"), false for single-fact lookups
 - searchCategory: which kind of source answers best — "news" for current events, recent developments and open-ended "what is happening in/with X" questions; "science" for medical, clinical, public-health and academic research questions (journals, studies, MSF research publications); "it" for programming, software and technical documentation; "humanitarian" for humanitarian crises, operations and datasets (displacement, outbreaks, country situations); "general" for everything else or when unsure
-${fanOutInstruction}${followUpPromptSection}${continuePromptSection}${codeExecutionPromptSection}${catalog.length ? skillRoutingPrompt(catalog) : ''}${agentGuidance ? agentSearchGuidancePrompt(agentGuidance) : ''}`;
+${fanOutInstruction}${followUpPromptSection}${continuePromptSection}${codeExecutionPromptSection}${accountToolsPromptSection}${catalog.length ? skillRoutingPrompt(catalog) : ''}${agentGuidance ? agentSearchGuidancePrompt(agentGuidance) : ''}`;
 
             // Include recent conversation history for context-aware decisions
             // Take last 3 message pairs (6 messages max) to keep it efficient

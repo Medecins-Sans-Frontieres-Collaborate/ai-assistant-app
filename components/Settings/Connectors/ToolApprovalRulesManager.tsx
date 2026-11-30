@@ -7,6 +7,13 @@ import { useTranslations } from 'next-intl';
 
 import { useSettingsStore } from '@/client/stores/settingsStore';
 
+/** The chip text for each rule action. */
+const RULE_ACTION_LABELS = {
+  approve: 'actionApprove',
+  reject: 'actionReject',
+  ask: 'actionAsk',
+} as const;
+
 /**
  * Settings manager for the GLOBAL tool approval policy: every rule
  * auto-approves or auto-rejects one named MCP tool in all conversations.
@@ -82,14 +89,12 @@ export const ToolApprovalRulesManager: FC = () => {
                     className={`flex-shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${
                       rule.action === 'approve'
                         ? 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300'
-                        : 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300'
+                        : rule.action === 'ask'
+                          ? 'bg-gray-200 text-gray-900 dark:bg-gray-600 dark:text-gray-100'
+                          : 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300'
                     }`}
                   >
-                    {t(
-                      rule.action === 'approve'
-                        ? 'actionApprove'
-                        : 'actionReject',
-                    )}
+                    {t(RULE_ACTION_LABELS[rule.action])}
                   </span>
                   <code className="truncate font-mono text-sm text-gray-900 dark:text-gray-100">
                     {rule.toolName}

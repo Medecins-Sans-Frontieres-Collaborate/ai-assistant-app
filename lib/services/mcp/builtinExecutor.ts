@@ -19,6 +19,11 @@ export interface BuiltinExecutor {
   /** Read-only tools allowed to execute inside a request instead of pausing. */
   readonly immediate?: boolean;
   /**
+   * The listing can change within a request (tools opened by an earlier
+   * call), so the loop lists again before every model round.
+   */
+  readonly dynamicTools?: boolean;
+  /**
    * Per-call override of `immediate`: when true the call pauses for the
    * user's approval like a connector tool (skills with the "ask" effect).
    */

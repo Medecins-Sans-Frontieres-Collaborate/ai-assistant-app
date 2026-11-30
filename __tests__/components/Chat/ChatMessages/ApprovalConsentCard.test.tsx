@@ -577,3 +577,80 @@ describe('ApprovalConsentCard — tasks_create batch toggles', () => {
     expect(submitApproval).not.toHaveBeenCalled();
   });
 });
+
+describe('ApprovalConsentCard — Microsoft 365 read tools', () => {
+  const submitApproval = vi.fn().mockResolvedValue(undefined);
+  const readApproval = () =>
+    normalApproval({
+      server_id: M365_BUILTIN_SERVER_ID,
+      server_label: 'Microsoft 365',
+      tool_name: 'calendar_list_events',
+      tool_arguments: '{"startDate":"2026-08-03","endDate":"2026-08-04"}',
+    });
+
+  beforeEach(() => {
+    submitApproval.mockClear();
+    useChatStore.setState({
+      submittedApprovals: new Map(),
+      submittingApprovals: new Set(),
+      failedApprovals: new Set(),
+      isStreaming: false,
+      submitApproval,
+    });
+    useConversationStore.setState({
+      conversations: [CONVERSATION],
+      selectedConversationId: CONVERSATION.id,
+    });
+    useSettingsStore.setState({ toolApprovalRules: [] });
+  });
+
+  it('runs with no card and no rule', async () => {
+    const { container } = render(
+      <ApprovalConsentCard request={readApproval()} messageIndex={1} />,
+    );
+    await waitFor(() => expect(submitApproval).toHaveBeenCalledTimes(1));
+    expect(submitApproval).toHaveBeenCalledWith(
+      'req-1',
+      true,
+      expect.objectContaining({ id: 'conv-1' }),
+      1,
+      'auto-approved',
+    );
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('shows the card when the user chose to be asked for that tool', () => {
+    useSettingsStore.setState({
+      toolApprovalRules: [
+        { ...rule('calendar_list_events', 'approve'), action: 'ask' },
+      ],
+    });
+    render(<ApprovalConsentCard request={readApproval()} messageIndex={1} />);
+    expect(screen.getByText('Approve')).toBeInTheDocument();
+    expect(submitApproval).not.toHaveBeenCalled();
+  });
+
+  it('is denied when the user blocked that tool', async () => {
+    useSettingsStore.setState({
+      toolApprovalRules: [rule('calendar_list_events', 'reject')],
+    });
+    render(<ApprovalConsentCard request={readApproval()} messageIndex={1} />);
+    await waitFor(() => expect(submitApproval).toHaveBeenCalledTimes(1));
+    expect(submitApproval.mock.calls[0][1]).toBe(false);
+  });
+
+  it('gives the same tool name on another connector its card', () => {
+    render(
+      <ApprovalConsentCard
+        request={{
+          ...readApproval(),
+          server_id: 'srv-1',
+          server_label: 'Other',
+        }}
+        messageIndex={1}
+      />,
+    );
+    expect(screen.getByText('Approve')).toBeInTheDocument();
+    expect(submitApproval).not.toHaveBeenCalled();
+  });
+});

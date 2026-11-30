@@ -89,10 +89,23 @@ export function AppInitializer() {
   // send-path builtin-m365 entry on it. Uses useM365Enabled (not the raw
   // flag) so the send gate and the tray/badge UI can never disagree: both
   // are fail-closed with the same documented localhost escape hatch.
-  const { toolsEnabled: m365ToolsEnabled } = useM365Enabled();
+  const {
+    toolsEnabled: m365ToolsEnabled,
+    filesEnabled: m365FilesEnabled,
+    mailEnabled: m365MailEnabled,
+  } = useM365Enabled();
   useEffect(() => {
     useSettingsStore.getState().setM365ToolsFlagEnabled(m365ToolsEnabled);
   }, [m365ToolsEnabled]);
+  // Whether Microsoft 365 exists for this organization at all: the chat
+  // request reports it so the system prompt stays silent when it does not.
+  const m365InterfaceEnabled =
+    m365ToolsEnabled || m365FilesEnabled || m365MailEnabled;
+  useEffect(() => {
+    useSettingsStore
+      .getState()
+      .setM365InterfaceFlagEnabled(m365InterfaceEnabled);
+  }, [m365InterfaceEnabled]);
 
   // MCP credential vault: once authenticated, merge encrypted credentials
   // into the in-memory store and start the write-through sync (the persisted

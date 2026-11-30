@@ -63,6 +63,12 @@ import {
   M365_TOOLSET_INSTRUCTIONS,
   M365_TOOL_SPECS,
 } from '@/lib/services/m365/tools/toolCatalog';
+import {
+  type M365Group,
+  groupOfTool,
+} from '@/lib/services/m365/tools/toolGroups';
+
+import { sanitizeForLog } from '@/lib/utils/server/log/logSanitization';
 
 export interface M365ToolDefinitionLike {
   name: string;
@@ -99,6 +105,10 @@ export interface M365BuiltinExecutor {
   ): Promise<M365ToolCallResult>;
   /** Connector-instructions text for the system addendum. */
   readonly instructions: string;
+  /** The listing follows the opened groups; list again before every round. */
+  readonly dynamicTools?: boolean;
+  /** Every tool the user's consent allows, whichever groups are open. */
+  listAvailableTools?(): Promise<M365ToolDefinitionLike[]>;
 }
 
 export interface CreateM365ToolExecutorOptions {
@@ -112,6 +122,12 @@ export interface CreateM365ToolExecutorOptions {
   screenOverrideIds?: string[];
   /** Shared mailbox addresses the user configured (fifth pass tier 3). */
   sharedMailboxes?: string[];
+  /**
+   * The groups opened so far in this turn (toolGroups.ts). When given, only
+   * their tools are listed and the toolset rules travel with the opening
+   * instead of the system prompt. Absent: every consented tool is listed.
+   */
+  openedGroups?: ReadonlySet<M365Group>;
 }
 
 /** Per-call context threaded to tool implementations. */
@@ -156,8 +172,25 @@ const TOOL_IMPLEMENTATIONS: Record<string, ToolImplementation> = {
   mail_awaiting_my_reply: mailAwaitingMyReply,
   mail_awaiting_their_reply: mailAwaitingTheirReply,
   mail_digest: mailDigest,
-  mail_thread_brief: mailThreadBrief,
-  mail_commitments: mailCommitments,
+  // Loaded on first use: these reach the Graph client, the digest
+  // collectors and the document text extractors, none of which a chat
+  // turn that never calls them should have to load.
+  comms_triage: async (...call) =>
+    (await import('@/lib/services/m365/triage/commsTriage')).commsTriage(
+      ...call,
+    ),
+  files_search: async (req, session, args) =>
+    (await import('@/lib/services/m365/tools/filesTools')).filesSearch(
+      req,
+      session,
+      args,
+    ),
+  files_read: async (req, session, args) =>
+    (await import('@/lib/services/m365/tools/filesTools')).filesRead(
+      req,
+      session,
+      args,
+    ),
 };
 
 const BUDGET_MESSAGE =
@@ -244,25 +277,37 @@ export function createM365ToolExecutor(
   session: Session,
   options: CreateM365ToolExecutorOptions = {},
 ): M365BuiltinExecutor {
+  const { openedGroups } = options;
+  const listAvailableTools = async (): Promise<M365ToolDefinitionLike[]> => {
+    let granted: Set<string>;
+    try {
+      granted = await probeGrantedScopes(req, session);
+    } catch {
+      // Probe failure ⇒ empty listing; the loop reports the server label
+      // unavailable rather than exposing tools that can only fail.
+      return [];
+    }
+    return M365_TOOL_SPECS.filter((spec) =>
+      spec.scopes.every((scope) => granted.has(scope)),
+    ).map((spec) => ({
+      name: spec.name,
+      description: spec.description,
+      inputSchema: spec.inputSchema,
+    }));
+  };
+
   return {
-    instructions: M365_TOOLSET_INSTRUCTIONS,
+    instructions: openedGroups ? '' : M365_TOOLSET_INSTRUCTIONS,
+    ...(openedGroups && { dynamicTools: true }),
+    listAvailableTools,
 
     async listTools(): Promise<M365ToolDefinitionLike[]> {
-      let granted: Set<string>;
-      try {
-        granted = await probeGrantedScopes(req, session);
-      } catch {
-        // Probe failure ⇒ empty listing; the loop reports the server label
-        // unavailable rather than exposing tools that can only fail.
-        return [];
-      }
-      return M365_TOOL_SPECS.filter((spec) =>
-        spec.scopes.every((scope) => granted.has(scope)),
-      ).map((spec) => ({
-        name: spec.name,
-        description: spec.description,
-        inputSchema: spec.inputSchema,
-      }));
+      if (openedGroups?.size === 0) return [];
+      const available = await listAvailableTools();
+      if (!openedGroups) return available;
+      return available.filter((tool) =>
+        openedGroups.has(groupOfTool(tool.name)),
+      );
     },
 
     async callTool(
@@ -312,6 +357,20 @@ export function createM365ToolExecutor(
         );
         return { resultText, isError: false };
       } catch (error) {
+        // A wrong argument is the model's to fix and is reported to it; any
+        // other failure is ours to see. Tool name, error kind and a short
+        // message only: never arguments or results.
+        if (!(error instanceof M365ToolInputError)) {
+          const failure = error as { name?: string; kind?: string };
+          console.warn(
+            `[m365-tools] ${toolName} failed:`,
+            sanitizeForLog(
+              `${failure?.name ?? 'Error'}${failure?.kind ? `/${failure.kind}` : ''}: ${
+                error instanceof Error ? error.message.slice(0, 200) : ''
+              }`,
+            ),
+          );
+        }
         return { resultText: mapFailureToText(error), isError: true };
       }
     },

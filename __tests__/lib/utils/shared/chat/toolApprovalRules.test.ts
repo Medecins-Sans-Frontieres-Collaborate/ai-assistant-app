@@ -1,6 +1,8 @@
 import {
   ToolApprovalRule,
+  defaultToolApproval,
   evaluateToolApprovalRules,
+  resolveToolApproval,
 } from '@/lib/utils/shared/chat/toolApprovalRules';
 
 import { describe, expect, it } from 'vitest';
@@ -70,5 +72,62 @@ describe('evaluateToolApprovalRules', () => {
 
   it('returns null for a nameless prompt — never auto-decide blind', () => {
     expect(evaluateToolApprovalRules([rule({})], null, 'GitHub')).toBeNull();
+  });
+});
+
+describe('what a tool does with no rule', () => {
+  it('lets Microsoft 365 read tools run, and asks for everything else', () => {
+    expect(defaultToolApproval('builtin-m365', 'calendar_list_events')).toBe(
+      'approve',
+    );
+    expect(defaultToolApproval('builtin-m365', 'mail_search')).toBe('approve');
+    // Writes are not auto-approved by default (they confirm every time).
+    expect(defaultToolApproval('builtin-m365', 'calendar_create_event')).toBe(
+      'ask',
+    );
+    expect(defaultToolApproval('github', 'calendar_list_events')).toBe('ask');
+    expect(defaultToolApproval(null, 'mail_search')).toBe('ask');
+    expect(defaultToolApproval('builtin-m365', null)).toBe('ask');
+  });
+});
+
+describe('resolveToolApproval', () => {
+  const read = {
+    serverId: 'builtin-m365',
+    toolName: 'mail_search',
+    serverLabel: 'Microsoft 365',
+  };
+  const rule = (action: 'approve' | 'reject' | 'ask', serverLabel?: string) =>
+    ({
+      id: action,
+      toolName: 'mail_search',
+      action,
+      serverLabel,
+      createdAt: '2026-01-01',
+    }) as const;
+
+  it('uses the default when the user has no rule', () => {
+    expect(resolveToolApproval([], read)).toBe('approve');
+    expect(resolveToolApproval([], { ...read, serverId: 'github' })).toBe(
+      'ask',
+    );
+  });
+
+  it('lets the user ask for a prompt on a tool that would otherwise run', () => {
+    expect(resolveToolApproval([rule('ask', 'Microsoft 365')], read)).toBe(
+      'ask',
+    );
+  });
+
+  it('takes the more cautious of two matching rules', () => {
+    expect(resolveToolApproval([rule('approve'), rule('ask')], read)).toBe(
+      'ask',
+    );
+    expect(resolveToolApproval([rule('ask'), rule('approve')], read)).toBe(
+      'ask',
+    );
+    expect(resolveToolApproval([rule('ask'), rule('reject')], read)).toBe(
+      'reject',
+    );
   });
 });

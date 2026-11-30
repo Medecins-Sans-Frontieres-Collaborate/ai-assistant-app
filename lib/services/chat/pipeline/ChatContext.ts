@@ -1,6 +1,7 @@
 import { Session } from 'next-auth';
 
 import { M365Agent, PromptAgent } from '@/lib/services/agentAccess/types';
+import type { FailedDocument } from '@/lib/services/chat/processors/documentFailure';
 import type { AgentKnowledgeRetrieval } from '@/lib/services/chat/routing/agentSearchGuidance';
 import { ModelSelector } from '@/lib/services/shared';
 
@@ -59,6 +60,12 @@ export interface ProcessedContent {
     url: string;
     detail: 'auto' | 'low' | 'high';
   }[];
+
+  /**
+   * Documents whose text could not be read this turn; the turn carries on
+   * without them (processors/documentFailure.ts).
+   */
+  failedDocuments?: FailedDocument[];
 
   /** Any metadata from processing */
   metadata?: Record<string, any>;
@@ -139,6 +146,13 @@ export interface ChatContext {
 
   /** Whether to include user info in system prompt */
   includeUserInfoInPrompt?: boolean;
+
+  /**
+   * Microsoft 365 is enabled for the organization and connected by this
+   * user (client-reported; it only decides whether the prompt mentions the
+   * interface's Microsoft 365 actions, never access).
+   */
+  m365Available?: boolean;
 
   /** User's preferred name (overrides profile displayName) */
   preferredName?: string;
@@ -322,6 +336,13 @@ export interface ChatContext {
    * is additionally gated by env.CODE_INTERPRETER_ENABLED.
    */
   interpreterMode?: InterpreterMode;
+
+  /**
+   * Set on the one retry of a turn a content filter stopped: the labels of
+   * the filters that stopped it. The system prompt then tells the model to
+   * take another route (contentFilterVerdict.filterRetryNote).
+   */
+  filterRetry?: string[];
 
   /**
    * Set by ToolRouterEnricher once the sub-tool (Phase 1) interpreter has

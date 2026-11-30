@@ -365,3 +365,80 @@ describe('createResponsesStreamProcessor — native code interpreter', () => {
     expect(parsed.streamError?.retry).toBeUndefined();
   });
 });
+
+describe('createResponsesStreamProcessor: a response the content filter stopped', () => {
+  const NOTICE = "I'm sorry, but I cannot assist with that request.";
+
+  async function* filteredRun(): AsyncGenerator<any> {
+    yield { type: 'response.created' };
+    yield {
+      type: 'response.output_text.delta',
+      delta: 'Reading the workbook.',
+    };
+    yield { type: 'response.output_text.delta', delta: NOTICE };
+    yield {
+      type: 'response.incomplete',
+      response: {
+        incomplete_details: { reason: 'content_filter' },
+        usage: { input_tokens: 10, output_tokens: 5, total_tokens: 15 },
+        content_filters: [
+          {
+            source_type: 'completion',
+            blocked: true,
+            content_filter_results: {
+              hate: { filtered: false, severity: 'safe' },
+              protected_material_code: { filtered: true, detected: true },
+            },
+          },
+        ],
+      },
+    };
+  }
+
+  it('reports which filter, marks the provider notice and logs names only', async () => {
+    const failures: Array<{ code: string; detail: string }> = [];
+    const out = await drain(
+      createResponsesStreamProcessor(
+        filteredRun(),
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        (failure) => failures.push(failure),
+      ),
+    );
+    const parsed = parseMetadataFromContent(out);
+
+    expect(parsed.streamError).toMatchObject({
+      code: 'MODEL_CONTENT_FILTERED',
+      kind: 'content_filter',
+      filters: ['protected material code (completion)'],
+      discard: NOTICE,
+      retrySame: true,
+    });
+    expect(parsed.streamError?.retry).toBeUndefined();
+    expect(failures).toHaveLength(1);
+    expect(failures[0].code).toBe('MODEL_CONTENT_FILTERED');
+    expect(failures[0].detail).toContain(
+      'protected material code (completion)',
+    );
+    expect(failures[0].detail).not.toContain('Reading the workbook');
+  });
+
+  it('adds none of it to a response that simply finished', async () => {
+    async function* cleanRun(): AsyncGenerator<any> {
+      yield { type: 'response.output_text.delta', delta: 'Done.' };
+      yield {
+        type: 'response.completed',
+        response: {
+          usage: { input_tokens: 1, output_tokens: 1, total_tokens: 2 },
+        },
+      };
+    }
+    const parsed = parseMetadataFromContent(
+      await drain(createResponsesStreamProcessor(cleanRun())),
+    );
+    expect(parsed.streamError).toBeUndefined();
+  });
+});

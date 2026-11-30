@@ -325,6 +325,26 @@ describe('chatStore builtin M365 toolset entry', () => {
     expect(sentOptions().mcpServers).toBeUndefined();
   });
 
+  it.each([
+    ['Microsoft 365 enabled and connected', {}, true],
+    [
+      'no Microsoft 365 feature enabled for the organization',
+      { m365InterfaceFlagEnabled: false },
+      undefined,
+    ],
+    ['the user not connected', { m365Connected: false }, undefined],
+  ])(
+    'reports availability for the prompt: %s',
+    async (_label, override, sent) => {
+      useSettingsStore.setState({
+        m365InterfaceFlagEnabled: true,
+        ...override,
+      });
+      await useChatStore.getState().sendChatRequest(makeConversation());
+      expect(sentOptions().m365Available).toBe(sent);
+    },
+  );
+
   it('omits the entry when the conversation opted out per-chat', async () => {
     await useChatStore
       .getState()

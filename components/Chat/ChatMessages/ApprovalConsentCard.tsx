@@ -22,8 +22,8 @@ import { M365_BUILTIN_SERVER_ID } from '@/lib/services/m365/tools/toolCatalog';
 import { formatToolArguments } from '@/lib/utils/shared/chat/formatToolArguments';
 import { SKILL_TOOL_SERVER_ID } from '@/lib/utils/shared/chat/skillToolCalls';
 import {
-  evaluateToolApprovalRules,
   isAlwaysConfirmTool,
+  resolveToolApproval,
 } from '@/lib/utils/shared/chat/toolApprovalRules';
 import { highlightJsonTokens } from '@/lib/utils/shared/jsonHighlight';
 import { usePlatformModifier } from '@/lib/utils/shared/platform';
@@ -417,11 +417,14 @@ export const ApprovalConsentCard: FC<ApprovalConsentCardProps> = ({
   const toolApprovalRules = useSettingsStore((s) => s.toolApprovalRules);
   // Global (all-chats) policy for this tool. 'reject' beats every approval
   // source, including the conversation's own alwaysApprove* fields.
-  const globalDecision = evaluateToolApprovalRules(
-    toolApprovalRules,
+  // 'ask' (the user's rule, or the default for most tools) leaves the
+  // decision to the card; Microsoft 365 read tools default to 'approve'.
+  const resolvedPolicy = resolveToolApproval(toolApprovalRules, {
+    serverId: request.server_id,
     toolName,
     serverLabel,
-  );
+  });
+  const globalDecision = resolvedPolicy === 'ask' ? null : resolvedPolicy;
 
   const approvalId = request.approval_request_id;
   const inMemoryDecision =
@@ -708,7 +711,7 @@ export const ApprovalConsentCard: FC<ApprovalConsentCardProps> = ({
   );
 
   return (
-    <div className="my-3 flex max-w-prose items-start gap-2 border-s-2 border-blue-400/70 py-1.5 ps-3 not-prose dark:border-blue-500/60">
+    <div className="my-3 flex max-w-prose items-start gap-2 rounded-lg bg-blue-50 px-3 py-1.5 not-prose dark:bg-blue-950/40">
       <IconShieldCheck
         size={14}
         className="mt-[3px] shrink-0 text-blue-600 dark:text-blue-400"

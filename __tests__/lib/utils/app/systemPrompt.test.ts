@@ -578,3 +578,55 @@ describe('systemPrompt', () => {
     });
   });
 });
+
+describe('the retry of a turn a content filter stopped', () => {
+  it('tells the model which filter stopped it, only on that retry', () => {
+    const retry = buildSystemPrompt({
+      codeInterpreterAvailable: true,
+      filterRetry: ['protected material code (completion)'],
+    });
+    expect(retry).toContain('## Previous attempt stopped by a content filter');
+    expect(retry).toContain('protected material code (completion)');
+    expect(buildSystemPrompt({ codeInterpreterAvailable: true })).not.toContain(
+      'stopped by a content filter',
+    );
+  });
+
+  it('still says a filter stopped it when none was named', () => {
+    expect(buildSystemPrompt({ filterRetry: [] })).toContain(
+      'The provider did not say which filter.',
+    );
+  });
+});
+
+describe('Microsoft 365 in the prompt', () => {
+  it('is not mentioned at all for a user who does not have it', () => {
+    for (const prompt of [
+      buildSystemPrompt({}),
+      buildSystemPrompt({ m365Available: false, m365ToolsActive: true }),
+      buildSystemPrompt({
+        codeInterpreterAvailable: true,
+        webSearchActive: true,
+      }),
+    ]) {
+      expect(prompt).not.toMatch(/Microsoft 365|M365|OneDrive|SharePoint/);
+    }
+  });
+
+  it('describes the interface actions for a user who has it, and says the assistant cannot fetch', () => {
+    const prompt = buildSystemPrompt({ m365Available: true });
+    expect(prompt).toContain('## Microsoft 365 in the interface');
+    expect(prompt).toContain(
+      'You cannot browse or fetch Microsoft 365 content yourself.',
+    );
+  });
+
+  it('does not deny access on a turn where the toolset is on', () => {
+    const prompt = buildSystemPrompt({
+      m365Available: true,
+      m365ToolsActive: true,
+    });
+    expect(prompt).toContain('## Microsoft 365 in the interface');
+    expect(prompt).not.toContain('You cannot browse or fetch');
+  });
+});

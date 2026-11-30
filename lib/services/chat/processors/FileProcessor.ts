@@ -50,6 +50,11 @@ import {
   expiredFilePipelineError,
 } from '../validators/InputValidator';
 import {
+  DocumentsUnreadableError,
+  FailedDocument,
+  documentFailureReason,
+} from './documentFailure';
+import {
   MOUNTED_FILES_INLINE_BUDGET_TOKENS,
   buildMountedFileExcerpt,
   mountedExcerptTokens,
@@ -357,6 +362,9 @@ export class FileProcessor extends BasePipelineStage {
               };
             }),
           );
+
+          // Documents whose text could not be extracted this turn.
+          const failedDocuments: FailedDocument[] = [];
 
           // STEP 3: Process files sequentially (CPU/API bound - avoid rate limiting)
           console.log(`[FileProcessor] Processing files sequentially...`);
@@ -862,7 +870,8 @@ export class FileProcessor extends BasePipelineStage {
                 );
               }
             } catch (error) {
-              // Log processing error but continue with other files
+              // One file's failure is logged; a document's does not stop
+              // the turn (see documentFailure.ts).
               console.error(
                 `[FileProcessor] Error processing ${sanitizeForLog(filename)}:`,
                 error,
@@ -890,9 +899,29 @@ export class FileProcessor extends BasePipelineStage {
                 });
               }
 
-              // Re-throw to be caught by BasePipelineStage error handling
-              throw error;
+              // A failed transcription still stops the turn: the reply for
+              // it is built from the error (StandardChatHandler).
+              if (isTranscriptionError) throw error;
+              failedDocuments.push({
+                filename,
+                reason: documentFailureReason(error),
+              });
             }
+          }
+
+          // An upload turn that read none of its documents has nothing to
+          // answer from. A follow-up turn (attachments re-read from an
+          // earlier message) always carries on: its question may not be
+          // about the files at all.
+          if (
+            failedDocuments.length > 0 &&
+            context.hasFiles &&
+            fileSummaries.length === 0 &&
+            inlineFiles.length === 0 &&
+            transcripts.length === 0 &&
+            images.length === 0
+          ) {
+            throw new DocumentsUnreadableError(failedDocuments);
           }
 
           // STEP 4 (temp-file cleanup) now lives in the finally block below
@@ -938,6 +967,7 @@ export class FileProcessor extends BasePipelineStage {
           span.setAttribute('file.inline_files_count', inlineFiles.length);
           span.setAttribute('file.transcripts_count', transcripts.length);
           span.setAttribute('file.images_count', convertedImages.length);
+          span.setAttribute('file.failed_count', failedDocuments.length);
           span.setStatus({ code: SpanStatusCode.OK });
 
           console.log(
@@ -954,6 +984,8 @@ export class FileProcessor extends BasePipelineStage {
               inlineFiles: inlineFiles.length > 0 ? inlineFiles : undefined,
               transcripts: transcripts.length > 0 ? transcripts : undefined,
               images: convertedImages.length > 0 ? convertedImages : undefined,
+              failedDocuments:
+                failedDocuments.length > 0 ? failedDocuments : undefined,
             },
             attachmentUrlsProcessedThisTurn:
               processedUrls.length > 0 ? processedUrls : undefined,

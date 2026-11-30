@@ -10,6 +10,7 @@ import { normalizeUserSkills } from '@/lib/services/skills/userSkills';
 import type { AddSourceId } from '@/lib/utils/app/addToChat';
 import { VALIDATION_LIMITS } from '@/lib/utils/app/const';
 import { TokenUsageMetadata } from '@/lib/utils/app/metadata';
+import { guardedLocalStorage } from '@/lib/utils/app/storage/guardedLocalStorage';
 import {
   DEFAULT_MODEL_TIMEOUT_SECONDS,
   clampModelTimeoutSeconds,
@@ -38,6 +39,10 @@ import {
   clampPasteAttachmentChars,
 } from '@/lib/utils/shared/paste/pastedText';
 import { UserRegion } from '@/lib/utils/shared/region';
+import {
+  NativePdfStepInstructions,
+  sanitizeStepInstructions,
+} from '@/lib/utils/shared/translation/nativePdf';
 import {
   ANALYSIS_STRIP_HEIGHT,
   clampAnalysisStripHeight,
@@ -652,6 +657,12 @@ interface SettingsStore {
     toolName: string,
     serverLabel: string,
     policy: 'approve' | 'reject' | 'ask',
+    /**
+     * What the tool does with no rule (defaultToolApproval). Choosing the
+     * default stores nothing; choosing anything else stores a rule, which
+     * is how "ask" is kept for a tool that would otherwise just run.
+     */
+    defaultPolicy?: 'approve' | 'ask',
   ) => void;
 
   // Context Window / Memories Actions
@@ -895,6 +906,20 @@ interface SettingsStore {
   /** Height of the expanded analysis strip, in CSS pixels. */
   translationAnalysisHeight: number;
   setTranslationAnalysisHeight: (height: number) => void;
+  /**
+   * Instructions the person adds to the steps of a formatting-preserving
+   * document translation, remembered for their next documents.
+   */
+  formattedStepInstructions: NativePdfStepInstructions;
+  setFormattedStepInstructions: (
+    instructions: NativePdfStepInstructions,
+  ) => void;
+  /**
+   * Whether a presentation's speaker notes are translated with its slides.
+   * On by default; the person's last choice is remembered.
+   */
+  translateSpeakerNotes: boolean;
+  setTranslateSpeakerNotes: (translate: boolean) => void;
   setMapImportDefaultConfidence: (value: 'high' | 'medium' | 'low') => void;
   setSuggestRevisions: (enabled: boolean) => void;
   setSuggestRevisionsException: (
@@ -929,6 +954,14 @@ interface SettingsStore {
    */
   m365ToolsUserEnabled: boolean;
   setM365ToolsUserEnabled: (enabled: boolean) => void;
+  /**
+   * Whether to suggest switching the Microsoft 365 toolset back on when it
+   * is off and a message looks like it needs it (M365OffHint). Default ON;
+   * a user who switched the toolset off on purpose can silence the
+   * suggestion too. Persisted.
+   */
+  m365OffHintsEnabled: boolean;
+  setM365OffHintsEnabled: (enabled: boolean) => void;
   /**
    * Shared mailbox SMTP addresses the user says they can read (fifth pass
    * tier 3). Graph cannot enumerate these; the user maintains the list in
@@ -965,6 +998,14 @@ interface SettingsStore {
    */
   m365ToolsFlagEnabled: boolean;
   setM365ToolsFlagEnabled: (enabled: boolean) => void;
+  /**
+   * Runtime-only mirror of whether ANY Microsoft 365 feature is enabled for
+   * the organization (files, mail or the toolset), set by AppInitializer.
+   * It decides whether a chat request says Microsoft 365 is available, and
+   * so whether the system prompt mentions it. Fail-closed, NOT persisted.
+   */
+  m365InterfaceFlagEnabled: boolean;
+  setM365InterfaceFlagEnabled: (enabled: boolean) => void;
 
   /**
    * Remembered "Save to OneDrive" folder. null = the default app folder
@@ -1195,16 +1236,20 @@ export const useSettingsStore = create<SettingsStore>()(
       reviewOverwriteAcknowledged: false,
       translationAnalysisHidden: false,
       translationAnalysisHeight: ANALYSIS_STRIP_HEIGHT.default,
+      formattedStepInstructions: {},
+      translateSpeakerNotes: true,
       mapImportDefaultConfidence: 'high',
       m365Connected: true,
       m365ConnectedUserSet: false,
       m365ToolsUserEnabled: true,
+      m365OffHintsEnabled: true,
       m365SharedMailboxes: [],
       m365PlaybookChipsEnabled: true,
       m365DigestPreset: DIGEST_DEFAULT_PRESET,
       m365DigestSources: ['mail', 'chat', 'channel', 'calendar'],
       m365DigestChannels: [],
       m365ToolsFlagEnabled: false,
+      m365InterfaceFlagEnabled: false,
       m365SaveDestination: null,
       m365SaveSkipPicker: false,
       m365PickerLocation: null,
@@ -1584,7 +1629,12 @@ export const useSettingsStore = create<SettingsStore>()(
           ),
         })),
 
-      setToolApprovalPolicy: (toolName, serverLabel, policy) =>
+      setToolApprovalPolicy: (
+        toolName,
+        serverLabel,
+        policy,
+        defaultPolicy = 'ask',
+      ) =>
         set((state) => {
           const label = serverLabel.trim().toLowerCase();
           const kept = state.toolApprovalRules.filter(
@@ -1595,7 +1645,7 @@ export const useSettingsStore = create<SettingsStore>()(
           );
           return {
             toolApprovalRules:
-              policy === 'ask'
+              policy === defaultPolicy
                 ? kept
                 : [
                     ...kept,
@@ -2073,6 +2123,12 @@ export const useSettingsStore = create<SettingsStore>()(
         set({ translationAnalysisHidden: hidden }),
       setTranslationAnalysisHeight: (height) =>
         set({ translationAnalysisHeight: clampAnalysisStripHeight(height) }),
+      setFormattedStepInstructions: (instructions) =>
+        set({
+          formattedStepInstructions: sanitizeStepInstructions(instructions),
+        }),
+      setTranslateSpeakerNotes: (translate) =>
+        set({ translateSpeakerNotes: translate }),
       setMapImportDefaultConfidence: (value) =>
         set({ mapImportDefaultConfidence: value }),
 
@@ -2100,6 +2156,8 @@ export const useSettingsStore = create<SettingsStore>()(
 
       setM365ToolsUserEnabled: (enabled) =>
         set({ m365ToolsUserEnabled: enabled }),
+      setM365OffHintsEnabled: (enabled) =>
+        set({ m365OffHintsEnabled: enabled }),
       setM365SharedMailboxes: (mailboxes) =>
         set({
           m365SharedMailboxes: mailboxes
@@ -2129,6 +2187,8 @@ export const useSettingsStore = create<SettingsStore>()(
         set({ m365DigestChannels: channels.slice(0, 10) }),
       setM365ToolsFlagEnabled: (enabled) =>
         set({ m365ToolsFlagEnabled: enabled }),
+      setM365InterfaceFlagEnabled: (enabled) =>
+        set({ m365InterfaceFlagEnabled: enabled }),
 
       setM365SaveDestination: (destination) =>
         set({ m365SaveDestination: destination }),
@@ -2221,6 +2281,8 @@ export const useSettingsStore = create<SettingsStore>()(
           reviewOverwriteAcknowledged: false,
           translationAnalysisHidden: false,
           translationAnalysisHeight: ANALYSIS_STRIP_HEIGHT.default,
+          formattedStepInstructions: {},
+          translateSpeakerNotes: true,
           mapImportDefaultConfidence: 'high',
           suggestRevisions: true,
           suggestRevisionsExceptions: {
@@ -2242,8 +2304,10 @@ export const useSettingsStore = create<SettingsStore>()(
     }),
     {
       name: 'settings-storage',
-      version: 76, // v76: personal usage budgets + the daily usage ledger
-      storage: createJSONStorage(() => localStorage),
+      version: 78, // v78: remembered speaker-notes choice for presentations
+      // A full browser storage must not throw out of a settings change
+      // (saving a prompt left its dialog open): see guardedLocalStorage.
+      storage: createJSONStorage(() => guardedLocalStorage),
       partialize: (state) => ({
         temperature: state.temperature,
         systemPrompt: state.systemPrompt,
@@ -2353,6 +2417,8 @@ export const useSettingsStore = create<SettingsStore>()(
         reviewOverwriteAcknowledged: state.reviewOverwriteAcknowledged,
         translationAnalysisHidden: state.translationAnalysisHidden,
         translationAnalysisHeight: state.translationAnalysisHeight,
+        formattedStepInstructions: state.formattedStepInstructions,
+        translateSpeakerNotes: state.translateSpeakerNotes,
         mapImportDefaultConfidence: state.mapImportDefaultConfidence,
         suggestRevisions: state.suggestRevisions,
         m365Connected: state.m365Connected,
@@ -2361,6 +2427,7 @@ export const useSettingsStore = create<SettingsStore>()(
         // m365ToolsFlagEnabled is deliberately NOT persisted (LD mirror,
         // same rationale as mcpArbitraryFlagEnabled above).
         m365ToolsUserEnabled: state.m365ToolsUserEnabled,
+        m365OffHintsEnabled: state.m365OffHintsEnabled,
         m365SharedMailboxes: state.m365SharedMailboxes,
         m365PlaybookChipsEnabled: state.m365PlaybookChipsEnabled,
         m365DigestPreset: state.m365DigestPreset,
@@ -3144,6 +3211,20 @@ export const useSettingsStore = create<SettingsStore>()(
           if (typeof state.usageBudgetAskSnoozedDay !== 'string') {
             state.usageBudgetAskSnoozedDay = null;
           }
+        }
+
+        // Version 76 → 77: remembered step instructions for formatted
+        // document translation. Sanitized, not trusted: they round-trip
+        // through localStorage and end up in prompts.
+        if (version < 77) {
+          state.formattedStepInstructions = sanitizeStepInstructions(
+            state.formattedStepInstructions,
+          );
+        }
+
+        // v78: notes are translated unless the person said otherwise.
+        if (typeof state.translateSpeakerNotes !== 'boolean') {
+          state.translateSpeakerNotes = true;
         }
 
         // Whatever version it came from, the per-set rows are only kept as

@@ -171,6 +171,8 @@ export class ChatService {
       /** "Summarize from headlines" echo — replaces a fresh search. */
       precomputedSearchResults?: PrecomputedSearchResults;
       interpreterMode?: InterpreterMode;
+      /** Filter labels of the stop this send retries (see chatStore). */
+      filterRetry?: string[];
       hostedRegion?: 'US' | 'EU';
       forcedAgentType?: string;
       isEditorOpen?: boolean;
@@ -178,6 +180,8 @@ export class ChatService {
       signal?: AbortSignal;
       streamingSpeed?: StreamingSpeedConfig;
       includeUserInfoInPrompt?: boolean;
+      /** Whether the prompt may mention Microsoft 365 (chatStore). */
+      m365Available?: boolean;
       preferredName?: string;
       userContext?: string;
       displayNamePreference?: DisplayNamePreference;
@@ -234,12 +238,14 @@ export class ChatService {
       webSearchOptions: options?.webSearchOptions,
       precomputedSearchResults: options?.precomputedSearchResults,
       interpreterMode: options?.interpreterMode,
+      filterRetry: options?.filterRetry,
       hostedRegion: options?.hostedRegion,
       forcedAgentType: options?.forcedAgentType,
       isEditorOpen: options?.isEditorOpen,
       tone: options?.tone,
       streamingSpeed: options?.streamingSpeed,
       includeUserInfoInPrompt: options?.includeUserInfoInPrompt,
+      m365Available: options?.m365Available,
       preferredName: options?.preferredName,
       userContext: options?.userContext,
       displayNamePreference: options?.displayNamePreference,
@@ -313,6 +319,8 @@ export class ChatService {
       userSkills?: import('@/lib/services/skills/types').UserSkill[];
       tone?: Tone;
       includeUserInfoInPrompt?: boolean;
+      /** Whether the prompt may mention Microsoft 365 (chatStore). */
+      m365Available?: boolean;
       preferredName?: string;
       userContext?: string;
       displayNamePreference?: DisplayNamePreference;
@@ -340,6 +348,7 @@ export class ChatService {
       forcedAgentType: options?.forcedAgentType,
       tone: options?.tone,
       includeUserInfoInPrompt: options?.includeUserInfoInPrompt,
+      m365Available: options?.m365Available,
       preferredName: options?.preferredName,
       userContext: options?.userContext,
       displayNamePreference: options?.displayNamePreference,

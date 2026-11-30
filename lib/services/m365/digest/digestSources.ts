@@ -25,7 +25,9 @@ import {
   fetchWindowEnvelopes,
   graphGetJson,
 } from '@/lib/services/m365/tools/mailOrchestration';
+import { extractDomain } from '@/lib/services/m365/tools/mailScreen';
 import { stripHtml, truncateText } from '@/lib/services/m365/tools/shared';
+import { suspicionReasons } from '@/lib/services/m365/triage/triageSignals';
 
 import type {
   DigestChannelRef,
@@ -245,6 +247,15 @@ function sentWindowPath(sinceIso: string): string {
   );
 }
 
+/** The mail domain of the signed-in user, or null when no address is known. */
+export function userMailDomain(me: DigestMe): string | null {
+  for (const address of me.addresses) {
+    const domain = extractDomain(address);
+    if (domain) return domain;
+  }
+  return null;
+}
+
 /** Outlook on the web deep link for a message id. */
 export function outlookMessageLink(messageId: string): string {
   return `https://outlook.office.com/mail/deeplink/read/${encodeURIComponent(messageId)}`;
@@ -268,7 +279,11 @@ export function mailItemFromEnvelope(
   envelope: MailEnvelopeLite,
   me: DigestMe,
   nowMs: number,
-  extra: Partial<DigestItemSignals> & { reason?: string } = {},
+  extra: Partial<DigestItemSignals> & {
+    reason?: string;
+    /** The message sits in Junk Email (a sign for the suspicion screen). */
+    inJunk?: boolean;
+  } = {},
 ): DigestItem {
   const recipients = envelope.toAddresses.length + envelope.ccAddresses.length;
   const directTo = envelope.toAddresses.some((address) =>
@@ -278,7 +293,14 @@ export function mailItemFromEnvelope(
     recipients >= BROADCAST_RECIPIENTS_MIN ||
     BROADCAST_SENDER_RE.test(envelope.fromAddress) ||
     BULK_SENDER_RE.test(envelope.fromAddress);
-  const { reason, ...signalOverrides } = extra;
+  const { reason, inJunk, ...signalOverrides } = extra;
+  // The user's own sends are never an attempt to deceive them.
+  const suspicion = me.addresses.has(envelope.fromAddress.toLowerCase())
+    ? []
+    : suspicionReasons(
+        { ...envelope, inJunk: inJunk === true },
+        userMailDomain(me),
+      );
   return {
     id: `mail:${envelope.id}`,
     source: 'mail',
@@ -289,6 +311,7 @@ export function mailItemFromEnvelope(
     whenIso: envelope.receivedIso,
     preview: truncateText(envelope.preview, DIGEST_CAPS.previewChars),
     reason: reason ?? '',
+    ...(suspicion.length > 0 && { suspicion }),
     signals: {
       ...baseSignals(envelope.receivedIso, nowMs),
       mentionsMe: directTo,

@@ -1,15 +1,19 @@
 import {
+  FilterVerdict,
+  blockingFilters,
+} from '@/lib/services/chat/contentFilterVerdict';
+import {
   classifyProviderError,
   describeProviderError,
   providerErrorCode,
 } from '@/lib/services/chat/providerErrors';
 import {
-  CONTENT_FILTER_STREAM_ERROR,
   ContinuationBudget,
   ContinuationReason,
   OUTPUT_LIMIT_STREAM_ERROR,
   RoundFinish,
   StreamContinuation,
+  contentFilterStreamError,
   continuationActivityKey,
   isGenericStreamFailureKind,
   normalizeResponsesIncomplete,
@@ -67,7 +71,10 @@ export interface NativeCodeInterpreterHooks {
  * metadata gets a generic message only.
  */
 export interface ResponsesStreamFailure {
-  code: 'RESPONSES_STREAM_FAILED' | 'GENERATED_FILES_UNAVAILABLE';
+  code:
+    | 'RESPONSES_STREAM_FAILED'
+    | 'GENERATED_FILES_UNAVAILABLE'
+    | 'MODEL_CONTENT_FILTERED';
   detail: string;
 }
 
@@ -119,6 +126,9 @@ export function createResponsesStreamProcessor(
       const usageTotals = { input: 0, output: 0, total: 0 };
       let sawUsage = false;
       let incompleteFinish: RoundFinish = null;
+      // The filters the provider says blocked, from whichever event ended
+      // the response (its verdicts ride the final response object).
+      let filterVerdicts: FilterVerdict[] = [];
       const budget = new ContinuationBudget(
         continuation?.maxInterruptionResumes,
         continuation?.maxOutputLimitContinuations,
@@ -237,6 +247,7 @@ export function createResponsesStreamProcessor(
                     incompleteFinish = normalizeResponsesIncomplete(
                       event.response.incomplete_details?.reason,
                     );
+                    filterVerdicts = blockingFilters(event.response);
                     break;
                   }
                   case 'response.code_interpreter_call.in_progress': {
@@ -292,12 +303,14 @@ export function createResponsesStreamProcessor(
                     break;
                   }
                   case 'response.failed': {
+                    filterVerdicts = blockingFilters(event.response);
                     upstreamFailure =
                       event.response.error?.message ??
                       'Response generation failed';
                     break streamLoop;
                   }
                   case 'error': {
+                    filterVerdicts = blockingFilters(event);
                     upstreamFailure = event.message ?? 'Responses stream error';
                     break streamLoop;
                   }
@@ -464,7 +477,10 @@ export function createResponsesStreamProcessor(
                 upstreamFailureKind ??
                 classifyProviderError(new Error(upstreamFailure)).kind;
               if (failureKind === 'content_filter') {
-                streamError = { ...CONTENT_FILTER_STREAM_ERROR };
+                streamError = contentFilterStreamError({
+                  filters: filterVerdicts,
+                  answer: allContent,
+                });
               } else {
                 // A filtered or otherwise non-retryable cause is never
                 // worth a fallback-model resend, whatever the partial.
@@ -493,7 +509,23 @@ export function createResponsesStreamProcessor(
                 };
               }
             } else if (incompleteFinish === 'content_filter') {
-              streamError = { ...CONTENT_FILTER_STREAM_ERROR };
+              streamError = contentFilterStreamError({
+                filters: filterVerdicts,
+                answer: allContent,
+              });
+              // Names only, never content: which filter, and what the turn
+              // had done, so a blocked turn can be explained afterwards.
+              const filterDetail = `filters: ${
+                streamError.filters?.join(', ') || 'not reported'
+              }; code interpreter ran: ${codeInterpreterRan}; answer chars: ${allContent.length}`;
+              console.warn(
+                'Responses stream stopped by content filter:',
+                filterDetail,
+              );
+              onStreamFailure?.({
+                code: 'MODEL_CONTENT_FILTERED',
+                detail: filterDetail,
+              });
             } else if (incompleteFinish === 'length' && !allContent.trim()) {
               streamError = { ...OUTPUT_LIMIT_STREAM_ERROR };
             } else if (citedButUndelivered) {

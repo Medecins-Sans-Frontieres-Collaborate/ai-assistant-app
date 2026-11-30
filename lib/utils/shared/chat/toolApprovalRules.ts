@@ -20,6 +20,9 @@ const SKILL_SERVER_ID = 'builtin-skills';
  * encountered yet — which is why matching is by NAME, not by anything only
  * a live consent request would carry.
  */
+/** What happens when the assistant wants to run a tool. */
+export type ToolApprovalAction = 'approve' | 'reject' | 'ask';
+
 export interface ToolApprovalRule {
   /** Client-generated; only used for list management in the settings UI. */
   id: string;
@@ -31,7 +34,11 @@ export interface ToolApprovalRule {
    * label is presentation data echoed back by stream markers.
    */
   serverLabel?: string;
-  action: 'approve' | 'reject';
+  /**
+   * `ask` is an explicit choice to be prompted, for a tool that would
+   * otherwise run without one (see defaultToolApproval).
+   */
+  action: ToolApprovalAction;
   createdAt: string;
 }
 
@@ -76,14 +83,55 @@ export function evaluateToolApprovalRules(
   rules: ToolApprovalRule[],
   toolName: string | null | undefined,
   serverLabel: string | null | undefined,
-): 'approve' | 'reject' | null {
+): ToolApprovalAction | null {
   if (!toolName) return null;
-  let decision: 'approve' | 'reject' | null = null;
+  // The more cautious matching rule wins: reject, then ask, then approve.
+  let decision: ToolApprovalAction | null = null;
   for (const rule of rules) {
     if (rule.toolName !== toolName) continue;
     if (!labelMatches(rule.serverLabel, serverLabel)) continue;
     if (rule.action === 'reject') return 'reject';
-    decision = 'approve';
+    if (rule.action === 'ask' || decision === null) decision = rule.action;
   }
   return decision;
+}
+
+/**
+ * What a tool does when the user has made no rule for it.
+ *
+ * Microsoft 365 tools that only read run without a prompt: they see
+ * nothing beyond the user's own account, and a card on every lookup is
+ * what kept Microsoft 365 out of ordinary conversation. Its write tools
+ * are not covered here; they confirm on every call (isAlwaysConfirmTool).
+ * Every other connector's tools ask.
+ *
+ * @returns 'approve' for a Microsoft 365 read tool, otherwise 'ask'.
+ */
+export function defaultToolApproval(
+  serverId: string | null | undefined,
+  toolName: string | null | undefined,
+): 'approve' | 'ask' {
+  return serverId === M365_BUILTIN_SERVER_ID &&
+    !!toolName &&
+    !M365_ALWAYS_CONFIRM_TOOLS.has(toolName)
+    ? 'approve'
+    : 'ask';
+}
+
+/**
+ * The policy in force for one tool: the user's rule when one matches,
+ * otherwise the tool's default.
+ */
+export function resolveToolApproval(
+  rules: ToolApprovalRule[],
+  call: {
+    serverId: string | null | undefined;
+    toolName: string | null | undefined;
+    serverLabel: string | null | undefined;
+  },
+): ToolApprovalAction {
+  return (
+    evaluateToolApprovalRules(rules, call.toolName, call.serverLabel) ??
+    defaultToolApproval(call.serverId, call.toolName)
+  );
 }

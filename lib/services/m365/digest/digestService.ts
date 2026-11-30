@@ -48,43 +48,38 @@ import {
   createDigestRun,
   resolveMe,
 } from './digestSources';
+import { inlineQuoted } from './digestText';
 import { digestWindowDays } from './digestWindow';
 
 const MAX_ITEMS_IN_RESULT = 250;
+/**
+ * Time allowed for each model pass. Measured on the dev deployments, 46
+ * lines take 5 to 17 seconds depending on the helper model, and a digest
+ * sends up to 220; the default utility budget (12 s) made large digests
+ * fall back to rules. A heartbeat is written before each pass, so one
+ * pass must stay under STALE_DIGEST_JOB_MS.
+ */
+export const DIGEST_MODEL_PASS_MS = 75_000;
 
 export const CATEGORY_HEADINGS: Record<DigestCategory, string> = {
   needsReply: 'Needs my reply',
   askedOfMe: 'Asked of me',
   waitingOnOthers: 'Waiting on others',
   scheduling: 'Scheduling',
+  noReplyNeeded: 'Sent to me, no reply needed (judged, worth a glance)',
   companyUpdates: 'Company and project updates',
   fyi: 'FYI',
   bulk: 'Automated and bulk',
 };
+
+// Kept here for existing importers; the helper lives in digestText.ts.
+export { inlineQuoted } from './digestText';
 
 export function emptyCounts(): Record<DigestCategory, number> {
   return Object.fromEntries(DIGEST_CATEGORIES.map((c) => [c, 0])) as Record<
     DigestCategory,
     number
   >;
-}
-
-/**
- * Untrusted text (subjects, sender names, model output) on one markdown
- * line: no line breaks, no leading list/heading/quote syntax, no link
- * syntax, bounded length. The twin is read by the chat model on follow-up
- * turns, so a subject line must stay a quoted string, not an instruction
- * or a link.
- */
-export function inlineQuoted(text: string, max = 160): string {
-  const flat = text
-    // eslint-disable-next-line no-control-regex -- stripping control characters is the point
-    .replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ')
-    .replace(/[[\]()<>`]/g, ' ')
-    .replace(/^[\s#>*+\-_=|!]+/, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-  return flat.length > max ? `${flat.slice(0, max - 1)}…` : flat;
 }
 
 function windowHeading(window: CommsDigest['window']): string {
@@ -324,9 +319,12 @@ async function runDigestJobBody(
     const classified = await classifyDigestItems(
       sortByDigestPriority(items).slice(0, MAX_ITEMS_IN_RESULT),
       region,
+      { timeoutMs: DIGEST_MODEL_PASS_MS },
     );
     await heartbeat(storage, userId, jobId, 'summarizing', reports);
-    const insights = await extractDigestInsights(classified.items, region);
+    const insights = await extractDigestInsights(classified.items, region, {
+      timeoutMs: DIGEST_MODEL_PASS_MS,
+    });
 
     const counts = emptyCounts();
     for (const item of classified.items) counts[item.category] += 1;

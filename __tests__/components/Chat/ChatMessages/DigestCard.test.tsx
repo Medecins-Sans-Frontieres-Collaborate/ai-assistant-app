@@ -191,6 +191,8 @@ describe('DigestCard', () => {
     expect(screen.getByText('Project Atlas weekly')).toBeInTheDocument();
     // The chat source reported no permission.
     expect(screen.getByText(/Teams chats: no permission/)).toBeInTheDocument();
+    // Nothing was judged to need no reply, so that group is absent.
+    expect(screen.queryByText('No reply needed')).not.toBeInTheDocument();
     expect(
       screen.getByText('Reply to Ana about the budget'),
     ).toBeInTheDocument();
@@ -199,6 +201,42 @@ describe('DigestCard', () => {
     ).toHaveAttribute(
       'href',
       'https://outlook.office.com/mail/deeplink/read/1',
+    );
+  });
+
+  it('shows direct messages judged to need no reply as their own collapsed group', () => {
+    const judged = {
+      ...digest.items[0],
+      id: 'mail:9',
+      category: 'noReplyNeeded' as const,
+      title: 'Thanks for yesterday',
+    };
+    render(
+      <DigestCard
+        state={{
+          jobId: 'job-1',
+          status: 'succeeded',
+          request,
+          result: { ...digest, items: [...digest.items, judged] },
+        }}
+        conversationId="conv-1"
+      />,
+    );
+    const heading = screen.getByText('No reply needed');
+    expect(screen.getByText('sent to you, worth a glance')).toBeInTheDocument();
+    expect(heading.closest('button')).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByText('Thanks for yesterday')).not.toBeInTheDocument();
+    fireEvent.click(heading);
+    expect(screen.getByText('Thanks for yesterday')).toBeInTheDocument();
+    // It sits after the groups that ask something and before the updates.
+    const order = screen
+      .getAllByRole('button', { expanded: undefined })
+      .map((button) => button.textContent ?? '');
+    const at = (label: string) =>
+      order.findIndex((text) => text.includes(label));
+    expect(at('Needs my reply')).toBeLessThan(at('No reply needed'));
+    expect(at('No reply needed')).toBeLessThan(
+      at('Company and project updates'),
     );
   });
 

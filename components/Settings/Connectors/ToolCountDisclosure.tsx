@@ -5,7 +5,10 @@ import { FC, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
-import { evaluateToolApprovalRules } from '@/lib/utils/shared/chat/toolApprovalRules';
+import {
+  defaultToolApproval,
+  resolveToolApproval,
+} from '@/lib/utils/shared/chat/toolApprovalRules';
 
 import { McpToolSummary } from '@/types/mcp';
 
@@ -36,7 +39,13 @@ export const ToolCountDisclosure: FC<{
    * which is exactly the confusion this lock prevents.
    */
   lockedToolNames?: ReadonlySet<string>;
-}> = ({ serverLabel, tools, lockedToolNames }) => {
+  /**
+   * Id the stream markers carry for this server. It decides each tool's
+   * default policy (Microsoft 365 read tools run without asking); without
+   * it every tool defaults to Ask.
+   */
+  serverId?: string;
+}> = ({ serverLabel, tools, lockedToolNames, serverId }) => {
   const t = useTranslations('connectors');
   const tPolicy = useTranslations('toolApprovals');
   const rules = useSettingsStore((s) => s.toolApprovalRules);
@@ -74,12 +83,12 @@ export const ToolCountDisclosure: FC<{
           </p>
           <ul className="divide-y divide-gray-100 rounded-lg border border-gray-200 dark:divide-gray-800 dark:border-gray-700">
             {tools.map((tool) => {
-              const decision = evaluateToolApprovalRules(
-                rules,
-                tool.name,
+              const defaultPolicy = defaultToolApproval(serverId, tool.name);
+              const active = resolveToolApproval(rules, {
+                serverId,
+                toolName: tool.name,
                 serverLabel,
-              );
-              const active = decision ?? 'ask';
+              });
               const locked = lockedToolNames?.has(tool.name) ?? false;
               return (
                 <li
@@ -116,7 +125,12 @@ export const ToolCountDisclosure: FC<{
                           key={policy.key}
                           type="button"
                           onClick={() =>
-                            setPolicy(tool.name, serverLabel, policy.key)
+                            setPolicy(
+                              tool.name,
+                              serverLabel,
+                              policy.key,
+                              defaultPolicy,
+                            )
                           }
                           aria-pressed={active === policy.key}
                           className={`px-2 py-0.5 text-xs transition-colors ${

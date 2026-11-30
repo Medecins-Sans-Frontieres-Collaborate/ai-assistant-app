@@ -10,6 +10,10 @@ import {
   M365_BUILTIN_SERVER_ID,
   M365_BUILTIN_SERVER_LABEL,
 } from '@/lib/services/m365/tools/toolCatalog';
+import {
+  M365_OPEN_SERVER_ID,
+  M365_OPEN_SERVER_LABEL,
+} from '@/lib/services/m365/tools/toolGroups';
 
 import { McpServerRequestEntry } from '@/types/mcp';
 
@@ -41,6 +45,22 @@ export function partitionBuiltinMcpEntries(
     rest.push(entry);
   }
   return { builtinRequested, rest };
+}
+
+/**
+ * The synthetic server that carries m365_open (toolGroups.ts). Built by
+ * the server alongside the toolset's own entry; never client-sent.
+ */
+export function buildBuiltinM365OpenServer(): ResolvedMcpServer {
+  return {
+    id: M365_OPEN_SERVER_ID,
+    label: M365_OPEN_SERVER_LABEL,
+    url: '',
+    transport: 'streamable-http',
+    auth: { style: 'none' },
+    trusted: true,
+    provenance: 'builtin',
+  };
 }
 
 /** The synthetic ResolvedMcpServer the tool loop dispatches in-process. */

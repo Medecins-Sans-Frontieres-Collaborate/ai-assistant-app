@@ -60,6 +60,16 @@ export class StreamInterruptedError extends Error {
      * the CAUSE: a content-filter stop must never be re-sent elsewhere.
      */
     public readonly kind?: string,
+    /**
+     * What the server said about a content-filter stop: the filters that
+     * blocked, the provider's notice to take off the end of the partial
+     * answer, and whether the turn may go to the SAME model once more.
+     */
+    public readonly filterStop?: {
+      filters?: string[];
+      discard?: string;
+      retrySame?: boolean;
+    },
   ) {
     super(message);
     this.name = 'StreamInterruptedError';
@@ -99,6 +109,9 @@ export class StreamParser {
     retry?: boolean;
     fileUrl?: string;
     kind?: string;
+    filters?: string[];
+    discard?: string;
+    retrySame?: boolean;
   };
   private extractedMcpPlan?: import('@/types/mcp').McpPlan;
   private hasReceivedContent: boolean = false;
@@ -554,6 +567,9 @@ export class StreamParser {
         retry?: boolean;
         fileUrl?: string;
         kind?: string;
+        filters?: string[];
+        discard?: string;
+        retrySame?: boolean;
       }
     | undefined {
     return this.extractedStreamError;

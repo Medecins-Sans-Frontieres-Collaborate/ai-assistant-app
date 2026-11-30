@@ -282,8 +282,10 @@ describe('mailDigest', () => {
     utilityCreateMock.mockResolvedValue(
       utilityJson({
         items: [
-          { id: 'a2', bucket: 'needs_action', reason: 'direct question' },
-          { id: 'a3', bucket: 'bulk', reason: 'newsletter' },
+          { id: '1', bucket: 'needs_action', reason: 'direct question' },
+          { id: '2', bucket: 'bulk', reason: 'newsletter' },
+          { id: 'a3', bucket: 'needs_action', reason: 'a real id, ignored' },
+          { id: '3', bucket: 'needs_action', reason: 'not on the page' },
         ],
       }),
     );
@@ -298,6 +300,12 @@ describe('mailDigest', () => {
     expect(fakeCompletions.regions).toEqual(['EU']);
     expect(params.reasoning_effort).toBe('low');
     expect(params.response_format.json_schema.strict).toBe(true);
+    // The model sees line numbers, never the message ids.
+    const sentLines = (params.messages[1].content as string).split('\n');
+    expect(sentLines.map((line) => line.split(' | ')[0])).toEqual(['1', '2']);
+    expect(params.messages[1].content).not.toMatch(/\ba[123]\b/);
+    expect(result).not.toContain('ignored');
+    expect(result).not.toContain('not on the page');
     expect(result).toContain('3 messages in 2 conversations');
     expect(result).toContain('Needs action (1):');
     expect(result).toContain('Bulk / automated (1):');
@@ -707,9 +715,9 @@ describe('mailDeepSearch', () => {
       .mockResolvedValueOnce(
         utilityJson({
           ranked: [
-            { id: 'm1', reason: 'exact topic match' },
-            { id: 'zzz-hallucinated', reason: 'made up' },
-            { id: 'm2', reason: 'related list thread' },
+            { id: '1', reason: 'exact topic match' },
+            { id: '7', reason: 'made up' },
+            { id: '2', reason: 'related list thread' },
           ],
         }),
       )
@@ -736,8 +744,8 @@ describe('mailDeepSearch', () => {
     expect(screenMock).toHaveBeenCalledTimes(2);
     // Dedupe: conv1 appears once (newest wins) in the ranking input.
     const rankingInput = utilityCreateMock.mock.calls[1][0].messages[1].content;
-    expect(rankingInput).toContain('m1 |');
-    expect(rankingInput).not.toContain('m1b |');
+    expect(rankingInput.match(/^\d+ \| /gm)).toEqual(['1 | ', '2 | ']);
+    expect(rankingInput).not.toMatch(/\bm1b?\b|\bm2\b/);
     for (const line of activityCalls(ctx)) {
       expect(line).toMatch(/\d/);
     }
@@ -869,21 +877,21 @@ describe('mailCommitments', () => {
             who: 'you',
             owes_what: 'send the report',
             by_when: 'Friday',
-            message_id: 's1',
+            message_id: '1',
             direction: 'owed_by_me',
           },
           {
             who: 'Maria',
             owes_what: 'asked you to review the doc',
             by_when: 'Tuesday',
-            message_id: 'r1',
+            message_id: '2',
             direction: 'owed_to_me',
           },
           {
             who: 'ghost',
             owes_what: 'not real',
             by_when: '?',
-            message_id: 'fabricated-id',
+            message_id: '5',
             direction: 'owed_to_me',
           },
         ],
@@ -897,7 +905,12 @@ describe('mailCommitments', () => {
     expect(result).toContain('send the report — by Friday [id: s1]');
     expect(result).toContain('Owed to you / asked of you (1):');
     expect(result).toContain('[id: r1]');
-    expect(result).not.toContain('fabricated-id');
+    expect(result).not.toContain('not real');
+    // Line numbers go out after the direction mark; ids never do.
+    const sent = utilityCreateMock.mock.calls[0][0].messages[1].content;
+    expect(sent).toMatch(/^\[sent\] 1 \| /m);
+    expect(sent).toMatch(/^\[received\] 2 \| /m);
+    expect(sent).not.toMatch(/\b[sr]1\b/);
     expect(result).toContain('tasks_create');
     for (const line of activityCalls(ctx)) {
       expect(line).toMatch(/\d/);

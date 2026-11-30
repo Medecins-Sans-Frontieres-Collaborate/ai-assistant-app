@@ -1,6 +1,11 @@
 import { ServiceContainer } from '@/lib/services/ServiceContainer';
 import { attachmentToolsAvailable } from '@/lib/services/chat/processors/attachmentAccess';
 import {
+  DocumentsUnreadableError,
+  failedDocumentsMessage,
+  failedDocumentsNote,
+} from '@/lib/services/chat/processors/documentFailure';
+import {
   ATTACHMENT_SERVER_ID,
   buildAttachmentServer,
   createAttachmentReader,
@@ -8,6 +13,12 @@ import {
 import { consumeToolBudget } from '@/lib/services/limits/toolBudget';
 import type { M365BuiltinExecutor } from '@/lib/services/m365/tools/executor';
 import { createM365ToolExecutor } from '@/lib/services/m365/tools/executor';
+import {
+  createM365GroupOpener,
+  groupsOfPendingCalls,
+} from '@/lib/services/m365/tools/groupOpener';
+import { M365_BUILTIN_SERVER_ID } from '@/lib/services/m365/tools/toolCatalog';
+import { M365_OPEN_SERVER_ID } from '@/lib/services/m365/tools/toolGroups';
 import type { BuiltinExecutor } from '@/lib/services/mcp/builtinExecutor';
 import { createConnectorResolver } from '@/lib/services/mcp/connectorResolution';
 import { isHttpsPublicShapedUrl } from '@/lib/services/mcp/mcpUrlGuard';
@@ -54,6 +65,7 @@ import { planningTokensPerMinute } from '../enrichers/interpreterCapability';
 import { ChatContext } from '../pipeline/ChatContext';
 import { BasePipelineStage } from '../pipeline/PipelineStage';
 import {
+  buildBuiltinM365OpenServer,
   buildBuiltinM365Server,
   partitionBuiltinMcpEntries,
 } from './builtinM365Server';
@@ -255,7 +267,13 @@ export class StandardChatHandler extends BasePipelineStage {
             const encoder = new TextEncoder();
             // Map known error patterns to user-friendly messages
             let errorMessage: string;
-            if (
+            const unreadable = context.errors.find(
+              (e): e is DocumentsUnreadableError =>
+                e instanceof DocumentsUnreadableError,
+            );
+            if (unreadable) {
+              errorMessage = failedDocumentsMessage(unreadable.failed);
+            } else if (
               fileError?.message.includes('does not contain an audio track')
             ) {
               errorMessage =
@@ -412,10 +430,19 @@ export class StandardChatHandler extends BasePipelineStage {
                 '[StandardChatHandler] builtin-m365 requested but no request on context; skipping M365 tools',
               );
             } else {
+              // Microsoft 365 is presented by groups: nothing is listed
+              // until m365_open names a group. A turn resumed after an
+              // approval pause starts with the groups of its pending calls.
+              const openedGroups = groupsOfPendingCalls(
+                (context.mcpPendingToolCalls ?? [])
+                  .filter((call) => call.serverId === M365_BUILTIN_SERVER_ID)
+                  .map((call) => call.toolName),
+              );
               builtinExecutor = createM365ToolExecutor(
                 context.request,
                 context.session,
                 {
+                  openedGroups,
                   // Per-key: mail tools draw from their own reads/drafts/
                   // deep-scans budgets (fifth pass); everything else from
                   // the generic key.
@@ -430,6 +457,12 @@ export class StandardChatHandler extends BasePipelineStage {
                 },
               );
               resolvedMcpServers.push(buildBuiltinM365Server());
+              const toolset = builtinExecutor;
+              builtinExecutors[M365_OPEN_SERVER_ID] = createM365GroupOpener({
+                opened: openedGroups,
+                listAvailableTools: () => toolset.listAvailableTools!(),
+              });
+              resolvedMcpServers.push(buildBuiltinM365OpenServer());
             }
           }
 
@@ -724,10 +757,14 @@ export class StandardChatHandler extends BasePipelineStage {
       return this.stripUnsupportedContentTypes(baseMessages);
     }
 
-    const { fileSummaries, inlineFiles, transcripts, images } =
+    const { fileSummaries, inlineFiles, transcripts, images, failedDocuments } =
       context.processedContent;
 
     const processedTextParts: string[] = [];
+
+    // Named first, so the model reads what is missing before what is there.
+    const failedNote = failedDocumentsNote(failedDocuments ?? []);
+    if (failedNote) processedTextParts.push(failedNote);
 
     if (fileSummaries && fileSummaries.length > 0) {
       // The preamble matters: without it, models given only a condensed

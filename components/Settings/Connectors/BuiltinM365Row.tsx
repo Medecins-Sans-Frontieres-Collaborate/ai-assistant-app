@@ -9,6 +9,7 @@ import { useM365Enabled } from '@/client/hooks/useM365Enabled';
 
 import {
   M365_ALWAYS_CONFIRM_TOOLS,
+  M365_BUILTIN_SERVER_ID,
   M365_BUILTIN_SERVER_LABEL,
   M365_TOOL_SPECS,
 } from '@/lib/services/m365/tools/toolCatalog';
@@ -38,6 +39,8 @@ export const BuiltinM365Row: FC = () => {
   const m365Connected = useSettingsStore((s) => s.m365Connected);
   const userEnabled = useSettingsStore((s) => s.m365ToolsUserEnabled);
   const setUserEnabled = useSettingsStore((s) => s.setM365ToolsUserEnabled);
+  const hintsEnabled = useSettingsStore((s) => s.m365OffHintsEnabled);
+  const setHintsEnabled = useSettingsStore((s) => s.setM365OffHintsEnabled);
 
   const tools: McpToolSummary[] = useMemo(
     () =>
@@ -68,6 +71,9 @@ export const BuiltinM365Row: FC = () => {
             <p className="mt-0.5 text-sm text-gray-600 dark:text-gray-400">
               {t('trayDescription')}
             </p>
+            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+              {t('readsDefaultNote')}
+            </p>
             {!m365Connected && (
               <p className="mt-1 text-xs text-amber-700 dark:text-amber-400">
                 {t('connectFirstHint')}
@@ -76,10 +82,28 @@ export const BuiltinM365Row: FC = () => {
             <div className="mt-2">
               <ToolCountDisclosure
                 serverLabel={M365_BUILTIN_SERVER_LABEL}
+                serverId={M365_BUILTIN_SERVER_ID}
                 tools={tools}
                 lockedToolNames={M365_ALWAYS_CONFIRM_TOOLS}
               />
             </div>
+            {/* Only matters while the tools are off, so it only shows then. */}
+            {!userEnabled && (
+              <label className="mt-3 flex cursor-pointer items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
+                <input
+                  type="checkbox"
+                  className="mt-0.5"
+                  checked={hintsEnabled}
+                  onChange={(event) => setHintsEnabled(event.target.checked)}
+                />
+                <span>
+                  {t('offHint.settingLabel')}
+                  <span className="block text-xs text-gray-500 dark:text-gray-400">
+                    {t('offHint.settingHelp')}
+                  </span>
+                </span>
+              </label>
+            )}
           </div>
         </div>
         <label className="flex flex-shrink-0 cursor-pointer items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
