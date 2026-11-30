@@ -517,6 +517,52 @@ describe('ToolRouterService', () => {
         expect(systemPrompt).toContain('EXPLICITLY asks to search the web');
       });
 
+      it('tells the classifier about Microsoft 365 lookups only when the toolset is on', async () => {
+        const reply = {
+          choices: [
+            {
+              message: {
+                content: JSON.stringify({
+                  needsWebSearch: false,
+                  searchQuery: '',
+                  searchRecency: 'none',
+                  searchComprehensive: false,
+                  additionalSearchQueries: [],
+                  needsCodeExecution: false,
+                  codeTask: '',
+                }),
+              },
+            },
+          ],
+        };
+        const promptFor = async (request: {
+          hasAccountTools?: boolean;
+          considerCodeExecution?: boolean;
+        }) => {
+          mockOpenAIClient.chat.completions.create.mockResolvedValue(reply);
+          await service.determineTool({
+            messages: [],
+            currentMessage: 'Find the deck I edited last week',
+            ...request,
+          });
+          return mockOpenAIClient.chat.completions.create.mock.calls.at(-1)![0]
+            .messages[0].content as string;
+        };
+
+        expect(await promptFor({})).not.toContain('Microsoft 365');
+        const search = await promptFor({ hasAccountTools: true });
+        expect(search).toContain("user's own Microsoft 365 account");
+        expect(search).toContain('needsWebSearch=false.');
+        expect(search).not.toContain('needsCodeExecution=false');
+        const both = await promptFor({
+          hasAccountTools: true,
+          considerCodeExecution: true,
+        });
+        expect(both).toContain(
+          'needsWebSearch=false and needsCodeExecution=false',
+        );
+      });
+
       it('still searches provided-content turns when the model reports an explicit request', async () => {
         mockOpenAIClient.chat.completions.create.mockResolvedValue({
           choices: [
