@@ -63,6 +63,10 @@ import {
   M365_TOOLSET_INSTRUCTIONS,
   M365_TOOL_SPECS,
 } from '@/lib/services/m365/tools/toolCatalog';
+import {
+  type M365Group,
+  groupOfTool,
+} from '@/lib/services/m365/tools/toolGroups';
 
 export interface M365ToolDefinitionLike {
   name: string;
@@ -99,6 +103,10 @@ export interface M365BuiltinExecutor {
   ): Promise<M365ToolCallResult>;
   /** Connector-instructions text for the system addendum. */
   readonly instructions: string;
+  /** The listing follows the opened groups; list again before every round. */
+  readonly dynamicTools?: boolean;
+  /** Every tool the user's consent allows, whichever groups are open. */
+  listAvailableTools?(): Promise<M365ToolDefinitionLike[]>;
 }
 
 export interface CreateM365ToolExecutorOptions {
@@ -112,6 +120,12 @@ export interface CreateM365ToolExecutorOptions {
   screenOverrideIds?: string[];
   /** Shared mailbox addresses the user configured (fifth pass tier 3). */
   sharedMailboxes?: string[];
+  /**
+   * The groups opened so far in this turn (toolGroups.ts). When given, only
+   * their tools are listed and the toolset rules travel with the opening
+   * instead of the system prompt. Absent: every consented tool is listed.
+   */
+  openedGroups?: ReadonlySet<M365Group>;
 }
 
 /** Per-call context threaded to tool implementations. */
@@ -244,25 +258,36 @@ export function createM365ToolExecutor(
   session: Session,
   options: CreateM365ToolExecutorOptions = {},
 ): M365BuiltinExecutor {
+  const { openedGroups } = options;
+  const listAvailableTools = async (): Promise<M365ToolDefinitionLike[]> => {
+    let granted: Set<string>;
+    try {
+      granted = await probeGrantedScopes(req, session);
+    } catch {
+      // Probe failure ⇒ empty listing; the loop reports the server label
+      // unavailable rather than exposing tools that can only fail.
+      return [];
+    }
+    return M365_TOOL_SPECS.filter((spec) =>
+      spec.scopes.every((scope) => granted.has(scope)),
+    ).map((spec) => ({
+      name: spec.name,
+      description: spec.description,
+      inputSchema: spec.inputSchema,
+    }));
+  };
+
   return {
-    instructions: M365_TOOLSET_INSTRUCTIONS,
+    instructions: openedGroups ? '' : M365_TOOLSET_INSTRUCTIONS,
+    ...(openedGroups && { dynamicTools: true }),
+    listAvailableTools,
 
     async listTools(): Promise<M365ToolDefinitionLike[]> {
-      let granted: Set<string>;
-      try {
-        granted = await probeGrantedScopes(req, session);
-      } catch {
-        // Probe failure ⇒ empty listing; the loop reports the server label
-        // unavailable rather than exposing tools that can only fail.
-        return [];
-      }
-      return M365_TOOL_SPECS.filter((spec) =>
-        spec.scopes.every((scope) => granted.has(scope)),
-      ).map((spec) => ({
-        name: spec.name,
-        description: spec.description,
-        inputSchema: spec.inputSchema,
-      }));
+      if (openedGroups?.size === 0) return [];
+      const available = await listAvailableTools();
+      return openedGroups
+        ? available.filter((tool) => openedGroups.has(groupOfTool(tool.name)))
+        : available;
     },
 
     async callTool(

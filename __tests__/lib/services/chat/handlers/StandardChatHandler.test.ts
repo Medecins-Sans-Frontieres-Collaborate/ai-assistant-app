@@ -398,7 +398,21 @@ describe('StandardChatHandler — builtin M365 server seam', () => {
         trusted: true,
         provenance: 'builtin',
       },
+      {
+        id: 'builtin-m365-open',
+        label: 'Microsoft 365',
+        url: '',
+        transport: 'streamable-http',
+        auth: { style: 'none' },
+        trusted: true,
+        provenance: 'builtin',
+      },
     ]);
+    // Nothing is listed until a group is opened, and opening runs inside
+    // the request.
+    expect(request.builtinExecutor.dynamicTools).toBe(true);
+    expect(request.builtinExecutor.instructions).toBe('');
+    expect(request.builtinExecutors['builtin-m365-open'].immediate).toBe(true);
     expect(request.builtinExecutor).toBeDefined();
     expect(typeof request.builtinExecutor.listTools).toBe('function');
     expect(typeof request.builtinExecutor.callTool).toBe('function');
