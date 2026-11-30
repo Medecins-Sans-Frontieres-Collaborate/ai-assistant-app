@@ -15,11 +15,12 @@ import { runUtilityJson } from '@/lib/services/m365/tools/mailOrchestration';
 import { truncateText } from '@/lib/services/m365/tools/shared';
 
 import {
-  DIGEST_CATEGORIES,
   type DigestActionItem,
   type DigestCategory,
   type DigestItem,
   type DigestTheme,
+  MODEL_DIGEST_CATEGORIES,
+  NO_REPLY_NEEDED,
 } from '@/types/m365Digest';
 
 const MAX_CLASSIFY_LINES = 220;
@@ -45,6 +46,8 @@ export const CATEGORY_RULES: Record<DigestCategory, string> = {
     'invitations, proposed times, reschedules, attendance questions (invitation=true or scheduling language)',
   companyUpdates:
     'organization- or project-wide updates not specific to the reader: all-staff mail, newsletters, project status posts, channel announcements (broadcast=true). Important but rarely urgent. Never needsReply unless the reader is asked by name.',
+  noReplyNeeded:
+    'never chosen by the model: a direct, unanswered message it called fyi',
   fyi: 'information addressed to the reader that needs no action or answer',
   bulk: 'automated notifications, system mail, marketing, receipts',
 };
@@ -129,7 +132,7 @@ export function sortByDigestPriority(
   );
 }
 
-export interface ClassifyOptions extends ReconcileOptions {
+export interface ClassifyOptions {
   /**
    * Ask for a reason only where one is shown (needsReply, askedOfMe,
    * scheduling). The reasons are most of the reply, so this is what makes
@@ -140,17 +143,6 @@ export interface ClassifyOptions extends ReconcileOptions {
   timeoutMs?: number;
 }
 
-export interface ReconcileOptions {
-  /**
-   * Let the model say a message written directly to the user, and not yet
-   * answered, needs nothing from them ("thanks", "for your records").
-   * Off, such a message is always kept as needing a reply: nothing direct
-   * is ever dropped, at the price of listing courtesy notes. Triage turns
-   * it on and reports how many were set aside.
-   */
-  modelMayDismissDirect?: boolean;
-}
-
 /**
  * Keeps the model honest: categories that contradict a deterministic
  * signal are corrected to the heuristic result.
@@ -158,7 +150,6 @@ export interface ReconcileOptions {
 export function reconcileCategory(
   item: DigestItem,
   proposed: DigestCategory,
-  options: ReconcileOptions = {},
 ): DigestCategory {
   const s = item.signals;
   if (s.invitation && proposed !== 'scheduling') return 'scheduling';
@@ -170,7 +161,9 @@ export function reconcileCategory(
     !s.broadcast &&
     !['needsReply', 'askedOfMe', 'scheduling'].includes(proposed)
   ) {
-    if (options.modelMayDismissDirect && proposed === 'fyi') return 'fyi';
+    // The model may say a direct message needs nothing, but the item is
+    // kept apart from ordinary FYI so the user can see the judgement.
+    if (proposed === 'fyi') return NO_REPLY_NEEDED;
     return heuristicCategory(item).category;
   }
   // Broadcasts, answered threads and items nobody addressed to the user
@@ -256,7 +249,7 @@ export async function classifyDigestItems(
     region,
     system:
       'You classify workplace communications for a personal digest. Categories and their rules:\n' +
-      DIGEST_CATEGORIES.map(
+      MODEL_DIGEST_CATEGORIES.map(
         (category) => `- ${category}: ${CATEGORY_RULES[category]}`,
       ).join('\n') +
       '\nThe signals on each line are facts; your category must agree with them. ' +
@@ -276,7 +269,7 @@ export async function classifyDigestItems(
             type: 'object',
             properties: {
               id: { type: 'string' },
-              category: { type: 'string', enum: [...DIGEST_CATEGORIES] },
+              category: { type: 'string', enum: [...MODEL_DIGEST_CATEGORIES] },
               reason: { type: 'string' },
             },
             required: ['id', 'category', 'reason'],
@@ -300,7 +293,7 @@ export async function classifyDigestItems(
       const id = resolve(entry.id);
       if (
         id !== null &&
-        DIGEST_CATEGORIES.includes(entry.category as DigestCategory)
+        MODEL_DIGEST_CATEGORIES.includes(entry.category as DigestCategory)
       ) {
         proposed.set(id, {
           category: entry.category as DigestCategory,
@@ -313,7 +306,7 @@ export async function classifyDigestItems(
     const model = proposed.get(item.id);
     const heuristic = heuristicCategory(item);
     const category = model
-      ? reconcileCategory(item, model.category, options)
+      ? reconcileCategory(item, model.category)
       : heuristic.category;
     const reason =
       model && category === model.category && model.reason
@@ -356,6 +349,8 @@ export function isActionEligible(item: DigestItem): boolean {
   const s = item.signals;
   if (s.broadcast) return false;
   if (s.invitation) return s.unanswered;
+  // Judged to need nothing: not a task, even on the rule-based fallback.
+  if (item.category === NO_REPLY_NEEDED) return false;
   return s.unanswered && (s.mentionsMe || item.category === 'askedOfMe');
 }
 
@@ -389,6 +384,7 @@ export function fallbackActionItems(
 export async function extractDigestInsights(
   items: readonly DigestItem[],
   region: AuxiliaryRegion,
+  options: Pick<ClassifyOptions, 'timeoutMs'> = {},
 ): Promise<InsightsResult> {
   // Priority order so company updates fill whatever room the asks leave.
   const actionable = sortByDigestPriority(
@@ -433,7 +429,7 @@ export async function extractDigestInsights(
             properties: {
               title: { type: 'string' },
               summary: { type: 'string' },
-              category: { type: 'string', enum: [...DIGEST_CATEGORIES] },
+              category: { type: 'string', enum: [...MODEL_DIGEST_CATEGORIES] },
               itemIds: { type: 'array', items: { type: 'string' } },
             },
             required: ['title', 'summary', 'category', 'itemIds'],
@@ -459,6 +455,7 @@ export async function extractDigestInsights(
       additionalProperties: false,
     },
     maxCompletionTokens: 3_000,
+    ...(options.timeoutMs !== undefined && { timeoutMs: options.timeoutMs }),
   });
   if (!result) {
     return {
@@ -471,7 +468,7 @@ export async function extractDigestInsights(
   const resolve = itemIdResolver(actionable);
   const themes: DigestTheme[] = result.themes
     .filter((theme) =>
-      DIGEST_CATEGORIES.includes(theme.category as DigestCategory),
+      MODEL_DIGEST_CATEGORIES.includes(theme.category as DigestCategory),
     )
     .map((theme) => ({
       title: truncateText(theme.title.trim(), 80),
