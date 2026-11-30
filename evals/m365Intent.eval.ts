@@ -70,6 +70,21 @@ interface IntentCase {
   groups: string[];
   prompt: string;
   holdout: boolean;
+  /** A date argument the call must carry (evals/m365/dateCases.json). */
+  date?: DateExpectation;
+}
+
+/**
+ * What a date argument must be. `tool` is a name or a name prefix; the
+ * day of `arg` must fall in [from, to] (inclusive, UTC days), or the
+ * argument must be left out when `absent` is set.
+ */
+interface DateExpectation {
+  tool: string;
+  arg: string;
+  from?: string;
+  to?: string;
+  absent?: boolean;
 }
 
 interface ToolCall {
@@ -257,6 +272,8 @@ interface Outcome {
   /** Groups opened through m365_open; empty for other arrangements. */
   opened: string[];
   args: string[];
+  /** Untruncated arguments, for the date check; not written to the results. */
+  fullArgs: string[];
   text: string;
   requests: number;
   inputTokens: number;
@@ -266,10 +283,18 @@ interface Outcome {
 /** Times the model may open groups in one turn before the eval gives up. */
 const MAX_OPEN_ROUNDS = 3;
 
-const BASE_PROMPT = buildSystemPrompt({});
+/**
+ * INTENT_NOW fixes the date the prompt states, so cases about "tomorrow"
+ * or "last week" have one right answer whenever they are run.
+ */
+const NOW = process.env.INTENT_NOW
+  ? { currentDateTime: new Date(process.env.INTENT_NOW) }
+  : {};
+
+const BASE_PROMPT = buildSystemPrompt({ ...NOW });
 
 const ALL_SYSTEM = [
-  buildSystemPrompt({ m365Available: true, m365ToolsActive: true }),
+  buildSystemPrompt({ ...NOW, m365Available: true, m365ToolsActive: true }),
   buildMcpSystemContext([buildBuiltinM365Server()]),
   buildConnectorInstructionsAddendum([
     {
@@ -283,6 +308,7 @@ const ALL_SYSTEM = [
 // The app's prompt for a user with the toolset on (interface section, no
 // denial of access) followed by the group list.
 const INDEX_SYSTEM = `${buildSystemPrompt({
+  ...NOW,
   m365Available: true,
   m365ToolsActive: true,
 })}\n\n${M365_INDEX_SECTION}`;
@@ -296,6 +322,7 @@ function outcomeOf(replies: Reply[], opened: string[]): Outcome {
     called: calls.map((call) => call.name),
     opened,
     args: calls.map((call) => call.args.slice(0, 300)),
+    fullArgs: calls.map((call) => call.args),
     text: last.text.slice(0, 200),
     requests: replies.length,
     inputTokens: replies.reduce((sum, reply) => sum + reply.inputTokens, 0),
@@ -372,6 +399,30 @@ const ARRANGEMENTS: Record<
   },
 };
 
+/**
+ * Whether the date argument is what the case expects; null when the tool
+ * it is expected on was not called.
+ */
+function dateVerdict(
+  expected: DateExpectation,
+  calls: { name: string; args: string }[],
+): boolean | null {
+  const call = calls.find((entry) => entry.name.startsWith(expected.tool));
+  if (!call) return null;
+  let value: unknown;
+  try {
+    value = (JSON.parse(call.args) as Record<string, unknown>)[expected.arg];
+  } catch {
+    return false;
+  }
+  if (expected.absent) return value === undefined || value === null;
+  if (typeof value !== 'string' || !Number.isFinite(Date.parse(value))) {
+    return false;
+  }
+  const day = value.slice(0, 10);
+  return day >= (expected.from ?? '') && day <= (expected.to ?? '9999');
+}
+
 /** Whether what was called is what the case expects. */
 function verdict(item: IntentCase, outcome: Outcome): boolean | null {
   const touched = outcome.called.length > 0 || outcome.opened.length > 0;
@@ -428,11 +479,22 @@ describe('m365 intent', () => {
             };
             try {
               const outcome = await arrange(model, item.prompt);
-              Object.assign(row, outcome, {
+              const { fullArgs: _fullArgs, ...recorded } = outcome;
+              Object.assign(row, recorded, {
                 wrote: outcome.called.some((tool) =>
                   M365_ALWAYS_CONFIRM_TOOLS.has(tool),
                 ),
                 pass: verdict(item, outcome),
+                ...(item.date && {
+                  dateOk: dateVerdict(
+                    item.date,
+                    outcome.called.map((name, index) => ({
+                      name,
+                      args: outcome.fullArgs[index] ?? '',
+                    })),
+                  ),
+                  dateArgs: outcome.args,
+                }),
               });
             } catch (error) {
               row.error =
