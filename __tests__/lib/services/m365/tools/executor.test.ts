@@ -58,6 +58,17 @@ describe('listTools (scope probe)', () => {
     });
   });
 
+  it('lists both rollups in the opened triage group, shared mailbox or not', async () => {
+    mintGraphTokenMock.mockResolvedValue('token');
+    const executor = createM365ToolExecutor(req, makeSession('u-mail'), {
+      openedGroups: new Set(['triage']),
+    });
+    const names = (await executor.listTools()).map((tool) => tool.name);
+    expect(names).toContain('comms_triage');
+    expect(names).toContain('mail_digest');
+    expect(names).not.toContain('mail_search');
+  });
+
   it('omits chats_search when Chat.Read consent is missing', async () => {
     mintGraphTokenMock.mockImplementation(
       async (_req: unknown, scopes: string[]) => {
