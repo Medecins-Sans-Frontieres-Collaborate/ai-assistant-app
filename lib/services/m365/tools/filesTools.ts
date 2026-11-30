@@ -8,7 +8,7 @@
 import { Session } from 'next-auth';
 import { NextRequest } from 'next/server';
 
-import { inlineQuoted } from '@/lib/services/m365/digest/digestService';
+import { inlineQuoted } from '@/lib/services/m365/digest/digestText';
 import {
   type DescribedFileHit,
   rankSearchEntries,
