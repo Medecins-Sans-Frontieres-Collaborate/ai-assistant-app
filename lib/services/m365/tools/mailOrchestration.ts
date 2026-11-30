@@ -132,11 +132,13 @@ export interface MailEnvelopeLite {
   preview: string;
   importance: 'low' | 'normal' | 'high';
   hasAttachments: boolean;
+  /** First Reply-To address when the sender set one. */
+  replyToAddress?: string;
 }
 
 /** $select for envelope pulls — previews only, never bodies. */
 export const ENVELOPE_SELECT =
-  'id,conversationId,subject,from,toRecipients,ccRecipients,' +
+  'id,conversationId,subject,from,replyTo,toRecipients,ccRecipients,' +
   'receivedDateTime,sentDateTime,bodyPreview,importance,hasAttachments';
 
 /** $select for body pulls (headers included for the phishing screen). */
@@ -161,6 +163,7 @@ export function toEnvelopeLite(
     raw.importance === 'high' || raw.importance === 'low'
       ? raw.importance
       : 'normal';
+  const replyToAddress = raw.replyTo?.[0]?.emailAddress?.address?.trim();
   return {
     id: raw.id,
     conversationId: raw.conversationId ?? raw.id,
@@ -174,6 +177,7 @@ export function toEnvelopeLite(
     preview: raw.bodyPreview?.trim() ?? '',
     importance,
     hasAttachments: !!raw.hasAttachments,
+    ...(replyToAddress && { replyToAddress }),
   };
 }
 

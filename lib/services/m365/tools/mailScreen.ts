@@ -125,7 +125,7 @@ export function clearMailScreenCache(): void {
 // ---------------------------------------------------------------------------
 
 /** 'Ana <a@b.com>' | 'a@b.com' → 'b.com' (lowercased), or null. */
-function extractDomain(value: string | undefined): string | null {
+export function extractDomain(value: string | undefined): string | null {
   if (!value) return null;
   const match = /@([A-Za-z0-9.-]+)/.exec(value);
   return match ? match[1].toLowerCase().replace(/\.$/, '') : null;
@@ -183,31 +183,37 @@ function replyToSignal(input: MailScreenInput): Signal[] {
   return [];
 }
 
-function lookalikeSignal(input: MailScreenInput, session: Session): Signal[] {
-  const fromDomain = extractDomain(input.from);
-  const userDomain = extractDomain(session.user?.mail);
-  // Skip entirely when the sender IS the user's own domain (internal mail).
-  if (!fromDomain || !userDomain || fromDomain === userDomain) return [];
+/** Edits within which a sender domain counts as imitating the user's. */
+const LOOKALIKE_MAX_EDITS = 2;
+
+/**
+ * Why a sender domain looks like an imitation of the user's own, or null.
+ * The user's own domain is never an imitation of itself (internal mail).
+ *
+ * @param fromDomain - Sender domain, lowercased.
+ * @param userDomain - The user's own mail domain, lowercased.
+ */
+export function lookalikeDomainReason(
+  fromDomain: string | null,
+  userDomain: string | null,
+): string | null {
+  if (!fromDomain || !userDomain || fromDomain === userDomain) return null;
   const punycode = fromDomain
     .split('.')
     .some((label) => label.startsWith('xn--'));
-  if (punycode) {
-    return [
-      {
-        category: 'lookalike',
-        reason: `sender domain ${fromDomain} uses punycode encoding`,
-      },
-    ];
+  if (punycode) return `sender domain ${fromDomain} uses punycode encoding`;
+  if (levenshtein(fromDomain, userDomain) <= LOOKALIKE_MAX_EDITS) {
+    return `sender domain ${fromDomain} looks like your domain ${userDomain}`;
   }
-  if (levenshtein(fromDomain, userDomain) <= 2) {
-    return [
-      {
-        category: 'lookalike',
-        reason: `sender domain ${fromDomain} looks like your domain ${userDomain}`,
-      },
-    ];
-  }
-  return [];
+  return null;
+}
+
+function lookalikeSignal(input: MailScreenInput, session: Session): Signal[] {
+  const reason = lookalikeDomainReason(
+    extractDomain(input.from),
+    extractDomain(session.user?.mail),
+  );
+  return reason ? [{ category: 'lookalike', reason }] : [];
 }
 
 const URL_SHORTENER_HOSTS = new Set([
