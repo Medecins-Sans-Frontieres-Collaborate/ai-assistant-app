@@ -50,6 +50,7 @@ import { getEvalClients } from './lib/clients';
 import { envList, envNumber, envString } from './lib/env';
 import {
   M365_INDEX_SECTION,
+  M365_OPENED_RULES,
   M365_OPEN_TOOL,
   groupOfTool,
   toolsOfGroups,
@@ -340,7 +341,7 @@ const ARRANGEMENTS: Record<
               call.id === open.id
                 ? `Opened: ${opened.join(', ')}. Tools now available: ${tools
                     .map((tool) => tool.name)
-                    .join(', ')}.\n${M365_TOOLSET_INSTRUCTIONS}`
+                    .join(', ')}.\n${M365_OPENED_RULES}`
                 : 'Not available.',
           }),
         ),

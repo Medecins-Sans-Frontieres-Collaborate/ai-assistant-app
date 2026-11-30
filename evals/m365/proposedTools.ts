@@ -1,8 +1,8 @@
 /**
  * Tool wording under test for the conversational Microsoft 365 work: the
- * group list a normal turn carries, the one tool that opens a group, and
- * the read tools that do not exist in the catalog yet. Nothing here runs
- * against Graph; evals/m365Intent.eval.ts reads only what the model would
+ * read tools that do not exist in the catalog yet. The group list and
+ * m365_open are the app's own (lib/services/m365/tools/toolGroups.ts). Nothing here
+ * runs against Graph; evals/m365Intent.eval.ts reads only what the model would
  * call. Wording that survives the eval moves into
  * lib/services/m365/tools/toolCatalog.ts with its implementation.
  */
@@ -10,54 +10,21 @@ import {
   type M365ToolSpec,
   M365_TOOL_SPECS,
 } from '@/lib/services/m365/tools/toolCatalog';
+import {
+  M365_GROUPS,
+  groupOfTool,
+  openToolDefinition,
+} from '@/lib/services/m365/tools/toolGroups';
 
-export const M365_GROUPS = [
-  'triage',
-  'mail',
-  'calendar',
-  'chats',
-  'files',
-  'people',
-  'tasks',
-] as const;
-export type M365Group = (typeof M365_GROUPS)[number];
-
-const GROUP_LINES: Record<M365Group, string> = {
-  triage:
-    'what needs their reply or attention over a period, what is waiting on others, spam, suspicious messages',
-  mail: 'find and read their email',
-  calendar: 'their meetings, free time, colleagues availability',
-  chats: 'their Teams chats and channels',
-  files: 'find and read their OneDrive and SharePoint files',
-  people: 'colleagues: who someone is, contact, manager',
-  tasks: 'their To Do tasks',
-};
-
-/** The only M365 text a turn carries until a group is opened. */
-export const M365_INDEX_SECTION =
-  '## Microsoft 365\n' +
-  "Call m365_open to look things up in the user's own account. Groups:\n" +
-  M365_GROUPS.map((group) => `- ${group}: ${GROUP_LINES[group]}`).join('\n') +
-  '\n' +
-  'Open the groups a request needs whenever answering depends on their account, even if no product is named ("did Ana reply?", "when am I free?", "find the deck Sam shared"). Looking up is read-only: do not ask permission, and when a period, person or scope is loosely stated take the most natural reading, look, and say what you covered. ' +
-  'Ask first only when the request names nothing to look for ("find the report", "reply to that email") and the conversation does not say which. ' +
-  'Never open a group for questions about how Microsoft products work, for text the user wants written to send themselves, or for content already pasted or attached here.';
+export {
+  M365_INDEX_SECTION,
+  M365_OPENED_RULES,
+  groupOfTool,
+} from '@/lib/services/m365/tools/toolGroups';
 
 export const M365_OPEN_TOOL: M365ToolSpec = {
-  name: 'm365_open',
-  description:
-    'Open Microsoft 365 tool groups for this turn. Call once with only the groups needed; their tools can be called straight after.',
+  ...openToolDefinition(M365_GROUPS),
   scopes: [],
-  inputSchema: {
-    type: 'object',
-    properties: {
-      groups: {
-        type: 'array',
-        items: { type: 'string', enum: [...M365_GROUPS] },
-      },
-    },
-    required: ['groups'],
-  },
 };
 
 const isoProp = (description: string) => ({
@@ -130,24 +97,6 @@ export const PROPOSED_TOOL_SPECS: M365ToolSpec[] = [
     },
   },
 ];
-
-/** The group a tool is listed under. */
-export function groupOfTool(tool: string): M365Group {
-  if (
-    tool === 'comms_triage' ||
-    tool === 'mail_digest' ||
-    tool === 'mail_commitments' ||
-    tool.startsWith('mail_awaiting')
-  ) {
-    return 'triage';
-  }
-  if (tool.startsWith('mail_')) return 'mail';
-  if (tool.startsWith('calendar_')) return 'calendar';
-  if (tool.startsWith('person_')) return 'people';
-  if (tool.startsWith('tasks_')) return 'tasks';
-  if (tool.startsWith('files_')) return 'files';
-  return 'chats';
-}
 
 /**
  * The tools a group opens. comms_triage replaces mail_digest for the model:
