@@ -36,7 +36,7 @@ const SCHEDULING_RE =
 
 export const CATEGORY_RULES: Record<DigestCategory, string> = {
   needsReply:
-    'someone wrote to the reader and is waiting for an answer (unanswered=true and directed at the reader)',
+    'someone wrote to the reader and a question or request in it is still open (unanswered=true and directed at the reader). A thank-you, an acknowledgement or a note sent for information is fyi even when unanswered=true',
   askedOfMe:
     'a concrete task, decision or approval is requested from the reader (a reply alone would not close it)',
   waitingOnOthers:
@@ -45,7 +45,7 @@ export const CATEGORY_RULES: Record<DigestCategory, string> = {
     'invitations, proposed times, reschedules, attendance questions (invitation=true or scheduling language)',
   companyUpdates:
     'organization- or project-wide updates not specific to the reader: all-staff mail, newsletters, project status posts, channel announcements (broadcast=true). Important but rarely urgent. Never needsReply unless the reader is asked by name.',
-  fyi: 'information addressed to the reader that needs no action',
+  fyi: 'information addressed to the reader that needs no action or answer',
   bulk: 'automated notifications, system mail, marketing, receipts',
 };
 
@@ -129,6 +129,17 @@ export function sortByDigestPriority(
   );
 }
 
+export interface ReconcileOptions {
+  /**
+   * Let the model say a message written directly to the user, and not yet
+   * answered, needs nothing from them ("thanks", "for your records").
+   * Off, such a message is always kept as needing a reply: nothing direct
+   * is ever dropped, at the price of listing courtesy notes. Triage turns
+   * it on and reports how many were set aside.
+   */
+  modelMayDismissDirect?: boolean;
+}
+
 /**
  * Keeps the model honest: categories that contradict a deterministic
  * signal are corrected to the heuristic result.
@@ -136,6 +147,7 @@ export function sortByDigestPriority(
 export function reconcileCategory(
   item: DigestItem,
   proposed: DigestCategory,
+  options: ReconcileOptions = {},
 ): DigestCategory {
   const s = item.signals;
   if (s.invitation && proposed !== 'scheduling') return 'scheduling';
@@ -147,6 +159,7 @@ export function reconcileCategory(
     !s.broadcast &&
     !['needsReply', 'askedOfMe', 'scheduling'].includes(proposed)
   ) {
+    if (options.modelMayDismissDirect && proposed === 'fyi') return 'fyi';
     return heuristicCategory(item).category;
   }
   // Broadcasts, answered threads and items nobody addressed to the user
@@ -192,10 +205,12 @@ export interface ClassifyResult {
  *
  * @param items - The digest items.
  * @param region - Residency region for the model pass (mailUtilityRegion).
+ * @param options - How far the model's category is trusted over the signals.
  */
 export async function classifyDigestItems(
   items: readonly DigestItem[],
   region: AuxiliaryRegion,
+  options: ReconcileOptions = {},
 ): Promise<ClassifyResult> {
   const sorted = sortByDigestPriority(items);
   const forModel = sorted.slice(0, MAX_CLASSIFY_LINES);
@@ -257,7 +272,7 @@ export async function classifyDigestItems(
     const model = proposed.get(item.id);
     const heuristic = heuristicCategory(item);
     const category = model
-      ? reconcileCategory(item, model.category)
+      ? reconcileCategory(item, model.category, options)
       : heuristic.category;
     const reason =
       model && category === model.category ? model.reason : heuristic.reason;

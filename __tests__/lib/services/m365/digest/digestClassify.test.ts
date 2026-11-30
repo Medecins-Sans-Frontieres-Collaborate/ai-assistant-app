@@ -189,6 +189,13 @@ describe('reconcileCategory', () => {
       signals: signals({ unanswered: true, mentionsMe: true }),
     });
     expect(reconcileCategory(direct, 'fyi')).toBe('needsReply');
+    // Triage lets the model set a courtesy note aside, and nothing else.
+    const trusting = { modelMayDismissDirect: true };
+    expect(reconcileCategory(direct, 'fyi', trusting)).toBe('fyi');
+    expect(reconcileCategory(direct, 'bulk', trusting)).toBe('needsReply');
+    expect(reconcileCategory(direct, 'companyUpdates', trusting)).toBe(
+      'needsReply',
+    );
     expect(reconcileCategory(direct, 'askedOfMe')).toBe('askedOfMe');
     const broadcast = item('mail:2', { signals: signals({ broadcast: true }) });
     expect(reconcileCategory(broadcast, 'needsReply')).toBe('companyUpdates');
