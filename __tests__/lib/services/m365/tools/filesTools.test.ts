@@ -3,6 +3,7 @@ import { NextRequest } from 'next/server';
 
 import {
   describedFileKql,
+  listRecentFiles,
   searchDriveByFilename,
   searchFilesByDescription,
 } from '@/lib/services/m365/driveSearch';
@@ -30,6 +31,7 @@ vi.mock('@/lib/services/m365/driveSearch', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/services/m365/driveSearch')>()),
   searchFilesByDescription: vi.fn(),
   searchDriveByFilename: vi.fn(),
+  listRecentFiles: vi.fn(),
 }));
 vi.mock('@/lib/services/m365/m365ImportService', async (importOriginal) => ({
   ...(await importOriginal<
@@ -55,6 +57,7 @@ function entry(
 beforeEach(() => {
   vi.mocked(searchFilesByDescription).mockReset().mockResolvedValue([]);
   vi.mocked(searchDriveByFilename).mockReset().mockResolvedValue([]);
+  vi.mocked(listRecentFiles).mockReset().mockResolvedValue([]);
   vi.mocked(fetchDriveItemBuffer).mockReset();
   vi.mocked(loadDocument).mockReset();
 });
@@ -82,6 +85,13 @@ describe('describedFileKql', () => {
     expect(kql).toBe(
       'x OR filetype one AND (author:"a OR author b" OR modifiedby:"a OR author b")',
     );
+  });
+
+  it('accepts restrictions with no words, and is empty with neither', () => {
+    expect(describedFileKql({ words: '', extensions: ['pptx'] })).toBe(
+      '(filetype:pptx)',
+    );
+    expect(describedFileKql({ words: '  ' })).toBe('');
   });
 
   it('refuses a date that is not a plain day', () => {
@@ -163,6 +173,45 @@ describe('filesSearch', () => {
     expect(text).not.toContain('](');
   });
 
+  it('lists recently used files when no words are given, filtered by type and date', async () => {
+    vi.mocked(listRecentFiles).mockResolvedValue([
+      entry('p2', 'Board update.pptx', {
+        lastModified: '2026-11-28T10:00:00Z',
+      }),
+      entry('d1', 'Notes.docx', { lastModified: '2026-11-27T10:00:00Z' }),
+      entry('p1', 'Old deck.pptx', { lastModified: '2026-10-01T10:00:00Z' }),
+      entry('p0', 'Undated.pptx'),
+    ]);
+    const all = await filesSearch(req, session, { fileType: 'presentation' });
+    expect(all.split('\n')[0]).toContain('recently used files (presentation)');
+    expect(all).toContain('1. "Board update.pptx"');
+    expect(all).toContain('2. "Old deck.pptx"');
+    expect(all).toContain('3. "Undated.pptx"');
+    expect(all).not.toContain('Notes.docx');
+    expect(searchFilesByDescription).not.toHaveBeenCalled();
+
+    // The day of the bound is included; a file with no date cannot pass one.
+    const dated = await filesSearch(req, session, {
+      fileType: 'presentation',
+      modifiedAfter: '2026-11-28',
+    });
+    expect(dated.match(/\[fileId:/g)).toHaveLength(1);
+    const none = await filesSearch(req, session, {
+      modifiedAfter: '2026-11-29',
+    });
+    expect(none).toContain('No recently used files match');
+  });
+
+  it('searches by person alone when no words are given', async () => {
+    await filesSearch(req, session, { sharedBy: 'Ana' });
+    expect(listRecentFiles).not.toHaveBeenCalled();
+    expect(vi.mocked(searchFilesByDescription).mock.calls[0][2]).toEqual({
+      words: '',
+      person: 'Ana',
+    });
+    expect(searchDriveByFilename).not.toHaveBeenCalled();
+  });
+
   it('says so when nothing is found', async () => {
     expect(await filesSearch(req, session, { query: 'nothing' })).toContain(
       'No files found',
@@ -172,7 +221,6 @@ describe('filesSearch', () => {
   it.each([
     [{ query: 'x', fileType: 'video' }, /fileType must be one of/],
     [{ query: 'x', modifiedAfter: 'last week' }, /modifiedAfter must be/],
-    [{}, /query/],
   ])('refuses %j', async (args, message) => {
     await expect(filesSearch(req, session, args)).rejects.toThrow(message);
   });
