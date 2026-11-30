@@ -68,6 +68,16 @@ import {
 export const TRIAGE_WALL_CLOCK_MS = 45_000;
 /** Conversations sent to the helper model, most likely to need the user first. */
 export const TRIAGE_CLASSIFY_LINES = 80;
+/**
+ * How triage runs the classifier: courtesy notes may be set aside, reasons
+ * only where they are shown, and a time allowance that fits inside
+ * TRIAGE_WALL_CLOCK_MS after the listings are read.
+ */
+export const TRIAGE_CLASSIFY_OPTIONS = {
+  modelMayDismissDirect: true,
+  actionableReasonsOnly: true,
+  timeoutMs: 30_000,
+} as const;
 /** Junk messages listed per run. */
 export const TRIAGE_JUNK_CAP = 100;
 /**
@@ -228,6 +238,18 @@ const QUIET_CATEGORIES: readonly DigestCategory[] = [
   'bulk',
 ];
 
+/**
+ * Whether a scheduling item is still open for the user. A thread about
+ * dates that they already answered is not something to act on.
+ */
+export function isOpenForUser(item: DigestItem): boolean {
+  return (
+    item.category !== 'scheduling' ||
+    item.signals.unanswered ||
+    item.signals.invitation
+  );
+}
+
 const HEADINGS: Partial<Record<DigestCategory, string>> = {
   needsReply: 'Needs your reply',
   askedOfMe: 'Asked of you',
@@ -282,7 +304,7 @@ export function renderTriage(report: TriageReport): string {
       if (report.focus === 'respond' && category === 'waitingOnOthers')
         continue;
       const matching = report.items.filter(
-        (item) => item.category === category,
+        (item) => item.category === category && isOpenForUser(item),
       );
       const limit = SECTION_LIMITS[category as keyof typeof SECTION_LIMITS];
       lines.push('', `${HEADINGS[category]} (${matching.length})`);
@@ -467,9 +489,11 @@ export async function commsTriage(
       junk: junk?.items ?? [],
       userDomain: userMailDomain(me),
       classify: (subset) =>
-        classifyDigestItems(subset, mailUtilityRegion(session), {
-          modelMayDismissDirect: true,
-        }),
+        classifyDigestItems(
+          subset,
+          mailUtilityRegion(session),
+          TRIAGE_CLASSIFY_OPTIONS,
+        ),
     });
     return renderTriage(report);
   });
