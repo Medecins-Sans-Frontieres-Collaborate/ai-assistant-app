@@ -823,6 +823,14 @@ export interface ToolRouterRequest {
    */
   hasUserProvidedContent?: boolean;
   /**
+   * The chat model can look up the user's own Microsoft 365 account this
+   * turn (the built-in toolset is on). The classifier then leaves requests
+   * about their mail, calendar, chats, files, colleagues and tasks to it,
+   * instead of answering "find the deck I edited" with a web search or a
+   * code run. Absent or false: the classifier is not told about it.
+   */
+  hasAccountTools?: boolean;
+  /**
    * The search is already decided (Search Mode ALWAYS) but the backend is a
    * keyword engine that needs PLANNED queries — the raw user prompt makes a
    * poor query there. The classifier still runs, with needsWebSearch pinned
