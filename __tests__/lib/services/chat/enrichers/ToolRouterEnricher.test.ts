@@ -878,6 +878,29 @@ describe('ToolRouter Enricher', () => {
         );
       });
 
+      it('flags turns where the Microsoft 365 toolset is on, and only those', async () => {
+        // createTestChatContext does not carry mcpServers through.
+        const context = createTestChatContext({
+          searchMode: SearchMode.INTELLIGENT,
+          messages: [createTestMessage({ content: 'Find my deck' })],
+        });
+        await enricher.execute({
+          ...context,
+          mcpServers: [{ id: 'builtin-m365', builtin: true }],
+        });
+        expect(mockToolRouterService.determineTool).toHaveBeenLastCalledWith(
+          expect.objectContaining({ hasAccountTools: true }),
+        );
+
+        await enricher.execute({
+          ...context,
+          mcpServers: [{ id: 'github', url: 'https://mcp.example.com' }],
+        });
+        expect(mockToolRouterService.determineTool).toHaveBeenLastCalledWith(
+          expect.objectContaining({ hasAccountTools: false }),
+        );
+      });
+
       it('flags turns with processed file content', async () => {
         const context = createTestChatContext({
           searchMode: SearchMode.INTELLIGENT,
