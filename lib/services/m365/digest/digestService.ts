@@ -48,6 +48,7 @@ import {
   createDigestRun,
   resolveMe,
 } from './digestSources';
+import { inlineQuoted } from './digestText';
 import { digestWindowDays } from './digestWindow';
 
 const MAX_ITEMS_IN_RESULT = 250;
@@ -62,29 +63,14 @@ export const CATEGORY_HEADINGS: Record<DigestCategory, string> = {
   bulk: 'Automated and bulk',
 };
 
+// Kept here for existing importers; the helper lives in digestText.ts.
+export { inlineQuoted } from './digestText';
+
 export function emptyCounts(): Record<DigestCategory, number> {
   return Object.fromEntries(DIGEST_CATEGORIES.map((c) => [c, 0])) as Record<
     DigestCategory,
     number
   >;
-}
-
-/**
- * Untrusted text (subjects, sender names, model output) on one markdown
- * line: no line breaks, no leading list/heading/quote syntax, no link
- * syntax, bounded length. The twin is read by the chat model on follow-up
- * turns, so a subject line must stay a quoted string, not an instruction
- * or a link.
- */
-export function inlineQuoted(text: string, max = 160): string {
-  const flat = text
-    // eslint-disable-next-line no-control-regex -- stripping control characters is the point
-    .replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ')
-    .replace(/[[\]()<>`]/g, ' ')
-    .replace(/^[\s#>*+\-_=|!]+/, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-  return flat.length > max ? `${flat.slice(0, max - 1)}…` : flat;
 }
 
 function windowHeading(window: CommsDigest['window']): string {
