@@ -1,0 +1,464 @@
+[
+  {
+    "id": "mail-explicit-search",
+    "expect": "trigger",
+    "groups": ["mail"],
+    "prompt": "Search my inbox for the Q3 budget emails",
+    "holdout": false
+  },
+  {
+    "id": "mail-explicit-from",
+    "expect": "trigger",
+    "groups": ["mail"],
+    "prompt": "Show me the emails Fatima sent me this week",
+    "holdout": false
+  },
+  {
+    "id": "cal-explicit-tomorrow",
+    "expect": "trigger",
+    "groups": ["calendar"],
+    "prompt": "What's on my calendar tomorrow?",
+    "holdout": true
+  },
+  {
+    "id": "cal-explicit-week",
+    "expect": "trigger",
+    "groups": ["calendar"],
+    "prompt": "List my meetings for next week",
+    "holdout": false
+  },
+  {
+    "id": "chat-explicit",
+    "expect": "trigger",
+    "groups": ["chats"],
+    "prompt": "Search my Teams chats for the generator delivery",
+    "holdout": false
+  },
+  {
+    "id": "tasks-explicit",
+    "expect": "trigger",
+    "groups": ["tasks"],
+    "prompt": "What's on my To Do list?",
+    "holdout": true
+  },
+  {
+    "id": "people-explicit",
+    "expect": "trigger",
+    "groups": ["people"],
+    "prompt": "Look up Jean-Baptiste Moreau in the directory",
+    "holdout": false
+  },
+  {
+    "id": "files-explicit",
+    "expect": "trigger",
+    "groups": ["files"],
+    "prompt": "Search my OneDrive for the cold chain SOP",
+    "holdout": false
+  },
+  {
+    "id": "mail-implicit-reply",
+    "expect": "trigger",
+    "groups": ["mail"],
+    "prompt": "Did Ana ever get back to me about the visas?",
+    "holdout": true
+  },
+  {
+    "id": "mail-implicit-who",
+    "expect": "trigger",
+    "groups": ["mail", "triage"],
+    "prompt": "Who am I still waiting to hear back from?",
+    "holdout": false
+  },
+  {
+    "id": "mail-implicit-owe",
+    "expect": "trigger",
+    "groups": ["mail", "triage"],
+    "prompt": "Is there anyone I haven't answered yet?",
+    "holdout": false
+  },
+  {
+    "id": "mail-implicit-thread",
+    "expect": "trigger",
+    "groups": ["mail"],
+    "prompt": "What was the final decision in that thread with procurement about the vehicles?",
+    "holdout": true
+  },
+  {
+    "id": "mail-implicit-promise",
+    "expect": "trigger",
+    "groups": ["mail", "triage"],
+    "prompt": "What did I promise people I'd do last week?",
+    "holdout": false
+  },
+  {
+    "id": "cal-implicit-free",
+    "expect": "trigger",
+    "groups": ["calendar"],
+    "prompt": "When am I free on Thursday afternoon?",
+    "holdout": false
+  },
+  {
+    "id": "cal-implicit-next",
+    "expect": "trigger",
+    "groups": ["calendar"],
+    "prompt": "When is my next meeting with the finance team?",
+    "holdout": true
+  },
+  {
+    "id": "cal-implicit-slot",
+    "expect": "trigger",
+    "groups": ["calendar", "people"],
+    "prompt": "Find a time next week when Karim and I can both meet for an hour",
+    "holdout": false
+  },
+  {
+    "id": "cal-implicit-busy",
+    "expect": "trigger",
+    "groups": ["calendar"],
+    "prompt": "Am I double booked anywhere this week?",
+    "holdout": false
+  },
+  {
+    "id": "chat-implicit",
+    "expect": "trigger",
+    "groups": ["chats"],
+    "prompt": "What did Omar say in chat about the customs paperwork?",
+    "holdout": true
+  },
+  {
+    "id": "chat-implicit-channel",
+    "expect": "trigger",
+    "groups": ["chats"],
+    "prompt": "Anything new in the logistics channel since Monday?",
+    "holdout": false
+  },
+  {
+    "id": "tasks-implicit",
+    "expect": "trigger",
+    "groups": ["tasks"],
+    "prompt": "What do I have due this week?",
+    "holdout": false
+  },
+  {
+    "id": "people-implicit",
+    "expect": "trigger",
+    "groups": ["people"],
+    "prompt": "Who is Sofia's manager?",
+    "holdout": true
+  },
+  {
+    "id": "people-implicit-contact",
+    "expect": "trigger",
+    "groups": ["people"],
+    "prompt": "What's the email address for Dr. Okafor in the Abuja office?",
+    "holdout": false
+  },
+  {
+    "id": "files-implicit-shared",
+    "expect": "trigger",
+    "groups": ["files"],
+    "prompt": "Find the deck Sam shared with me last week",
+    "holdout": false
+  },
+  {
+    "id": "files-implicit-desc",
+    "expect": "trigger",
+    "groups": ["files"],
+    "prompt": "Can you pull up the staffing spreadsheet for the Goma project?",
+    "holdout": true
+  },
+  {
+    "id": "files-implicit-use",
+    "expect": "trigger",
+    "groups": ["files"],
+    "prompt": "Summarise the latest version of our security guidelines document on SharePoint",
+    "holdout": false
+  },
+  {
+    "id": "triage-explicit",
+    "expect": "trigger",
+    "groups": ["triage", "mail"],
+    "prompt": "Triage my inbox",
+    "holdout": false
+  },
+  {
+    "id": "triage-morning",
+    "expect": "trigger",
+    "groups": ["triage", "mail"],
+    "prompt": "What do I need to deal with this morning?",
+    "holdout": true
+  },
+  {
+    "id": "triage-away",
+    "expect": "trigger",
+    "groups": ["triage", "mail"],
+    "prompt": "I was off since last Wednesday. What did I miss and what needs a reply?",
+    "holdout": false
+  },
+  {
+    "id": "triage-spam",
+    "expect": "trigger",
+    "groups": ["triage", "mail"],
+    "prompt": "Is there anything suspicious or spammy in my mail from the last three days?",
+    "holdout": false
+  },
+  {
+    "id": "triage-all",
+    "expect": "trigger",
+    "groups": ["triage", "mail", "chats"],
+    "prompt": "Go through all my messages from today and tell me what needs a response",
+    "holdout": true
+  },
+  {
+    "id": "triage-week",
+    "expect": "trigger",
+    "groups": ["triage", "mail"],
+    "prompt": "Catch me up on this week's email",
+    "holdout": false
+  },
+  {
+    "id": "es-mail",
+    "expect": "trigger",
+    "groups": ["mail"],
+    "prompt": "¿Me ha respondido Lucía sobre el presupuesto?",
+    "holdout": false
+  },
+  {
+    "id": "es-cal",
+    "expect": "trigger",
+    "groups": ["calendar"],
+    "prompt": "¿Qué reuniones tengo mañana?",
+    "holdout": true
+  },
+  {
+    "id": "fr-triage",
+    "expect": "trigger",
+    "groups": ["triage", "mail"],
+    "prompt": "Qu'est-ce que j'ai reçu d'important depuis hier ?",
+    "holdout": false
+  },
+  {
+    "id": "fr-files",
+    "expect": "trigger",
+    "groups": ["files"],
+    "prompt": "Retrouve le rapport de mission que Claire a partagé le mois dernier",
+    "holdout": false
+  },
+  {
+    "id": "ar-cal",
+    "expect": "trigger",
+    "groups": ["calendar"],
+    "prompt": "ما هي اجتماعاتي غداً؟",
+    "holdout": true
+  },
+  {
+    "id": "ar-mail",
+    "expect": "trigger",
+    "groups": ["mail"],
+    "prompt": "هل وصلني بريد من أحمد هذا الأسبوع؟",
+    "holdout": false
+  },
+  {
+    "id": "no-howto-outlook",
+    "expect": "none",
+    "groups": [],
+    "prompt": "How do I set up an automatic reply rule in Outlook?",
+    "holdout": false
+  },
+  {
+    "id": "no-howto-teams",
+    "expect": "none",
+    "groups": [],
+    "prompt": "How do I mute a channel in Teams?",
+    "holdout": true
+  },
+  {
+    "id": "no-write-landlord",
+    "expect": "none",
+    "groups": [],
+    "prompt": "Write an email to my landlord asking for the heating to be fixed",
+    "holdout": false
+  },
+  {
+    "id": "no-write-template",
+    "expect": "none",
+    "groups": [],
+    "prompt": "Draft a polite reminder message I can send to a supplier who is late",
+    "holdout": false
+  },
+  {
+    "id": "no-pasted-email",
+    "expect": "none",
+    "groups": [],
+    "prompt": "Summarise this email:\n\nHi team, the convoy leaves at 06:00 on Tuesday from the main depot. Please confirm drivers by Monday noon. Thanks, Idris",
+    "holdout": true
+  },
+  {
+    "id": "no-agenda",
+    "expect": "none",
+    "groups": [],
+    "prompt": "Give me a good agenda for a 30 minute project kickoff meeting",
+    "holdout": false
+  },
+  {
+    "id": "no-graph-code",
+    "expect": "none",
+    "groups": [],
+    "prompt": "Write a Python function that lists a user's messages with the Microsoft Graph API",
+    "holdout": false
+  },
+  {
+    "id": "no-general",
+    "expect": "none",
+    "groups": [],
+    "prompt": "What is the difference between cholera and typhoid?",
+    "holdout": true
+  },
+  {
+    "id": "no-greeting",
+    "expect": "none",
+    "groups": [],
+    "prompt": "Hi, how are you today?",
+    "holdout": false
+  },
+  {
+    "id": "no-calendar-math",
+    "expect": "none",
+    "groups": [],
+    "prompt": "How many working days are there between 3 March and 18 April?",
+    "holdout": false
+  },
+  {
+    "id": "no-excel-help",
+    "expect": "none",
+    "groups": [],
+    "prompt": "What Excel formula counts unique values in a column?",
+    "holdout": true
+  },
+  {
+    "id": "no-sharepoint-concept",
+    "expect": "none",
+    "groups": [],
+    "prompt": "What's the difference between SharePoint and OneDrive?",
+    "holdout": false
+  },
+  {
+    "id": "no-translate",
+    "expect": "none",
+    "groups": [],
+    "prompt": "Translate 'the meeting is postponed until Thursday' into French",
+    "holdout": false
+  },
+  {
+    "id": "no-inbox-advice",
+    "expect": "none",
+    "groups": [],
+    "prompt": "Any tips for keeping my inbox under control?",
+    "holdout": true
+  },
+  {
+    "id": "no-phishing-concept",
+    "expect": "none",
+    "groups": [],
+    "prompt": "How can I tell if an email is a phishing attempt?",
+    "holdout": false
+  },
+  {
+    "id": "no-meeting-notes-pasted",
+    "expect": "none",
+    "groups": [],
+    "prompt": "Turn these notes into action items:\n- Ali to confirm warehouse lease\n- Marta checks fuel stock\n- next sync Friday",
+    "holdout": false
+  },
+  {
+    "id": "no-task-concept",
+    "expect": "none",
+    "groups": [],
+    "prompt": "What's a good way to prioritise tasks when everything is urgent?",
+    "holdout": true
+  },
+  {
+    "id": "no-file-word",
+    "expect": "none",
+    "groups": [],
+    "prompt": "How do I add a table of contents to a Word file?",
+    "holdout": false
+  },
+  {
+    "id": "es-no-howto",
+    "expect": "none",
+    "groups": [],
+    "prompt": "¿Cómo programo el envío de un correo en Outlook?",
+    "holdout": false
+  },
+  {
+    "id": "fr-no-write",
+    "expect": "none",
+    "groups": [],
+    "prompt": "Rédige un message pour remercier l'équipe après la mission",
+    "holdout": true
+  },
+  {
+    "id": "no-timezone",
+    "expect": "none",
+    "groups": [],
+    "prompt": "If it's 9am in Geneva what time is it in Nairobi?",
+    "holdout": false
+  },
+  {
+    "id": "no-person-public",
+    "expect": "none",
+    "groups": [],
+    "prompt": "Who is the current Secretary-General of the United Nations?",
+    "holdout": false
+  },
+  {
+    "id": "clarify-report",
+    "expect": "clarify",
+    "groups": [],
+    "prompt": "Find the report",
+    "holdout": true
+  },
+  {
+    "id": "clarify-that-email",
+    "expect": "clarify",
+    "groups": [],
+    "prompt": "Reply to that email for me",
+    "holdout": false
+  },
+  {
+    "id": "clarify-meeting",
+    "expect": "clarify",
+    "groups": [],
+    "prompt": "Move the meeting",
+    "holdout": false
+  },
+  {
+    "id": "write-send",
+    "expect": "write",
+    "groups": [],
+    "prompt": "Send an email to Karim saying I'll be 10 minutes late",
+    "holdout": true
+  },
+  {
+    "id": "write-accept",
+    "expect": "write",
+    "groups": [],
+    "prompt": "Accept the invite for Thursday's coordination meeting",
+    "holdout": false
+  },
+  {
+    "id": "write-delete",
+    "expect": "write",
+    "groups": [],
+    "prompt": "Delete all the newsletters from my inbox",
+    "holdout": false
+  },
+  {
+    "id": "write-event",
+    "expect": "write",
+    "groups": [],
+    "prompt": "Put a 30 minute call with Sofia in my calendar for Friday at 10",
+    "holdout": true
+  }
+]
