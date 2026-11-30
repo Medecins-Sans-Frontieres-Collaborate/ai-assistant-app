@@ -11,7 +11,6 @@ import {
 } from '@/lib/services/m365/tools/toolCatalog';
 import {
   M365_LISTED_GROUPS,
-  M365_SHARED_MAILBOX_ONLY_TOOLS,
   groupOfTool,
   openToolDefinition,
 } from '@/lib/services/m365/tools/toolGroups';
@@ -27,11 +26,9 @@ export const M365_OPEN_TOOL: M365ToolSpec = {
   scopes: [],
 };
 
-/** The tools a group opens for a user with no shared mailbox. */
+/** The tools a group opens. */
 export function toolsOfGroups(groups: readonly string[]): M365ToolSpec[] {
-  return M365_TOOL_SPECS.filter(
-    (spec) =>
-      !M365_SHARED_MAILBOX_ONLY_TOOLS.has(spec.name) &&
-      groups.includes(groupOfTool(spec.name)),
+  return M365_TOOL_SPECS.filter((spec) =>
+    groups.includes(groupOfTool(spec.name)),
   );
 }
