@@ -52,12 +52,21 @@ import { inlineQuoted } from './digestText';
 import { digestWindowDays } from './digestWindow';
 
 const MAX_ITEMS_IN_RESULT = 250;
+/**
+ * Time allowed for each model pass. Measured on the dev deployments, 46
+ * lines take 5 to 17 seconds depending on the helper model, and a digest
+ * sends up to 220; the default utility budget (12 s) made large digests
+ * fall back to rules. A heartbeat is written before each pass, so one
+ * pass must stay under STALE_DIGEST_JOB_MS.
+ */
+export const DIGEST_MODEL_PASS_MS = 75_000;
 
 export const CATEGORY_HEADINGS: Record<DigestCategory, string> = {
   needsReply: 'Needs my reply',
   askedOfMe: 'Asked of me',
   waitingOnOthers: 'Waiting on others',
   scheduling: 'Scheduling',
+  noReplyNeeded: 'Sent to me, no reply needed (judged, worth a glance)',
   companyUpdates: 'Company and project updates',
   fyi: 'FYI',
   bulk: 'Automated and bulk',
@@ -310,9 +319,12 @@ async function runDigestJobBody(
     const classified = await classifyDigestItems(
       sortByDigestPriority(items).slice(0, MAX_ITEMS_IN_RESULT),
       region,
+      { timeoutMs: DIGEST_MODEL_PASS_MS },
     );
     await heartbeat(storage, userId, jobId, 'summarizing', reports);
-    const insights = await extractDigestInsights(classified.items, region);
+    const insights = await extractDigestInsights(classified.items, region, {
+      timeoutMs: DIGEST_MODEL_PASS_MS,
+    });
 
     const counts = emptyCounts();
     for (const item of classified.items) counts[item.category] += 1;
