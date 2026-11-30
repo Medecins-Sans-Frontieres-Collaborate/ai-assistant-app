@@ -138,3 +138,43 @@ describe('buildConnectorInstructionsAddendum', () => {
     expect(addendum).not.toMatch(/^# System/m);
   });
 });
+
+describe('Microsoft 365 presented by groups', () => {
+  const builtin = (id: string) =>
+    ({
+      id,
+      label: 'Microsoft 365',
+      url: '',
+      transport: 'streamable-http',
+      auth: { style: 'none' },
+      trusted: true,
+      provenance: 'builtin',
+    }) as never;
+  const m365 = [builtin('builtin-m365'), builtin('builtin-m365-open')];
+
+  it('adds only the group list, not the connector announcement', () => {
+    const context = buildMcpSystemContext(m365);
+    expect(context.startsWith('## Microsoft 365')).toBe(true);
+    expect(context).toContain('m365_open');
+    expect(context).not.toContain('Connected Tools (MCP)');
+  });
+
+  it('keeps other connectors announced, without naming Microsoft 365 among them', () => {
+    const context = buildMcpSystemContext([
+      ...m365,
+      { ...builtin('github'), label: 'GitHub', provenance: 'catalog' } as never,
+    ]);
+    expect(context).toContain('MCP connectors: GitHub.');
+    expect(context).toContain('## Microsoft 365');
+  });
+
+  it('leaves the prompt untouched when Microsoft 365 is not on the request', () => {
+    expect(appendMcpSystemContext('BASE', undefined)).toBe('BASE');
+    expect(appendMcpSystemContext('BASE', [])).toBe('BASE');
+    const withOther = buildMcpSystemContext([
+      { ...builtin('github'), label: 'GitHub', provenance: 'catalog' } as never,
+    ]);
+    expect(withOther).not.toContain('Microsoft 365');
+    expect(withOther).not.toContain('m365_open');
+  });
+});
