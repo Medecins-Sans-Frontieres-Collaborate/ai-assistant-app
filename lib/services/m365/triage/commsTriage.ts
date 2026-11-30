@@ -50,11 +50,12 @@ import {
 import { extractDomain } from '@/lib/services/m365/tools/mailScreen';
 import { M365ToolInputError } from '@/lib/services/m365/tools/shared';
 
-import type {
-  DigestCategory,
-  DigestItem,
-  DigestSourceReport,
-  DigestWindow,
+import {
+  type DigestCategory,
+  type DigestItem,
+  type DigestSourceReport,
+  type DigestWindow,
+  NO_REPLY_NEEDED,
 } from '@/types/m365Digest';
 
 import {
@@ -69,8 +70,7 @@ export const TRIAGE_WALL_CLOCK_MS = 45_000;
 /** Conversations sent to the helper model, most likely to need the user first. */
 export const TRIAGE_CLASSIFY_LINES = 80;
 /**
- * How triage runs the classifier: courtesy notes may be set aside, reasons
- * only where they are shown, and a time allowance that fits inside
+ * How triage runs the classifier: reasons only where they are shown, and a time allowance that fits inside
  * TRIAGE_WALL_CLOCK_MS after the listings are read.
  */
 export const TRIAGE_CLASSIFY_OPTIONS = {
@@ -97,6 +97,7 @@ const SECTION_LIMITS = {
   askedOfMe: 8,
   scheduling: 5,
   waitingOnOthers: 5,
+  noReplyNeeded: 6,
   suspicious: 8,
   spamSenders: 5,
   misfiled: 3,
@@ -233,6 +234,7 @@ export async function assembleTriage(input: {
 /** Categories counted but never listed: nothing in them needs the user. */
 const QUIET_CATEGORIES: readonly DigestCategory[] = [
   'companyUpdates',
+  NO_REPLY_NEEDED,
   'fyi',
   'bulk',
 ];
@@ -359,21 +361,31 @@ export function renderTriage(report: TriageReport): string {
     const quiet = report.items.filter((item) =>
       QUIET_CATEGORIES.includes(item.category),
     ).length;
-    // Direct, unanswered messages the model judged to need nothing: said
-    // out loud, because a wrong call here is a missed reply.
+    // Direct, unanswered messages the model judged to need nothing: kept
+    // visible and apart, because a wrong call here is a missed reply.
     const setAside = report.items.filter(
-      (item) =>
-        item.category === 'fyi' &&
-        item.signals.unanswered &&
-        item.signals.mentionsMe &&
-        !item.signals.broadcast,
-    ).length;
+      (item) => item.category === NO_REPLY_NEEDED,
+    );
+    if (setAside.length > 0) {
+      lines.push(
+        '',
+        `Sent to the user, judged to need no reply (${setAside.length}); give these as a short separate list, one line each, so the user can glance over them:`,
+        ...setAside
+          .slice(0, SECTION_LIMITS.noReplyNeeded)
+          .map(
+            (item) =>
+              `- "${inlineQuoted(item.title, 70)}" from ${inlineQuoted(item.from, 40)}`,
+          ),
+      );
+      if (setAside.length > SECTION_LIMITS.noReplyNeeded) {
+        lines.push(
+          `- and ${setAside.length - SECTION_LIMITS.noReplyNeeded} more`,
+        );
+      }
+    }
     lines.push(
       '',
-      `Not listed: ${quiet} broadcasts, updates, automated and for-information items that need nothing from the user` +
-        (setAside > 0
-          ? `, ${setAside} of them written directly to the user and judged to need no reply (thanks, notes); mention that count.`
-          : '.'),
+      `Not listed: ${quiet - setAside.length} broadcasts, updates, automated and for-information items that need nothing from the user.`,
     );
   }
   lines.push(
