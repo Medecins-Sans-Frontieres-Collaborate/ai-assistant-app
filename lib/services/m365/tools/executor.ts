@@ -22,6 +22,7 @@ import {
   calendarGetSchedule,
   calendarListEvents,
 } from '@/lib/services/m365/tools/calendarTools';
+import { filesRead, filesSearch } from '@/lib/services/m365/tools/filesTools';
 import {
   mailAwaitingMyReply,
   mailAwaitingTheirReply,
@@ -173,6 +174,8 @@ const TOOL_IMPLEMENTATIONS: Record<string, ToolImplementation> = {
   mail_awaiting_their_reply: mailAwaitingTheirReply,
   mail_digest: mailDigest,
   comms_triage: commsTriage,
+  files_search: filesSearch,
+  files_read: filesRead,
   mail_thread_brief: mailThreadBrief,
   mail_commitments: mailCommitments,
 };
