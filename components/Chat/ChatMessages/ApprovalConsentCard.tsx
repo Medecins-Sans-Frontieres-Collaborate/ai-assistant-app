@@ -22,8 +22,8 @@ import { M365_BUILTIN_SERVER_ID } from '@/lib/services/m365/tools/toolCatalog';
 import { formatToolArguments } from '@/lib/utils/shared/chat/formatToolArguments';
 import { SKILL_TOOL_SERVER_ID } from '@/lib/utils/shared/chat/skillToolCalls';
 import {
-  evaluateToolApprovalRules,
   isAlwaysConfirmTool,
+  resolveToolApproval,
 } from '@/lib/utils/shared/chat/toolApprovalRules';
 import { highlightJsonTokens } from '@/lib/utils/shared/jsonHighlight';
 import { usePlatformModifier } from '@/lib/utils/shared/platform';
@@ -417,11 +417,14 @@ export const ApprovalConsentCard: FC<ApprovalConsentCardProps> = ({
   const toolApprovalRules = useSettingsStore((s) => s.toolApprovalRules);
   // Global (all-chats) policy for this tool. 'reject' beats every approval
   // source, including the conversation's own alwaysApprove* fields.
-  const globalDecision = evaluateToolApprovalRules(
-    toolApprovalRules,
+  // 'ask' (the user's rule, or the default for most tools) leaves the
+  // decision to the card; Microsoft 365 read tools default to 'approve'.
+  const resolvedPolicy = resolveToolApproval(toolApprovalRules, {
+    serverId: request.server_id,
     toolName,
     serverLabel,
-  );
+  });
+  const globalDecision = resolvedPolicy === 'ask' ? null : resolvedPolicy;
 
   const approvalId = request.approval_request_id;
   const inMemoryDecision =

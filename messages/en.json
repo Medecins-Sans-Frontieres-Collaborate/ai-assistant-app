@@ -7602,7 +7602,8 @@
     "policyBlock": "Block",
     "policyGroupLabel": "Approval policy for {tool}",
     "listHint": "Set what happens when the assistant wants to run each tool — in every conversation. Ask is the default; Block always wins.",
-    "alwaysAsks": "Always asks"
+    "alwaysAsks": "Always asks",
+    "actionAsk": "Always ask"
   },
   "extraction": {
     "toggleLabel": "Extract structured data",
@@ -8131,7 +8132,8 @@
         "dismiss": "Hide this suggestion",
         "settingLabel": "Suggest switching on when a message needs it",
         "settingHelp": "When Microsoft 365 tools are off and you ask about your mail, calendar or files, a small reminder appears above the message box."
-      }
+      },
+      "readsDefaultNote": "Looking things up runs without asking. Anything that creates or changes something always asks first. You can change this per tool below."
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",

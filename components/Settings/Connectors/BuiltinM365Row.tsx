@@ -9,6 +9,7 @@ import { useM365Enabled } from '@/client/hooks/useM365Enabled';
 
 import {
   M365_ALWAYS_CONFIRM_TOOLS,
+  M365_BUILTIN_SERVER_ID,
   M365_BUILTIN_SERVER_LABEL,
   M365_TOOL_SPECS,
 } from '@/lib/services/m365/tools/toolCatalog';
@@ -70,6 +71,9 @@ export const BuiltinM365Row: FC = () => {
             <p className="mt-0.5 text-sm text-gray-600 dark:text-gray-400">
               {t('trayDescription')}
             </p>
+            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+              {t('readsDefaultNote')}
+            </p>
             {!m365Connected && (
               <p className="mt-1 text-xs text-amber-700 dark:text-amber-400">
                 {t('connectFirstHint')}
@@ -78,6 +82,7 @@ export const BuiltinM365Row: FC = () => {
             <div className="mt-2">
               <ToolCountDisclosure
                 serverLabel={M365_BUILTIN_SERVER_LABEL}
+                serverId={M365_BUILTIN_SERVER_ID}
                 tools={tools}
                 lockedToolNames={M365_ALWAYS_CONFIRM_TOOLS}
               />
