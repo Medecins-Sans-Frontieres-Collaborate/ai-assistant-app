@@ -26,7 +26,6 @@ import {
   heuristicCategory,
   sortByDigestPriority,
 } from '@/lib/services/m365/digest/digestClassify';
-import { inlineQuoted } from '@/lib/services/m365/digest/digestService';
 import {
   type CollectResult,
   type DigestMe,
@@ -40,6 +39,7 @@ import {
   resolveMe,
   userMailDomain,
 } from '@/lib/services/m365/digest/digestSources';
+import { inlineQuoted } from '@/lib/services/m365/digest/digestText';
 import { withGraphTokenCache } from '@/lib/services/m365/graphApi';
 import type { M365ToolExecutionContext } from '@/lib/services/m365/tools/executor';
 import {
