@@ -57,6 +57,21 @@ describe('settingsStore tool approval rules', () => {
   });
 
   describe('setToolApprovalPolicy', () => {
+    it('stores an ask rule for a tool that runs by default, and nothing when the default is chosen', () => {
+      const setPolicy = () => useSettingsStore.getState().setToolApprovalPolicy;
+      setPolicy()('mail_search', 'Microsoft 365', 'ask', 'approve');
+      expect(useSettingsStore.getState().toolApprovalRules).toMatchObject([
+        {
+          toolName: 'mail_search',
+          serverLabel: 'Microsoft 365',
+          action: 'ask',
+        },
+      ]);
+
+      setPolicy()('mail_search', 'Microsoft 365', 'approve', 'approve');
+      expect(useSettingsStore.getState().toolApprovalRules).toEqual([]);
+    });
+
     it('replaces whatever applied to the tool on that server — scoped AND unscoped', () => {
       const store = useSettingsStore.getState();
       store.addToolApprovalRule({ toolName: 'get_me', action: 'reject' });

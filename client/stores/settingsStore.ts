@@ -657,6 +657,12 @@ interface SettingsStore {
     toolName: string,
     serverLabel: string,
     policy: 'approve' | 'reject' | 'ask',
+    /**
+     * What the tool does with no rule (defaultToolApproval). Choosing the
+     * default stores nothing; choosing anything else stores a rule, which
+     * is how "ask" is kept for a tool that would otherwise just run.
+     */
+    defaultPolicy?: 'approve' | 'ask',
   ) => void;
 
   // Context Window / Memories Actions
@@ -992,6 +998,14 @@ interface SettingsStore {
    */
   m365ToolsFlagEnabled: boolean;
   setM365ToolsFlagEnabled: (enabled: boolean) => void;
+  /**
+   * Runtime-only mirror of whether ANY Microsoft 365 feature is enabled for
+   * the organization (files, mail or the toolset), set by AppInitializer.
+   * It decides whether a chat request says Microsoft 365 is available, and
+   * so whether the system prompt mentions it. Fail-closed, NOT persisted.
+   */
+  m365InterfaceFlagEnabled: boolean;
+  setM365InterfaceFlagEnabled: (enabled: boolean) => void;
 
   /**
    * Remembered "Save to OneDrive" folder. null = the default app folder
@@ -1235,6 +1249,7 @@ export const useSettingsStore = create<SettingsStore>()(
       m365DigestSources: ['mail', 'chat', 'channel', 'calendar'],
       m365DigestChannels: [],
       m365ToolsFlagEnabled: false,
+      m365InterfaceFlagEnabled: false,
       m365SaveDestination: null,
       m365SaveSkipPicker: false,
       m365PickerLocation: null,
@@ -1614,7 +1629,12 @@ export const useSettingsStore = create<SettingsStore>()(
           ),
         })),
 
-      setToolApprovalPolicy: (toolName, serverLabel, policy) =>
+      setToolApprovalPolicy: (
+        toolName,
+        serverLabel,
+        policy,
+        defaultPolicy = 'ask',
+      ) =>
         set((state) => {
           const label = serverLabel.trim().toLowerCase();
           const kept = state.toolApprovalRules.filter(
@@ -1625,7 +1645,7 @@ export const useSettingsStore = create<SettingsStore>()(
           );
           return {
             toolApprovalRules:
-              policy === 'ask'
+              policy === defaultPolicy
                 ? kept
                 : [
                     ...kept,
@@ -2167,6 +2187,8 @@ export const useSettingsStore = create<SettingsStore>()(
         set({ m365DigestChannels: channels.slice(0, 10) }),
       setM365ToolsFlagEnabled: (enabled) =>
         set({ m365ToolsFlagEnabled: enabled }),
+      setM365InterfaceFlagEnabled: (enabled) =>
+        set({ m365InterfaceFlagEnabled: enabled }),
 
       setM365SaveDestination: (destination) =>
         set({ m365SaveDestination: destination }),
