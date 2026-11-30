@@ -150,6 +150,9 @@ async function askOpenAI(
     }),
   );
   const message = response.choices[0]?.message;
+  if (process.env.INTENT_DEBUG && !message?.content && !message?.tool_calls) {
+    console.log('EMPTY', JSON.stringify(response.choices[0]).slice(0, 600));
+  }
   return {
     calls: (message?.tool_calls ?? []).flatMap((call) =>
       call.type === 'function'
