@@ -266,7 +266,7 @@ interface Outcome {
 const BASE_PROMPT = buildSystemPrompt({});
 
 const ALL_SYSTEM = [
-  BASE_PROMPT,
+  buildSystemPrompt({ m365Available: true, m365ToolsActive: true }),
   buildMcpSystemContext([buildBuiltinM365Server()]),
   buildConnectorInstructionsAddendum([
     {
@@ -277,7 +277,12 @@ const ALL_SYSTEM = [
   ]),
 ].join('\n\n');
 
-const INDEX_SYSTEM = `${BASE_PROMPT}\n\n${M365_INDEX_SECTION}`;
+// The app's prompt for a user with the toolset on (interface section, no
+// denial of access) followed by the group list.
+const INDEX_SYSTEM = `${buildSystemPrompt({
+  m365Available: true,
+  m365ToolsActive: true,
+})}\n\n${M365_INDEX_SECTION}`;
 
 function outcomeOf(replies: Reply[], opened: string[]): Outcome {
   const last = replies[replies.length - 1];
