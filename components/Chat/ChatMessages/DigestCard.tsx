@@ -81,10 +81,18 @@ const CATEGORY_TONE: Record<DigestCategory, string> = {
     'border-blue-200 bg-blue-50 text-blue-900 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-200',
   scheduling:
     'border-purple-200 bg-purple-50 text-purple-900 dark:border-purple-900 dark:bg-purple-950/40 dark:text-purple-200',
+  noReplyNeeded:
+    'border-gray-300 bg-white text-gray-700 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-300',
   companyUpdates:
     'border-teal-200 bg-teal-50 text-teal-900 dark:border-teal-900 dark:bg-teal-950/40 dark:text-teal-200',
   fyi: 'border-gray-200 bg-gray-50 text-gray-800 dark:border-gray-700 dark:bg-gray-800/60 dark:text-gray-200',
   bulk: 'border-gray-200 bg-gray-50 text-gray-600 dark:border-gray-700 dark:bg-gray-800/60 dark:text-gray-400',
+};
+
+/** A few words beside the heading for categories whose name needs them. */
+const CATEGORY_HINT: Partial<Record<DigestCategory, string>> = {
+  noReplyNeeded: 'noReplyNeededHint',
+  companyUpdates: 'companyUpdatesHint',
 };
 
 function ageLabel(
@@ -500,9 +508,9 @@ export const DigestCard: FC<DigestCardProps> = ({ state, conversationId }) => {
               >
                 {items.length}
               </span>
-              {category === 'companyUpdates' && (
+              {CATEGORY_HINT[category] && (
                 <span className="text-xs text-gray-500 dark:text-gray-400">
-                  {t('companyUpdatesHint')}
+                  {t(CATEGORY_HINT[category])}
                 </span>
               )}
             </button>
