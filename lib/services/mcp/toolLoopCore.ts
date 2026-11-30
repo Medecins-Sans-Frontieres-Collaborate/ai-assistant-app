@@ -409,12 +409,22 @@ export async function runToolLoopCore<TMessage>(
         // ── PLAN (first round only): decompose the request into steps with
         // recommended tools. Resumed rounds reuse the client-echoed plan.
         let turnPlan: McpPlan | null = options.existingPlan ?? null;
+        // A plan is made over tools the model can already call. In-request
+        // executors (skills, the Microsoft 365 group opener) plan nothing:
+        // without this, every message of a user with Microsoft 365 on paid
+        // for a planning call, whatever it was about.
+        const hasPlannableTools = serversWithTools.some(
+          (entry) =>
+            entry.tools.length > 0 &&
+            !options.builtinExecutors?.[entry.server.id]?.immediate,
+        );
         if (
           !turnPlan &&
           options.planner &&
           options.userMessageText &&
           options.loopRound === 0 &&
-          !options.pendingToolCalls?.length
+          !options.pendingToolCalls?.length &&
+          hasPlannableTools
         ) {
           write(emitAgentActivity('chat.activity.planningSteps'));
           try {
@@ -935,6 +945,20 @@ export async function runToolLoopCore<TMessage>(
                 executor.remainingRounds?.() === 0
                   ? []
                   : await executor.listTools();
+            }
+            // A listing that follows earlier calls of this request (the
+            // Microsoft 365 groups opened so far) is read again each round.
+            const dynamic =
+              entry.server.provenance === 'builtin'
+                ? (options.builtinExecutors?.[entry.server.id] ??
+                  options.builtinExecutor)
+                : undefined;
+            if (dynamic?.dynamicTools && !executor?.immediate) {
+              entry.tools = (await dynamic.listTools()).map((tool) => ({
+                name: tool.name,
+                description: tool.description,
+                inputSchema: tool.inputSchema,
+              }));
             }
           }
           checkAborted();
