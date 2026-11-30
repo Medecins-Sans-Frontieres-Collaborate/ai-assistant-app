@@ -5,6 +5,7 @@ import {
   fallbackActionItems,
   heuristicCategory,
   isActionEligible,
+  itemIdResolver,
   reconcileCategory,
   sortByDigestPriority,
 } from '@/lib/services/m365/digest/digestClassify';
@@ -241,6 +242,50 @@ describe('classifyDigestItems', () => {
     expect(byId.get('mail:2')?.reason).not.toBe('model got creative');
   });
 
+  it('accepts an id returned without its source prefix, unless two items share it', async () => {
+    vi.mocked(runUtilityJson).mockResolvedValue({
+      items: [
+        { id: '1', category: 'askedOfMe', reason: 'bare id' },
+        { id: ' mail:2 ', category: 'askedOfMe', reason: 'padded id' },
+        { id: '7', category: 'askedOfMe', reason: 'ambiguous id' },
+      ],
+    });
+    const direct = { signals: signals({ unanswered: true, mentionsMe: true }) };
+    const result = await classifyDigestItems(
+      [
+        item('mail:1', direct),
+        item('mail:2', direct),
+        item('mail:7', direct),
+        item('chat:7', direct),
+      ],
+      'EU',
+    );
+    const reasons = Object.fromEntries(
+      result.items.map((entry) => [entry.id, entry.reason]),
+    );
+    expect(reasons['mail:1']).toBe('bare id');
+    expect(reasons['mail:2']).toBe('padded id');
+    expect(reasons['mail:7']).not.toBe('ambiguous id');
+    expect(reasons['chat:7']).not.toBe('ambiguous id');
+    expect(result.degraded).toBe(false);
+  });
+
+  it('reports degraded when the model answers but no id can be matched', async () => {
+    vi.mocked(runUtilityJson).mockResolvedValue({
+      items: [{ id: 'nothing-we-sent', category: 'fyi', reason: 'lost' }],
+    });
+    const result = await classifyDigestItems(
+      [
+        item('mail:1', {
+          signals: signals({ unanswered: true, mentionsMe: true }),
+        }),
+      ],
+      'EU',
+    );
+    expect(result.degraded).toBe(true);
+    expect(result.items[0].category).toBe('needsReply');
+  });
+
   it('falls back to heuristics and reports degraded when the model is unavailable', async () => {
     vi.mocked(runUtilityJson).mockResolvedValue(null);
     const result = await classifyDigestItems(
@@ -339,5 +384,15 @@ describe('extractDigestInsights', () => {
         title: 'Reply to Ana: Subject',
       }),
     ]);
+  });
+});
+
+describe('itemIdResolver', () => {
+  it('returns null for an unknown or empty id', () => {
+    const resolve = itemIdResolver([item('mail:1')]);
+    expect(resolve('mail:1')).toBe('mail:1');
+    expect(resolve('1')).toBe('mail:1');
+    expect(resolve('2')).toBeNull();
+    expect(resolve('')).toBeNull();
   });
 });
