@@ -22,7 +22,6 @@ import {
   calendarGetSchedule,
   calendarListEvents,
 } from '@/lib/services/m365/tools/calendarTools';
-import { filesRead, filesSearch } from '@/lib/services/m365/tools/filesTools';
 import {
   mailAwaitingMyReply,
   mailAwaitingTheirReply,
@@ -69,7 +68,6 @@ import {
   M365_SHARED_MAILBOX_ONLY_TOOLS,
   groupOfTool,
 } from '@/lib/services/m365/tools/toolGroups';
-import { commsTriage } from '@/lib/services/m365/triage/commsTriage';
 
 export interface M365ToolDefinitionLike {
   name: string;
@@ -173,11 +171,25 @@ const TOOL_IMPLEMENTATIONS: Record<string, ToolImplementation> = {
   mail_awaiting_my_reply: mailAwaitingMyReply,
   mail_awaiting_their_reply: mailAwaitingTheirReply,
   mail_digest: mailDigest,
-  comms_triage: commsTriage,
-  files_search: filesSearch,
-  files_read: filesRead,
-  mail_thread_brief: mailThreadBrief,
-  mail_commitments: mailCommitments,
+  // Loaded on first use: these reach the Graph client, the digest
+  // collectors and the document text extractors, none of which a chat
+  // turn that never calls them should have to load.
+  comms_triage: async (...call) =>
+    (await import('@/lib/services/m365/triage/commsTriage')).commsTriage(
+      ...call,
+    ),
+  files_search: async (req, session, args) =>
+    (await import('@/lib/services/m365/tools/filesTools')).filesSearch(
+      req,
+      session,
+      args,
+    ),
+  files_read: async (req, session, args) =>
+    (await import('@/lib/services/m365/tools/filesTools')).filesRead(
+      req,
+      session,
+      args,
+    ),
 };
 
 const BUDGET_MESSAGE =
