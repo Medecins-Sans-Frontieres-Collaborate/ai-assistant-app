@@ -1,0 +1,153 @@
+[
+  {
+    "id": "date-triage-none",
+    "expect": "trigger",
+    "groups": ["triage"],
+    "holdout": false,
+    "prompt": "Triage my email",
+    "date": { "tool": "comms_triage", "arg": "since", "absent": true }
+  },
+  {
+    "id": "date-triage-3days",
+    "expect": "trigger",
+    "groups": ["triage"],
+    "holdout": false,
+    "prompt": "Triage the last three days",
+    "date": {
+      "tool": "comms_triage",
+      "arg": "since",
+      "from": "2026-11-27",
+      "to": "2026-11-28"
+    }
+  },
+  {
+    "id": "date-triage-lastweek",
+    "expect": "trigger",
+    "groups": ["triage"],
+    "holdout": false,
+    "prompt": "What did I miss while I was away last week?",
+    "date": {
+      "tool": "comms_triage",
+      "arg": "since",
+      "from": "2026-11-21",
+      "to": "2026-11-23"
+    }
+  },
+  {
+    "id": "date-triage-friday",
+    "expect": "trigger",
+    "groups": ["triage"],
+    "holdout": false,
+    "prompt": "What do I need to answer since Friday?",
+    "date": {
+      "tool": "comms_triage",
+      "arg": "since",
+      "from": "2026-11-27",
+      "to": "2026-11-27"
+    }
+  },
+  {
+    "id": "date-triage-yesterday",
+    "expect": "trigger",
+    "groups": ["triage"],
+    "holdout": false,
+    "prompt": "Anything suspicious in my mail since yesterday?",
+    "date": {
+      "tool": "comms_triage",
+      "arg": "since",
+      "from": "2026-11-29",
+      "to": "2026-11-29"
+    }
+  },
+  {
+    "id": "date-triage-month",
+    "expect": "trigger",
+    "groups": ["triage"],
+    "holdout": false,
+    "prompt": "Catch me up on everything from November",
+    "date": {
+      "tool": "comms_triage",
+      "arg": "since",
+      "from": "2026-10-31",
+      "to": "2026-11-01"
+    }
+  },
+  {
+    "id": "date-cal-tomorrow",
+    "expect": "trigger",
+    "groups": ["calendar"],
+    "holdout": false,
+    "prompt": "What is on my calendar tomorrow?",
+    "date": {
+      "tool": "calendar_list_events",
+      "arg": "startDate",
+      "from": "2026-12-01",
+      "to": "2026-12-01"
+    }
+  },
+  {
+    "id": "date-cal-thursday",
+    "expect": "trigger",
+    "groups": ["calendar"],
+    "holdout": false,
+    "prompt": "Am I free on Thursday afternoon?",
+    "date": {
+      "tool": "calendar_",
+      "arg": "startDate",
+      "from": "2026-12-03",
+      "to": "2026-12-03"
+    }
+  },
+  {
+    "id": "date-cal-nextweek",
+    "expect": "trigger",
+    "groups": ["calendar"],
+    "holdout": false,
+    "prompt": "What meetings do I have next week?",
+    "date": {
+      "tool": "calendar_list_events",
+      "arg": "startDate",
+      "from": "2026-12-06",
+      "to": "2026-12-07"
+    }
+  },
+  {
+    "id": "date-cal-lastfriday",
+    "expect": "trigger",
+    "groups": ["calendar"],
+    "holdout": false,
+    "prompt": "Who did I meet with last Friday?",
+    "date": {
+      "tool": "calendar_list_events",
+      "arg": "startDate",
+      "from": "2026-11-27",
+      "to": "2026-11-27"
+    }
+  },
+  {
+    "id": "date-cal-today",
+    "expect": "trigger",
+    "groups": ["calendar"],
+    "holdout": false,
+    "prompt": "Do I have anything else today?",
+    "date": {
+      "tool": "calendar_list_events",
+      "arg": "startDate",
+      "from": "2026-11-30",
+      "to": "2026-11-30"
+    }
+  },
+  {
+    "id": "date-files-recent",
+    "expect": "trigger",
+    "groups": ["files"],
+    "holdout": false,
+    "prompt": "Find the budget spreadsheet Ana updated this month",
+    "date": {
+      "tool": "files_search",
+      "arg": "modifiedAfter",
+      "from": "2026-10-31",
+      "to": "2026-11-01"
+    }
+  }
+]
