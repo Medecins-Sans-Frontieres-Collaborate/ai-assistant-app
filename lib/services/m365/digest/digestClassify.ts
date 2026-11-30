@@ -11,7 +11,10 @@
  * the prompt and the model's output is validated against the known ids.
  */
 import type { AuxiliaryRegion } from '@/lib/services/auxiliary/types';
-import { runUtilityJson } from '@/lib/services/m365/tools/mailOrchestration';
+import {
+  idOfLineNumber,
+  runUtilityJson,
+} from '@/lib/services/m365/tools/mailOrchestration';
 import { truncateText } from '@/lib/services/m365/tools/shared';
 
 import {
@@ -208,10 +211,8 @@ export interface NumberedLines {
 }
 
 /**
- * Numbers the items for a model pass. The model refers to an item by its
- * line number, never by its real id: a Microsoft Graph id is about 150
- * characters, and having each one copied back made the reply several
- * times longer, slow enough to time out, and easy to get wrong.
+ * Numbers the items for a model pass: the model refers to an item by its
+ * line number, never by its real id (convention and reason: idOfLineNumber).
  *
  * @param items - The items, in the order they are sent.
  * @param suffix - Extra text for the end of an item's line, if any.
@@ -222,14 +223,12 @@ export function numberedLines(
   items: readonly DigestItem[],
   suffix: (item: DigestItem) => string = () => '',
 ): NumberedLines {
+  const ids = items.map((item) => item.id);
   return {
     text: items
       .map((item, index) => itemLine(item, index + 1) + suffix(item))
       .join('\n'),
-    resolve: (returned) => {
-      const digits = /^#?(\d+)$/.exec(String(returned).trim())?.[1];
-      return digits ? (items[Number(digits) - 1]?.id ?? null) : null;
-    },
+    resolve: (returned) => idOfLineNumber(returned, ids),
   };
 }
 
