@@ -67,6 +67,13 @@ vi.mock(
         usage.calls += 1;
         usage.input += response.usage?.prompt_tokens ?? 0;
         usage.output += response.usage?.completion_tokens ?? 0;
+        if (process.env.TRIAGE_RAW) {
+          console.log(
+            'RAW',
+            usage.model,
+            (response.choices[0]?.message?.content ?? '').slice(0, 2600),
+          );
+        }
         const value = call.accept(response);
         if (value === undefined) throw new Error('helper reply not accepted');
         return { value, source: 'auxiliary', model: usage.model };
