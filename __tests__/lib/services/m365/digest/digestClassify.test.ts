@@ -189,14 +189,20 @@ describe('reconcileCategory', () => {
     const direct = item('mail:1', {
       signals: signals({ unanswered: true, mentionsMe: true }),
     });
-    expect(reconcileCategory(direct, 'fyi')).toBe('needsReply');
-    // Triage lets the model set a courtesy note aside, and nothing else.
-    const trusting = { modelMayDismissDirect: true };
-    expect(reconcileCategory(direct, 'fyi', trusting)).toBe('fyi');
-    expect(reconcileCategory(direct, 'bulk', trusting)).toBe('needsReply');
-    expect(reconcileCategory(direct, 'companyUpdates', trusting)).toBe(
-      'needsReply',
-    );
+    // The model may say a direct, unanswered message needs nothing; it is
+    // then kept apart from ordinary FYI. No other dismissal is accepted.
+    expect(reconcileCategory(direct, 'fyi')).toBe('noReplyNeeded');
+    expect(reconcileCategory(direct, 'bulk')).toBe('needsReply');
+    expect(reconcileCategory(direct, 'companyUpdates')).toBe('needsReply');
+    // The category is derived, never taken from the model.
+    expect(reconcileCategory(direct, 'noReplyNeeded')).toBe('needsReply');
+    // Only direct and unanswered items land there.
+    const answered = item('mail:3', { signals: signals({ mentionsMe: true }) });
+    expect(reconcileCategory(answered, 'fyi')).toBe('fyi');
+    const wide = item('mail:4', {
+      signals: signals({ unanswered: true, mentionsMe: true, broadcast: true }),
+    });
+    expect(reconcileCategory(wide, 'fyi')).not.toBe('noReplyNeeded');
     expect(reconcileCategory(direct, 'askedOfMe')).toBe('askedOfMe');
     const broadcast = item('mail:2', { signals: signals({ broadcast: true }) });
     expect(reconcileCategory(broadcast, 'needsReply')).toBe('companyUpdates');
@@ -240,6 +246,34 @@ describe('classifyDigestItems', () => {
     // Broadcast cannot become needsReply; the heuristic reason replaces the model's.
     expect(byId.get('mail:2')?.category).toBe('companyUpdates');
     expect(byId.get('mail:2')?.reason).not.toBe('model got creative');
+  });
+
+  it('never offers the derived category to the model, and files a dismissed direct message under it', async () => {
+    vi.mocked(runUtilityJson).mockResolvedValue({
+      items: [
+        { id: 'mail:1', category: 'fyi', reason: 'a thank-you note' },
+        { id: 'mail:2', category: 'noReplyNeeded', reason: 'not on offer' },
+      ],
+    });
+    const direct = signals({ unanswered: true, mentionsMe: true });
+    const result = await classifyDigestItems(
+      [
+        item('mail:1', { signals: direct }),
+        item('mail:2', { signals: direct }),
+      ],
+      'EU',
+      { timeoutMs: 75_000 },
+    );
+    const call = vi.mocked(runUtilityJson).mock.calls[0][0];
+    expect(JSON.stringify(call)).not.toContain('noReplyNeeded');
+    expect(call.timeoutMs).toBe(75_000);
+    const byId = new Map(result.items.map((entry) => [entry.id, entry]));
+    expect(byId.get('mail:1')?.category).toBe('noReplyNeeded');
+    // An answer outside the offered categories is ignored: rules decide.
+    expect(byId.get('mail:2')?.category).toBe('needsReply');
+    // Judged to need nothing: no task is made of it, even without the model.
+    expect(isActionEligible(byId.get('mail:1')!)).toBe(false);
+    expect(isActionEligible(byId.get('mail:2')!)).toBe(true);
   });
 
   it('accepts an id returned without its source prefix, unless two items share it', async () => {
