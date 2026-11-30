@@ -169,6 +169,36 @@ describe('triage of a labelled mailbox', () => {
     expect(text).not.toMatch(/\[id:/);
   });
 
+  it('lists direct messages judged to need no reply apart from the uncounted rest', async () => {
+    const { report } = await triage();
+    const quietBefore = Number(
+      /Not listed: (\d+)/.exec(renderTriage(report))![1],
+    );
+    expect(renderTriage(report)).not.toContain('judged to need no reply');
+
+    // Seven of the items the rules listed are judged courtesy notes: one
+    // more than the section shows.
+    const judged = report.items
+      .filter((item) => item.category === 'needsReply')
+      .slice(0, 7);
+    expect(judged).toHaveLength(7);
+    const ids = new Set(judged.map((item) => item.id));
+    const text = renderTriage({
+      ...report,
+      items: report.items.map((item) =>
+        ids.has(item.id) ? { ...item, category: 'noReplyNeeded' } : item,
+      ),
+    });
+    expect(text).toContain('judged to need no reply (7)');
+    const section = text
+      .split('judged to need no reply (7)')[1]
+      .split('\n\n')[0];
+    expect(section.match(/^- "/gm)).toHaveLength(6);
+    expect(section).toContain('- and 1 more');
+    // They are shown, so they are not also counted among the unlisted.
+    expect(Number(/Not listed: (\d+)/.exec(text)![1])).toBe(quietBefore);
+  });
+
   it('tells the model when the period was a default', async () => {
     const { report } = await triage();
     const text = renderTriage({
