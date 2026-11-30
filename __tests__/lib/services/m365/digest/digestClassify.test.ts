@@ -5,7 +5,7 @@ import {
   fallbackActionItems,
   heuristicCategory,
   isActionEligible,
-  itemIdResolver,
+  numberedLines,
   reconcileCategory,
   sortByDigestPriority,
 } from '@/lib/services/m365/digest/digestClassify';
@@ -220,12 +220,12 @@ describe('classifyDigestItems', () => {
     vi.mocked(runUtilityJson).mockResolvedValue({
       items: [
         {
-          id: 'mail:1',
+          id: '1',
           category: 'askedOfMe',
           reason: 'asks for a budget review',
         },
-        { id: 'mail:2', category: 'needsReply', reason: 'model got creative' },
-        { id: 'mail:ghost', category: 'fyi', reason: 'unknown id ignored' },
+        { id: '2', category: 'needsReply', reason: 'model got creative' },
+        { id: '9', category: 'fyi', reason: 'unknown number ignored' },
       ],
     });
     const result = await classifyDigestItems(
@@ -251,8 +251,8 @@ describe('classifyDigestItems', () => {
   it('never offers the derived category to the model, and files a dismissed direct message under it', async () => {
     vi.mocked(runUtilityJson).mockResolvedValue({
       items: [
-        { id: 'mail:1', category: 'fyi', reason: 'a thank-you note' },
-        { id: 'mail:2', category: 'noReplyNeeded', reason: 'not on offer' },
+        { id: '1', category: 'fyi', reason: 'a thank-you note' },
+        { id: '2', category: 'noReplyNeeded', reason: 'not on offer' },
       ],
     });
     const direct = signals({ unanswered: true, mentionsMe: true });
@@ -276,31 +276,36 @@ describe('classifyDigestItems', () => {
     expect(isActionEligible(byId.get('mail:2')!)).toBe(true);
   });
 
-  it('accepts an id returned without its source prefix, unless two items share it', async () => {
+  it('sends numbered lines without the real ids and maps the numbers back', async () => {
+    // A real Graph id is about 150 characters; none may reach the model.
+    const longId = (n: number) => `mail:${'A'.repeat(150)}${n}`;
     vi.mocked(runUtilityJson).mockResolvedValue({
       items: [
-        { id: '1', category: 'askedOfMe', reason: 'bare id' },
-        { id: ' mail:2 ', category: 'askedOfMe', reason: 'padded id' },
-        { id: '7', category: 'askedOfMe', reason: 'ambiguous id' },
+        { id: '2', category: 'askedOfMe', reason: 'second line' },
+        { id: ' #1 ', category: 'askedOfMe', reason: 'padded number' },
+        { id: longId(3), category: 'askedOfMe', reason: 'a real id' },
+        { id: '0', category: 'askedOfMe', reason: 'below the range' },
+        { id: '4', category: 'askedOfMe', reason: 'above the range' },
       ],
     });
     const direct = { signals: signals({ unanswered: true, mentionsMe: true }) };
     const result = await classifyDigestItems(
-      [
-        item('mail:1', direct),
-        item('mail:2', direct),
-        item('mail:7', direct),
-        item('chat:7', direct),
-      ],
+      [1, 2, 3].map((n) => item(longId(n), direct)),
       'EU',
     );
+    const sent = vi.mocked(runUtilityJson).mock.calls[0][0].user;
+    expect(sent).not.toContain('AAAA');
+    expect(sent.split('\n').map((line) => line.split(' | ')[0])).toEqual([
+      '1',
+      '2',
+      '3',
+    ]);
     const reasons = Object.fromEntries(
       result.items.map((entry) => [entry.id, entry.reason]),
     );
-    expect(reasons['mail:1']).toBe('bare id');
-    expect(reasons['mail:2']).toBe('padded id');
-    expect(reasons['mail:7']).not.toBe('ambiguous id');
-    expect(reasons['chat:7']).not.toBe('ambiguous id');
+    expect(reasons[longId(1)]).toBe('padded number');
+    expect(reasons[longId(2)]).toBe('second line');
+    expect(reasons[longId(3)]).not.toBe('a real id');
     expect(result.degraded).toBe(false);
   });
 
@@ -345,25 +350,25 @@ describe('extractDigestInsights', () => {
           title: 'Atlas',
           summary: 'Weekly status',
           category: 'companyUpdates',
-          itemIds: ['mail:2', 'nope'],
+          itemIds: ['2', 'nope'],
         },
       ],
       actionItems: [
         {
           title: 'Reply to Ana about the budget',
-          sourceItemId: 'mail:1',
+          sourceItemId: '1',
           askedBy: 'Ana',
           dueHint: 'Friday',
         },
         {
           title: 'Duplicate',
-          sourceItemId: 'mail:1',
+          sourceItemId: '1',
           askedBy: '',
           dueHint: '',
         },
         {
           title: 'Read the newsletter',
-          sourceItemId: 'mail:2',
+          sourceItemId: '2',
           askedBy: '',
           dueHint: '',
         },
@@ -421,12 +426,23 @@ describe('extractDigestInsights', () => {
   });
 });
 
-describe('itemIdResolver', () => {
-  it('returns null for an unknown or empty id', () => {
-    const resolve = itemIdResolver([item('mail:1')]);
-    expect(resolve('mail:1')).toBe('mail:1');
-    expect(resolve('1')).toBe('mail:1');
-    expect(resolve('2')).toBeNull();
-    expect(resolve('')).toBeNull();
+describe('numberedLines', () => {
+  it('numbers from one and resolves only numbers that are on the page', () => {
+    const { text, resolve } = numberedLines(
+      [item('mail:a'), item('chat:b', { source: 'chat' })],
+      (entry) => ` | category: ${entry.category}`,
+    );
+    const lines = text.split('\n');
+    expect(lines).toHaveLength(2);
+    expect(lines[0].startsWith('1 | mail | ')).toBe(true);
+    expect(lines[1].startsWith('2 | chat | ')).toBe(true);
+    expect(lines[1].endsWith(' | category: fyi')).toBe(true);
+    expect(text).not.toContain('mail:a');
+    expect(resolve('1')).toBe('mail:a');
+    expect(resolve(2)).toBe('chat:b');
+    expect(resolve('#2')).toBe('chat:b');
+    for (const off of ['0', '3', '', 'mail:a', '1.5', '-1', null, undefined]) {
+      expect(resolve(off)).toBeNull();
+    }
   });
 });
