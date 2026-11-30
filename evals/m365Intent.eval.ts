@@ -263,6 +263,9 @@ interface Outcome {
   outputTokens: number;
 }
 
+/** Times the model may open groups in one turn before the eval gives up. */
+const MAX_OPEN_ROUNDS = 3;
+
 const BASE_PROMPT = buildSystemPrompt({});
 
 const ALL_SYSTEM = [
@@ -322,49 +325,50 @@ const ARRANGEMENTS: Record<
       [],
     ),
   index: async (model, prompt) => {
-    const user: Turn = { role: 'user', text: prompt };
-    const first = await ask(model, INDEX_SYSTEM, [user], [M365_OPEN_TOOL]);
-    const open = first.calls.find((call) => call.name === M365_OPEN_TOOL.name);
-    if (!open) return outcomeOf([first], []);
-    const parsed = JSON.parse(open.args || '{}') as { groups?: unknown };
-    const opened = Array.isArray(parsed.groups)
-      ? parsed.groups.filter(
-          (group): group is string => typeof group === 'string',
-        )
-      : [];
-    const tools = toolsOfGroups(opened);
-    // The toolset rules ride the open result: they cost nothing on a turn
-    // that never opens Microsoft 365.
-    const second = await ask(
-      model,
-      INDEX_SYSTEM,
-      [
-        user,
-        { role: 'assistant', text: first.text, calls: first.calls },
-        ...first.calls.map(
-          (call): Turn => ({
-            role: 'tool',
-            id: call.id,
-            text:
-              call.id === open.id
-                ? `Opened: ${opened.join(', ')}. Tools now available: ${tools
-                    .map((tool) => tool.name)
-                    .join(', ')}.\n${M365_OPENED_RULES}`
-                : 'Not available.',
-          }),
-        ),
-      ],
-      [M365_OPEN_TOOL, ...tools],
-    );
-    if (
-      process.env.INTENT_DEBUG &&
-      second.calls.length + second.text.length === 0
-    ) {
-      console.log('SECOND_EMPTY', JSON.stringify(second).slice(0, 300));
-    } else if (process.env.INTENT_DEBUG) {
-      console.log('SECOND', second.calls.map((call) => call.name).join(','));
+    const turns: Turn[] = [{ role: 'user', text: prompt }];
+    const replies: Reply[] = [];
+    const opened: string[] = [];
+    // The app keeps going while the model opens groups (opening runs inside
+    // the request), so a second m365_open to add a group is not a miss.
+    for (let round = 0; round <= MAX_OPEN_ROUNDS; round++) {
+      const tools = toolsOfGroups(opened);
+      const reply = await ask(model, INDEX_SYSTEM, turns, [
+        M365_OPEN_TOOL,
+        ...tools,
+      ]);
+      replies.push(reply);
+      const open = reply.calls.find(
+        (call) => call.name === M365_OPEN_TOOL.name,
+      );
+      // A toolset call ends the turn here: the app would pause for it.
+      if (!open || reply.calls.some((call) => call.id !== open.id)) break;
+      const parsed = JSON.parse(open.args || '{}') as { groups?: unknown };
+      const asked = Array.isArray(parsed.groups)
+        ? parsed.groups.filter(
+            (group): group is string => typeof group === 'string',
+          )
+        : [];
+      const first = opened.length === 0;
+      for (const group of asked) {
+        if (!opened.includes(group)) opened.push(group);
+      }
+      turns.push(
+        { role: 'assistant', text: reply.text, calls: reply.calls },
+        {
+          role: 'tool',
+          id: open.id,
+          // The toolset rules ride the first open result: they cost
+          // nothing on a turn that never opens Microsoft 365.
+          text:
+            `Opened: ${asked.join(', ')}. Tools now available: ${toolsOfGroups(
+              opened,
+            )
+              .map((tool) => tool.name)
+              .join(', ')}.` + (first ? `\n${M365_OPENED_RULES}` : ''),
+        },
+      );
     }
-    return outcomeOf([first, second], opened);
+    return outcomeOf(replies, opened);
   },
 };
 
