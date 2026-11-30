@@ -949,6 +949,14 @@ interface SettingsStore {
   m365ToolsUserEnabled: boolean;
   setM365ToolsUserEnabled: (enabled: boolean) => void;
   /**
+   * Whether to suggest switching the Microsoft 365 toolset back on when it
+   * is off and a message looks like it needs it (M365OffHint). Default ON;
+   * a user who switched the toolset off on purpose can silence the
+   * suggestion too. Persisted.
+   */
+  m365OffHintsEnabled: boolean;
+  setM365OffHintsEnabled: (enabled: boolean) => void;
+  /**
    * Shared mailbox SMTP addresses the user says they can read (fifth pass
    * tier 3). Graph cannot enumerate these; the user maintains the list in
    * Settings → Connections and mail tools only ever target addresses on
@@ -1220,6 +1228,7 @@ export const useSettingsStore = create<SettingsStore>()(
       m365Connected: true,
       m365ConnectedUserSet: false,
       m365ToolsUserEnabled: true,
+      m365OffHintsEnabled: true,
       m365SharedMailboxes: [],
       m365PlaybookChipsEnabled: true,
       m365DigestPreset: DIGEST_DEFAULT_PRESET,
@@ -2127,6 +2136,8 @@ export const useSettingsStore = create<SettingsStore>()(
 
       setM365ToolsUserEnabled: (enabled) =>
         set({ m365ToolsUserEnabled: enabled }),
+      setM365OffHintsEnabled: (enabled) =>
+        set({ m365OffHintsEnabled: enabled }),
       setM365SharedMailboxes: (mailboxes) =>
         set({
           m365SharedMailboxes: mailboxes
@@ -2394,6 +2405,7 @@ export const useSettingsStore = create<SettingsStore>()(
         // m365ToolsFlagEnabled is deliberately NOT persisted (LD mirror,
         // same rationale as mcpArbitraryFlagEnabled above).
         m365ToolsUserEnabled: state.m365ToolsUserEnabled,
+        m365OffHintsEnabled: state.m365OffHintsEnabled,
         m365SharedMailboxes: state.m365SharedMailboxes,
         m365PlaybookChipsEnabled: state.m365PlaybookChipsEnabled,
         m365DigestPreset: state.m365DigestPreset,

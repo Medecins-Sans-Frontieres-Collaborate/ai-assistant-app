@@ -38,6 +38,8 @@ export const BuiltinM365Row: FC = () => {
   const m365Connected = useSettingsStore((s) => s.m365Connected);
   const userEnabled = useSettingsStore((s) => s.m365ToolsUserEnabled);
   const setUserEnabled = useSettingsStore((s) => s.setM365ToolsUserEnabled);
+  const hintsEnabled = useSettingsStore((s) => s.m365OffHintsEnabled);
+  const setHintsEnabled = useSettingsStore((s) => s.setM365OffHintsEnabled);
 
   const tools: McpToolSummary[] = useMemo(
     () =>
@@ -80,6 +82,23 @@ export const BuiltinM365Row: FC = () => {
                 lockedToolNames={M365_ALWAYS_CONFIRM_TOOLS}
               />
             </div>
+            {/* Only matters while the tools are off, so it only shows then. */}
+            {!userEnabled && (
+              <label className="mt-3 flex cursor-pointer items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
+                <input
+                  type="checkbox"
+                  className="mt-0.5"
+                  checked={hintsEnabled}
+                  onChange={(event) => setHintsEnabled(event.target.checked)}
+                />
+                <span>
+                  {t('offHint.settingLabel')}
+                  <span className="block text-xs text-gray-500 dark:text-gray-400">
+                    {t('offHint.settingHelp')}
+                  </span>
+                </span>
+              </label>
+            )}
           </div>
         </div>
         <label className="flex flex-shrink-0 cursor-pointer items-center gap-2 text-sm text-gray-700 dark:text-gray-300">

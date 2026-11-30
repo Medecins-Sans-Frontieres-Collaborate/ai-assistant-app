@@ -8123,7 +8123,15 @@
       "batchToggleHint": "Uncheck items you don’t want — only checked items are created.",
       "batchAllUnchecked": "Nothing selected — approving would create nothing. Deny instead if you want none.",
       "builtinBadge": "Built-in",
-      "connectFirstHint": "Connect Microsoft 365 in Settings → Connections to use these tools."
+      "connectFirstHint": "Connect Microsoft 365 in Settings → Connections to use these tools.",
+      "offHint": {
+        "label": "Microsoft 365 is off",
+        "titleEverywhere": "This looks like a question about your Microsoft 365 account, but Microsoft 365 tools are switched off. Open the connector tools to switch them on.",
+        "titleChat": "This looks like a question about your Microsoft 365 account, but Microsoft 365 tools are switched off for this chat. Open the connector tools to switch them on.",
+        "dismiss": "Hide this suggestion",
+        "settingLabel": "Suggest switching on when a message needs it",
+        "settingHelp": "When Microsoft 365 tools are off and you ask about your mail, calendar or files, a small reminder appears above the message box."
+      }
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",

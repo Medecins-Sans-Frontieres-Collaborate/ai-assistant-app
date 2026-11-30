@@ -68,6 +68,7 @@ import { ExtractionTray } from '@/components/Chat/ChatInput/ExtractionTray';
 import { InputControlsBar } from '@/components/Chat/ChatInput/InputControlsBar';
 import { InterpreterModeBadge } from '@/components/Chat/ChatInput/InterpreterModeBadge';
 import { M365DigestLauncherModal } from '@/components/Chat/ChatInput/M365DigestLauncherModal';
+import { M365OffHint } from '@/components/Chat/ChatInput/M365OffHint';
 import { M365PlaybookChips } from '@/components/Chat/ChatInput/M365PlaybookChips';
 import { MessageTextarea } from '@/components/Chat/ChatInput/MessageTextarea';
 import { SearchModeBadge } from '@/components/Chat/ChatInput/SearchModeBadge';
@@ -801,6 +802,7 @@ export const ChatInput = ({
                   <SkillBadges />
                   <AgentChip />
                   <ConnectorActivityBadge />
+                  <M365OffHint />
                 </div>
 
                 {/* Above the message box and over the bubbles that sit on
