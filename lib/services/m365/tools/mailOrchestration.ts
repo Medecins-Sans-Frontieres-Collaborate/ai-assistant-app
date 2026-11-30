@@ -610,6 +610,8 @@ export interface UtilityJsonOptions {
   schemaName: string;
   schema: Record<string, unknown>;
   maxCompletionTokens?: number;
+  /** Time allowed for the pass; default UTILITY_BUDGET_MS. */
+  timeoutMs?: number;
 }
 
 /**
@@ -617,7 +619,7 @@ export interface UtilityJsonOptions {
  * probe (auxiliary/probes.ts) exercises exactly what runtime sends.
  */
 export function utilityJsonRequest(
-  options: Omit<UtilityJsonOptions, 'region'>,
+  options: Omit<UtilityJsonOptions, 'region' | 'timeoutMs'>,
 ): OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming {
   return {
     model: '',
@@ -661,7 +663,7 @@ export async function runUtilityJson<T>(
         const value = parseJsonReply(response);
         return value && typeof value === 'object' ? (value as T) : undefined;
       },
-      timeoutMs: UTILITY_BUDGET_MS,
+      timeoutMs: options.timeoutMs ?? UTILITY_BUDGET_MS,
     });
     return answer.value;
   } catch (error) {
