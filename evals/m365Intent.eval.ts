@@ -356,6 +356,14 @@ const ARRANGEMENTS: Record<
       ],
       [M365_OPEN_TOOL, ...tools],
     );
+    if (
+      process.env.INTENT_DEBUG &&
+      second.calls.length + second.text.length === 0
+    ) {
+      console.log('SECOND_EMPTY', JSON.stringify(second).slice(0, 300));
+    } else if (process.env.INTENT_DEBUG) {
+      console.log('SECOND', second.calls.map((call) => call.name).join(','));
+    }
     return outcomeOf([first, second], opened);
   },
 };
