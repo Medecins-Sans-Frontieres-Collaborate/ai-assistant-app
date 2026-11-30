@@ -129,6 +129,17 @@ export function sortByDigestPriority(
   );
 }
 
+export interface ClassifyOptions extends ReconcileOptions {
+  /**
+   * Ask for a reason only where one is shown (needsReply, askedOfMe,
+   * scheduling). The reasons are most of the reply, so this is what makes
+   * the pass fast enough for a chat turn.
+   */
+  actionableReasonsOnly?: boolean;
+  /** Time allowed for the model pass; default the utility budget. */
+  timeoutMs?: number;
+}
+
 export interface ReconcileOptions {
   /**
    * Let the model say a message written directly to the user, and not yet
@@ -235,7 +246,7 @@ export interface ClassifyResult {
 export async function classifyDigestItems(
   items: readonly DigestItem[],
   region: AuxiliaryRegion,
-  options: ReconcileOptions = {},
+  options: ClassifyOptions = {},
 ): Promise<ClassifyResult> {
   const sorted = sortByDigestPriority(items);
   const forModel = sorted.slice(0, MAX_CLASSIFY_LINES);
@@ -250,6 +261,9 @@ export async function classifyDigestItems(
       ).join('\n') +
       '\nThe signals on each line are facts; your category must agree with them. ' +
       'Return one entry per input id with a reason of at most 12 words. ' +
+      (options.actionableReasonsOnly
+        ? 'Give the reason only for needsReply, askedOfMe and scheduling; use an empty string for every other category. '
+        : '') +
       DATA_FENCE_NOTE,
     user: forModel.map(itemLine).join('\n'),
     schemaName: 'comms_digest_classification',
@@ -274,6 +288,7 @@ export async function classifyDigestItems(
       additionalProperties: false,
     },
     maxCompletionTokens: 4_000,
+    ...(options.timeoutMs !== undefined && { timeoutMs: options.timeoutMs }),
   });
   const proposed = new Map<
     string,
@@ -301,7 +316,9 @@ export async function classifyDigestItems(
       ? reconcileCategory(item, model.category, options)
       : heuristic.category;
     const reason =
-      model && category === model.category ? model.reason : heuristic.reason;
+      model && category === model.category && model.reason
+        ? model.reason
+        : heuristic.reason;
     return { ...item, category, reason };
   });
   // An answer in which no id can be matched is no answer: say so instead
