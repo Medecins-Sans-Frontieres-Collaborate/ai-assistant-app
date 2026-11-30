@@ -96,6 +96,11 @@ export interface DigestItem {
   preview: string;
   /** Why it landed in its category (model or heuristic). */
   reason: string;
+  /**
+   * Mail only: why the message looks like an attempt to deceive
+   * (lib/services/m365/triage/triageSignals.ts). Absent when it does not.
+   */
+  suspicion?: string[];
   signals: DigestItemSignals;
   /** Deep link into Outlook / Teams; absent when Graph gave none. */
   webLink?: string;
