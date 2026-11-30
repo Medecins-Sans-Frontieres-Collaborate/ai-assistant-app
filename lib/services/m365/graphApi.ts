@@ -343,6 +343,7 @@ interface GraphDriveItem {
   size?: number;
   webUrl?: string;
   lastModifiedDateTime?: string;
+  lastModifiedBy?: { user?: { displayName?: string } };
   folder?: { childCount?: number };
   file?: { mimeType?: string };
   parentReference?: { driveId?: string; path?: string };
@@ -435,6 +436,9 @@ export function normalizeDriveItem(
     }),
     ...(target.lastModifiedDateTime && {
       lastModified: target.lastModifiedDateTime,
+    }),
+    ...(target.lastModifiedBy?.user?.displayName && {
+      modifiedBy: target.lastModifiedBy.user.displayName,
     }),
     ...(prettyParentPath(target.parentReference?.path) && {
       parentPath: prettyParentPath(target.parentReference?.path),
