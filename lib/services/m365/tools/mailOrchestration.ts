@@ -676,15 +676,57 @@ export async function runUtilityJson<T>(
 }
 
 /**
- * Formats one envelope as a compact, id-carrying line for a batched
- * utility pass (ids let the model cite; previews stay short so one call
- * covers many envelopes).
+ * The id behind a line number a utility model returned.
+ *
+ * Convention for every batched utility pass: the model is shown numbered
+ * lines (from 1) and refers to a line by its number, never by the real
+ * id. A Microsoft Graph id is about 150 characters; having each one copied
+ * back made replies several times longer, slow enough to time out, and
+ * easy to get wrong.
+ *
+ * @param returned - What the model gave as an id: "3", 3 or "#3".
+ * @param ids - The real ids, in the order the lines were sent.
+ * @returns The real id, or null when the answer is not one of the lines.
  */
-export function utilityEnvelopeLine(envelope: MailEnvelopeLite): string {
-  return (
-    `${envelope.id} | ${envelope.receivedIso.slice(0, 10)} | ` +
-    `from: ${envelope.fromName || envelope.fromAddress || '?'} | ` +
-    `subject: ${truncateText(envelope.subject, 80)} | ` +
-    `preview: ${truncateText(envelope.preview, 120)}`
-  );
+export function idOfLineNumber(
+  returned: unknown,
+  ids: readonly string[],
+): string | null {
+  const digits = /^#?(\d+)$/.exec(String(returned).trim())?.[1];
+  return digits ? (ids[Number(digits) - 1] ?? null) : null;
+}
+
+/** Numbered envelope lines for a utility pass and the way back to ids. */
+export interface NumberedEnvelopes {
+  /** One line per envelope, each starting with its number. */
+  lines: string[];
+  /** The message id for a number the model returned, or null. */
+  idOf: (returned: unknown) => string | null;
+}
+
+/**
+ * Formats envelopes as compact numbered lines for a batched utility pass
+ * (see idOfLineNumber for the numbering convention). Previews stay short
+ * so one call covers many envelopes.
+ *
+ * @param envelopes - The envelopes, in the order they are sent.
+ * @param decorate - Wraps a finished line, for per-line extras.
+ */
+export function numberEnvelopes<T extends MailEnvelopeLite>(
+  envelopes: readonly T[],
+  decorate: (line: string, envelope: T) => string = (line) => line,
+): NumberedEnvelopes {
+  const ids = envelopes.map((envelope) => envelope.id);
+  return {
+    lines: envelopes.map((envelope, index) =>
+      decorate(
+        `${index + 1} | ${envelope.receivedIso.slice(0, 10)} | ` +
+          `from: ${envelope.fromName || envelope.fromAddress || '?'} | ` +
+          `subject: ${truncateText(envelope.subject, 80)} | ` +
+          `preview: ${truncateText(envelope.preview, 120)}`,
+        envelope,
+      ),
+    ),
+    idOf: (returned) => idOfLineNumber(returned, ids),
+  };
 }
