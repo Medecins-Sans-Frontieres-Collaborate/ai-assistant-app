@@ -15,9 +15,15 @@ import type { DigestItem, DigestItemSignals } from '@/types/m365Digest';
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('@/lib/services/m365/tools/mailOrchestration', () => ({
-  runUtilityJson: vi.fn(),
-}));
+vi.mock(
+  '@/lib/services/m365/tools/mailOrchestration',
+  async (importOriginal) => ({
+    ...(await importOriginal<
+      typeof import('@/lib/services/m365/tools/mailOrchestration')
+    >()),
+    runUtilityJson: vi.fn(),
+  }),
+);
 
 const signals = (
   extra: Partial<DigestItemSignals> = {},
