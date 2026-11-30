@@ -13,14 +13,17 @@ import {
 import {
   M365_GROUPS,
   groupOfTool,
+  m365IndexSection,
   openToolDefinition,
 } from '@/lib/services/m365/tools/toolGroups';
 
 export {
-  M365_INDEX_SECTION,
   M365_OPENED_RULES,
   groupOfTool,
 } from '@/lib/services/m365/tools/toolGroups';
+
+/** The section as it will read once every proposed group has tools. */
+export const M365_INDEX_SECTION = m365IndexSection(M365_GROUPS);
 
 export const M365_OPEN_TOOL: M365ToolSpec = {
   ...openToolDefinition(M365_GROUPS),

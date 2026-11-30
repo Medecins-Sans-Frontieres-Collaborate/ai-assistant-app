@@ -13,6 +13,7 @@
 import {
   M365_BUILTIN_SERVER_LABEL,
   M365_TOOLSET_INSTRUCTIONS,
+  M365_TOOL_SPECS,
 } from '@/lib/services/m365/tools/toolCatalog';
 
 /**
@@ -74,19 +75,44 @@ export function groupsWithTools(toolNames: readonly string[]): M365Group[] {
   return M365_GROUPS.filter((group) => present.has(group));
 }
 
+/** A request that needs a group without naming the product. */
+const GROUP_EXAMPLES: Partial<Record<M365Group, string>> = {
+  mail: '"did Ana reply?"',
+  calendar: '"when am I free?"',
+  files: '"find the deck Sam shared"',
+};
+
 /**
- * The only Microsoft 365 text a turn carries until a group is opened.
- * The wording is the result of the intent eval: it is what makes "did Ana
- * reply?" open mail and "how do I mute a channel?" open nothing.
+ * The Microsoft 365 section for a set of groups. The wording is the result
+ * of the intent eval: it is what makes "did Ana reply?" open mail and "how
+ * do I mute a channel?" open nothing.
+ *
+ * @param groups - The groups to offer, in list order.
  */
-export const M365_INDEX_SECTION =
-  '## Microsoft 365\n' +
-  `Call ${M365_OPEN_TOOL_NAME} to look things up in the user's own account. Groups:\n` +
-  M365_GROUPS.map((group) => `- ${group}: ${GROUP_LINES[group]}`).join('\n') +
-  '\n' +
-  'Open the groups a request needs whenever answering depends on their account, even if no product is named ("did Ana reply?", "when am I free?", "find the deck Sam shared"). Looking up is read-only: do not ask permission, and when a period, person or scope is loosely stated take the most natural reading, look, and say what you covered. ' +
-  'Ask first only when the request names nothing to look for ("find the report", "reply to that email") and the conversation does not say which. ' +
-  'Never open a group for questions about how Microsoft products work, for text the user wants written to send themselves, or for content already pasted or attached here.';
+export function m365IndexSection(groups: readonly M365Group[]): string {
+  const examples = groups.flatMap((group) => GROUP_EXAMPLES[group] ?? []);
+  return (
+    '## Microsoft 365\n' +
+    `Call ${M365_OPEN_TOOL_NAME} to look things up in the user's own account. Groups:\n` +
+    groups.map((group) => `- ${group}: ${GROUP_LINES[group]}`).join('\n') +
+    '\n' +
+    `Open the groups a request needs whenever answering depends on their account, even if no product is named${examples.length ? ` (${examples.join(', ')})` : ''}. Looking up is read-only: do not ask permission, and when a period, person or scope is loosely stated take the most natural reading, look, and say what you covered. ` +
+    'Ask first only when the request names nothing to look for ("find the report", "reply to that email") and the conversation does not say which. ' +
+    'Never open a group for questions about how Microsoft products work, for text the user wants written to send themselves, or for content already pasted or attached here.'
+  );
+}
+
+/** The groups that have a tool in the catalog. */
+export const M365_LISTED_GROUPS: readonly M365Group[] = groupsWithTools(
+  M365_TOOL_SPECS.map((spec) => spec.name),
+);
+
+/**
+ * The only Microsoft 365 text a turn carries until a group is opened. It
+ * offers the catalog's groups; a group the user's consent does not cover
+ * is answered by m365_open, which keeps this text identical for everyone.
+ */
+export const M365_INDEX_SECTION = m365IndexSection(M365_LISTED_GROUPS);
 
 /**
  * The m365_open declaration, offering only groups that have tools for
