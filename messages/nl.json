@@ -7853,11 +7853,13 @@
         "askedOfMe": "Aan mij gevraagd",
         "waitingOnOthers": "Wacht op anderen",
         "scheduling": "Plannen",
+        "noReplyNeeded": "Geen antwoord nodig",
         "companyUpdates": "Bedrijfs- en projectupdates",
         "fyi": "Ter info",
         "bulk": "Geautomatiseerd en bulk"
       },
       "companyUpdatesHint": "belangrijk, zelden urgent",
+      "noReplyNeededHint": "aan jou gestuurd, even het bekijken waard",
       "markDone": "Markeer {title} als afgehandeld",
       "badge": {
         "unanswered": "onbeantwoord",

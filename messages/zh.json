@@ -7884,11 +7884,13 @@
         "askedOfMe": "请求我处理",
         "waitingOnOthers": "等待他人",
         "scheduling": "日程安排",
+        "noReplyNeeded": "无需回复",
         "companyUpdates": "公司及项目更新",
         "fyi": "供参考",
         "bulk": "自动及批量"
       },
       "companyUpdatesHint": "重要，但少有紧急",
+      "noReplyNeededHint": "发给你的，值得看一眼",
       "markDone": "将{title}标记为已处理",
       "badge": {
         "unanswered": "未回复",

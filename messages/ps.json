@@ -7837,11 +7837,13 @@
         "askedOfMe": "له ما پوښتل شوي",
         "waitingOnOthers": "د نورو انتظار",
         "scheduling": "مهالوېش",
+        "noReplyNeeded": "ځواب ته اړتیا نشته",
         "companyUpdates": "د شرکت او پروژې تازه معلومات",
         "fyi": "FYI",
         "bulk": "خودکار او ټولیز"
       },
       "companyUpdatesHint": "مهم، کم وخت عاجل",
+      "noReplyNeededHint": "تاته لېږل شوي، کتل یې ښه دي",
       "markDone": "{title} د حل شوی په توګه نښه کړئ",
       "badge": {
         "unanswered": "ځواب نه دی شوی",

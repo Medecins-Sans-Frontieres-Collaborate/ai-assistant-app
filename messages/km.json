@@ -7837,11 +7837,13 @@
         "askedOfMe": "ស្នើសុំឲ្យខ្ញុំធ្វើ",
         "waitingOnOthers": "កំពុងរង់ចាំអ្នកផ្សេងទៀត",
         "scheduling": "កំណត់ពេលវេលា",
+        "noReplyNeeded": "មិនចាំបាច់ឆ្លើយតប",
         "companyUpdates": "ព័ត៌មានធុរកិច្ច និងគម្រោង",
         "fyi": "សម្រាប់ដឹង",
         "bulk": "ស្វ័យប្រវត្តន៍ និងច្រើន"
       },
       "companyUpdatesHint": "សំខាន់ តែយឺតជាងសង្រ្គោះ",
+      "noReplyNeededHint": "ផ្ញើមកអ្នក គួរមើលមួយភ្លែត",
       "markDone": "សម្គាល់ {title} ថាបានដោះស្រាយហើយ",
       "badge": {
         "unanswered": "មិនបានឆ្លើយ",

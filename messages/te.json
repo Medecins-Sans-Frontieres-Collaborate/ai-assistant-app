@@ -7853,11 +7853,13 @@
         "askedOfMe": "నన్ను అడిగారు",
         "waitingOnOthers": "ఇతరులపై నిరీక్షణ",
         "scheduling": "షెడ్యూలింగ్",
+        "noReplyNeeded": "సమాధానం అవసరం లేదు",
         "companyUpdates": "కంపెనీ మరియు ప్రాజెక్టు నవీనాలు",
         "fyi": "సూచన కోసం",
         "bulk": "స్వయంచాలక మరియు బల్క్"
       },
       "companyUpdatesHint": "ప్రాముఖ్యత ఉన్నవి, అత్యవసరంగా కావు",
+      "noReplyNeededHint": "మీకు పంపినవి, ఒకసారి చూడదగ్గవి",
       "markDone": "{title}ను పూర్తయిందిగా గుర్తించు",
       "badge": {
         "unanswered": "ప్రతిస్పందించలేదు",

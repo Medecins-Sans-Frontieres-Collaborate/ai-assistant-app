@@ -7853,11 +7853,13 @@
         "askedOfMe": "طلب مني",
         "waitingOnOthers": "بانتظار الآخرين",
         "scheduling": "جدولة",
+        "noReplyNeeded": "لا يحتاج إلى ردي",
         "companyUpdates": "تحديثات الشركة والمشاريع",
         "fyi": "للعلم",
         "bulk": "آلي وجماعي"
       },
       "companyUpdatesHint": "مهم، نادراً ما يكون عاجلاً",
+      "noReplyNeededHint": "مرسلة إليك، تستحق إلقاء نظرة",
       "markDone": "وضع علامة {title} كمُعالج",
       "badge": {
         "unanswered": "غير مُجاب",

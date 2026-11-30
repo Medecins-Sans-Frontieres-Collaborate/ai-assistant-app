@@ -7837,11 +7837,13 @@
         "askedOfMe": "मसँग सोधिएको",
         "waitingOnOthers": "अन्यको प्रतीक्षा",
         "scheduling": "तालिका मिलाउँदै",
+        "noReplyNeeded": "उत्तर आवश्यक छैन",
         "companyUpdates": "कम्पनी र परियोजना समाचार",
         "fyi": "FYI",
         "bulk": "स्वचालित र थोक"
       },
       "companyUpdatesHint": "महत्वपूर्ण, rarelyurgent",
+      "noReplyNeededHint": "तपाईंलाई पठाइएका, एक नजर हेर्न लायक",
       "markDone": "{title} पूरा भएको रूपमा चिन्ह लगाउनुहोस्",
       "badge": {
         "unanswered": "उत्तर नआएको",

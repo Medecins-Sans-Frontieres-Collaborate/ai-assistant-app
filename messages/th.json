@@ -7853,11 +7853,13 @@
         "askedOfMe": "มีคนขอให้ทำ",
         "waitingOnOthers": "รอคนอื่น",
         "scheduling": "กำหนดเวลา",
+        "noReplyNeeded": "ไม่ต้องตอบกลับ",
         "companyUpdates": "อัปเดตบริษัทและโครงการ",
         "fyi": "FYI",
         "bulk": "อัตโนมัติและจำนวนมาก"
       },
       "companyUpdatesHint": "สำคัญ แต่มักไม่เร่งด่วน",
+      "noReplyNeededHint": "ส่งถึงคุณ ควรลองดูสักหน่อย",
       "markDone": "ตั้งค่า {title} ว่าจัดการแล้ว",
       "badge": {
         "unanswered": "ยังไม่ได้ตอบ",

@@ -7853,11 +7853,13 @@
         "askedOfMe": "මාව අසයි",
         "waitingOnOthers": "අනිත් අය සඳහා රැදී සිටියි",
         "scheduling": "කාලසටහන් කිරීම",
+        "noReplyNeeded": "පිළිතුර අවශ්‍ය නැහැ",
         "companyUpdates": "සමාගම හා ව්‍යාපෘති යාවත්කාලීන",
         "fyi": "FYI",
         "bulk": "ස්වයංක්‍රීය සහ තොග"
       },
       "companyUpdatesHint": "වැදගත්, ඉතාමත් හෙයින් අවශ්‍ය නොවේ",
+      "noReplyNeededHint": "ඔබට යවා ඇත, බලලා යන්න වටිනවා",
       "markDone": "{title} යොදා යවන ලදී",
       "badge": {
         "unanswered": "පිළිතුරු නොලැබුණි",

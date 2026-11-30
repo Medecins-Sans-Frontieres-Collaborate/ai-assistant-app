@@ -7853,11 +7853,13 @@
         "askedOfMe": "درخواست از من",
         "waitingOnOthers": "در انتظار دیگران",
         "scheduling": "برنامه‌ریزی",
+        "noReplyNeeded": "نیازی به پاسخ من نیست",
         "companyUpdates": "به‌روزرسانی‌های شرکت و پروژه",
         "fyi": "جهت اطلاع",
         "bulk": "خودکار و جمعی"
       },
       "companyUpdatesHint": "مهم، به ندرت فوری",
+      "noReplyNeededHint": "برای شما ارسال شده، ارزش یک نگاه را دارد",
       "markDone": "علامت‌گذاری {title} به عنوان رسیدگی شده",
       "badge": {
         "unanswered": "بی‌پاسخ",

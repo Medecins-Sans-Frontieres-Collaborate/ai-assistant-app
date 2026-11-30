@@ -7853,11 +7853,13 @@
         "askedOfMe": "Bana soruldu",
         "waitingOnOthers": "Diğerlerini bekliyor",
         "scheduling": "Zamanlama",
+        "noReplyNeeded": "Yanıt gerekmez",
         "companyUpdates": "Şirket ve proje güncellemeleri",
         "fyi": "Bilgilendirme",
         "bulk": "Otomatik ve toplu"
       },
       "companyUpdatesHint": "önemli, nadiren acil",
+      "noReplyNeededHint": "size gönderilmiş, göz atmaya değer",
       "markDone": "{title} öğesini işlendi olarak işaretle",
       "badge": {
         "unanswered": "yanıtsız",

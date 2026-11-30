@@ -7853,11 +7853,13 @@
         "askedOfMe": "Diminta dari saya",
         "waitingOnOthers": "Menunggu orang lain",
         "scheduling": "Penjadwalan",
+        "noReplyNeeded": "Tidak perlu balasan",
         "companyUpdates": "Pembaruan perusahaan dan proyek",
         "fyi": "Untuk informasi",
         "bulk": "Otomatis dan massal"
       },
       "companyUpdatesHint": "penting, jarang mendesak",
+      "noReplyNeededHint": "dikirim ke Anda, layak dilihat",
       "markDone": "Tandai {title} telah ditangani",
       "badge": {
         "unanswered": "belum dijawab",

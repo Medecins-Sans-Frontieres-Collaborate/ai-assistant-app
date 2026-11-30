@@ -7853,11 +7853,13 @@
         "askedOfMe": "Imeniulizwa",
         "waitingOnOthers": "Inasubiri wengine",
         "scheduling": "Ratiba",
+        "noReplyNeeded": "Haihitaji jibu",
         "companyUpdates": "Taarifa za kampuni na mradi",
         "fyi": "Kwa taarifa yako (FYI)",
         "bulk": "Kiotomatiki na nyingi"
       },
       "companyUpdatesHint": "muhimu, mara chache ya dharura",
+      "noReplyNeededHint": "zimetumwa kwako, inafaa kuziangalia",
       "markDone": "Weka {title} kuwa imeshughulikiwa",
       "badge": {
         "unanswered": "haijajibiwa",

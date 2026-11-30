@@ -7853,11 +7853,13 @@
         "askedOfMe": "मुझसे पूछा गया",
         "waitingOnOthers": "दूसरों की प्रतीक्षा",
         "scheduling": "शेड्यूलिंग",
+        "noReplyNeeded": "उत्तर आवश्यक नहीं",
         "companyUpdates": "कंपनी और परियोजना अपडेट",
         "fyi": "FYI",
         "bulk": "स्वचालित और बल्क"
       },
       "companyUpdatesHint": "महत्वपूर्ण, शायद ही कभी अत्यावश्यक",
+      "noReplyNeededHint": "आपको भेजे गए, एक नजर डालने लायक",
       "markDone": "{title} को पूर्ण के रूप में चिह्नित करें",
       "badge": {
         "unanswered": "अपूर्ण उत्तर",

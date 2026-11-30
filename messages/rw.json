@@ -7837,11 +7837,13 @@
         "askedOfMe": "Biransabwe",
         "waitingOnOthers": "Ndategereje abandi",
         "scheduling": "Gushiraho gahunda",
+        "noReplyNeeded": "Ntabwo bisaba igisubizo",
         "companyUpdates": "Amakuru kuri sosiyete n'umushinga",
         "fyi": "FYI",
         "bulk": "Byikora kandi byinshi"
       },
       "companyUpdatesHint": "bikomeye, bikunda kutihutirwa",
+      "noReplyNeededHint": "byohererejwe wowe, birakwiye kubireba",
       "markDone": "Shyira {title} nk'icyakozwe",
       "badge": {
         "unanswered": "ntigisubijwe",

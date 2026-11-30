@@ -7853,11 +7853,13 @@
         "askedOfMe": "በመጠየቅ የተጠየቀ",
         "waitingOnOthers": "በሌሎች ላይ ይጠባበቃል",
         "scheduling": "መቅደም ወይም ማቅረብ",
+        "noReplyNeeded": "ምላሽ አያስፈልግም",
         "companyUpdates": "የድርጅትና ፕሮጀክት አዳዲስ መረጃዎች",
         "fyi": "ለእባክዎ",
         "bulk": "አውቶማቲክና በሙሉ"
       },
       "companyUpdatesHint": "አስፈላጊ፣ ብዙውን ጊዜ አጭር በሆነ ጊዜ አያስፈልግም",
+      "noReplyNeededHint": "ለእርስዎ የተላከ፣ እይታ የሚገባው",
       "markDone": "{title} እንደታደሰ ምልክት ያድርጉ",
       "badge": {
         "unanswered": "ያልተመለሰ",

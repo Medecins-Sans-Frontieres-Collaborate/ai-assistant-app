@@ -7853,11 +7853,13 @@
         "askedOfMe": "Запит до мене",
         "waitingOnOthers": "Очікує на інших",
         "scheduling": "Планування",
+        "noReplyNeeded": "Відповідь не потрібна",
         "companyUpdates": "Оновлення компанії та проєкту",
         "fyi": "Для інформації",
         "bulk": "Автоматичні та масові"
       },
       "companyUpdatesHint": "важливе, рідко термінове",
+      "noReplyNeededHint": "надіслані вам, варто переглянути",
       "markDone": "Позначити {title} як виконане",
       "badge": {
         "unanswered": "без відповіді",

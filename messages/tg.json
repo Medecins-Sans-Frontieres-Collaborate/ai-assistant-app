@@ -7837,11 +7837,13 @@
         "askedOfMe": "Ба ман муроҷиат шуд",
         "waitingOnOthers": "Дар интизори дигарон",
         "scheduling": "Тақвимсозӣ",
+        "noReplyNeeded": "Ҷавоб лозим нест",
         "companyUpdates": "Навсозии ширкат ва лоиҳа",
         "fyi": "FYI",
         "bulk": "Худкор ва чандмаротиба"
       },
       "companyUpdatesHint": "муҳим, кам ҳолатҳои фаврӣ",
+      "noReplyNeededHint": "ба шумо фиристода шудаанд, як назар кардан меарзад",
       "markDone": "{title}-ро ҳамчун иҷрошуда қайд кунед",
       "badge": {
         "unanswered": "бе ҷавоб",

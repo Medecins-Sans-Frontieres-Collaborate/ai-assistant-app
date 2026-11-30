@@ -7853,11 +7853,13 @@
         "askedOfMe": "Запрошено у меня",
         "waitingOnOthers": "Ожидание от других",
         "scheduling": "Планирование",
+        "noReplyNeeded": "Ответ не нужен",
         "companyUpdates": "Новости компании и проектов",
         "fyi": "Для информации",
         "bulk": "Автоматические и массовые"
       },
       "companyUpdatesHint": "важно, редко срочно",
+      "noReplyNeededHint": "отправлено вам, стоит взглянуть",
       "markDone": "Отметить {title} как обработано",
       "badge": {
         "unanswered": "без ответа",

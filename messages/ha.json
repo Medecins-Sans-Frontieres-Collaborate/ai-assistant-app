@@ -7837,11 +7837,13 @@
         "askedOfMe": "An tambaye ni",
         "waitingOnOthers": "Ina jiran wasu",
         "scheduling": "Tsara lokaci",
+        "noReplyNeeded": "Ba ya bukatar amsata",
         "companyUpdates": "Sabbin bayanai na kamfani da ayyuka",
         "fyi": "Don sani",
         "bulk": "na atomatik da yawa"
       },
       "companyUpdatesHint": "muhimmin, mai wuya gaggawa",
+      "noReplyNeededHint": "an turo maka, ya cancanci dubawa",
       "markDone": "Alama {title} kamar an kammala",
       "badge": {
         "unanswered": "ba a amsa ba",

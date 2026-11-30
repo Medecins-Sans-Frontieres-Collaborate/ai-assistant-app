@@ -7837,11 +7837,13 @@
         "askedOfMe": "Nangatahina tamiko",
         "waitingOnOthers": "Miandry ny hafa",
         "scheduling": "Fandaharam-potoana",
+        "noReplyNeeded": "Tsy mila valiny",
         "companyUpdates": "Vaovao farany momba ny orinasa sy tetikasa",
         "fyi": "FYI",
         "bulk": "Ho azy sy betsaka"
       },
       "companyUpdatesHint": "manan-danja, zara raha maika",
+      "noReplyNeededHint": "nalefa taminao, mendrika topimaso",
       "markDone": "Mariho fa efa voakarakara i {title}",
       "badge": {
         "unanswered": "tsy mbola voavalina",

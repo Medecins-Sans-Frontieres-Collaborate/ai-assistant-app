@@ -7853,11 +7853,13 @@
         "askedOfMe": "나에게 요청됨",
         "waitingOnOthers": "다른 사람 기다림",
         "scheduling": "일정 조정",
+        "noReplyNeeded": "답장 불필요",
         "companyUpdates": "회사 및 프로젝트 업데이트",
         "fyi": "참고 (FYI)",
         "bulk": "자동 및 대량"
       },
       "companyUpdatesHint": "중요하지만 긴급하지 않음",
+      "noReplyNeededHint": "내게 온 메일, 한 번 볼 만함",
       "markDone": "{title} 처리 완료로 표시",
       "badge": {
         "unanswered": "미답변",

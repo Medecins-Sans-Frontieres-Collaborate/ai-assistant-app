@@ -7883,11 +7883,13 @@
         "askedOfMe": "مجھ سے پوچھا گیا",
         "waitingOnOthers": "دوسروں کا انتظار",
         "scheduling": "شیڈولنگ",
+        "noReplyNeeded": "جواب کی ضرورت نہیں",
         "companyUpdates": "کمپنی اور منصوبے کی تازہ ترین معلومات",
         "fyi": "معلومات کے لیے",
         "bulk": "خودکار اور بڑی تعداد"
       },
       "companyUpdatesHint": "اہم، شاذ و نادر فوری",
+      "noReplyNeededHint": "آپ کو بھیجے گئے، ایک نظر ڈالنے کے قابل",
       "markDone": "{title} کو مکمل قرار دیں",
       "badge": {
         "unanswered": "جواب نہ دیا گیا",

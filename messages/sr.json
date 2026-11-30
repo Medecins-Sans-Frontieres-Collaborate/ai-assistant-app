@@ -7837,11 +7837,13 @@
         "askedOfMe": "Traženo od mene",
         "waitingOnOthers": "Čekam druge",
         "scheduling": "Zakazivanje",
+        "noReplyNeeded": "Nije potreban odgovor",
         "companyUpdates": "Ažuriranja kompanije i projekta",
         "fyi": "Za informaciju (FYI)",
         "bulk": "Automatizovano i masovno"
       },
       "companyUpdatesHint": "važno, retko hitno",
+      "noReplyNeededHint": "poslato vama, vredi pogledati",
       "markDone": "Označi {title} kao obrađeno",
       "badge": {
         "unanswered": "neodgovoreno",

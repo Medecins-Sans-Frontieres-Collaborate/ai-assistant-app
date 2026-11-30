@@ -7853,11 +7853,13 @@
         "askedOfMe": "M'han demanat",
         "waitingOnOthers": "Esperant resposta d'altri",
         "scheduling": "Planificació",
+        "noReplyNeeded": "No cal que respongui",
         "companyUpdates": "Actualitzacions d'empresa i projectes",
         "fyi": "Per a la teva informació",
         "bulk": "Automatitzat i massiu"
       },
       "companyUpdatesHint": "important, rara vegada urgent",
+      "noReplyNeededHint": "enviat a tu, val la pena fer-hi una ullada",
       "markDone": "Marca {title} com a gestionat",
       "badge": {
         "unanswered": "sense resposta",

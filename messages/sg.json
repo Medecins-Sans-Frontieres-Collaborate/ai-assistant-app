@@ -7837,11 +7837,13 @@
         "askedOfMe": "Mbí ti ndiyo",
         "waitingOnOthers": "Balé na bángo",
         "scheduling": "Kalende",
+        "noReplyNeeded": "Alingbi ti mbí ape",
         "companyUpdates": "Sonde ti kompani na project",
         "fyi": "FYI",
         "bulk": "Automatique na gbundu"
       },
       "companyUpdatesHint": "so ti yeke, so ti urgence",
+      "noReplyNeededHint": "asanda na mo, a yeke ti bâa",
       "markDone": "Kaba {title} ti ayeke",
       "badge": {
         "unanswered": "ayeke ala",

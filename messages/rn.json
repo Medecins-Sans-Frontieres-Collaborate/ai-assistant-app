@@ -7837,11 +7837,13 @@
         "askedOfMe": "Baransavye",
         "waitingOnOthers": "Ndarindiriye abandi",
         "scheduling": "Gushira ku rutonde",
+        "noReplyNeeded": "Ntibisaba inyishu yanje",
         "companyUpdates": "Amakuru mashasha y'ikigo n'ingenzura y'ish projects",
         "fyi": "Kugira umenye",
         "bulk": "Ibikorwa vyikora/kenshi"
       },
       "companyUpdatesHint": "Vy'ingenzi, ntivyigera bihutirwa",
+      "noReplyNeededHint": "vyarungikiwe wewe, birakwiye kubiraba",
       "markDone": "Shira {title} ko vyakozwe",
       "badge": {
         "unanswered": "ntivyishuwe",

@@ -7837,11 +7837,13 @@
         "askedOfMe": "Béèrè lọwọ mi",
         "waitingOnOthers": "Nduro de elomiran",
         "scheduling": "Ilana iṣeto",
+        "noReplyNeeded": "Ko nilo idahun",
         "companyUpdates": "Ìmúdáṣẹ́ṣẹ́ ilé iṣẹ́ àti agbese",
         "fyi": "Fun Itọkasi Rẹ",
         "bulk": "Iṣe aifọwọyi àti púpò"
       },
       "companyUpdatesHint": "pataki, jẹ́ pé di ẹsẹ ṣẹlẹ",
+      "noReplyNeededHint": "a fi ranṣẹ si ọ, ó tọ́ kí o wo ó",
       "markDone": "Samisi {title} gẹ́gẹ́ bí ti pari",
       "badge": {
         "unanswered": "ko dahun",

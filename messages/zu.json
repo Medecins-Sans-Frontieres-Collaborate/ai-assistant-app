@@ -7837,11 +7837,13 @@
         "askedOfMe": "Kucelwe kimi",
         "waitingOnOthers": "Kulungiselelwe abanye",
         "scheduling": "Ukubekisa isikhathi",
+        "noReplyNeeded": "Ayidingi impendulo",
         "companyUpdates": "Izaziso zenkampani neprojekthi",
         "fyi": "FYI",
         "bulk": "Okuzenzakalelayo nokubunjiwe"
       },
       "companyUpdatesHint": "kubalulekile, akuvamisile ukuba kubhenywa",
+      "noReplyNeededHint": "ithunyelwe kuwe, kufanelekile ukuyibuka",
       "markDone": "Phawula u-{title} ukuthi usuphathwe",
       "badge": {
         "unanswered": "awuphendulwanga",

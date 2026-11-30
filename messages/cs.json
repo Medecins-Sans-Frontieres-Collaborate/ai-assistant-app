@@ -7853,11 +7853,13 @@
         "askedOfMe": "Žádost o moji akci",
         "waitingOnOthers": "Čeká se na ostatní",
         "scheduling": "Plánování",
+        "noReplyNeeded": "Nevyžaduje mou odpověď",
         "companyUpdates": "Firemní a projektové novinky",
         "fyi": "Pro informaci",
         "bulk": "Automatické a hromadné"
       },
       "companyUpdatesHint": "důležité, málokdy urgentní",
+      "noReplyNeededHint": "posláno vám, stojí za letmé prohlédnutí",
       "markDone": "Označit {title} za vyřízené",
       "badge": {
         "unanswered": "bez odpovědi",

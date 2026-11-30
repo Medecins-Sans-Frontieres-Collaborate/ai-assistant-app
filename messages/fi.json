@@ -7853,11 +7853,13 @@
         "askedOfMe": "Pyydetty minulta",
         "waitingOnOthers": "Odottaa muilta",
         "scheduling": "Aikataulutus",
+        "noReplyNeeded": "Ei vaadi vastaustani",
         "companyUpdates": "Yritys- ja projektipäivitykset",
         "fyi": "Tiedoksi",
         "bulk": "Automaattinen ja massapostitus"
       },
       "companyUpdatesHint": "tärkeä, harvoin kiireellinen",
+      "noReplyNeededHint": "sinulle lähetetty, vilkaisun arvoinen",
       "markDone": "Merkitse {title} käsitellyksi",
       "badge": {
         "unanswered": "vastaamatta",

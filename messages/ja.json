@@ -7853,11 +7853,13 @@
         "askedOfMe": "自分への依頼",
         "waitingOnOthers": "他者待ち",
         "scheduling": "スケジューリング",
+        "noReplyNeeded": "返信不要",
         "companyUpdates": "会社・プロジェクトの更新",
         "fyi": "FYI",
         "bulk": "自動・一括"
       },
       "companyUpdatesHint": "重要、緊急度は低いことが多い",
+      "noReplyNeededHint": "自分宛て、目を通す価値あり",
       "markDone": "{title} を完了としてマーク",
       "badge": {
         "unanswered": "未回答",

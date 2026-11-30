@@ -7837,11 +7837,13 @@
         "askedOfMe": "Batuni ngai",
         "waitingOnOthers": "Ndenge bazali kozela bato mosusu",
         "scheduling": "Kosambisa tango",
+        "noReplyNeeded": "Eyano esengeli te",
         "companyUpdates": "Sango ya liboso ya kompani mpe projet",
         "fyi": "Ya koyeba",
         "bulk": "Automatise mpe mingi"
       },
       "companyUpdatesHint": "important, ekoki kozala urgente te mingi",
+      "noReplyNeededHint": "batindeli yo, ebongi otala yango",
       "markDone": "Kokoma {title} lokola esilaki",
       "badge": {
         "unanswered": "eyano ezali te",

@@ -7837,11 +7837,13 @@
         "askedOfMe": "Laawde am",
         "waitingOnOthers": "Dof e neɗɗo fof",
         "scheduling": "Ñaamɗini",
+        "noReplyNeeded": "Njaaɓtude am waɗaa",
         "companyUpdates": "Laawol soodooji e projé",
         "fyi": "FYI",
         "bulk": "Otomat e daalu"
       },
       "companyUpdatesHint": "kofe, tan kaŋki",
+      "noReplyNeededHint": "neldaa maa, foti yiyde e maaje",
       "markDone": "Taga {title} e njiyngol",
       "badge": {
         "unanswered": "njaytanii",

@@ -7837,11 +7837,13 @@
         "askedOfMe": "ኣኔ ዝተጠይቀ",
         "waitingOnOthers": "ንካልኣን ዝተሰዓነ",
         "scheduling": "ምስካድ",
+        "noReplyNeeded": "ምላሽ ኣየድልን",
         "companyUpdates": "ሓደጋ ኩባንያን ፕሮጀክትን",
         "fyi": "FYI",
         "bulk": "ኣውቶማቲክን ዘሕለፍቲን"
       },
       "companyUpdatesHint": "ጽቡቕ የሓሳብ፣ ብዙሕ ዘይድለን",
+      "noReplyNeededHint": "ናባኻ ዝተላእኩ፣ ሓንሳብ ክርአዩ ይግባእ",
       "markDone": "{title} ከይተሓለፈ ይህኽል",
       "badge": {
         "unanswered": "ዘይተመለሰ",

@@ -7853,11 +7853,13 @@
         "askedOfMe": "Begärt av mig",
         "waitingOnOthers": "Väntar på andra",
         "scheduling": "Schemaläggning",
+        "noReplyNeeded": "Inget svar behövs",
         "companyUpdates": "Företags- och projektuppdateringar",
         "fyi": "Till kännedom",
         "bulk": "Automatiserat och massutskick"
       },
       "companyUpdatesHint": "viktigt, sällan brådskande",
+      "noReplyNeededHint": "skickade till dig, värda en blick",
       "markDone": "Markera {title} som hanterad",
       "badge": {
         "unanswered": "obesvarad",

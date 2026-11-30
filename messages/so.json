@@ -7837,11 +7837,13 @@
         "askedOfMe": "Iga la codsaday",
         "waitingOnOthers": "Sugayaal dadka kale",
         "scheduling": "Jadwaleyn",
+        "noReplyNeeded": "Uma baahna jawaab",
         "companyUpdates": "Warar cusub oo shirkadda iyo mashruuca la xiriira",
         "fyi": "Ogow (FYI)",
         "bulk": "Automated iyo badan"
       },
       "companyUpdatesHint": "muhim ah, marar dhif ah degdeg ah",
+      "noReplyNeededHint": "laguu soo diray, mudan in la eego",
       "markDone": "Calaamadee {title} in la qabtay",
       "badge": {
         "unanswered": "lama jawaabin",

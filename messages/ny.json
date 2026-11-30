@@ -7837,11 +7837,13 @@
         "askedOfMe": "Ndinafunsidwa",
         "waitingOnOthers": "Ikudikira ena",
         "scheduling": "Kuikapo nthawi",
+        "noReplyNeeded": "Palibe yankho lofunika",
         "companyUpdates": "Zosintha za kampani ndi projekiti",
         "fyi": "FYI",
         "bulk": "Zokha ndi zambiri"
       },
       "companyUpdatesHint": "zofunika, zimakhala sizachangu",
+      "noReplyNeededHint": "zotumizidwa kwa inu, zoyenera kuziyang'ana",
       "markDone": "Onetsani {title} ngati zachita",
       "badge": {
         "unanswered": "sadayankhidwe",

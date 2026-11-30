@@ -7853,11 +7853,13 @@
         "askedOfMe": "Pedido para mim",
         "waitingOnOthers": "Aguardando outros",
         "scheduling": "Agendamento",
+        "noReplyNeeded": "Não precisa de resposta",
         "companyUpdates": "Atualizações da empresa e projetos",
         "fyi": "Para sua informação",
         "bulk": "Automatizado e em massa"
       },
       "companyUpdatesHint": "importante, raramente urgente",
+      "noReplyNeededHint": "enviadas para você, vale dar uma olhada",
       "markDone": "Marcar {title} como tratado",
       "badge": {
         "unanswered": "não respondido",

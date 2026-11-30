@@ -7366,11 +7366,13 @@
         "askedOfMe": "لە من داوای کرا",
         "waitingOnOthers": "چاوەڕوانی کەسانی تر",
         "scheduling": "خشتەبەندی",
+        "noReplyNeeded": "وەڵام پێویست نییە",
         "companyUpdates": "نوێکارییەکانی کۆمپانیا و پرۆژە",
         "fyi": "بۆ زانیاری",
         "bulk": "خۆکار و گەورە"
       },
       "companyUpdatesHint": "گرنگە، بە زۆری کێشەی فۆرار نیە",
+      "noReplyNeededHint": "بۆ تۆ نێردراون، شایەنی تێڕوانینێکن",
       "markDone": "{title} وەک تەواو نیشان بدە",
       "badge": {
         "unanswered": "وەڵام نەدراو",

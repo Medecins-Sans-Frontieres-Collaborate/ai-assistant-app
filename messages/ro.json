@@ -7853,11 +7853,13 @@
         "askedOfMe": "Solicitate de la mine",
         "waitingOnOthers": "Aștept de la alții",
         "scheduling": "Programare",
+        "noReplyNeeded": "Nu necesită răspuns",
         "companyUpdates": "Actualizări companie și proiect",
         "fyi": "Doar informare",
         "bulk": "Automat și în masă"
       },
       "companyUpdatesHint": "important, rareori urgent",
+      "noReplyNeededHint": "trimise ție, merită o privire",
       "markDone": "Marchează {title} ca gestionat",
       "badge": {
         "unanswered": "fără răspuns",

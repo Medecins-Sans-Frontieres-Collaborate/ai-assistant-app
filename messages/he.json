@@ -7853,11 +7853,13 @@
         "askedOfMe": "ביקשו ממני",
         "waitingOnOthers": "בהמתנה לאחרים",
         "scheduling": "תזמון",
+        "noReplyNeeded": "לא דורש את תשובתי",
         "companyUpdates": "עדכונים של החברה והפרויקט",
         "fyi": "לידיעה (FYI)",
         "bulk": "אוטומטי ומרובה"
       },
       "companyUpdatesHint": "חשוב, לעיתים רחוקות דחוף",
+      "noReplyNeededHint": "נשלח אליך, שווה מבט",
       "markDone": "סמן את {title} כמטופל",
       "badge": {
         "unanswered": "לא נענה",

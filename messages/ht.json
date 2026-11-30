@@ -7837,11 +7837,13 @@
         "askedOfMe": "M mande",
         "waitingOnOthers": "Ret tann sou lòt moun",
         "scheduling": "Planifikasyon",
+        "noReplyNeeded": "Pa bezwen repons",
         "companyUpdates": "Mizajou konpayi ak pwojè",
         "fyi": "FYI",
         "bulk": "Otomatize ak an mas"
       },
       "companyUpdatesHint": "enpòtan, raman ijan",
+      "noReplyNeededHint": "voye ba ou, vo gade yo",
       "markDone": "Mete {title} kòm trete",
       "badge": {
         "unanswered": "san repons",

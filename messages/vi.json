@@ -7884,11 +7884,13 @@
         "askedOfMe": "Yêu cầu cho tôi",
         "waitingOnOthers": "Đang chờ người khác",
         "scheduling": "Lên lịch",
+        "noReplyNeeded": "Không cần phản hồi",
         "companyUpdates": "Cập nhật công ty và dự án",
         "fyi": "FYI",
         "bulk": "Tự động và hàng loạt"
       },
       "companyUpdatesHint": "quan trọng, hiếm khi khẩn cấp",
+      "noReplyNeededHint": "gửi riêng cho bạn, đáng để xem qua",
       "markDone": "Đánh dấu {title} đã xử lý",
       "badge": {
         "unanswered": "chưa trả lời",
