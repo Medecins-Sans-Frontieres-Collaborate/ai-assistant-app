@@ -86,6 +86,9 @@ vi.mock(
 
 // Everything the triage lists as waiting on the user: a question about
 // dates or attendance is filed under scheduling and still shown.
+/** The Microsoft Graph host whose calls the synthetic mailbox answers. */
+const GRAPH_HOST = 'graph.microsoft.com';
+
 const RESPOND = new Set(['needsReply', 'askedOfMe', 'scheduling']);
 
 describe('triage on a labelled mailbox', () => {
@@ -95,10 +98,11 @@ describe('triage on a labelled mailbox', () => {
     vi.stubGlobal(
       'fetch',
       async (input: string | URL | Request, init?: RequestInit) => {
-        const url = decodeURIComponent(
-          String(input instanceof Request ? input.url : input),
-        );
-        if (!url.includes('graph.microsoft.com')) return realFetch(input, init);
+        const raw = String(input instanceof Request ? input.url : input);
+        // Only Graph itself is replaced by the synthetic mailbox; the host
+        // is compared exactly, so a URL that merely mentions it is not.
+        if (new URL(raw).hostname !== GRAPH_HOST) return realFetch(input, init);
+        const url = decodeURIComponent(raw);
         return {
           ok: true,
           status: 200,
