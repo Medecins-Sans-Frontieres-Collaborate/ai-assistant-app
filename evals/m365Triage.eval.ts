@@ -18,8 +18,10 @@ import {
   createDigestRun,
 } from '@/lib/services/m365/digest/digestSources';
 import {
+  TRIAGE_CLASSIFY_OPTIONS,
   assembleTriage,
   collectJunk,
+  isOpenForUser,
   renderTriage,
 } from '@/lib/services/m365/triage/commsTriage';
 
@@ -136,13 +138,11 @@ describe('triage on a labelled mailbox', () => {
           junk: junk.items,
           userDomain: 'example.org',
           classify: (items) =>
-            classifyDigestItems(items, 'us' as never, {
-              modelMayDismissDirect: true,
-            }),
+            classifyDigestItems(items, 'us' as never, TRIAGE_CLASSIFY_OPTIONS),
         });
         const flagged = new Set(
           report.items
-            .filter((item) => RESPOND.has(item.category))
+            .filter((item) => RESPOND.has(item.category) && isOpenForUser(item))
             .map((item) => item.ref.messageId),
         );
         const shouldRespond = Object.entries(mailbox.labels)
@@ -155,7 +155,7 @@ describe('triage on a labelled mailbox', () => {
         if (envString('TRIAGE_DEBUG')) {
           for (const item of report.items) {
             const label = mailbox.labels[item.ref.messageId];
-            const listed = RESPOND.has(item.category);
+            const listed = RESPOND.has(item.category) && isOpenForUser(item);
             if ((label === 'respond') !== listed && label !== 'waiting') {
               console.log(
                 'MISS',
