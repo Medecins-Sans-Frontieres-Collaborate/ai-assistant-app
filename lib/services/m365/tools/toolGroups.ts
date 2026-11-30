@@ -93,7 +93,9 @@ export function m365IndexSection(groups: readonly M365Group[]): string {
   const examples = groups.flatMap((group) => GROUP_EXAMPLES[group] ?? []);
   return (
     '## Microsoft 365\n' +
-    `Call ${M365_OPEN_TOOL_NAME} to look things up in the user's own account. Groups:\n` +
+    // The platform's Features section says Microsoft 365 content cannot be
+    // fetched; that is true only while this section is absent.
+    `Call ${M365_OPEN_TOOL_NAME} to look things up in the user's own account. This is real access and replaces any earlier statement that you cannot fetch Microsoft 365 content. Groups:\n` +
     groups.map((group) => `- ${group}: ${GROUP_LINES[group]}`).join('\n') +
     '\n' +
     `Open the groups a request needs whenever answering depends on their account, even if no product is named${examples.length ? ` (${examples.join(', ')})` : ''}. Looking up is read-only: do not ask permission, and when a period, person or scope is loosely stated take the most natural reading, look, and say what you covered. ` +
