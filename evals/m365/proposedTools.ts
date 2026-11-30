@@ -12,6 +12,7 @@ import {
 } from '@/lib/services/m365/tools/toolCatalog';
 import {
   M365_GROUPS,
+  M365_SHARED_MAILBOX_ONLY_TOOLS,
   groupOfTool,
   m365IndexSection,
   openToolDefinition,
@@ -37,32 +38,6 @@ const isoProp = (description: string) => ({
 
 /** Read tools that are designed but not built. */
 export const PROPOSED_TOOL_SPECS: M365ToolSpec[] = [
-  {
-    name: 'comms_triage',
-    description:
-      'One pass over everything that reached the user in a period (mail, Teams chats, followed channels, invitations): what needs their reply, what is asked of them, what is waiting on others, what is only FYI, what is spam, and what looks suspicious. Use for "triage", "what did I miss", "what do I need to answer". Give `since` when the user states or implies a period; leave it out to cover since their last working day. The result is shown to the user as a card.',
-    scopes: ['Mail.Read'],
-    inputSchema: {
-      type: 'object',
-      properties: {
-        since: isoProp('Start of the period'),
-        until: isoProp('End of the period (default now)'),
-        sources: {
-          type: 'array',
-          items: {
-            type: 'string',
-            enum: ['mail', 'chat', 'channel', 'calendar'],
-          },
-          description: 'Limit to these sources (default all)',
-        },
-        focus: {
-          type: 'string',
-          enum: ['all', 'needsReply', 'suspicious'],
-          description: 'Lead with one part of the result (default all)',
-        },
-      },
-    },
-  },
   {
     name: 'files_search',
     description:
@@ -101,13 +76,11 @@ export const PROPOSED_TOOL_SPECS: M365ToolSpec[] = [
   },
 ];
 
-/**
- * The tools a group opens. comms_triage replaces mail_digest for the model:
- * two rollups with overlapping descriptions split its choice.
- */
+/** The tools a group opens for a user with no shared mailbox. */
 export function toolsOfGroups(groups: readonly string[]): M365ToolSpec[] {
   return [...M365_TOOL_SPECS, ...PROPOSED_TOOL_SPECS].filter(
     (spec) =>
-      spec.name !== 'mail_digest' && groups.includes(groupOfTool(spec.name)),
+      !M365_SHARED_MAILBOX_ONLY_TOOLS.has(spec.name) &&
+      groups.includes(groupOfTool(spec.name)),
   );
 }

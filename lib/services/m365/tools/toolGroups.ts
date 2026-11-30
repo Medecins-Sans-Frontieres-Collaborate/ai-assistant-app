@@ -69,6 +69,15 @@ export function groupOfTool(toolName: string): M365Group {
   return 'chats';
 }
 
+/**
+ * Tools listed only for users who configured a shared mailbox: for everyone
+ * else comms_triage covers the same ground, and two rollups with
+ * overlapping descriptions split the model's choice (intent eval).
+ */
+export const M365_SHARED_MAILBOX_ONLY_TOOLS: ReadonlySet<string> = new Set([
+  'mail_digest',
+]);
+
 /** The groups that have at least one of `toolNames`, in list order. */
 export function groupsWithTools(toolNames: readonly string[]): M365Group[] {
   const present = new Set(toolNames.map(groupOfTool));

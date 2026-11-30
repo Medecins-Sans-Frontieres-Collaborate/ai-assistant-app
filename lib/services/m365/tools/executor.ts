@@ -65,8 +65,10 @@ import {
 } from '@/lib/services/m365/tools/toolCatalog';
 import {
   type M365Group,
+  M365_SHARED_MAILBOX_ONLY_TOOLS,
   groupOfTool,
 } from '@/lib/services/m365/tools/toolGroups';
+import { commsTriage } from '@/lib/services/m365/triage/commsTriage';
 
 export interface M365ToolDefinitionLike {
   name: string;
@@ -170,6 +172,7 @@ const TOOL_IMPLEMENTATIONS: Record<string, ToolImplementation> = {
   mail_awaiting_my_reply: mailAwaitingMyReply,
   mail_awaiting_their_reply: mailAwaitingTheirReply,
   mail_digest: mailDigest,
+  comms_triage: commsTriage,
   mail_thread_brief: mailThreadBrief,
   mail_commitments: mailCommitments,
 };
@@ -285,9 +288,13 @@ export function createM365ToolExecutor(
     async listTools(): Promise<M365ToolDefinitionLike[]> {
       if (openedGroups?.size === 0) return [];
       const available = await listAvailableTools();
-      return openedGroups
-        ? available.filter((tool) => openedGroups.has(groupOfTool(tool.name)))
-        : available;
+      if (!openedGroups) return available;
+      const hasSharedMailbox = (options.sharedMailboxes ?? []).length > 0;
+      return available.filter(
+        (tool) =>
+          openedGroups.has(groupOfTool(tool.name)) &&
+          (hasSharedMailbox || !M365_SHARED_MAILBOX_ONLY_TOOLS.has(tool.name)),
+      );
     },
 
     async callTool(

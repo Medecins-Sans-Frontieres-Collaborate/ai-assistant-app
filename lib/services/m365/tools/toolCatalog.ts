@@ -512,9 +512,40 @@ export const M365_TOOL_SPECS: M365ToolSpec[] = [
     },
   },
   {
+    name: 'comms_triage',
+    description:
+      'One pass over everything that reached the user in a period (inbox, junk folder, Teams chats, invitations): what needs their reply, what is asked of them, what is waiting on others, what is spam and what looks suspicious. Use for "triage", "what did I miss", "what do I need to answer", "any phishing?". Give `since` when the user states or implies a period ("since Monday", "while I was away last week"); leave it out to cover since their last working day. Do not ask which period first.',
+    scopes: ['Mail.Read'],
+    budgetKey: 'feature.m365.mail.deepScansPerDay',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        since: {
+          type: 'string',
+          description: 'Start of the period (ISO 8601)',
+        },
+        until: {
+          type: 'string',
+          description: 'End of the period (ISO 8601, default now)',
+        },
+        sources: {
+          type: 'array',
+          items: { type: 'string', enum: ['mail', 'chat', 'calendar'] },
+          description: 'Limit to these sources (default all)',
+        },
+        focus: {
+          type: 'string',
+          enum: ['all', 'respond', 'suspicious', 'spam'],
+          description:
+            'Only one part of the result (default all); suspicious and spam read mail only',
+        },
+      },
+    },
+  },
+  {
     name: 'mail_digest',
     description:
-      'Inbox rollup for a period (overnight / today / this week): conversations grouped and classified (needs action / awaiting someone / FYI / bulk) with counts, top items and reasons. Works on a configured shared mailbox too — the triage digest.',
+      "Rollup of a configured SHARED mailbox for a period (overnight / today / this week): conversations classified (needs action / awaiting someone / FYI / bulk) with counts, top items and reasons. For the user's own mail use comms_triage.",
     scopes: ['Mail.Read'],
     budgetKey: 'feature.m365.mail.deepScansPerDay',
     inputSchema: {
