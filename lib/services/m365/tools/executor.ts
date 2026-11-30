@@ -65,7 +65,6 @@ import {
 } from '@/lib/services/m365/tools/toolCatalog';
 import {
   type M365Group,
-  M365_SHARED_MAILBOX_ONLY_TOOLS,
   groupOfTool,
 } from '@/lib/services/m365/tools/toolGroups';
 
@@ -306,11 +305,8 @@ export function createM365ToolExecutor(
       if (openedGroups?.size === 0) return [];
       const available = await listAvailableTools();
       if (!openedGroups) return available;
-      const hasSharedMailbox = (options.sharedMailboxes ?? []).length > 0;
-      return available.filter(
-        (tool) =>
-          openedGroups.has(groupOfTool(tool.name)) &&
-          (hasSharedMailbox || !M365_SHARED_MAILBOX_ONLY_TOOLS.has(tool.name)),
+      return available.filter((tool) =>
+        openedGroups.has(groupOfTool(tool.name)),
       );
     },
 
