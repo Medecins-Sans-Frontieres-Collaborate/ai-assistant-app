@@ -497,6 +497,8 @@ const ChatBodySchema = z
     tone: ToneSchema.optional(), // Full tone object from client
     streamingSpeed: StreamingSpeedSchema.optional(), // Smooth streaming speed configuration
     includeUserInfoInPrompt: z.boolean().optional(), // Include user info in system prompt
+    // Whether the prompt may mention Microsoft 365 at all.
+    m365Available: z.boolean().optional(),
     preferredName: z
       .string()
       .max(100, 'Preferred name too long (max 100 chars)')

@@ -355,6 +355,8 @@ export interface ChatBody {
   tone?: Tone; // Full tone object (if tone is selected)
   streamingSpeed?: StreamingSpeedConfig; // Smooth streaming speed configuration
   includeUserInfoInPrompt?: boolean; // Include user name/title/dept in system prompt
+  /** Microsoft 365 is enabled for the organization and connected by this user. */
+  m365Available?: boolean;
   preferredName?: string; // User's preferred name (overrides profile displayName)
   userContext?: string; // Additional user context for the AI
   displayNamePreference?: DisplayNamePreference; // For deriving name fallback

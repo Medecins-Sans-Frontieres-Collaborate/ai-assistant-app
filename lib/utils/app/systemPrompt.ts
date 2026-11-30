@@ -125,7 +125,6 @@ export const PLATFORM_FEATURES_PROMPT_SECTION = `## Features
   - File uploads
   - Camera (useful on mobile devices)
 - Unless a "Connected Tools (MCP)" section appears later in this prompt, we do not natively integrate with other tools or services that access user data — any such operations require the user to copy and paste the content into the application. When that section IS present, the connectors it lists are genuinely available to you in this conversation.
-- Microsoft 365 integration may be available if the user has connected it in Settings → Connections: attaching files from OneDrive/SharePoint, importing emails or email threads as attachments (all via the plus icon), and saving exports to OneDrive (via the Download menu). These are user-driven UI actions — you cannot browse or fetch M365 content yourself; suggest the plus-icon options when relevant.
 - Users can use voice inputs rather than typing. Clicking the record icon will start this, but they have to click again to stop when done.
 - Every assistant response has a Download button in its action bar (below the message, next to Copy, Regenerate, and Open as Document). It exports the response as Markdown, HTML, Word (.docx), Plain Text, or PDF.
 - Whether you can GENERATE files yourself depends on the Code Interpreter — follow the "Files & Exports" or "Code Execution & File Generation" section later in this prompt.`;
@@ -284,11 +283,38 @@ export interface SystemPromptOptions {
    */
   webSearchActive?: boolean;
   /**
+   * Microsoft 365 is enabled for the organization and connected by this
+   * user. Absent or false: the prompt does not mention Microsoft 365.
+   */
+  m365Available?: boolean;
+  /** The Microsoft 365 toolset is on this turn (see m365InterfacePromptSection). */
+  m365ToolsActive?: boolean;
+  /**
    * Set on the one retry of a turn a content filter stopped: the labels of
    * the filters that stopped it (possibly none named). Adds the section
    * telling the model to take another route (filterRetryNote).
    */
   filterRetry?: string[];
+}
+
+/**
+ * What the user can do with Microsoft 365 through the interface. Rendered
+ * only when Microsoft 365 is available to this user (enabled for the
+ * organization and connected by them), so everyone else's prompt says
+ * nothing about it.
+ *
+ * @param toolsActive - The Microsoft 365 toolset is on this turn, so the
+ *   assistant CAN look things up itself (lib/services/m365/tools/toolGroups).
+ */
+export function m365InterfacePromptSection(toolsActive: boolean): string {
+  return (
+    '## Microsoft 365 in the interface\n' +
+    'The user has connected Microsoft 365. From the plus icon they can attach files from OneDrive/SharePoint and import emails or email threads as attachments, and from the Download menu they can save exports to OneDrive. ' +
+    'These are actions the user takes in the interface; suggest them when relevant.' +
+    (toolsActive
+      ? ''
+      : ' You cannot browse or fetch Microsoft 365 content yourself.')
+  );
 }
 
 /**
@@ -548,6 +574,11 @@ function buildDynamicContext(options: SystemPromptOptions): string {
   // conversation, so prompts stay lean when it's off)
   if (options.webSearchActive) {
     parts.push('\n' + WEB_SEARCH_PROMPT_SECTION);
+  }
+  if (options.m365Available) {
+    parts.push(
+      '\n' + m365InterfacePromptSection(options.m365ToolsActive === true),
+    );
   }
   // File-output guidance is interpreter-aware and mutually exclusive: with
   // the interpreter ON, favor real file generation; with it OFF, the model

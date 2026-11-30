@@ -15,6 +15,7 @@ import { OfficeResolver } from '@/lib/services/auth/OfficeResolver';
 import { UserTokenProvider } from '@/lib/services/auth/UserTokenProvider';
 import { createAppIdentityCredential } from '@/lib/services/auth/appIdentityCredential';
 import { createFoundryTokenCredential } from '@/lib/services/auth/foundryCredential';
+import { partitionBuiltinMcpEntries } from '@/lib/services/chat/handlers/builtinM365Server';
 import { InputValidator } from '@/lib/services/chat/validators/InputValidator';
 import { isVerifiedContinuation } from '@/lib/services/limits/continuationToken';
 import {
@@ -226,6 +227,7 @@ export const requestParsingMiddleware: Middleware = async (req) => {
       tone,
       streamingSpeed,
       includeUserInfoInPrompt,
+      m365Available,
       preferredName,
       userContext,
       displayNamePreference,
@@ -283,6 +285,7 @@ export const requestParsingMiddleware: Middleware = async (req) => {
       messages,
       rawUserPrompt: prompt,
       includeUserInfoInPrompt,
+      m365Available,
       preferredName,
       userContext,
       displayNamePreference,
@@ -409,6 +412,9 @@ export const createSystemPromptMiddleware = (
     webSearchActive:
       context.searchMode === SearchMode.INTELLIGENT ||
       context.searchMode === SearchMode.ALWAYS,
+    m365Available: context.m365Available,
+    m365ToolsActive: partitionBuiltinMcpEntries(context.mcpServers)
+      .builtinRequested,
   };
 
   // Add user info if enabled and user is available

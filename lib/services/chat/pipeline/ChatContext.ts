@@ -147,6 +147,13 @@ export interface ChatContext {
   /** Whether to include user info in system prompt */
   includeUserInfoInPrompt?: boolean;
 
+  /**
+   * Microsoft 365 is enabled for the organization and connected by this
+   * user (client-reported; it only decides whether the prompt mentions the
+   * interface's Microsoft 365 actions, never access).
+   */
+  m365Available?: boolean;
+
   /** User's preferred name (overrides profile displayName) */
   preferredName?: string;
 
