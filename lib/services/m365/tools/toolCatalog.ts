@@ -514,12 +514,15 @@ export const M365_TOOL_SPECS: M365ToolSpec[] = [
   {
     name: 'files_search',
     description:
-      "Find files in the user's OneDrive and the SharePoint sites they can open, by words from the name or content. Returns up to 8 matches with name, location, who modified it and when. Search with the few most distinctive words, not a sentence.",
+      'Find files in the user\'s OneDrive and the SharePoint sites they can open, by words from the name or content. Returns up to 8 matches with name, location, who modified it and when. Search with the few most distinctive words, not a sentence. When the user describes a file only by recency or type ("the deck I was working on"), leave query out to list their recently used files.',
     scopes: ['Files.ReadWrite.All'],
     inputSchema: {
       type: 'object',
       properties: {
-        query: { type: 'string', description: 'Distinctive words' },
+        query: {
+          type: 'string',
+          description: 'Distinctive words; omit to list recent files',
+        },
         fileType: {
           type: 'string',
           enum: ['document', 'spreadsheet', 'presentation', 'pdf', 'any'],
@@ -537,7 +540,6 @@ export const M365_TOOL_SPECS: M365ToolSpec[] = [
           description: 'Only files modified on or before (ISO 8601 date)',
         },
       },
-      required: ['query'],
     },
   },
   {
