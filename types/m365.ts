@@ -15,6 +15,8 @@ export interface M365DriveEntry {
   mimeType?: string;
   webUrl?: string;
   lastModified?: string;
+  /** Display name of whoever last modified it, when Graph reports it. */
+  modifiedBy?: string;
   /** Search results only: how this entry matched (name = filename hit). */
   match?: 'name' | 'content';
   /** Human-readable containing-folder path ("Projects/Kenya"), when known. */
