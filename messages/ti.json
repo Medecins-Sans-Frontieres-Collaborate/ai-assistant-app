@@ -6256,7 +6256,8 @@
     "policyBlock": "ኣግዳስ",
     "policyGroupLabel": "ፖሊሲ ማፅደቅ ን{tool}",
     "listHint": "ኣብ ኩሉ ውይይት assistant ከም ዝፈልጠን እቲ tool ንተኸውን እንታይ ይሆን ትካል፡፡ ኣማዚን ብቑዕ እዩ፤ ኣግዳስ ሓርበኛ እዩ።",
-    "alwaysAsks": "ዘይዘከረ ይሓተት"
+    "alwaysAsks": "ዘይዘከረ ይሓተት",
+    "actionAsk": "ኩሉ ጊዜ ሕተት"
   },
   "adminMapDatasets": {
     "loading": "ዳታ ተሸኪምማ እዩ…",
@@ -7729,7 +7730,16 @@
       "batchToggleHint": "ዘይትፈልጡ ኣተኽሉ — ክትፈጠሩ ዝኽእሉ ብዝተመረጹ ብቻ እዮም።",
       "batchAllUnchecked": "ዝንቡር የተመረጸን — ምምረጽ ንዝኾኑ ኣይፈጸምን። ከምዚ ዘይትፈልጡ ካብ ኣምላኾም።",
       "builtinBadge": "ብግብሪ ተገፊዑ",
-      "connectFirstHint": "Microsoft 365 ኣብ ‘Settings → Connections’ አጃግነይ ኣርእዩና ዚኾኑ መጠንቀቕታት ትጥቀም."
+      "connectFirstHint": "Microsoft 365 ኣብ ‘Settings → Connections’ አጃግነይ ኣርእዩና ዚኾኑ መጠንቀቕታት ትጥቀም.",
+      "offHint": {
+        "label": "Microsoft 365 ጠፊኡ ኣሎ",
+        "titleEverywhere": "እዚ ብዛዕባ ናይ Microsoft 365 ሕሳብኩም ሕቶ ይመስል፣ ግን Microsoft 365 መሳርሒታት ጠፊኦም ኣለዉ። ንምብራህ ናብ connector tools ክፍሊ ክፈቱ።",
+        "titleChat": "እዚ ብዛዕባ ናይ Microsoft 365 ሕሳብኩም ሕቶ ይመስል፣ ግን Microsoft 365 መሳርሒታት ኣብዚ ቻት ጠፊኦም ኣለዉ። ንምብራህ ናብ connector tools ክፍሊ ክፈቱ።",
+        "dismiss": "እዚ ሓሳብ ሕብእ",
+        "settingLabel": "መልእኽቲ ምስ ዘድልዮ ምብራህ ኣቕርብ",
+        "settingHelp": "Microsoft 365 መሳርሒታት ምስ ጠፍኡ ብዛዕባ ፖስታኹም፣ ቆፀራኹም ወይ ፋይላትኩም ምስ ትሓቱ፣ ኣብ ልዕሊ ናይ መልእኽቲ ሳጹን ንእሽቶ መዘኻኸሪ ይርአ።"
+      },
+      "readsDefaultNote": "ምድላይ ነገራት ምሕታት ከይተጠየቐ ይሰርሕ። ዝፈጥር ወይ ዝቕይር ዝኾነ ነገር ግን ኩሉ ጊዜ ቅድሚ ምግባሩ ይሓትት። እዚ ኣብ ታሕቲ ብነፍሲ ወከፍ መሳርሒ ክትቕይርዎ ትኽእሉ።"
     },
     "playbooks": {
       "chipLabel": "Playbook፡ {title}",

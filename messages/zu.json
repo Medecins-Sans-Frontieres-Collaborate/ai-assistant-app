@@ -6256,7 +6256,8 @@
     "policyBlock": "Vimba",
     "policyGroupLabel": "Inqubomgomo yokugunyazwa kwe-{tool}",
     "listHint": "Setha okwenzekayo uma umsizi efuna ukusebenzisa amathuluzi—ekukhulumisaneni ngakunye. Ukubuza kuyindlela ezenzakalelayo; Ukuvimba kuhlale kuwukugcina.",
-    "alwaysAsks": "Uhlala ebuza"
+    "alwaysAsks": "Uhlala ebuza",
+    "actionAsk": "Cela njalo"
   },
   "adminMapDatasets": {
     "loading": "Iyalayisha isethi yedatha…",
@@ -7729,7 +7730,16 @@
       "batchToggleHint": "Susa ukukhetha izinto ongazifuni — kuphela ezikhethiwe ezizodalwa.",
       "batchAllUnchecked": "Akukho okukhethiwe — ukuvuma kuzodala lutho. Nqaba uma ungafuni lutho.",
       "builtinBadge": "Okwakhelwe ngaphakathi",
-      "connectFirstHint": "Xhuma i-Microsoft 365 kuzilungiselelo → Izixhumanisi ukuze usebenzise la mathuluzi."
+      "connectFirstHint": "Xhuma i-Microsoft 365 kuzilungiselelo → Izixhumanisi ukuze usebenzise la mathuluzi.",
+      "offHint": {
+        "label": "Microsoft 365 kuvaliwe",
+        "titleEverywhere": "Lokhu kubonakala kuwumbuzo nge-akhawunti yakho ye-Microsoft 365, kodwa amathuluzi e-Microsoft 365 avaliwe. Vula amathuluzi okuxhuma ukuze uwavule.",
+        "titleChat": "Lokhu kubonakala kuwumbuzo nge-akhawunti yakho ye-Microsoft 365, kodwa amathuluzi e-Microsoft 365 avaliwe kule ngxoxo. Vula amathuluzi okuxhuma ukuze uwavule.",
+        "dismiss": "Fihla lesi siphakamiso",
+        "settingLabel": "Phakamisa ukuvula uma umlayezo ukudinga",
+        "settingHelp": "Uma amathuluzi e-Microsoft 365 evaliwe futhi ubuza nge-imeyili yakho, ikhalenda noma amafayela, kuvela isikhumbuzi esincane ngenhla kwebhokisi lomyalezo."
+      },
+      "readsDefaultNote": "Ukubheka izinto kwenzeka ngaphandle kokubuza. Noma yini edala noma eshintsha okuthile ihlala ibuza kuqala. Ungakushintsha lokhu ngethuluzi ngalinye ngezansi."
     },
     "playbooks": {
       "chipLabel": "I-Playbook: {title}",

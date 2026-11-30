@@ -6256,7 +6256,8 @@
     "policyBlock": "Letsani",
     "policyGroupLabel": "Ndondomeko yovomereza ya {tool}",
     "listHint": "Ikani zomwe zimachitika ngati wothandizirayo akufuna kugwiritsa ntchito chida chilichonse — pa chinthu chilichonse. Funsani ndi zomwe zayikidwa; Kuletsa kumakhala kopambana nthawi zonse.",
-    "alwaysAsks": "Amakhala akufunsa nthawi zonse"
+    "alwaysAsks": "Amakhala akufunsa nthawi zonse",
+    "actionAsk": "Funsani nthawi zonse"
   },
   "adminMapDatasets": {
     "loading": "Ikutsegula dataset…",
@@ -7729,7 +7730,16 @@
       "batchToggleHint": "Chotsani zinthu zomwe simukufuna — zomwe mwazilemba zokha ndi zomwe zapangidwa.",
       "batchAllUnchecked": "Palibe cholembedwa — kuvomereza kungapangitse palibe chilichonse. Kukanani ngati simukufuna chilichonse.",
       "builtinBadge": "Zalowetsedwa",
-      "connectFirstHint": "Lumikizani Microsoft 365 mu Settings → Connections kuti mugwiritse ntchito zida izi."
+      "connectFirstHint": "Lumikizani Microsoft 365 mu Settings → Connections kuti mugwiritse ntchito zida izi.",
+      "offHint": {
+        "label": "Microsoft 365 yazimitsidwa",
+        "titleEverywhere": "Izi zikuoneka ngati funso lokhudza akaunti yanu ya Microsoft 365, koma zida za Microsoft 365 zazimitsidwa. Tsegulani connector tools kuti muzitse.",
+        "titleChat": "Izi zikuoneka ngati funso lokhudza akaunti yanu ya Microsoft 365, koma zida za Microsoft 365 zazimitsidwa pa macheza awa. Tsegulani connector tools kuti muzitse.",
+        "dismiss": "Bisani malangizowa",
+        "settingLabel": "Limbikitsani kuyatsa uthenga ukafuna",
+        "settingHelp": "Zida za Microsoft 365 zikazimitsidwa ndipo mufunsa za makalata, kalendala kapena mafayilo anu, chikumbutso chaching'ono chimawonekera pamwamba pa bokosi la uthenga."
+      },
+      "readsDefaultNote": "Kuyang'ana zinthu kumachitika popanda kufunsa. Chilichonse chopanga kapena kusintha chimafunsa kaye. Mutha kusintha izi pa chida chilichonse pansipa."
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",

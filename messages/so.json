@@ -6256,7 +6256,8 @@
     "policyBlock": "Xannib",
     "policyGroupLabel": "Xeerka oggolaanshaha ee {tool}",
     "listHint": "Deji waxa dhacaya marka caawiyaha uu doonayo inuu adeegsado qalab kasta — wada sheekeysiga kasta. Weydi is weydiintu waa kan asalka ah; Xannibaaddu had iyo jeer way shaqeysaa.",
-    "alwaysAsks": "Mar walba way weydiisaa"
+    "alwaysAsks": "Mar walba way weydiisaa",
+    "actionAsk": "Had iyo jeer weydii"
   },
   "adminMapDatasets": {
     "loading": "Dataset-kii wuu soo dhacayaa…",
@@ -7729,7 +7730,16 @@
       "batchToggleHint": "Ka saar xulashada hawlaha aadan rabin — kaliya kuwa lasoo xulay ayaa la abuurayaa.",
       "batchAllUnchecked": "Waxba lama xulin — oggolaansho bixintu waxba ma abuuri doonto. Diid haddii aadan rabin midna.",
       "builtinBadge": "Kusoo dhisan",
-      "connectFirstHint": "Ku xidh Microsoft 365 Dejinta → Isku-xirka si aad u isticmaasho qalabkan."
+      "connectFirstHint": "Ku xidh Microsoft 365 Dejinta → Isku-xirka si aad u isticmaasho qalabkan.",
+      "offHint": {
+        "label": "Microsoft 365 waa dansan yahay",
+        "titleEverywhere": "Tani waxay u eg tahay su'aal ku saabsan akoonkaaga Microsoft 365, laakiin qalabka Microsoft 365 waa dansan yihiin. Fur qalabka isku xirka si aad u daarato.",
+        "titleChat": "Tani waxay u eg tahay su'aal ku saabsan akoonkaaga Microsoft 365, laakiin qalabka Microsoft 365 waa dansan yihiin wada sheekaysigan. Fur qalabka isku xirka si aad u daarato.",
+        "dismiss": "Qari soo jeedintan",
+        "settingLabel": "Soo jeedi in la daaro marka fariin u baahan tahay",
+        "settingHelp": "Marka qalabka Microsoft 365 dansan yihiin oo aad wax ka weydiiso boostadaada, jadwalkaaga ama faylashaada, xusuusin yar ayaa ka soo muuqata korka sanduuqa farriinta."
+      },
+      "readsDefaultNote": "Wax raadinta waxay socotaa iyada oo aan la weydiin. Wax kasta oo abuura ama beddela shay had iyo jeer marka hore way weydiiyaan. Waxaad tan ka beddeli kartaa qalab kasta hoos."
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",

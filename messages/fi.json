@@ -6272,7 +6272,8 @@
     "policyBlock": "Estä",
     "policyGroupLabel": "Hyväksyntäkäytäntö työkalulle {tool}",
     "listHint": "Määritä, mitä tapahtuu, kun avustaja haluaa käyttää kutakin työkalua jokaisessa keskustelussa. Kysy on oletus; Estä menee aina etusijalle.",
-    "alwaysAsks": "Kysy aina"
+    "alwaysAsks": "Kysy aina",
+    "actionAsk": "Kysy aina"
   },
   "adminMapDatasets": {
     "loading": "Ladataan tietoaineistoa…",
@@ -7745,7 +7746,16 @@
       "batchToggleHint": "Poista valinta kohteista, joita et halua — vain valitut kohteet luodaan.",
       "batchAllUnchecked": "Ei valintoja — hyväksyminen ei loisi mitään. Hylkää, jos et halua mitään.",
       "builtinBadge": "Sisäänrakennettu",
-      "connectFirstHint": "Ota Microsoft 365 käyttöön kohdasta Asetukset → Yhteydet käyttääksesi näitä työkaluja."
+      "connectFirstHint": "Ota Microsoft 365 käyttöön kohdasta Asetukset → Yhteydet käyttääksesi näitä työkaluja.",
+      "offHint": {
+        "label": "Microsoft 365 ei ole käytössä",
+        "titleEverywhere": "Tämä näyttää Microsoft 365 -tiliäsi koskevalta kysymykseltä, mutta Microsoft 365 -työkalut on poistettu käytöstä. Ota ne käyttöön avaamalla liitintyökalut.",
+        "titleChat": "Tämä näyttää Microsoft 365 -tiliäsi koskevalta kysymykseltä, mutta Microsoft 365 -työkalut on poistettu käytöstä tässä keskustelussa. Ota ne käyttöön avaamalla liitintyökalut.",
+        "dismiss": "Piilota tämä ehdotus",
+        "settingLabel": "Ehdota käyttöönottoa, kun viesti tarvitsee sitä",
+        "settingHelp": "Kun Microsoft 365 -työkalut eivät ole käytössä ja kysyt sähköpostistasi, kalenteristasi tai tiedostoistasi, viestiruudun yläpuolelle tulee pieni muistutus."
+      },
+      "readsDefaultNote": "Tietojen hakeminen toimii kysymättä. Kaikki, mikä luo tai muuttaa jotain, kysyy aina ensin. Voit muuttaa tämän alla työkalukohtaisesti."
     },
     "playbooks": {
       "chipLabel": "Toimintapolku: {title}",

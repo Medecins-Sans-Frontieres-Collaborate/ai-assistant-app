@@ -6272,7 +6272,8 @@
     "policyBlock": "차단",
     "policyGroupLabel": "{tool}에 대한 승인 정책",
     "listHint": "어시스턴트가 각 도구를 실행하려 할 때마다 어떻게 처리할지 설정합니다. 기본값은 '묻기'이며, '차단'이 항상 우선합니다.",
-    "alwaysAsks": "항상 확인 요청"
+    "alwaysAsks": "항상 확인 요청",
+    "actionAsk": "항상 질문"
   },
   "adminMapDatasets": {
     "loading": "데이터셋 불러오는 중…",
@@ -7745,7 +7746,16 @@
       "batchToggleHint": "원하지 않는 항목은 체크 해제하세요 — 체크된 항목만 생성됩니다.",
       "batchAllUnchecked": "선택된 항목이 없습니다 — 승인해도 아무것도 생성되지 않습니다. 아무것도 원하지 않으면 거부를 선택하세요.",
       "builtinBadge": "기본 제공",
-      "connectFirstHint": "설정 → 연결에서 Microsoft 365를 연결해야 이 도구들을 사용할 수 있습니다."
+      "connectFirstHint": "설정 → 연결에서 Microsoft 365를 연결해야 이 도구들을 사용할 수 있습니다.",
+      "offHint": {
+        "label": "Microsoft 365가 꺼져 있습니다",
+        "titleEverywhere": "Microsoft 365 계정에 관한 질문으로 보이지만 Microsoft 365 도구가 꺼져 있습니다. 켜려면 커넥터 도구를 여세요.",
+        "titleChat": "Microsoft 365 계정에 관한 질문으로 보이지만 이 채팅에서는 Microsoft 365 도구가 꺼져 있습니다. 켜려면 커넥터 도구를 여세요.",
+        "dismiss": "이 제안 숨기기",
+        "settingLabel": "메시지에 필요하면 켜도록 제안",
+        "settingHelp": "Microsoft 365 도구가 꺼져 있을 때 메일, 일정 또는 파일에 대해 물으면 메시지 입력창 위에 작은 알림이 표시됩니다."
+      },
+      "readsDefaultNote": "조회는 묻지 않고 실행됩니다. 생성하거나 변경하는 작업은 항상 먼저 확인합니다. 아래에서 도구별로 변경할 수 있습니다."
     },
     "playbooks": {
       "chipLabel": "플레이북: {title}",

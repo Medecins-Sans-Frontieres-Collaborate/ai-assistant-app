@@ -6256,7 +6256,8 @@
     "policyBlock": "Bloke",
     "policyGroupLabel": "Règleman apwobasyon pou {tool}",
     "listHint": "Defini ki sa k ap pase lè asistan an vle itilize chak zouti — nan chak konvèsasyon. Mande se opsyon pa defo; Bloke gen toujou priyorite.",
-    "alwaysAsks": "Toujou mande"
+    "alwaysAsks": "Toujou mande",
+    "actionAsk": "Toujou mande"
   },
   "adminMapDatasets": {
     "loading": "Y ap chaje dataset…",
@@ -7729,7 +7730,16 @@
       "batchToggleHint": "Dèkoke atik ou pa vle — sèlman sa ou tcheke ap kreye.",
       "batchAllUnchecked": "Pa gen anyen chwazi — apwouve pa pral kreye anyen. Refize si ou pa vle okenn.",
       "builtinBadge": "Entegre",
-      "connectFirstHint": "Konekte Microsoft 365 nan Anviwònman → Koneksyon pou itilize zouti sa yo."
+      "connectFirstHint": "Konekte Microsoft 365 nan Anviwònman → Koneksyon pou itilize zouti sa yo.",
+      "offHint": {
+        "label": "Microsoft 365 etenn",
+        "titleEverywhere": "Sa sanble ak yon kesyon sou kont Microsoft 365 ou a, men zouti Microsoft 365 yo etenn. Louvri connector tools yo pou limen yo.",
+        "titleChat": "Sa sanble ak yon kesyon sou kont Microsoft 365 ou a, men zouti Microsoft 365 yo etenn pou chat sa a. Louvri connector tools yo pou limen yo.",
+        "dismiss": "Kache sijesyon sa a",
+        "settingLabel": "Sijere limen lè yon mesaj bezwen sa",
+        "settingHelp": "Lè zouti Microsoft 365 yo etenn epi ou poze kesyon sou imel, kalandriye oswa fichye ou yo, yon ti rapèl parèt anlè bwat mesaj la."
+      },
+      "readsDefaultNote": "Chèche enfòmasyon fèt san mande. Nenpòt bagay ki kreye oswa chanje yon bagay ap toujou mande anvan. Ou ka chanje sa pou chak zouti anba a."
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",

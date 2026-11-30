@@ -6272,7 +6272,8 @@
     "policyBlock": "Bloquer",
     "policyGroupLabel": "Politique d’approbation pour {tool}",
     "listHint": "Définissez ce qui se passe lorsque l’assistant souhaite utiliser chaque outil — dans chaque conversation. Demander est le choix par défaut ; Bloquer prévaut toujours.",
-    "alwaysAsks": "Toujours demander"
+    "alwaysAsks": "Toujours demander",
+    "actionAsk": "Toujours demander"
   },
   "adminMapDatasets": {
     "loading": "Chargement du jeu de données…",
@@ -7745,7 +7746,16 @@
       "batchToggleHint": "Décochez les éléments non désirés — seuls les éléments cochés seront créés.",
       "batchAllUnchecked": "Aucune sélection — l’approbation ne créera rien. Refusez si vous ne souhaitez rien.",
       "builtinBadge": "Intégré",
-      "connectFirstHint": "Connectez Microsoft 365 dans Paramètres → Connexions pour utiliser ces outils."
+      "connectFirstHint": "Connectez Microsoft 365 dans Paramètres → Connexions pour utiliser ces outils.",
+      "offHint": {
+        "label": "Microsoft 365 est désactivé",
+        "titleEverywhere": "Cela ressemble à une question sur votre compte Microsoft 365, mais les outils Microsoft 365 sont désactivés. Ouvrez les outils du connecteur pour les activer.",
+        "titleChat": "Cela ressemble à une question sur votre compte Microsoft 365, mais les outils Microsoft 365 sont désactivés pour cette conversation. Ouvrez les outils du connecteur pour les activer.",
+        "dismiss": "Masquer cette suggestion",
+        "settingLabel": "Suggérer l’activation lorsqu’un message en a besoin",
+        "settingHelp": "Lorsque les outils Microsoft 365 sont désactivés et que vous posez une question sur vos e-mails, votre calendrier ou vos fichiers, un petit rappel s’affiche au-dessus de la zone de message."
+      },
+      "readsDefaultNote": "Les recherches s’exécutent sans demander. Tout ce qui crée ou modifie quelque chose demande toujours d’abord. Vous pouvez changer cela pour chaque outil ci-dessous."
     },
     "playbooks": {
       "chipLabel": "Playbook : {title}",

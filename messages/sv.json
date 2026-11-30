@@ -6272,7 +6272,8 @@
     "policyBlock": "Blockera",
     "policyGroupLabel": "Godkännandepolicy för {tool}",
     "listHint": "Ange vad som händer när assistenten vill använda varje verktyg – i alla konversationer. Fråga är standard; Blockera har alltid företräde.",
-    "alwaysAsks": "Frågar alltid"
+    "alwaysAsks": "Frågar alltid",
+    "actionAsk": "Fråga alltid"
   },
   "adminMapDatasets": {
     "loading": "Laddar dataset…",
@@ -7745,7 +7746,16 @@
       "batchToggleHint": "Avmarkera de punkter du inte vill ha — endast markerade skapas.",
       "batchAllUnchecked": "Inget valt — om du godkänner nu skapas inget. Välj neka istället om du inte vill ha något.",
       "builtinBadge": "Inbyggd",
-      "connectFirstHint": "Anslut Microsoft 365 under Inställningar → Anslutningar för att använda dessa verktyg."
+      "connectFirstHint": "Anslut Microsoft 365 under Inställningar → Anslutningar för att använda dessa verktyg.",
+      "offHint": {
+        "label": "Microsoft 365 är av",
+        "titleEverywhere": "Det här verkar vara en fråga om ditt Microsoft 365-konto, men Microsoft 365-verktygen är avstängda. Öppna anslutningsverktygen för att slå på dem.",
+        "titleChat": "Det här verkar vara en fråga om ditt Microsoft 365-konto, men Microsoft 365-verktygen är avstängda för den här chatten. Öppna anslutningsverktygen för att slå på dem.",
+        "dismiss": "Dölj det här förslaget",
+        "settingLabel": "Föreslå att slå på när ett meddelande behöver det",
+        "settingHelp": "När Microsoft 365-verktygen är avstängda och du frågar om din e-post, kalender eller dina filer visas en liten påminnelse ovanför meddelanderutan."
+      },
+      "readsDefaultNote": "Att hämta information sker utan att fråga. Allt som skapar eller ändrar något frågar alltid först. Du kan ändra detta per verktyg nedan."
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",

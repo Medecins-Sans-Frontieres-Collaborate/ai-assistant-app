@@ -6272,7 +6272,8 @@
     "policyBlock": "Engelle",
     "policyGroupLabel": "{tool} için onay politikası",
     "listHint": "Asistanın her araç çalıştırmak istediğinde ne olacağını belirleyin — her sohbette geçerlidir. Varsayılan seçenek Sor’dur; Engelle her zaman önceliklidir.",
-    "alwaysAsks": "Her zaman sorar"
+    "alwaysAsks": "Her zaman sorar",
+    "actionAsk": "Her zaman sor"
   },
   "adminMapDatasets": {
     "loading": "Veri seti yükleniyor…",
@@ -7745,7 +7746,16 @@
       "batchToggleHint": "İstemediğiniz maddelerin işaretini kaldırın — yalnızca işaretli maddeler oluşturulacak.",
       "batchAllUnchecked": "Hiçbir şey seçilmedi — onaylarsanız hiçbir şey oluşturulmaz. Hiçbiri içinse reddedebilirsiniz.",
       "builtinBadge": "Yerleşik",
-      "connectFirstHint": "Bu araçları kullanmak için Ayarlar → Bağlantılar'dan Microsoft 365'e bağlanın."
+      "connectFirstHint": "Bu araçları kullanmak için Ayarlar → Bağlantılar'dan Microsoft 365'e bağlanın.",
+      "offHint": {
+        "label": "Microsoft 365 kapalı",
+        "titleEverywhere": "Bu, Microsoft 365 hesabınızla ilgili bir soru gibi görünüyor, ancak Microsoft 365 araçları kapalı. Açmak için bağlayıcı araçlarını açın.",
+        "titleChat": "Bu, Microsoft 365 hesabınızla ilgili bir soru gibi görünüyor, ancak Microsoft 365 araçları bu sohbet için kapalı. Açmak için bağlayıcı araçlarını açın.",
+        "dismiss": "Bu öneriyi gizle",
+        "settingLabel": "Bir mesaj gerektiğinde açmayı öner",
+        "settingHelp": "Microsoft 365 araçları kapalıyken e-postanız, takviminiz veya dosyalarınız hakkında soru sorarsanız, mesaj kutusunun üstünde küçük bir hatırlatıcı görünür."
+      },
+      "readsDefaultNote": "Bilgi arama işlemleri sormadan çalışır. Bir şey oluşturan veya değiştiren işlemler ise her zaman önce sorar. Bunu aşağıda her araç için değiştirebilirsiniz."
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",

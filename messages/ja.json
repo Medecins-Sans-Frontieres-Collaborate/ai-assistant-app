@@ -6272,7 +6272,8 @@
     "policyBlock": "ブロック",
     "policyGroupLabel": "{tool} の承認ポリシー",
     "listHint": "アシスタントが各ツールを実行しようとした際の挙動を、すべての会話で設定します。デフォルトは「確認」です。「ブロック」が最優先されます。",
-    "alwaysAsks": "毎回確認"
+    "alwaysAsks": "毎回確認",
+    "actionAsk": "常に確認する"
   },
   "adminMapDatasets": {
     "loading": "データセットを読み込み中…",
@@ -7745,7 +7746,16 @@
       "batchToggleHint": "不要な項目はチェックを外してください — チェックされた項目のみ作成されます。",
       "batchAllUnchecked": "何も選択されていません — 承認しても何も作成されません。何も必要ない場合は拒否してください。",
       "builtinBadge": "組み込み",
-      "connectFirstHint": "設定 → 接続 でMicrosoft 365に接続してこれらのツールを利用してください。"
+      "connectFirstHint": "設定 → 接続 でMicrosoft 365に接続してこれらのツールを利用してください。",
+      "offHint": {
+        "label": "Microsoft 365 はオフです",
+        "titleEverywhere": "Microsoft 365 アカウントについての質問のようですが、Microsoft 365 ツールはオフになっています。コネクター ツールを開いてオンにしてください。",
+        "titleChat": "Microsoft 365 アカウントについての質問のようですが、このチャットでは Microsoft 365 ツールがオフになっています。コネクター ツールを開いてオンにしてください。",
+        "dismiss": "この提案を非表示",
+        "settingLabel": "メッセージに必要なときオンを提案する",
+        "settingHelp": "Microsoft 365 ツールがオフのときにメール、予定表、ファイルについて質問すると、メッセージ ボックスの上に小さな通知が表示されます。"
+      },
+      "readsDefaultNote": "調べるだけの操作は確認なしで実行されます。何かを作成または変更する操作は、必ず最初に確認します。この設定は下の各ツールごとに変更できます。"
     },
     "playbooks": {
       "chipLabel": "プレイブック: {title}",

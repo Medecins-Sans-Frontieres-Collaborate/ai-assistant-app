@@ -6272,7 +6272,8 @@
     "policyBlock": "Bloquejar",
     "policyGroupLabel": "Política d'aprovació per a {tool}",
     "listHint": "Decidiu què passa quan l'assistent vol utilitzar cada eina — en totes les converses. Per defecte és Preguntar; Bloquejar sempre té prioritat.",
-    "alwaysAsks": "Sempre pregunta"
+    "alwaysAsks": "Sempre pregunta",
+    "actionAsk": "Pregunta sempre"
   },
   "adminMapDatasets": {
     "loading": "Carregant conjunt de dades…",
@@ -7745,7 +7746,16 @@
       "batchToggleHint": "Desmarca els elements que no vulguis — només es crearan els marcats.",
       "batchAllUnchecked": "No s’ha seleccionat res — si aproves, no es crearà res. Denega si no vols res.",
       "builtinBadge": "Integrat/a",
-      "connectFirstHint": "Connecta Microsoft 365 a Configuració → Connexions per utilitzar aquestes eines."
+      "connectFirstHint": "Connecta Microsoft 365 a Configuració → Connexions per utilitzar aquestes eines.",
+      "offHint": {
+        "label": "Microsoft 365 està desactivat",
+        "titleEverywhere": "Sembla una pregunta sobre el teu compte de Microsoft 365, però les eines de Microsoft 365 estan desactivades. Obre les connector tools per activar-les.",
+        "titleChat": "Sembla una pregunta sobre el teu compte de Microsoft 365, però les eines de Microsoft 365 estan desactivades en aquest xat. Obre les connector tools per activar-les.",
+        "dismiss": "Amaga aquest suggeriment",
+        "settingLabel": "Suggereix activar-ho quan un missatge ho necessiti",
+        "settingHelp": "Quan les eines de Microsoft 365 estan desactivades i preguntes pel teu correu, calendari o fitxers, apareix un petit recordatori sobre el quadre de missatge."
+      },
+      "readsDefaultNote": "Cercar informació s'executa sense preguntar. Qualsevol acció que creï o canviï alguna cosa sempre ho demana abans. Pots canviar-ho per eina a continuació."
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",

@@ -6272,7 +6272,8 @@
     "policyBlock": "Blokovat",
     "policyGroupLabel": "Schvalovací politika pro {tool}",
     "listHint": "Nastavte, co se má stát, když asistent chce použít každý nástroj – v každé konverzaci. Výchozí je Dotázat se; Blokovat má vždy přednost.",
-    "alwaysAsks": "Vždy se ptá"
+    "alwaysAsks": "Vždy se ptá",
+    "actionAsk": "Vždy se zeptat"
   },
   "adminMapDatasets": {
     "loading": "Načítání datasetu…",
@@ -7745,7 +7746,16 @@
       "batchToggleHint": "Zrušte označení u položek, které nechcete — pouze označené budou vytvořeny.",
       "batchAllUnchecked": "Není nic vybráno — schválením nebude vytvořeno nic. Chcete-li zrušit vše, zamítněte.",
       "builtinBadge": "Vestavěné",
-      "connectFirstHint": "Připojte Microsoft 365 v Nastavení → Připojení pro používání těchto nástrojů."
+      "connectFirstHint": "Připojte Microsoft 365 v Nastavení → Připojení pro používání těchto nástrojů.",
+      "offHint": {
+        "label": "Microsoft 365 je vypnuto",
+        "titleEverywhere": "Vypadá to jako dotaz k vašemu účtu Microsoft 365, ale nástroje Microsoft 365 jsou vypnuté. Otevřete nástroje konektoru a zapněte je.",
+        "titleChat": "Vypadá to jako dotaz k vašemu účtu Microsoft 365, ale nástroje Microsoft 365 jsou pro tento chat vypnuté. Otevřete nástroje konektoru a zapněte je.",
+        "dismiss": "Skrýt tento návrh",
+        "settingLabel": "Navrhnout zapnutí, když ho zpráva potřebuje",
+        "settingHelp": "Když jsou nástroje Microsoft 365 vypnuté a zeptáte se na poštu, kalendář nebo soubory, nad polem zprávy se zobrazí malé upozornění."
+      },
+      "readsDefaultNote": "Vyhledávání probíhá bez dotazu. Cokoli, co něco vytváří nebo mění, se vždy nejdřív zeptá. Níže to můžete změnit pro každý nástroj."
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",

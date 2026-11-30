@@ -6272,7 +6272,8 @@
     "policyBlock": "Zuia",
     "policyGroupLabel": "Sera ya idhini kwa {tool}",
     "listHint": "Weka kitakachotokea msaidizi anapotaka kutumia kila zana — katika kila mazungumzo. Uliza ndio chaguo msingi; Zuia hushinda kila wakati.",
-    "alwaysAsks": "Huuliza kila wakati"
+    "alwaysAsks": "Huuliza kila wakati",
+    "actionAsk": "Uliza kila wakati"
   },
   "adminMapDatasets": {
     "loading": "Inapakia seti ya data…",
@@ -7745,7 +7746,16 @@
       "batchToggleHint": "Ondoa tiki kwenye vitu usivyotaka — ni vile vilivyowekwa tiki tu vitaundwa.",
       "batchAllUnchecked": "Hakuna kilichochaguliwa — kuidhinisha kutaunda bure. Kataa kama hutaki chochote.",
       "builtinBadge": "Imejengwa ndani",
-      "connectFirstHint": "Unganisha Microsoft 365 kwenye Mipangilio → Muunganisho ili kutumia zana hizi."
+      "connectFirstHint": "Unganisha Microsoft 365 kwenye Mipangilio → Muunganisho ili kutumia zana hizi.",
+      "offHint": {
+        "label": "Microsoft 365 imezimwa",
+        "titleEverywhere": "Hili linaonekana kama swali kuhusu akaunti yako ya Microsoft 365, lakini zana za Microsoft 365 zimezimwa. Fungua connector tools ili kuziwasha.",
+        "titleChat": "Hili linaonekana kama swali kuhusu akaunti yako ya Microsoft 365, lakini zana za Microsoft 365 zimezimwa kwa gumzo hili. Fungua connector tools ili kuziwasha.",
+        "dismiss": "Ficha pendekezo hili",
+        "settingLabel": "Pendekeza kuwasha ujumbe unapozihitaji",
+        "settingHelp": "Zana za Microsoft 365 zikiwa zimezimwa na ukauliza kuhusu barua pepe, kalenda au faili zako, kikumbusho kidogo huonekana juu ya message box."
+      },
+      "readsDefaultNote": "Kutafuta mambo hufanyika bila kuuliza. Kitu chochote kinachounda au kubadilisha jambo huuliza kwanza kila wakati. Unaweza kubadilisha hili kwa kila zana hapa chini."
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",

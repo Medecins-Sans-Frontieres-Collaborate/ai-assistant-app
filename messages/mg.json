@@ -6256,7 +6256,8 @@
     "policyBlock": "Sakanana",
     "policyGroupLabel": "Politikam-panekena ho an'ny {tool}",
     "listHint": "Farito izay hitranga rehefa te hanatanteraka fitaovana ny mpanampy — amin'ny resaka tsirairay. Ny 'Ask' no safidy voalohany; ny 'Block' no manan-kery indrindra.",
-    "alwaysAsks": "Manontany foana"
+    "alwaysAsks": "Manontany foana",
+    "actionAsk": "Anontanio foana"
   },
   "adminMapDatasets": {
     "loading": "Ampidirina ny dataset…",
@@ -7729,7 +7730,16 @@
       "batchToggleHint": "Esory amin’ny marika ireo tianao hoesorina — ireo voamarika ihany no hoforonina.",
       "batchAllUnchecked": "Tsy misy voafantina — tsy hisy hoforonina raha ankatoavina. Tsiaho raha tsy misy tianao hoforonina.",
       "builtinBadge": "Efa anatin’ny rafitra",
-      "connectFirstHint": "Ampifandraiso amin’ny Settings → Connections ny Microsoft 365 hampiasana ireo fitaovana ireo."
+      "connectFirstHint": "Ampifandraiso amin’ny Settings → Connections ny Microsoft 365 hampiasana ireo fitaovana ireo.",
+      "offHint": {
+        "label": "Microsoft 365 dia maty",
+        "titleEverywhere": "Toa fanontaniana momba ny kaontinao Microsoft 365 ity, fa maty ny fitaovana Microsoft 365. Sokafy ny connector tools hampandeha azy.",
+        "titleChat": "Toa fanontaniana momba ny kaontinao Microsoft 365 ity, fa maty amin’ity resaka ity ny fitaovana Microsoft 365. Sokafy ny connector tools hampandeha azy.",
+        "dismiss": "Afeno ity soso-kevitra ity",
+        "settingLabel": "Soso-kevitra hampandeha rehefa ilain’ny hafatra",
+        "settingHelp": "Rehefa maty ny fitaovana Microsoft 365 ary manontany momba ny mailakao, ny tetiandro na ny rakitrao ianao, dia miseho eo ambonin’ny message box ny fampahatsiahivana kely."
+      },
+      "readsDefaultNote": "Ny fitadiavana vaovao dia mandeha tsy manontany. Izay rehetra mamorona na manova zavatra kosa dia manontany foana aloha. Azonao ovaina isaky ny fitaovana eto ambany izany."
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",

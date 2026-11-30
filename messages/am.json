@@ -6272,7 +6272,8 @@
     "policyBlock": "አግድ",
     "policyGroupLabel": "የ {tool} ማጽደቅ ፖሊሲ",
     "listHint": "እገዛው አንዳንድ መሳሪያዎችን ለመከፈት ሲፈልግ ምን እንደሚሆን በእያንዳንዱ ውይይት ውስጥ ያዘጋጁ። ተጠይቅ የነበረው በነባሪ ነው፤ አግድ ሁሌም በጣም ይቆማል።",
-    "alwaysAsks": "ሁልጊዜ ይጠይቃል"
+    "alwaysAsks": "ሁልጊዜ ይጠይቃል",
+    "actionAsk": "ሁልጊዜ ጠይቅ"
   },
   "adminMapDatasets": {
     "loading": "ዳታሴት በመጫን ላይ…",
@@ -7745,7 +7746,16 @@
       "batchToggleHint": "አትፈልጉትን ቁምነገሮች አልቅቱ — ብቻ የተፈሱት ይፈጠራሉ።",
       "batchAllUnchecked": "ምንም አልተመረጠም — እማማ ማፅደቅ ምንም አይፈጥርም። ምንም ካላት ይከታተሉ።",
       "builtinBadge": "በውስጥ የተገነባ",
-      "connectFirstHint": "እነዚህን መሳሪያዎች ለመጠቀም Microsoft 365 በቅኝት → ግንኙነቶች ውስጥ ያገናኙ።"
+      "connectFirstHint": "እነዚህን መሳሪያዎች ለመጠቀም Microsoft 365 በቅኝት → ግንኙነቶች ውስጥ ያገናኙ።",
+      "offHint": {
+        "label": "Microsoft 365 ጠፍቷል",
+        "titleEverywhere": "ይህ ስለ Microsoft 365 መለያዎ ያለ ጥያቄ ይመስላል፣ ግን Microsoft 365 መሳሪያዎች ጠፍተዋል። ለማብራት የግንኙነት መሳሪያዎችን ይክፈቱ።",
+        "titleChat": "ይህ ስለ Microsoft 365 መለያዎ ያለ ጥያቄ ይመስላል፣ ግን ለዚህ ውይይት Microsoft 365 መሳሪያዎች ጠፍተዋል። ለማብራት የግንኙነት መሳሪያዎችን ይክፈቱ።",
+        "dismiss": "ይህን ጥቆማ ደብቅ",
+        "settingLabel": "መልእክት ሲያስፈልገው እንዲበራ ጠቁም",
+        "settingHelp": "የ Microsoft 365 መሳሪያዎች ሲጠፉ እና ስለ ደብዳቤዎ፣ ቀን መቁጠሪያዎ ወይም ፋይሎችዎ ሲጠይቁ፣ ከመልእክት ሳጥኑ በላይ ትንሽ አስታዋሽ ይታያል።"
+      },
+      "readsDefaultNote": "ነገሮችን መፈለግ ሳይጠይቅ ይሰራል። ነገር የሚፈጥር ወይም የሚቀይር ሁሉ ግን መጀመሪያ ይጠይቃል። ይህን ከታች ለእያንዳንዱ መሳሪያ መቀየር ይችላሉ።"
     },
     "playbooks": {
       "chipLabel": "Playbook፦ {title}",

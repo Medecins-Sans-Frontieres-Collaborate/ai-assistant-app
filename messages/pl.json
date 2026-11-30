@@ -6272,7 +6272,8 @@
     "policyBlock": "Zablokuj",
     "policyGroupLabel": "Polityka zatwierdzania dla {tool}",
     "listHint": "Ustaw, co się dzieje, gdy asystent chce uruchomić każde narzędzie — w każdej rozmowie. Domyślne ustawienie to Pytaj; Zablokuj ma zawsze pierwszeństwo.",
-    "alwaysAsks": "Zawsze pyta"
+    "alwaysAsks": "Zawsze pyta",
+    "actionAsk": "Zawsze pytaj"
   },
   "adminMapDatasets": {
     "loading": "Ładowanie zbioru danych…",
@@ -7745,7 +7746,16 @@
       "batchToggleHint": "Odznacz pozycje, których nie chcesz — zostaną utworzone tylko zaznaczone.",
       "batchAllUnchecked": "Nic nie wybrano — zatwierdzenie nie utworzy żadnej pozycji. Jeśli nie chcesz żadnej, wybierz Odrzuć.",
       "builtinBadge": "Wbudowane",
-      "connectFirstHint": "Połącz Microsoft 365 w Ustawienia → Połączenia, aby korzystać z tych narzędzi."
+      "connectFirstHint": "Połącz Microsoft 365 w Ustawienia → Połączenia, aby korzystać z tych narzędzi.",
+      "offHint": {
+        "label": "Microsoft 365 jest wyłączony",
+        "titleEverywhere": "To wygląda na pytanie o Twoje konto Microsoft 365, ale narzędzia Microsoft 365 są wyłączone. Otwórz narzędzia łączników, aby je włączyć.",
+        "titleChat": "To wygląda na pytanie o Twoje konto Microsoft 365, ale narzędzia Microsoft 365 są wyłączone dla tego czatu. Otwórz narzędzia łączników, aby je włączyć.",
+        "dismiss": "Ukryj tę sugestię",
+        "settingLabel": "Sugeruj włączenie, gdy wiadomość tego wymaga",
+        "settingHelp": "Gdy narzędzia Microsoft 365 są wyłączone, a pytasz o pocztę, kalendarz lub pliki, nad polem wiadomości pojawi się małe przypomnienie."
+      },
+      "readsDefaultNote": "Wyszukiwanie działa bez pytania. Wszystko, co coś tworzy lub zmienia, zawsze najpierw pyta. Poniżej możesz to zmienić dla każdego narzędzia."
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",

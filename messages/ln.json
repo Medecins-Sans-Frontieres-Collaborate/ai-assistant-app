@@ -6256,7 +6256,8 @@
     "policyBlock": "Kopekisa",
     "policyGroupLabel": "Ntina ya kolongola ndingisa mpo na {tool}",
     "listHint": "Tia ndenge nini mokoki koleka soki mosungi alingi kosala mokoloto nyonso — na lisolo nyonso. Kotuna ezali ya liboso; Kopekisa elongaka tango nyonso.",
-    "alwaysAsks": "Atunaka tango nyonso"
+    "alwaysAsks": "Atunaka tango nyonso",
+    "actionAsk": "Tuna ntango nyonso"
   },
   "adminMapDatasets": {
     "loading": "Ebongo ensemble ezali kokotama…",
@@ -7729,7 +7730,16 @@
       "batchToggleHint": "Longola marke na ba éléments olingi te — kaka ba éléments oponi ekosalema.",
       "batchAllUnchecked": "Oponi eloko te — soki o ndimi, eloko moko ekosalema te. Soki olingi eloko moko te, koboya ntango nyonso.",
       "builtinBadge": "Ya kati",
-      "connectFirstHint": "Lia Microsoft 365 na Paramètres → Connexions pona kosalela ba outils oyo."
+      "connectFirstHint": "Lia Microsoft 365 na Paramètres → Connexions pona kosalela ba outils oyo.",
+      "offHint": {
+        "label": "Microsoft 365 ezali ya kofungwama te",
+        "titleEverywhere": "Ezali lokola motuna na ntina ya compte na yo ya Microsoft 365, kasi outils ya Microsoft 365 ekangami. Fungola connector tools mpo na kofungola yango.",
+        "titleChat": "Ezali lokola motuna na ntina ya compte na yo ya Microsoft 365, kasi outils ya Microsoft 365 ekangami mpo na chat oyo. Fungola connector tools mpo na kofungola yango.",
+        "dismiss": "Bomba likanisi oyo",
+        "settingLabel": "Pesa likanisi ya kofungola tango message moko esengi yango",
+        "settingHelp": "Tango outils ya Microsoft 365 ekangami mpe otuni na ntina ya mail, calendrier to ba fichiers na yo, ekaniseli moke ebimaka likolo ya message box."
+      },
+      "readsDefaultNote": "Koluka makambo esalemaka kozanga kotuna. Nyonso oyo ekelaka to ebongolaka eloko etunaka liboso ntango nyonso. Okoki kobongola yango mpo na outil moko na moko awa na nse."
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",

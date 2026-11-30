@@ -6256,7 +6256,8 @@
     "policyBlock": "Dènà",
     "policyGroupLabel": "Ètò ìfọwọ́si fún {tool}",
     "listHint": "Ṣètò ohun tí yóò ṣẹlẹ̀ nígbà tí iranwọ̀ fẹ́ ṣiṣẹ́ kọọkan — ní gbogbo ìjíròrò. Bí a ṣe ń béèrè ni àyànfẹ́; Dènà máa ṣàkóso ní gbogbo igba.",
-    "alwaysAsks": "Maa n beere nigbagbogbo"
+    "alwaysAsks": "Maa n beere nigbagbogbo",
+    "actionAsk": "Maa bèrè"
   },
   "adminMapDatasets": {
     "loading": "N gbìyànjú ìkó dataset…",
@@ -7729,7 +7730,16 @@
       "batchToggleHint": "Yọ àyẹ̀wọ̀ kúrò lórí ohun tí o kò fẹ́ — àwọn ohun tí o yàn níkan ni a dá.",
       "batchAllUnchecked": "Kò sí ohun tí a yàn — tí o bá fọwọ́si, kò ní dá ohunkóhun. Kó kọ́ dipo bẹ́ẹ̀ tí o bá fẹ́ kó ṣiẹ̀.",
       "builtinBadge": "Tí a dá sílẹ̀.",
-      "connectFirstHint": "Sopọ̀ Microsoft 365 nínú Eto → Àsopọ̀ kí o lè lò àwọn irinṣẹ́ wọ̀nyí."
+      "connectFirstHint": "Sopọ̀ Microsoft 365 nínú Eto → Àsopọ̀ kí o lè lò àwọn irinṣẹ́ wọ̀nyí.",
+      "offHint": {
+        "label": "Microsoft 365 wa ni pipa",
+        "titleEverywhere": "Ó dàbí ìbéèrè nípa àkọọlẹ Microsoft 365 rẹ, ṣùgbọ́n irinṣẹ́ Microsoft 365 ti wa ni pipa. Ṣí connector tools láti tan wọn.",
+        "titleChat": "Ó dàbí ìbéèrè nípa àkọọlẹ Microsoft 365 rẹ, ṣùgbọ́n irinṣẹ́ Microsoft 365 ti wa ni pipa fún ìjíròrò yìí. Ṣí connector tools láti tan wọn.",
+        "dismiss": "Fi àbá yìí pamọ́",
+        "settingLabel": "Dábàá títan-an nígbà tí ifiranṣẹ bá nílò rẹ̀",
+        "settingHelp": "Nígbà tí irinṣẹ́ Microsoft 365 bá wa ni pipa, tí o sì béèrè nípa mail, kalẹ́ńdà tàbí fáìlì rẹ, ìrántí kékeré kan máa hàn lókè apoti ifiranṣẹ."
+      },
+      "readsDefaultNote": "Wíwo nǹkan kò nílò ìbéèrè. Ohunkóhun tó bá dá tàbí yí nǹkan padà máa béèrè kọ́kọ́. O lè yí èyí padà fún irinṣẹ́ kọ̀ọ̀kan ní ìsàlẹ̀."
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",

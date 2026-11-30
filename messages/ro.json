@@ -6272,7 +6272,8 @@
     "policyBlock": "Blochează",
     "policyGroupLabel": "Politica de aprobare pentru {tool}",
     "listHint": "Setați ce se întâmplă când asistentul dorește să folosească fiecare instrument — în fiecare conversație. Opțiunea implicită este Întreabă; Blocarea are întotdeauna prioritate.",
-    "alwaysAsks": "Întreabă întotdeauna"
+    "alwaysAsks": "Întreabă întotdeauna",
+    "actionAsk": "Întreabă întotdeauna"
   },
   "adminMapDatasets": {
     "loading": "Se încarcă setul de date…",
@@ -7745,7 +7746,16 @@
       "batchToggleHint": "Debifați elementele pe care nu le doriți — doar cele bifate vor fi create.",
       "batchAllUnchecked": "Nimic selectat — aprobarea nu va crea nimic. Respingeți dacă nu doriți niciun element.",
       "builtinBadge": "Integrat",
-      "connectFirstHint": "Conectați Microsoft 365 în Setări → Conexiuni pentru a folosi aceste instrumente."
+      "connectFirstHint": "Conectați Microsoft 365 în Setări → Conexiuni pentru a folosi aceste instrumente.",
+      "offHint": {
+        "label": "Microsoft 365 este dezactivat",
+        "titleEverywhere": "Aceasta pare a fi o întrebare despre contul dvs. Microsoft 365, dar instrumentele Microsoft 365 sunt dezactivate. Deschideți instrumentele conectorului pentru a le activa.",
+        "titleChat": "Aceasta pare a fi o întrebare despre contul dvs. Microsoft 365, dar instrumentele Microsoft 365 sunt dezactivate pentru acest chat. Deschideți instrumentele conectorului pentru a le activa.",
+        "dismiss": "Ascundeți această sugestie",
+        "settingLabel": "Sugerați activarea când un mesaj are nevoie",
+        "settingHelp": "Când instrumentele Microsoft 365 sunt dezactivate și întrebați despre e-mailul, calendarul sau fișierele dvs., apare un mic memento deasupra casetei de mesaj."
+      },
+      "readsDefaultNote": "Căutarea informațiilor rulează fără a întreba. Orice creează sau modifică ceva întreabă întotdeauna mai întâi. Puteți schimba asta mai jos, pentru fiecare instrument."
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",

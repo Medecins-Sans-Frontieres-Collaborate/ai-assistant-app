@@ -6256,7 +6256,8 @@
     "policyBlock": "Toshe",
     "policyGroupLabel": "Dokar amincewa don {tool}",
     "listHint": "Saita abin da zai faru idan mataimaki yana so ya kunna kowanne kayan aiki — a kowace tattaunawa. Tambaya shine tsoho; Toshe zai fi ko yaushe.",
-    "alwaysAsks": "Kullum yana tambaya"
+    "alwaysAsks": "Kullum yana tambaya",
+    "actionAsk": "Kullum tambaya"
   },
   "adminMapDatasets": {
     "loading": "Ana loda kundin bayanai…",
@@ -7729,7 +7730,16 @@
       "batchToggleHint": "Cire alamar abubuwan da ba ka so — abinda ka bari kawai za a ƙirƙira.",
       "batchAllUnchecked": "Ba a zaɓi komai ba — amincewa babu abinda za a ƙirƙira. Zaɓi 'ki' idan ba ka son wani.",
       "builtinBadge": "Na ciki",
-      "connectFirstHint": "Haɗa Microsoft 365 a Saituna → Connections domin amfani da waɗannan kayan aikin."
+      "connectFirstHint": "Haɗa Microsoft 365 a Saituna → Connections domin amfani da waɗannan kayan aikin.",
+      "offHint": {
+        "label": "Microsoft 365 a kashe yake",
+        "titleEverywhere": "Wannan ya yi kama da tambaya game da asusun Microsoft 365 ɗinka, amma an kashe kayan aikin Microsoft 365. Buɗe connector tools don kunna su.",
+        "titleChat": "Wannan ya yi kama da tambaya game da asusun Microsoft 365 ɗinka, amma an kashe kayan aikin Microsoft 365 a wannan hira. Buɗe connector tools don kunna su.",
+        "dismiss": "Ɓoye wannan shawara",
+        "settingLabel": "Ba da shawarar kunnawa idan saƙo na buƙatar hakan",
+        "settingHelp": "Idan an kashe kayan aikin Microsoft 365 kuma ka tambayi imel, kalanda ko fayilolinka, ƙaramin tunatarwa zai bayyana a sama da akwatin saƙo."
+      },
+      "readsDefaultNote": "Neman bayanai yana gudana ba tare da tambaya ba. Duk abin da ke ƙirƙira ko canja wani abu yana fara tambaya. Za ka iya canja wannan ga kowane kayan aiki a ƙasa."
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",

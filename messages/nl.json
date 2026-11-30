@@ -6272,7 +6272,8 @@
     "policyBlock": "Blokkeren",
     "policyGroupLabel": "Goedkeuringsbeleid voor {tool}",
     "listHint": "Stel in wat er gebeurt wanneer de assistent elk hulpmiddel wil gebruiken — in elk gesprek. Vragen is de standaard; Blokkeren is altijd leidend.",
-    "alwaysAsks": "Vraagt altijd"
+    "alwaysAsks": "Vraagt altijd",
+    "actionAsk": "Altijd vragen"
   },
   "adminMapDatasets": {
     "loading": "Dataset wordt geladen…",
@@ -7745,7 +7746,16 @@
       "batchToggleHint": "Vink de punten uit die je niet wilt — alleen aangevinkte punten worden aangemaakt.",
       "batchAllUnchecked": "Niets geselecteerd — goedkeuren zou niets aanmaken. Weiger als je niets wilt.",
       "builtinBadge": "Standaard",
-      "connectFirstHint": "Verbind Microsoft 365 via Instellingen → Verbindingen om deze hulpmiddelen te gebruiken."
+      "connectFirstHint": "Verbind Microsoft 365 via Instellingen → Verbindingen om deze hulpmiddelen te gebruiken.",
+      "offHint": {
+        "label": "Microsoft 365 staat uit",
+        "titleEverywhere": "Dit lijkt een vraag over je Microsoft 365-account, maar de Microsoft 365-hulpmiddelen staan uit. Open de connector tools om ze in te schakelen.",
+        "titleChat": "Dit lijkt een vraag over je Microsoft 365-account, maar de Microsoft 365-hulpmiddelen staan uit voor deze chat. Open de connector tools om ze in te schakelen.",
+        "dismiss": "Deze suggestie verbergen",
+        "settingLabel": "Voorstellen om in te schakelen wanneer een bericht dit nodig heeft",
+        "settingHelp": "Wanneer Microsoft 365-hulpmiddelen uitstaan en je vraagt naar je e-mail, agenda of bestanden, verschijnt er een kleine herinnering boven het berichtvak."
+      },
+      "readsDefaultNote": "Zoeken gebeurt zonder te vragen. Voor alles wat iets maakt of wijzigt, wordt altijd eerst gevraagd. Je kunt dit hieronder per hulpmiddel wijzigen."
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",

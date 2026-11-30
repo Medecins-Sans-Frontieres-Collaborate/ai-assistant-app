@@ -6303,7 +6303,8 @@
     "policyBlock": "阻止",
     "policyGroupLabel": "{tool} 的审批策略",
     "listHint": "设置助手在每次对话中想要运行每个工具时的处理方式。默认是“询问”；“阻止”优先生效。",
-    "alwaysAsks": "总是询问"
+    "alwaysAsks": "总是询问",
+    "actionAsk": "始终询问"
   },
   "adminMapDatasets": {
     "loading": "正在加载数据集…",
@@ -7776,7 +7777,16 @@
       "batchToggleHint": "取消勾选不需要的项——只会创建勾选的项目。",
       "batchAllUnchecked": "未选择任何项——批准将不会创建任何内容。如无需可选择拒绝。",
       "builtinBadge": "内置",
-      "connectFirstHint": "请在“设置 → 连接”中连接 Microsoft 365 以使用这些工具。"
+      "connectFirstHint": "请在“设置 → 连接”中连接 Microsoft 365 以使用这些工具。",
+      "offHint": {
+        "label": "Microsoft 365 已关闭",
+        "titleEverywhere": "这看起来像是在询问您的 Microsoft 365 帐户，但 Microsoft 365 工具已关闭。打开连接器工具将其开启。",
+        "titleChat": "这看起来像是在询问您的 Microsoft 365 帐户，但此聊天的 Microsoft 365 工具已关闭。打开连接器工具将其开启。",
+        "dismiss": "隐藏此建议",
+        "settingLabel": "消息需要时建议开启",
+        "settingHelp": "当 Microsoft 365 工具关闭，而您询问邮件、日历或文件时，消息框上方会显示一个小提醒。"
+      },
+      "readsDefaultNote": "查找信息无需询问。任何创建或更改内容的操作都会先询问。您可在下方按工具更改此设置。"
     },
     "playbooks": {
       "chipLabel": "剧本：{title}",

@@ -6272,7 +6272,8 @@
     "policyBlock": "Blokir",
     "policyGroupLabel": "Kebijakan persetujuan untuk {tool}",
     "listHint": "Atur tindakan saat asisten ingin menjalankan setiap alat — di setiap percakapan. Tanya adalah default; Blokir selalu diutamakan.",
-    "alwaysAsks": "Selalu bertanya"
+    "alwaysAsks": "Selalu bertanya",
+    "actionAsk": "Selalu tanya"
   },
   "adminMapDatasets": {
     "loading": "Memuat dataset…",
@@ -7745,7 +7746,16 @@
       "batchToggleHint": "Hapus centang item yang tidak ingin dibuat — hanya yang dicentang yang akan dibuat.",
       "batchAllUnchecked": "Tidak ada yang dipilih — menyetujui tidak akan membuat apapun. Tolak jika Anda tidak ingin membuat apa pun.",
       "builtinBadge": "Bawaan",
-      "connectFirstHint": "Hubungkan Microsoft 365 di Pengaturan → Koneksi untuk menggunakan alat-alat ini."
+      "connectFirstHint": "Hubungkan Microsoft 365 di Pengaturan → Koneksi untuk menggunakan alat-alat ini.",
+      "offHint": {
+        "label": "Microsoft 365 dinonaktifkan",
+        "titleEverywhere": "Ini tampaknya pertanyaan tentang akun Microsoft 365 Anda, tetapi alat Microsoft 365 sedang dinonaktifkan. Buka alat konektor untuk mengaktifkannya.",
+        "titleChat": "Ini tampaknya pertanyaan tentang akun Microsoft 365 Anda, tetapi alat Microsoft 365 dinonaktifkan untuk chat ini. Buka alat konektor untuk mengaktifkannya.",
+        "dismiss": "Sembunyikan saran ini",
+        "settingLabel": "Sarankan mengaktifkan saat pesan memerlukannya",
+        "settingHelp": "Saat alat Microsoft 365 dinonaktifkan dan Anda bertanya tentang email, kalender, atau file, pengingat kecil akan muncul di atas kotak pesan."
+      },
+      "readsDefaultNote": "Mencari informasi berjalan tanpa bertanya. Apa pun yang membuat atau mengubah sesuatu akan selalu meminta izin terlebih dahulu. Anda dapat mengubahnya per alat di bawah."
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",

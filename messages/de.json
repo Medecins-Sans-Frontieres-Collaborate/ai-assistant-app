@@ -6272,7 +6272,8 @@
     "policyBlock": "Blockieren",
     "policyGroupLabel": "Genehmigungsrichtlinie für {tool}",
     "listHint": "Legen Sie fest, was geschieht, wenn der Assistent jedes Tool ausführen möchte – in jedem Gespräch. \"Fragen\" ist die Standardeinstellung; \"Blockieren\" hat immer Vorrang.",
-    "alwaysAsks": "Fragt immer nach"
+    "alwaysAsks": "Fragt immer nach",
+    "actionAsk": "Immer nachfragen"
   },
   "adminMapDatasets": {
     "loading": "Datensatz wird geladen…",
@@ -7745,7 +7746,16 @@
       "batchToggleHint": "Deaktivieren Sie die Einträge, die Sie nicht möchten — nur markierte Einträge werden erstellt.",
       "batchAllUnchecked": "Nichts ausgewählt — eine Freigabe würde nichts erstellen. Lehnen Sie ab, wenn Sie keines wünschen.",
       "builtinBadge": "Integriert",
-      "connectFirstHint": "Verbinden Sie Microsoft 365 in Einstellungen → Verbindungen, um diese Tools zu nutzen."
+      "connectFirstHint": "Verbinden Sie Microsoft 365 in Einstellungen → Verbindungen, um diese Tools zu nutzen.",
+      "offHint": {
+        "label": "Microsoft 365 ist deaktiviert",
+        "titleEverywhere": "Das sieht nach einer Frage zu Ihrem Microsoft 365-Konto aus, aber die Microsoft 365-Tools sind deaktiviert. Öffnen Sie die Connector-Tools, um sie zu aktivieren.",
+        "titleChat": "Das sieht nach einer Frage zu Ihrem Microsoft 365-Konto aus, aber die Microsoft 365-Tools sind für diesen Chat deaktiviert. Öffnen Sie die Connector-Tools, um sie zu aktivieren.",
+        "dismiss": "Diesen Hinweis ausblenden",
+        "settingLabel": "Zum Aktivieren auffordern, wenn eine Nachricht es erfordert",
+        "settingHelp": "Wenn Microsoft 365-Tools deaktiviert sind und Sie nach E-Mails, Kalender oder Dateien fragen, wird über dem Nachrichtenfeld ein kleiner Hinweis angezeigt."
+      },
+      "readsDefaultNote": "Nachschlagen funktioniert ohne Rückfrage. Alles, was etwas erstellt oder ändert, fragt immer zuerst nach. Sie können dies unten pro Tool ändern."
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",

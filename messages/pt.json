@@ -6272,7 +6272,8 @@
     "policyBlock": "Bloquear",
     "policyGroupLabel": "Política de aprovação para {tool}",
     "listHint": "Defina o que acontece quando o assistente quiser usar cada ferramenta — em todas as conversas. Perguntar é o padrão; Bloquear sempre prevalece.",
-    "alwaysAsks": "Sempre pergunta"
+    "alwaysAsks": "Sempre pergunta",
+    "actionAsk": "Perguntar sempre"
   },
   "adminMapDatasets": {
     "loading": "Carregando conjunto de dados…",
@@ -7745,7 +7746,16 @@
       "batchToggleHint": "Desmarque os itens que não deseja — apenas os itens marcados serão criados.",
       "batchAllUnchecked": "Nada selecionado — aprovar assim não criará nada. Negue se não quiser nenhum.",
       "builtinBadge": "Nativo",
-      "connectFirstHint": "Conecte-se ao Microsoft 365 em Configurações → Conexões para usar essas ferramentas."
+      "connectFirstHint": "Conecte-se ao Microsoft 365 em Configurações → Conexões para usar essas ferramentas.",
+      "offHint": {
+        "label": "Microsoft 365 está desativado",
+        "titleEverywhere": "Isto parece ser uma pergunta sobre a sua conta Microsoft 365, mas as ferramentas do Microsoft 365 estão desativadas. Abra as ferramentas do conector para as ativar.",
+        "titleChat": "Isto parece ser uma pergunta sobre a sua conta Microsoft 365, mas as ferramentas do Microsoft 365 estão desativadas para esta conversa. Abra as ferramentas do conector para as ativar.",
+        "dismiss": "Ocultar esta sugestão",
+        "settingLabel": "Sugerir ativação quando uma mensagem precisar",
+        "settingHelp": "Quando as ferramentas do Microsoft 365 estão desativadas e pergunta sobre o seu e-mail, calendário ou ficheiros, aparece um pequeno lembrete acima da caixa de mensagem."
+      },
+      "readsDefaultNote": "Procurar informações é feito sem perguntar. Qualquer ação que crie ou altere algo pede sempre primeiro. Pode alterar isto por ferramenta abaixo."
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",

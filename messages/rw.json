@@ -6256,7 +6256,8 @@
     "policyBlock": "Funga",
     "policyGroupLabel": "Politiki yo kwemeza kuri {tool}",
     "listHint": "Shyiraho icyo gukora igihe umufasha ashaka gukoresha buri gikoresho—muri buri biganiro. Gusaba ni byo bisanzwe; Gufunga bihora bitsinda.",
-    "alwaysAsks": "Iburira buri gihe"
+    "alwaysAsks": "Iburira buri gihe",
+    "actionAsk": "Baza buri gihe"
   },
   "adminMapDatasets": {
     "loading": "Birimo gutwara dataset…",
@@ -7729,7 +7730,16 @@
       "batchToggleHint": "Siba ibitari ngombwa — gusa ibyatoranyijwe ni byo bizahabwa.",
       "batchAllUnchecked": "Ntakintu cyatoranijwe — kwemera ntacyo byatanga. Hitamo guhakanira ko nta na kimwe ushaka.",
       "builtinBadge": "Birimo imbere",
-      "connectFirstHint": "Huzwa na Microsoft 365 muri Settings → Connections kugirango ukoreshe ibi bikoresho."
+      "connectFirstHint": "Huzwa na Microsoft 365 muri Settings → Connections kugirango ukoreshe ibi bikoresho.",
+      "offHint": {
+        "label": "Microsoft 365 irazimye",
+        "titleEverywhere": "Ibi bisa n'ikibazo kijyanye na konti yawe ya Microsoft 365, ariko ibikoresho bya Microsoft 365 birazimye. Fungura connector tools kugira ngo ubikoreshe.",
+        "titleChat": "Ibi bisa n'ikibazo kijyanye na konti yawe ya Microsoft 365, ariko ibikoresho bya Microsoft 365 byazimijwe kuri iki kiganiro. Fungura connector tools kugira ngo ubikoreshe.",
+        "dismiss": "Hisha iki cyifuzo",
+        "settingLabel": "Tanga inama yo kubikoresha iyo ubutumwa bubikeneye",
+        "settingHelp": "Iyo ibikoresho bya Microsoft 365 byazimye kandi ubajije kuri imeyili, kalendari cyangwa dosiye zawe, kwibutsa kugufi kugaragara hejuru y'aho wandikira ubutumwa."
+      },
+      "readsDefaultNote": "Gushakisha amakuru bikorwa nta kubaza. Ikintu cyose gishyiraho cyangwa gihindura ikintu kibanza kubazwa. Ushobora kubihindura kuri buri gikoresho hasi."
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",

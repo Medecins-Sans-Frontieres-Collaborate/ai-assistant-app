@@ -6256,7 +6256,8 @@
     "policyBlock": "Blokiraj",
     "policyGroupLabel": "Pravila odobravanja za {tool}",
     "listHint": "Podesite šta se dešava kada asistent želi da pokrene svaki alat — u svakom razgovoru. Traži je podrazumevano; Blokiraj uvek ima prednost.",
-    "alwaysAsks": "Uvek pita"
+    "alwaysAsks": "Uvek pita",
+    "actionAsk": "Uvek pitaj"
   },
   "adminMapDatasets": {
     "loading": "Učitavanje skupa podataka…",
@@ -7729,7 +7730,16 @@
       "batchToggleHint": "Odčekirajte stavke koje ne želite — kreiraju se samo označene stavke.",
       "batchAllUnchecked": "Ništa nije izabrano — odobravanjem se ništa neće kreirati. Odbijte ako ne želite ništa.",
       "builtinBadge": "Ugrađeno",
-      "connectFirstHint": "Povežite Microsoft 365 u Podešavanjima → Konekcije kako biste koristili ove alate."
+      "connectFirstHint": "Povežite Microsoft 365 u Podešavanjima → Konekcije kako biste koristili ove alate.",
+      "offHint": {
+        "label": "Microsoft 365 je isključen",
+        "titleEverywhere": "Ovo izgleda kao pitanje o vašem Microsoft 365 nalogu, ali su Microsoft 365 alati isključeni. Otvorite connector tools da ih uključite.",
+        "titleChat": "Ovo izgleda kao pitanje o vašem Microsoft 365 nalogu, ali su Microsoft 365 alati isključeni za ovo ćaskanje. Otvorite connector tools da ih uključite.",
+        "dismiss": "Sakrij ovaj predlog",
+        "settingLabel": "Predloži uključivanje kada je poruci to potrebno",
+        "settingHelp": "Kada su Microsoft 365 alati isključeni, a pitate o pošti, kalendaru ili datotekama, mali podsetnik se pojavljuje iznad polja za poruku."
+      },
+      "readsDefaultNote": "Pretraga radi bez pitanja. Sve što nešto pravi ili menja uvek prvo pita. To možete promeniti po alatu ispod."
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",

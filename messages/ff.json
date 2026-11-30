@@ -6256,7 +6256,8 @@
     "policyBlock": "Daggi",
     "policyGroupLabel": "Njeɗɗo ngol e teeŋtinol {tool}",
     "listHint": "Suɓo hol ko yimɓe tawi so matuɗo waɗi yamiro ngal jaaɓtol — e dogon ko jaŋngol. Ñaamaa e korɗo; Daggi ko moɗɗo arɗo.",
-    "alwaysAsks": "Hannde humondiri"
+    "alwaysAsks": "Hannde humondiri",
+    "actionAsk": "Naamnu sahaa fof"
   },
   "adminMapDatasets": {
     "loading": "Dataset sedang yaru…",
@@ -7729,7 +7730,16 @@
       "batchToggleHint": "Hettin item ngo a waawi, suɓi item paltooɗi tan.",
       "batchAllUnchecked": "Alaa holi suɓii — approval walla o waawi renndude. Hettin koo anndaa tan.",
       "builtinBadge": "Batagol",
-      "connectFirstHint": "Jokkondir Microsoft 365 e Settings → Connections ngol njaɓir jeyɗe ɗi ndiyam."
+      "connectFirstHint": "Jokkondir Microsoft 365 e Settings → Connections ngol njaɓir jeyɗe ɗi ndiyam.",
+      "offHint": {
+        "label": "Microsoft 365 ko daaƴii",
+        "titleEverywhere": "Ndee no wayi ɗaɓɓitannde baɗte konte maa Microsoft 365, amma kuutorɗe Microsoft 365 ko daaƴii. Uddit kuutorɗe ceŋagol ngam huɓtude ɗe.",
+        "titleChat": "Ndee no wayi ɗaɓɓitannde baɗte konte maa Microsoft 365, amma kuutorɗe Microsoft 365 ko daaƴii e ndee yeesoorde. Uddit kuutorɗe ceŋagol ngam huɓtude ɗe.",
+        "dismiss": "Suuɗi ndee suggu",
+        "settingLabel": "Suggiri huɓtude nde ɓatakuru hiɓii ɗum",
+        "settingHelp": "So kuutorɗe Microsoft 365 ko daaƴii, tee aɗa naamna baɗte imeel maa, kalande maa walla piille maa, siftorɗe pamarel ngartata dow nokku saakinirde ɓatakuru."
+      },
+      "readsDefaultNote": "Yiylooji golloto ko alaa naamndee. Fof ko sosata walla waylata goɗɗum, ɗum naamnoto kadi. Aɗa waawi waylude ɗum e kala kuutorgal les ɗoo."
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",

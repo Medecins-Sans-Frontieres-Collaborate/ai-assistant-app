@@ -6303,7 +6303,8 @@
     "policyBlock": "Chặn",
     "policyGroupLabel": "Chính sách phê duyệt cho {tool}",
     "listHint": "Thiết lập hành động khi trợ lý muốn sử dụng từng công cụ — áp dụng cho mọi cuộc hội thoại. Hỏi là mặc định; Chặn luôn ưu tiên.",
-    "alwaysAsks": "Luôn hỏi"
+    "alwaysAsks": "Luôn hỏi",
+    "actionAsk": "Luôn hỏi"
   },
   "adminMapDatasets": {
     "loading": "Đang tải tập dữ liệu…",
@@ -7776,7 +7777,16 @@
       "batchToggleHint": "Bỏ chọn các mục bạn không muốn — chỉ các mục đã chọn mới được tạo.",
       "batchAllUnchecked": "Không có mục nào được chọn — nếu phê duyệt sẽ không tạo gì cả. Nếu không muốn tạo gì, hãy từ chối.",
       "builtinBadge": "Tích hợp sẵn",
-      "connectFirstHint": "Kết nối Microsoft 365 trong Cài đặt → Kết nối để sử dụng các công cụ này."
+      "connectFirstHint": "Kết nối Microsoft 365 trong Cài đặt → Kết nối để sử dụng các công cụ này.",
+      "offHint": {
+        "label": "Microsoft 365 đang tắt",
+        "titleEverywhere": "Có vẻ đây là câu hỏi về tài khoản Microsoft 365 của bạn, nhưng công cụ Microsoft 365 đang bị tắt. Mở connector tools để bật.",
+        "titleChat": "Có vẻ đây là câu hỏi về tài khoản Microsoft 365 của bạn, nhưng công cụ Microsoft 365 đang bị tắt cho cuộc trò chuyện này. Mở connector tools để bật.",
+        "dismiss": "Ẩn gợi ý này",
+        "settingLabel": "Gợi ý bật khi tin nhắn cần",
+        "settingHelp": "Khi công cụ Microsoft 365 đang tắt và bạn hỏi về thư, lịch hoặc tệp, một lời nhắc nhỏ sẽ xuất hiện phía trên hộp soạn tin nhắn."
+      },
+      "readsDefaultNote": "Việc tra cứu chạy mà không cần hỏi. Mọi thao tác tạo hoặc thay đổi đều luôn hỏi trước. Bạn có thể đổi cài đặt này cho từng công cụ bên dưới."
     },
     "playbooks": {
       "chipLabel": "Quy trình: {title}",

@@ -6272,7 +6272,8 @@
     "policyBlock": "Blocca",
     "policyGroupLabel": "Politica di approvazione per {tool}",
     "listHint": "Imposta cosa succede quando l’assistente vuole utilizzare ciascuno strumento, in ogni conversazione. La modalità Chiedi è predefinita; Blocca ha sempre la precedenza.",
-    "alwaysAsks": "Chiede sempre"
+    "alwaysAsks": "Chiede sempre",
+    "actionAsk": "Chiedi sempre"
   },
   "adminMapDatasets": {
     "loading": "Caricamento dataset…",
@@ -7745,7 +7746,16 @@
       "batchToggleHint": "Deseleziona gli elementi che non desideri — solo quelli selezionati saranno creati.",
       "batchAllUnchecked": "Nessuna selezione — approvando non verrà creato nulla. Rifiuta se non ne vuoi nessuno.",
       "builtinBadge": "Integrato",
-      "connectFirstHint": "Collega Microsoft 365 in Impostazioni → Connessioni per usare questi strumenti."
+      "connectFirstHint": "Collega Microsoft 365 in Impostazioni → Connessioni per usare questi strumenti.",
+      "offHint": {
+        "label": "Microsoft 365 è disattivato",
+        "titleEverywhere": "Sembra una domanda sul tuo account Microsoft 365, ma gli strumenti di Microsoft 365 sono disattivati. Apri gli strumenti connettore per attivarli.",
+        "titleChat": "Sembra una domanda sul tuo account Microsoft 365, ma gli strumenti di Microsoft 365 sono disattivati per questa chat. Apri gli strumenti connettore per attivarli.",
+        "dismiss": "Nascondi questo suggerimento",
+        "settingLabel": "Suggerisci di attivare quando un messaggio lo richiede",
+        "settingHelp": "Quando gli strumenti di Microsoft 365 sono disattivati e chiedi di posta, calendario o file, compare un piccolo promemoria sopra la casella di messaggio."
+      },
+      "readsDefaultNote": "La ricerca di informazioni avviene senza chiedere. Qualsiasi azione che crea o modifica qualcosa chiede sempre prima. Puoi cambiarlo per ogni strumento qui sotto."
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",

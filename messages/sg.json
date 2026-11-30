@@ -6256,7 +6256,8 @@
     "policyBlock": "Ko",
     "policyGroupLabel": "Likodro mo herë-ti {tool}",
     "listHint": "Sôko lo apë angu ti assistant mo yeke hûnda tool yeke se na kêtê tî sôsô. \"Ask\" é likohola; \"Block\" ndö tî dua.",
-    "alwaysAsks": "A sï yeke sô demandä."
+    "alwaysAsks": "A sï yeke sô demandä.",
+    "actionAsk": "Hûnda lâkûe"
   },
   "adminMapDatasets": {
     "loading": "Dataset ti chargement…",
@@ -7729,7 +7730,16 @@
       "batchToggleHint": "Gungu tânga ayê lo kêtê — tânga ti lo kodro yêkê bê tânga ti sâla.",
       "batchAllUnchecked": "Ala ayeke tî sè. Sô lo kodro swê, ala bâgara ka bâ sâla. Fangbê wu sô lo ayeke bâara wu.",
       "builtinBadge": "Dî ti bâti",
-      "connectFirstHint": "Yînga Microsoft 365 na Réglages → Connections sô lo yêmbî ti diki outil yê."
+      "connectFirstHint": "Yînga Microsoft 365 na Réglages → Connections sô lo yêmbî ti diki outil yê.",
+      "offHint": {
+        "label": "Microsoft 365 alingbi pepe",
+        "titleEverywhere": "A yeke ngangu na mbi tî konta ti Microsoft 365, mais bapepa ti Microsoft 365 azâ pepe. Mbi na panneau ti connector tools po ti zîa azo.",
+        "titleChat": "A yeke ngangu na mbi tî konta ti Microsoft 365, mais bapepa ti Microsoft 365 azâ pepe na zo ti tene so. Mbi na panneau ti connector tools po ti zîa azo.",
+        "dismiss": "Sûnda sôti tene",
+        "settingLabel": "Tene na zîa azo tongana message a hinga ni",
+        "settingHelp": "Tongana bapepa ti Microsoft 365 azâ pepe, na mo hûnda tî mail, calendrier wala fichiers ti mo, rappel kete ayeke ga na likô tî boîte tî message."
+      },
+      "readsDefaultNote": "Löndöngö tene ayeke sala wala hûnda pepe. Kôzo yê nyonso so asala wala abedö mbênî yeke hûnda ndo kôzo. Mo lîngbi ti changer sô na sese tî outil na gbe."
     },
     "playbooks": {
       "chipLabel": "Playbook: {title}",
