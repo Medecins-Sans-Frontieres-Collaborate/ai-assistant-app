@@ -69,6 +69,8 @@ import {
   groupOfTool,
 } from '@/lib/services/m365/tools/toolGroups';
 
+import { sanitizeForLog } from '@/lib/utils/server/log/logSanitization';
+
 export interface M365ToolDefinitionLike {
   name: string;
   description?: string;
@@ -359,6 +361,20 @@ export function createM365ToolExecutor(
         );
         return { resultText, isError: false };
       } catch (error) {
+        // A wrong argument is the model's to fix and is reported to it; any
+        // other failure is ours to see. Tool name, error kind and a short
+        // message only: never arguments or results.
+        if (!(error instanceof M365ToolInputError)) {
+          const failure = error as { name?: string; kind?: string };
+          console.warn(
+            `[m365-tools] ${toolName} failed:`,
+            sanitizeForLog(
+              `${failure?.name ?? 'Error'}${failure?.kind ? `/${failure.kind}` : ''}: ${
+                error instanceof Error ? error.message.slice(0, 200) : ''
+              }`,
+            ),
+          );
+        }
         return { resultText: mapFailureToText(error), isError: true };
       }
     },
