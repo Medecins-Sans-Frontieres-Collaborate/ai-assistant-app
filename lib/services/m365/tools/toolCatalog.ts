@@ -593,7 +593,7 @@ export const M365_TOOL_SPECS: M365ToolSpec[] = [
   {
     name: 'mail_digest',
     description:
-      "Rollup of a configured SHARED mailbox for a period (overnight / today / this week): conversations classified (needs action / awaiting someone / FYI / bulk) with counts, top items and reasons. For the user's own mail use comms_triage.",
+      'Mail-only rollup of one mailbox for a period (overnight / today / this week): conversations grouped and classified (needs action / awaiting someone / FYI / bulk) with counts, top items and reasons. Use when the user asks for an inbox digest or names a shared mailbox. For "triage", "what did I miss", chats, invitations, spam or suspicious mail use comms_triage.',
     scopes: ['Mail.Read'],
     budgetKey: 'feature.m365.mail.deepScansPerDay',
     inputSchema: {
