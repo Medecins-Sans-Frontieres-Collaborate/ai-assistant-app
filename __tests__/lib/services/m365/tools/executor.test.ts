@@ -46,12 +46,11 @@ beforeEach(() => {
 });
 
 describe('listTools (scope probe)', () => {
-  it('lists all 11 tools when every scope is granted', async () => {
+  it('lists every catalog tool when every scope is granted', async () => {
     mintGraphTokenMock.mockResolvedValue('token');
     const executor = createM365ToolExecutor(req, makeSession('u-all'));
     const tools = await executor.listTools();
     expect(tools).toHaveLength(M365_TOOL_SPECS.length);
-    expect(tools).toHaveLength(24);
     expect(tools[0]).toEqual({
       name: M365_TOOL_SPECS[0].name,
       description: M365_TOOL_SPECS[0].description,
@@ -71,7 +70,8 @@ describe('listTools (scope probe)', () => {
     const executor = createM365ToolExecutor(req, makeSession('u-partial'));
     const names = (await executor.listTools()).map((tool) => tool.name);
     expect(names).not.toContain('chats_search');
-    expect(names).toHaveLength(23);
+    // chats_search is the only tool that needs Chat.Read alone.
+    expect(names).toHaveLength(M365_TOOL_SPECS.length - 1);
     expect(names).toContain('calendar_list_events');
     expect(names).toContain('channel_messages');
   });
