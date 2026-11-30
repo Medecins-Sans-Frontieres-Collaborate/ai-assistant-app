@@ -74,7 +74,6 @@ export const TRIAGE_CLASSIFY_LINES = 80;
  * TRIAGE_WALL_CLOCK_MS after the listings are read.
  */
 export const TRIAGE_CLASSIFY_OPTIONS = {
-  modelMayDismissDirect: true,
   actionableReasonsOnly: true,
   timeoutMs: 30_000,
 } as const;
