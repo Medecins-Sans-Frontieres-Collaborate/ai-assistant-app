@@ -75,6 +75,23 @@ const NOTES = [
  * @param endIso - The end of the period; messages are spread over the
  *   seven days before it.
  */
+/** Length of a real Microsoft Graph message id, as seen in a live mailbox. */
+export const GRAPH_ID_LENGTH = 152;
+
+/**
+ * An id shaped like a real Graph message id: long and opaque. Short ids
+ * here once hid that copying real ids back made the helper pass time out.
+ */
+function syntheticGraphId(index: number): string {
+  const tail = String(index).padStart(6, '0');
+  return (
+    `AAMkAGI2${'TG93ZXJDYXNl'.repeat(12)}`.slice(
+      0,
+      GRAPH_ID_LENGTH - tail.length,
+    ) + tail
+  );
+}
+
 export function buildSyntheticMailbox(
   endIso = '2026-11-27T09:00:00.000Z',
 ): SyntheticMailbox {
@@ -94,7 +111,7 @@ export function buildSyntheticMailbox(
       conversationId?: string;
     },
   ): SyntheticMessage => {
-    const id = `m${counter++}`;
+    const id = syntheticGraphId(counter++);
     const full = { conversationId: `c-${id}`, ...message, id };
     folder.push(full);
     if (label) labels[id] = label;
