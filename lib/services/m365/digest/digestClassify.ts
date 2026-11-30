@@ -243,6 +243,9 @@ export async function classifyDigestItems(
 ): Promise<ClassifyResult> {
   const sorted = sortByDigestPriority(items);
   const forModel = sorted.slice(0, MAX_CLASSIFY_LINES);
+  console.warn(
+    `[m365-digest] TEMP classify lines=${forModel.length} chars=${forModel.map(itemLine).join('\n').length} idChars=${forModel.reduce((n, i) => n + i.id.length, 0)}`,
+  );
   const result = await runUtilityJson<{
     items: { id: string; category: string; reason: string }[];
   }>({
