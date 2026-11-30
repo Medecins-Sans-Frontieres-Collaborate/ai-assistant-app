@@ -138,7 +138,7 @@ export async function searchDriveByFilename(
 // ---------------------------------------------------------------------------
 
 export interface DescribedFileQuery {
-  /** Distinctive words from the name or content. */
+  /** Distinctive words from the name or content; may be empty when a restriction is given. */
   words: string;
   /** Restrict to these extensions (lowercase, no dot). */
   extensions?: readonly string[];
@@ -203,7 +203,8 @@ export async function searchFilesByDescription(
   query: DescribedFileQuery,
 ): Promise<DescribedFileHit[]> {
   const queryString = describedFileKql(query);
-  if (!kqlTerm(query.words)) return [];
+  // Nothing to search by: no words and no restriction.
+  if (!queryString) return [];
   const data = await graphJson<SearchQueryResponse>(
     req,
     scopes,
@@ -232,4 +233,28 @@ export async function searchFilesByDescription(
       .trim();
     return [{ entry, ...(snippet && { snippet }) }];
   });
+}
+
+const RECENT_FILES_SIZE = 50;
+
+/**
+ * The files the user opened or edited most recently, newest first, for
+ * requests that describe a file only by its recency ("the deck I was
+ * working on"). Folders are left out.
+ */
+export async function listRecentFiles(
+  req: NextRequest,
+  scopes: string[],
+): Promise<M365DriveEntry[]> {
+  const data = await graphJson<{ value?: unknown[] }>(
+    req,
+    scopes,
+    `/me/drive/recent?$top=${RECENT_FILES_SIZE}`,
+  );
+  return (data.value ?? [])
+    .map((item) => normalizeDriveItem(item as never))
+    .filter(
+      (entry): entry is M365DriveEntry => entry !== null && !entry.isFolder,
+    )
+    .sort((a, b) => (b.lastModified ?? '').localeCompare(a.lastModified ?? ''));
 }
