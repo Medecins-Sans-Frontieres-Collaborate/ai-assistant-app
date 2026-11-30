@@ -29,6 +29,7 @@ export type DigestCategory =
   | 'askedOfMe'
   | 'waitingOnOthers'
   | 'scheduling'
+  | 'noReplyNeeded'
   | 'companyUpdates'
   | 'fyi'
   | 'bulk';
@@ -38,10 +39,24 @@ export const DIGEST_CATEGORIES: readonly DigestCategory[] = [
   'askedOfMe',
   'waitingOnOthers',
   'scheduling',
+  'noReplyNeeded',
   'companyUpdates',
   'fyi',
   'bulk',
 ] as const;
+
+/**
+ * The category for a message written directly to the user, not yet
+ * answered, that the model judged to need nothing ("thanks", "for your
+ * records"). It is derived, never chosen by the model: the model says
+ * `fyi` and the signals move it here, so the user can see which quiet
+ * items rest on a judgement and glance over them.
+ */
+export const NO_REPLY_NEEDED: DigestCategory = 'noReplyNeeded';
+
+/** The categories the model chooses between. */
+export const MODEL_DIGEST_CATEGORIES: readonly DigestCategory[] =
+  DIGEST_CATEGORIES.filter((category) => category !== NO_REPLY_NEEDED);
 
 export interface DigestChannelRef {
   teamId: string;
