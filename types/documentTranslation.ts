@@ -192,6 +192,12 @@ export interface DocumentTranslationOptions {
 
   /** Custom translation category (optional) - for custom translation models */
   category?: string;
+
+  /**
+   * Cancels the request to the translation service (optional). The call
+   * then rejects with the signal's reason, as `fetch` does.
+   */
+  signal?: AbortSignal;
 }
 
 /**
@@ -248,7 +254,12 @@ export interface DocumentTranslationReference {
   /** Unique job/blob identifier */
   jobId: string;
 
-  /** Path in blob storage */
+  /**
+   * Path in blob storage. It begins with the person's directory id and is
+   * of no use to a browser (downloads go by `jobId` through the content
+   * route), so it never travels on a chat tool-call record: see
+   * {@link DocumentTranslationCardFinishedReference}.
+   */
   blobPath: string;
 
   /**
@@ -268,6 +279,116 @@ export interface DocumentTranslationReference {
 
   /** File extension */
   fileExtension: string;
+}
+
+/**
+ * What a started translation hands back, whoever started it (the translate
+ * route or the `translate_document` chat tool): the finished reference for
+ * formats translated at once, or the pending reference of a batch job (PDF
+ * and presentations) that the status route finishes. `async: true` marks
+ * the pending one.
+ */
+export type DocumentTranslationResultReference =
+  | DocumentTranslationReference
+  | DocumentTranslationPendingReference;
+
+/** Why a batch translation that was started has no file to offer. */
+export const DOCUMENT_TRANSLATION_FAILURE_CODES = [
+  /** The translation service reported the job as failed. */
+  'job_failed',
+  /** The job's record is gone (expired or lost), so it can never finish. */
+  'job_not_found',
+] as const;
+
+export type DocumentTranslationFailureCode =
+  (typeof DOCUMENT_TRANSLATION_FAILURE_CODES)[number];
+
+/** Longest failure detail kept on a stored reference. */
+export const DOCUMENT_TRANSLATION_FAILURE_DETAIL_MAX_CHARS = 500;
+
+/**
+ * A batch translation that ended without a file. The browser writes it in
+ * place of the pending reference on the stored tool-call record once the
+ * status route says so: the card then shows the failure and never polls
+ * again. The server never produces it.
+ */
+export interface DocumentTranslationFailedReference {
+  failed: true;
+  jobId: string;
+  originalFilename: string;
+  translatedFilename: string;
+  targetLanguage: string;
+  targetLanguageName: string;
+  fileExtension: string;
+  /** Which kind of failure it was; the card words it for the person. */
+  failureCode: DocumentTranslationFailureCode;
+  /** The service's own sentence, when it gave one. */
+  failureDetail?: string;
+}
+
+/**
+ * A finished translation as a chat tool-call record carries it: everything
+ * the card under the reply uses, and NOT the storage path. The record is
+ * kept in the browser's conversation storage and travels with anything
+ * that copies a conversation, so it holds no more than the card needs.
+ */
+export type DocumentTranslationCardFinishedReference = Omit<
+  DocumentTranslationReference,
+  'blobPath'
+>;
+
+/**
+ * Everything a stored tool-call record's `document_translation` can hold:
+ * what the server sent (finished or pending), or the failure the browser
+ * recorded when a pending job did not finish.
+ */
+export type DocumentTranslationCardReference =
+  | DocumentTranslationCardFinishedReference
+  | DocumentTranslationPendingReference
+  | DocumentTranslationFailedReference;
+
+/**
+ * A started translation as it is put on a chat tool-call record: the
+ * reference without what only the server needs (the storage path of a
+ * finished translation).
+ *
+ * @param started - What the translation service returned.
+ * @returns The reference for the record. A pending reference is returned
+ *   as it is; a finished one as a copy without `blobPath`.
+ */
+export function toCardTranslationReference(
+  started: DocumentTranslationResultReference,
+):
+  | DocumentTranslationCardFinishedReference
+  | DocumentTranslationPendingReference {
+  if ('async' in started && started.async === true) return started;
+  const { blobPath: _serverOnly, ...forCard } =
+    started as DocumentTranslationReference;
+  return forCard;
+}
+
+/**
+ * Whether a card reference is a batch job still to be followed.
+ *
+ * @param reference - A stored `document_translation` value.
+ * @returns True only for the pending reference (`async: true`).
+ */
+export function isPendingTranslationReference(
+  reference: DocumentTranslationCardReference,
+): reference is DocumentTranslationPendingReference {
+  return 'async' in reference && reference.async === true;
+}
+
+/**
+ * Whether a card reference records a batch job that failed.
+ *
+ * @param reference - A stored `document_translation` value.
+ * @returns True only for the failed reference (`failed: true`).
+ */
+export function isFailedTranslationReference(
+  reference: DocumentTranslationCardReference,
+): reference is DocumentTranslationFailedReference {
+  return 'failed' in reference && reference.failed === true;
 }
 
 /**
