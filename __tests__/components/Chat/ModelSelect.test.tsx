@@ -157,7 +157,7 @@ describe('ModelSelect', () => {
       expect(screen.getByText('DeepSeek').closest('button')).not.toBeNull();
       // Claude fronts the latest Sonnet (family default); Llama fronts
       // Maverick 4 (non-standard variants keep their label in the tag).
-      expect(screen.getByText('Sonnet 5')).toBeInTheDocument();
+      expect(screen.getByText('Sonnet 5.5')).toBeInTheDocument();
       expect(screen.getByText('Maverick 4')).toBeInTheDocument();
     });
 
@@ -180,7 +180,7 @@ describe('ModelSelect', () => {
         id: 'conv-1',
         name: 'Test',
         messages: [],
-        model: OpenAIModels[OpenAIModelID.DEEPSEEK_V3_1],
+        model: OpenAIModels[OpenAIModelID.DEEPSEEK_V3_2],
         prompt: '',
         temperature: 0.7,
         folderId: null,
@@ -275,7 +275,7 @@ describe('ModelSelect', () => {
         id: 'conv-1',
         name: 'Test',
         messages: [],
-        model: OpenAIModels[OpenAIModelID.DEEPSEEK_V3_1],
+        model: OpenAIModels[OpenAIModelID.DEEPSEEK_V3_2],
         prompt: '',
         temperature: 0.7,
         folderId: null,
@@ -499,7 +499,7 @@ describe('ModelSelect', () => {
         id: 'conv-1',
         name: 'Test',
         messages: [],
-        model: OpenAIModels[OpenAIModelID.GPT_o3],
+        model: OpenAIModels[OpenAIModelID.GPT_o4_MINI],
         prompt: '',
         temperature: 0.7,
         folderId: null,
@@ -509,7 +509,7 @@ describe('ModelSelect', () => {
 
       // No Reasoning/General sub-headers anymore…
       expect(screen.queryByText('General')).not.toBeInTheDocument();
-      // …instead the GPT row, now fronted by o3, carries the tooltip'd
+      // …instead the GPT row, now fronted by o4-mini, carries the tooltip'd
       // brain icon.
       expect(
         screen.getAllByLabelText(/Reasoning model:/).length,
@@ -533,7 +533,7 @@ describe('ModelSelect', () => {
     });
 
     it('shows the Favorites section once the user stars a model', () => {
-      useSettingsStore.setState({ starredModelIds: ['DeepSeek-R1'] });
+      useSettingsStore.setState({ starredModelIds: ['DeepSeek-V4-Pro'] });
 
       render(<ModelSelect />);
 
@@ -541,7 +541,7 @@ describe('ModelSelect', () => {
       const names = Array.from(section.querySelectorAll('.font-medium')).map(
         (el) => el.textContent,
       );
-      expect(names[0]).toBe('DeepSeek-R1');
+      expect(names[0]).toBe('DeepSeek-V4-Pro');
     });
 
     it('consolidates a series into ONE row with an inline version tag', () => {
@@ -599,24 +599,47 @@ describe('ModelSelect', () => {
       });
     });
 
-    it('renders no axis control for a family with nothing to switch', () => {
-      mockUseConversations.selectedConversation = {
-        id: 'conv-1',
-        name: 'Test',
-        messages: [],
-        model: OpenAIModels[OpenAIModelID.KIMI_K2_6],
-        prompt: '',
-        temperature: 0.7,
-        folderId: null,
+    describe('axis controls follow what the family has to switch', () => {
+      const servedModels = mockUseSettings.models;
+      const onKimi = () => {
+        mockUseConversations.selectedConversation = {
+          id: 'conv-1',
+          name: 'Test',
+          messages: [],
+          model: OpenAIModels[OpenAIModelID.KIMI_K2_6],
+          prompt: '',
+          temperature: 0.7,
+          folderId: null,
+        };
       };
+      afterEach(() => {
+        mockUseSettings.models = servedModels;
+      });
 
-      render(<ModelSelect />);
+      it('renders no axis control for a family with nothing to switch', () => {
+        // Only one Kimi is served, so the family has no variants, no sibling
+        // versions and no sub-variants. Every control stays out of the way.
+        mockUseSettings.models = servedModels.filter(
+          (m) => m.id !== OpenAIModelID.KIMI_K3_1_PRO,
+        );
+        onKimi();
 
-      // Kimi is a single-member family: no variants, no sibling versions,
-      // and so no sub-variants either. Every control stays out of the way.
-      expect(screen.queryByText('Variant')).not.toBeInTheDocument();
-      expect(screen.queryByText('Version')).not.toBeInTheDocument();
-      expect(screen.queryByText('Size')).not.toBeInTheDocument();
+        render(<ModelSelect />);
+
+        expect(screen.queryByText('Variant')).not.toBeInTheDocument();
+        expect(screen.queryByText('Version')).not.toBeInTheDocument();
+        expect(screen.queryByText('Size')).not.toBeInTheDocument();
+      });
+
+      it('offers the version control once a second version is served', () => {
+        onKimi();
+
+        render(<ModelSelect />);
+
+        expect(screen.getByText('Version')).toBeInTheDocument();
+        expect(screen.queryByText('Variant')).not.toBeInTheDocument();
+        expect(screen.queryByText('Size')).not.toBeInTheDocument();
+      });
     });
 
     it('renders the Size control only where one version ships several models', () => {
