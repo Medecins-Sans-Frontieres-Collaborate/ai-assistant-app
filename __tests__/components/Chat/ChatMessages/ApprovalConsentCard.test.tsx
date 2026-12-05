@@ -236,6 +236,255 @@ describe('ApprovalConsentCard — M365 always-confirm semantics', () => {
   });
 });
 
+describe('ApprovalConsentCard: whole-file translation', () => {
+  const submitApproval = vi.fn().mockResolvedValue(undefined);
+  const ALLOWANCE_NOTE =
+    'Translating a PDF or a presentation uses pages from your daily translation allowance. The translated file appears under the reply when it is ready.';
+  const NO_PAGES_NOTE =
+    'The translated file appears under the reply when it is ready.';
+
+  /** A paused translate_document call with the given arguments. */
+  const translationApproval = (toolArguments: string): ApprovalRequest =>
+    normalApproval({
+      server_id: 'builtin-translation',
+      server_label: 'Document translation',
+      tool_name: 'translate_document',
+      tool_arguments: toolArguments,
+    });
+
+  beforeEach(() => {
+    submitApproval.mockClear();
+    useChatStore.setState({
+      submittedApprovals: new Map(),
+      submittingApprovals: new Set(),
+      failedApprovals: new Set(),
+      isStreaming: false,
+      submitApproval,
+    });
+    useConversationStore.setState({
+      conversations: [CONVERSATION],
+      selectedConversationId: CONVERSATION.id,
+    });
+    useSettingsStore.setState({ toolApprovalRules: [] });
+  });
+
+  it('names the file and the language in plain words, with no function call or JSON', () => {
+    render(
+      <ApprovalConsentCard
+        request={translationApproval(
+          '{"file":"Contract 2026.pdf","language":"French"}',
+        )}
+        messageIndex={1}
+      />,
+    );
+
+    expect(
+      screen.getByText('Translate Contract 2026.pdf into French?'),
+    ).toBeInTheDocument();
+    expect(screen.getByText(ALLOWANCE_NOTE)).toBeInTheDocument();
+    expect(screen.queryByText(/translate_document/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/"file"/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/via Document translation/)).toBeNull();
+    // It waits for the person: nothing is submitted on its own.
+    expect(screen.getByText('Approve')).toBeInTheDocument();
+    expect(submitApproval).not.toHaveBeenCalled();
+  });
+
+  it('says which attached file when the call gave its number', () => {
+    render(
+      <ApprovalConsentCard
+        request={translationApproval('{"file":2,"language":"French"}')}
+        messageIndex={1}
+      />,
+    );
+    expect(
+      screen.getByText('Translate attached file 2 into French?'),
+    ).toBeInTheDocument();
+  });
+
+  it('shows a held call as the server restated it: the file by name, the language by its name', () => {
+    // What the tool holds a paused call with (approvalArguments): the model
+    // said "2" and "French"; the card must still name the file.
+    render(
+      <ApprovalConsentCard
+        request={translationApproval(
+          JSON.stringify({
+            file: 'Contract 2026.pdf',
+            language: 'fr',
+            file_ref: `/api/file/${'b'.repeat(64)}.pdf`,
+          }),
+        )}
+        messageIndex={1}
+      />,
+    );
+    expect(
+      screen.getByText('Translate Contract 2026.pdf into French?'),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/\/api\/file\//)).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ['a code', 'de', 'German'],
+    ['a code in another case', 'ES', 'Spanish'],
+    ['an English name', 'Japanese', 'Japanese'],
+    // The catalog's own name keeps the variant apart from pt-PT.
+    ['a regional code', 'pt-BR', 'Portuguese (Brazil)'],
+    // Nothing in the catalog: the model's own word is shown, not hidden.
+    ['a label that is no language', 'Klingonese', 'Klingonese'],
+  ])('names the language given as %s', (_label, language, shown) => {
+    render(
+      <ApprovalConsentCard
+        request={translationApproval(
+          JSON.stringify({ file: 'Contract 2026.pdf', language }),
+        )}
+        messageIndex={1}
+      />,
+    );
+    expect(
+      screen.getByText(`Translate Contract 2026.pdf into ${shown}?`),
+    ).toBeInTheDocument();
+  });
+
+  it.each(['{"file":"Contract 2026.pdf"}', '{}', 'not json'])(
+    'falls back to a plain question for arguments %s',
+    (toolArguments) => {
+      render(
+        <ApprovalConsentCard
+          request={translationApproval(toolArguments)}
+          messageIndex={1}
+        />,
+      );
+      expect(screen.getByText('Translate this file?')).toBeInTheDocument();
+      expect(screen.getByText(ALLOWANCE_NOTE)).toBeInTheDocument();
+    },
+  );
+
+  it('approves once on a click', async () => {
+    render(
+      <ApprovalConsentCard
+        request={translationApproval(
+          '{"file":"Contract 2026.pdf","language":"French"}',
+        )}
+        messageIndex={1}
+      />,
+    );
+    fireEvent.click(screen.getByText('Approve'));
+    await waitFor(() => expect(submitApproval).toHaveBeenCalledTimes(1));
+    expect(submitApproval.mock.calls[0].slice(0, 2)).toEqual(['req-1', true]);
+  });
+
+  it('keeps the generic card for the same tool name on another connector', () => {
+    render(
+      <ApprovalConsentCard
+        request={{
+          ...translationApproval(
+            '{"file":"Contract 2026.pdf","language":"French"}',
+          ),
+          server_id: 'srv-deepl',
+          server_label: 'DeepL',
+        }}
+        messageIndex={1}
+      />,
+    );
+    expect(
+      screen.queryByText('Translate Contract 2026.pdf into French?'),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText(ALLOWANCE_NOTE)).not.toBeInTheDocument();
+    expect(screen.getByText('via DeepL')).toBeInTheDocument();
+    expect(screen.getByText(/"Contract 2026.pdf"/)).toBeInTheDocument();
+  });
+
+  /** A paused Microsoft 365 files call, with a fileId at its real length. */
+  const filesApproval = (
+    toolName: string,
+    args: Record<string, unknown>,
+  ): ApprovalRequest =>
+    normalApproval({
+      server_id: M365_BUILTIN_SERVER_ID,
+      server_label: 'Microsoft 365',
+      tool_name: toolName,
+      tool_arguments: JSON.stringify({
+        fileId: `b!${'Kx7Qm2ZpR4tVw8Yb'.repeat(4)}/01${'K7QW3ZPLMNOA4RST'.repeat(2)}`,
+        ...args,
+      }),
+    });
+
+  it('asks before translating a OneDrive file, in plain words, for any format', async () => {
+    render(
+      <ApprovalConsentCard
+        request={filesApproval('files_translate', {
+          fileName: 'Budget 2027.xlsx',
+          language: 'Spanish',
+        })}
+        messageIndex={1}
+      />,
+    );
+
+    expect(
+      screen.getByText('Translate Budget 2027.xlsx into Spanish?'),
+    ).toBeInTheDocument();
+    // A spreadsheet is not charged by the page: the card does not say so.
+    expect(screen.getByText(NO_PAGES_NOTE)).toBeInTheDocument();
+    expect(screen.queryByText(ALLOWANCE_NOTE)).not.toBeInTheDocument();
+    // Neither the function name nor the opaque file id is shown.
+    expect(screen.queryByText(/files_translate/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Kx7Qm2ZpR4tVw8Yb/)).not.toBeInTheDocument();
+    // It waits for the person: nothing was approved on their behalf.
+    expect(submitApproval).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByText('Approve'));
+    await waitFor(() => expect(submitApproval).toHaveBeenCalledTimes(1));
+    expect(submitApproval.mock.calls[0].slice(0, 2)).toEqual(['req-1', true]);
+  });
+
+  it.each([
+    ['a PDF', 'Framework agreement.pdf'],
+    ['a presentation', 'Board deck.pptx'],
+  ])('says %s from OneDrive uses pages', (_label, fileName) => {
+    render(
+      <ApprovalConsentCard
+        request={filesApproval('files_translate', {
+          fileName,
+          language: 'fr',
+        })}
+        messageIndex={1}
+      />,
+    );
+    expect(
+      screen.getByText(`Translate ${fileName} into French?`),
+    ).toBeInTheDocument();
+    expect(screen.getByText(ALLOWANCE_NOTE)).toBeInTheDocument();
+    expect(screen.queryByText(NO_PAGES_NOTE)).not.toBeInTheDocument();
+  });
+
+  it('shows the call as it is when it names no file: nothing identifies it but its arguments', () => {
+    render(
+      <ApprovalConsentCard
+        request={filesApproval('files_translate', { language: 'Spanish' })}
+        messageIndex={1}
+      />,
+    );
+    // No "Translate this file?" over a file the person cannot identify.
+    expect(screen.queryByText('Translate this file?')).not.toBeInTheDocument();
+    expect(screen.queryByText(ALLOWANCE_NOTE)).not.toBeInTheDocument();
+    expect(screen.getAllByText(/files_translate/).length).toBeGreaterThan(0);
+    expect(screen.getByText(/Kx7Qm2ZpR4tVw8Yb/)).toBeInTheDocument();
+    expect(screen.getByText('via Microsoft 365')).toBeInTheDocument();
+    expect(screen.getByText('Approve')).toBeInTheDocument();
+  });
+
+  it('still lets a read of the same file run without a card (the case that must not ask)', async () => {
+    render(
+      <ApprovalConsentCard
+        request={filesApproval('files_read', {})}
+        messageIndex={1}
+      />,
+    );
+    expect(screen.queryByText('Approve')).not.toBeInTheDocument();
+    await waitFor(() => expect(submitApproval).toHaveBeenCalledTimes(1));
+  });
+});
+
 /** A builtin-M365 mail write with the given tool arguments. */
 function mailApproval(
   toolName: string,
@@ -652,5 +901,100 @@ describe('ApprovalConsentCard — Microsoft 365 read tools', () => {
     );
     expect(screen.getByText('Approve')).toBeInTheDocument();
     expect(submitApproval).not.toHaveBeenCalled();
+  });
+});
+
+describe('ApprovalConsentCard: long text arguments', () => {
+  const submitApproval = vi.fn().mockResolvedValue(undefined);
+  /** An invented statement, long enough that any elision would show. */
+  const STATEMENT = [
+    'UPDATE finance.ledger.entries',
+    "SET status = 'reconciled', reconciled_at = current_timestamp()",
+    'WHERE period = 202611',
+    ...Array.from(
+      { length: 120 },
+      (_, index) => `  AND account_id <> ${1000 + index} -- excluded account`,
+    ),
+    '  AND amount > 0',
+  ].join('\n');
+
+  function sqlApproval(query: string): ApprovalRequest {
+    return normalApproval({
+      server_id: '7b0c9a52-3f1e-4c8d-9a6b-2d5e8f1a4c37',
+      server_label: 'Finance SQL',
+      tool_name: 'execute_sql',
+      tool_arguments: JSON.stringify({ query, row_limit: 100 }),
+    });
+  }
+
+  beforeEach(() => {
+    submitApproval.mockClear();
+    useChatStore.setState({
+      submittedApprovals: new Map(),
+      submittingApprovals: new Set(),
+      failedApprovals: new Set(),
+      isStreaming: false,
+      submitApproval,
+    });
+    useConversationStore.setState({
+      conversations: [CONVERSATION],
+      selectedConversationId: CONVERSATION.id,
+    });
+    useSettingsStore.setState({ toolApprovalRules: [] });
+  });
+
+  it('shows a long SQL statement whole, with its real line breaks', () => {
+    expect(STATEMENT.length).toBeGreaterThan(5000);
+    render(<ApprovalConsentCard request={sqlApproval(STATEMENT)} />);
+
+    const block = screen.getByRole('group', { name: 'Full text of query' });
+    // Every character, first line to last: nothing cut, no ellipsis.
+    expect(block.textContent).toBe(STATEMENT);
+    expect(block.textContent).not.toContain('\\n');
+    expect(block.tagName).toBe('PRE');
+  });
+
+  it('wraps and scrolls the statement, and lets the keyboard reach it', () => {
+    render(<ApprovalConsentCard request={sqlApproval(STATEMENT)} />);
+
+    const block = screen.getByRole('group', { name: 'Full text of query' });
+    expect(block).toHaveClass(
+      'whitespace-pre-wrap',
+      'break-words',
+      'overflow-y-auto',
+      'max-h-64',
+    );
+    expect(block).toHaveAttribute('tabindex', '0');
+    block.focus();
+    expect(block).toHaveFocus();
+  });
+
+  it('keeps the other arguments, the tool and the connector in view', () => {
+    render(<ApprovalConsentCard request={sqlApproval(STATEMENT)} />);
+
+    expect(screen.getByText('via Finance SQL')).toBeInTheDocument();
+    expect(screen.getByText(/"row_limit":/)).toBeInTheDocument();
+    expect(screen.getByText('query')).toBeInTheDocument();
+    // The statement is not ALSO squeezed into the JSON line.
+    expect(screen.queryByText(/"query":/)).not.toBeInTheDocument();
+  });
+
+  it('asks like any other tool: one Approve, the usual options, no auto-submit', () => {
+    render(<ApprovalConsentCard request={sqlApproval(STATEMENT)} />);
+
+    expect(submitApproval).not.toHaveBeenCalled();
+    expect(screen.getByText('Approve')).toBeInTheDocument();
+    // Not an always-confirm tool: the "always approve" menu is offered.
+    expect(
+      screen.getByRole('button', { name: 'Approve options' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(ALWAYS_CONFIRM_NOTE)).not.toBeInTheDocument();
+  });
+
+  it('leaves a short statement in the ordinary JSON rendering', () => {
+    render(<ApprovalConsentCard request={sqlApproval('SELECT 1 AS result')} />);
+
+    expect(screen.queryByRole('group')).not.toBeInTheDocument();
+    expect(screen.getByText('"SELECT 1 AS result"')).toBeInTheDocument();
   });
 });
