@@ -1,5 +1,9 @@
 'use client';
 
+import { mcpServerLocator } from '@/lib/utils/shared/mcp/serverLocator';
+
+import { McpTemplateReference } from '@/types/mcp';
+
 import {
   McpOauthState,
   McpServerConfig,
@@ -26,6 +30,8 @@ import {
  */
 
 const CHANNEL_NAME = 'mcp-oauth';
+/** Server code (mcpOauthDiscovery.ts): sign-in needs a client id and has none. */
+const OAUTH_CLIENT_ID_REQUIRED = 'OAUTH_CLIENT_ID_REQUIRED';
 const FLOW_TIMEOUT_MS = 5 * 60 * 1000;
 const REFRESH_SKEW_MS = 60_000;
 
@@ -34,6 +40,8 @@ interface OauthEntry {
   name: string;
   catalogKey?: string;
   connectorId?: string;
+  /** Template instance: the server derives URL, endpoints and scopes. */
+  template?: McpTemplateReference;
   url?: string;
 }
 
@@ -62,19 +70,16 @@ async function proxyPost<T>(path: string, body: unknown): Promise<T> {
 }
 
 /**
- * Server-resolved entries (catalog keys and connectors) send their key ONLY —
- * never a url, which the server would ignore anyway. Keeping the url out of
- * the payload for those keeps the spoof-proofing obvious at the call site.
+ * Server-resolved entries (catalog keys, connectors, template instances)
+ * send their key ONLY — never a url, which the server would ignore anyway.
+ * Keeping the url out of the payload for those keeps the spoof-proofing
+ * obvious at the call site.
  */
 function wireEntry(entry: OauthEntry) {
   return {
     id: entry.id,
     name: entry.name,
-    ...(entry.catalogKey
-      ? { catalogKey: entry.catalogKey }
-      : entry.connectorId
-        ? { connectorId: entry.connectorId }
-        : { url: entry.url }),
+    ...mcpServerLocator(entry),
   };
 }
 
@@ -115,6 +120,11 @@ export async function connectMcpOauth(
       // deployment — a distinct, actionable failure ("use a token instead").
       if ((error as { code?: string }).code === 'OAUTH_DCR_UNSUPPORTED') {
         throw new Error('oauth_unavailable');
+      }
+      // The connector's template forbids registering a client on the fly
+      // and no client id is configured: the user must supply their own app.
+      if ((error as { code?: string }).code === OAUTH_CLIENT_ID_REQUIRED) {
+        throw new Error('oauth_client_id_required');
       }
       throw error;
     }
@@ -277,6 +287,7 @@ export async function ensureFreshOauthToken(
           name: server.name,
           catalogKey: server.catalogKey,
           connectorId: server.connectorId,
+          template: server.template,
           url: server.url || undefined,
         }),
         grant: {
