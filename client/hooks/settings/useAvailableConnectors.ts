@@ -7,6 +7,9 @@ export interface AvailableConnector {
   description: string;
   authStyle: 'none' | 'bearer' | 'oauth';
   tokenHelpUrl?: string;
+  /** The template and surface the admin created it from, when known. */
+  templateKey?: string;
+  templateSurfaceKey?: string;
   /** An OAuth connector with no configured app cannot start a flow. */
   oauthAppConfigured: boolean;
 }
