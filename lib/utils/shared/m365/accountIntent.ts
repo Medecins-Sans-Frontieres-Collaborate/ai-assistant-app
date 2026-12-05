@@ -13,6 +13,14 @@
  * with a possessive ("my inbox"), or a question about someone's reply or
  * the user's availability. A bare product name does not match, so "how do
  * I mute a channel in Teams?" stays quiet.
+ *
+ * The same rule holds for meetings: a question about what was said in a
+ * meeting matches only when the meeting is the user's own, which the
+ * message shows by claiming it ("our call"), by dating it as something
+ * recent ("yesterday's call", "the briefing this morning") or by placing
+ * the user in it ("what did we agree", "the meeting I had"). "What was
+ * decided at the Yalta conference?" and "how do I get a transcript of a
+ * Zoom call?" stay quiet.
  */
 
 /** What a language calls the things in an account, and how it claims them. */
@@ -25,6 +33,50 @@ interface AccountWording {
   cues: RegExp[];
 }
 
+/** A gathering that Teams can have a transcript of. */
+const MEETING = '(?:meeting|call|sync|briefing|stand-?up)';
+const WEEKDAY = '(?:mon|tues|wednes|thurs|fri|satur|sun)day';
+/** A recent moment, as people date a meeting they took part in. */
+const RECENT = `(?:yesterday|today|tonight|this (?:morning|afternoon|evening|week)|last (?:night|week|month)|(?:last |this )?${WEEKDAY})`;
+/**
+ * A meeting the message marks as the user's own: claimed ("our budget
+ * call") or dated as recent ("yesterday's call", "Monday's Teams meeting").
+ * Up to two words may sit between the marker and the noun.
+ */
+const OWN_MEETING = `(?:my|our|${RECENT}(?:['’]s)?)\\s+(?:[\\w'’-]+\\s+){0,2}${MEETING}`;
+/** What one asks about a meeting that took place. */
+const ASKED_OF_MEETING =
+  '(?:decided?|agreed?|discuss(?:ed)?|said|talk(?:ed)? about|came out of)';
+
+/**
+ * Whole-message cues for "what happened in my meeting", answered from its
+ * Teams transcript. Every one of them needs the user's own meeting (see
+ * the file header), so a question about someone else's meeting, a quote
+ * or how a product works does not match.
+ */
+const OWN_MEETING_CUES: RegExp[] = [
+  // "What was decided in yesterday's coordination call?"
+  new RegExp(
+    `\\b(?:what|who|did)\\b.{0,80}\\b${ASKED_OF_MEETING}\\b.{0,60}\\b${OWN_MEETING}\\b`,
+    'i',
+  ),
+  // "What did we agree in the budget call?"
+  new RegExp(
+    `\\b(?:what|who|did)\\b.{0,30}\\b(?:we|i)\\b.{0,30}\\b${ASKED_OF_MEETING}\\b.{0,60}\\b${MEETING}\\b`,
+    'i',
+  ),
+  // "What was discussed in the briefing this morning?"
+  new RegExp(
+    `\\b(?:what|who|did)\\b.{0,80}\\b${ASKED_OF_MEETING}\\b.{0,60}\\b${MEETING}\\b.{0,20}\\b${RECENT}\\b`,
+    'i',
+  ),
+  // "I missed the security sync", "the meeting I had with Fatima".
+  new RegExp(`\\bi missed\\b.{1,40}\\b${MEETING}\\b`, 'i'),
+  new RegExp(`\\b${MEETING} (?:i|we) (?:had|missed|attended)\\b`, 'i'),
+  // "The transcript of Monday's Teams meeting".
+  new RegExp(`\\btranscript of\\b.{0,20}\\b${OWN_MEETING}\\b`, 'i'),
+];
+
 const WORDINGS: AccountWording[] = [
   {
     possessive: 'my|our',
@@ -35,6 +87,7 @@ const WORDINGS: AccountWording[] = [
       /\b(?:when|am) (?:am )?i (?:free|available|busy)\b/i,
       /\bshared with me\b/i,
       /\bwhat did i miss\b/i,
+      ...OWN_MEETING_CUES,
     ],
   },
   {
