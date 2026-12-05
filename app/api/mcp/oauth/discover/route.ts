@@ -13,6 +13,7 @@ import {
   successResponse,
   unauthorizedResponse,
 } from '@/lib/utils/server/api/apiResponse';
+import { mcpTemplateReferenceSchema } from '@/lib/utils/shared/mcp/templateReferenceSchema';
 
 import { auth } from '@/auth';
 import { MCP_CATALOG } from '@/config/mcpCatalog';
@@ -37,6 +38,9 @@ const requestSchema = z
         catalogKey: z.string().max(64).optional(),
         connectorId: z.string().max(64).optional(),
         url: z.string().max(2048).optional(),
+        // Template instance: keys and field values only; the server derives
+        // the URL, the OAuth endpoints and the scopes.
+        template: mcpTemplateReferenceSchema.optional(),
       })
       .strict(),
   })
@@ -80,10 +84,13 @@ export async function POST(request: NextRequest) {
     const catalogScopes = parsed.data.server.catalogKey
       ? MCP_CATALOG[parsed.data.server.catalogKey]?.oauthScopes
       : undefined;
-    const requestScopes =
-      (auth.style === 'oauth' && auth.scopes?.length
-        ? auth.scopes
-        : catalogScopes) ?? [];
+    // A template instance takes its scopes from the template surface: the
+    // request cannot name a scope at all.
+    const requestScopes = context.resolved.oauthPolicy
+      ? [...context.resolved.oauthPolicy.scopes]
+      : ((auth.style === 'oauth' && auth.scopes?.length
+          ? auth.scopes
+          : catalogScopes) ?? []);
     return successResponse({
       serverLabel: context.resolved.label,
       authorizationEndpoint: context.metadata.authorization_endpoint ?? null,
