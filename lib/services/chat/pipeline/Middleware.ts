@@ -16,6 +16,7 @@ import { UserTokenProvider } from '@/lib/services/auth/UserTokenProvider';
 import { createAppIdentityCredential } from '@/lib/services/auth/appIdentityCredential';
 import { createFoundryTokenCredential } from '@/lib/services/auth/foundryCredential';
 import { partitionBuiltinMcpEntries } from '@/lib/services/chat/handlers/builtinM365Server';
+import { continuationServerCount } from '@/lib/services/chat/pipeline/continuationServers';
 import { InputValidator } from '@/lib/services/chat/validators/InputValidator';
 import { isVerifiedContinuation } from '@/lib/services/limits/continuationToken';
 import {
@@ -1482,7 +1483,7 @@ function tallyChatRequest(context: ChatContext, timezone: string): void {
       userId,
       context.mcpLoopRound,
       context.mcpPendingToolCalls,
-      context.mcpServers?.length ?? 0,
+      continuationServerCount(context),
     )
   ) {
     return;
@@ -1613,7 +1614,7 @@ export async function createLimitsMiddleware(
       principal.userId,
       context.mcpLoopRound,
       context.mcpPendingToolCalls,
-      context.mcpServers?.length ?? 0,
+      continuationServerCount(context),
     );
     if (!isToolLoopContinuation && countable) {
       const cells = [
