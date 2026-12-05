@@ -362,6 +362,26 @@ export interface ChatContext {
   routerNotes?: string[];
 
   /**
+   * The routerNotes that hold only while the native code interpreter runs
+   * this turn (which files were mounted in its sandbox, which were not).
+   * ToolRouterEnricher drops them together with `nativeCodeInterpreter`
+   * when the turn leaves the Responses path for a whole-file translation.
+   */
+  nativeInterpreterNotes?: string[];
+
+  /**
+   * The pre-model decision on whether this turn asks for an attached file
+   * to be translated as a whole file. Set by ToolRouterEnricher, and only
+   * on turns where listing `translate_document` would move the turn off
+   * the Responses path (documentTranslationOffer answers 'on-request'):
+   * there the tool is listed only when this is true. False when the
+   * helper model said no, and also when it failed or timed out (logged by
+   * the enricher). Undefined: the question was not asked, which reads as
+   * "not requested". Never taken from the request body.
+   */
+  documentTranslationRequested?: boolean;
+
+  /**
    * Set by ToolRouterEnricher when the PICKED model can run the
    * code_interpreter tool natively on the Responses path (Phase 2): the
    * enricher skips the sub-tool round-trip and StandardChatService attaches
@@ -644,14 +664,30 @@ export interface ChatContext {
  * ToolRouterEnricher, and the interpreter receives the raw attached files.
  * Revisit for Phase 2 (native in-turn code interpreter) once the agent
  * path can carry real file payloads.
+ *
+ * A request that resumes calls the standard tool loop held for approval
+ * (`mcpPendingToolCalls`) is never an agent turn either. Only the standard
+ * handler pauses such calls, and only it can run them. The resumed request
+ * ends with the assistant's message, so `hasFiles` and `hasImages` (read
+ * off the last message) no longer show the file that kept the first round
+ * on the standard path; without this clause the approved call would be
+ * handed to the agent and never run. Foundry-agent approvals do not use
+ * `mcpPendingToolCalls` (Foundry dispatches those itself).
+ *
+ * @param context - The turn, at any stage after content analysis.
+ * @returns Whether the Foundry agent handler answers this turn. Pure.
  */
 export function shouldExecuteAsAgent(
-  context: Pick<ChatContext, 'agentMode' | 'model' | 'hasFiles' | 'hasImages'>,
+  context: Pick<
+    ChatContext,
+    'agentMode' | 'model' | 'hasFiles' | 'hasImages' | 'mcpPendingToolCalls'
+  >,
 ): boolean {
   return (
     !!context.agentMode &&
     !!context.model?.agentId &&
     !context.hasFiles &&
-    !context.hasImages
+    !context.hasImages &&
+    !context.mcpPendingToolCalls?.length
   );
 }
