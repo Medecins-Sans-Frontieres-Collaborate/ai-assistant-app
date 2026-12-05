@@ -97,6 +97,10 @@ const mergeTranscriptionOptions = (
         preview.transcriptionPrompt || fileMessage.transcriptionPrompt,
       transcriptionEngine:
         preview.transcriptionEngine || fileMessage.transcriptionEngine,
+      // Only the choice itself is sent: a suggestion the user has not acted
+      // on (`speakerSeparationSuggested`) stays on the tile.
+      separateSpeakers:
+        preview.separateSpeakers ?? fileMessage.separateSpeakers,
     };
   });
 
