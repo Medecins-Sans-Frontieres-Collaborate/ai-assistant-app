@@ -49,6 +49,7 @@ import { BasePipelineStage } from '../pipeline/PipelineStage';
 import {
   interpreterRequested,
   nativeInterpreterCapable,
+  toolServerLeavesResponsesPath,
 } from './interpreterCapability';
 
 import { env } from '@/config/environment';
@@ -89,12 +90,7 @@ export function skillDeliveryMode(context: ChatContext): SkillDeliveryMode {
   // (StandardChatService). Responses-API models must keep their native
   // path (reasoning summaries, deployment fallback) unless the turn is
   // already on the loop because the user connected MCP tools.
-  if (
-    context.model?.supportsResponsesApi === true &&
-    context.model?.sdk === 'azure-openai' &&
-    !context.mcpServers?.length
-  )
-    return 'prompt';
+  if (toolServerLeavesResponsesPath(context)) return 'prompt';
   return 'tools';
 }
 
