@@ -76,6 +76,10 @@ export interface McpToolLoopOptions {
   builtinExecutor?: ToolLoopCoreOptions<OpenAIMessage>['builtinExecutor'];
   builtinExecutors?: ToolLoopCoreOptions<OpenAIMessage>['builtinExecutors'];
   maxImmediateRounds?: number;
+  /** Daily connector call budget hook (see ToolLoopCoreOptions). */
+  consumeBudget?: ToolLoopCoreOptions<OpenAIMessage>['consumeBudget'];
+  /** When resumed tool calls must hand over (see ToolLoopCoreOptions). */
+  toolExecutionDeadlineAt?: number;
   /**
    * Aborts every model round (pipeline stage timeout / request guard,
    * issue #130) so a turn the client was already told failed does not
@@ -244,6 +248,8 @@ export async function runMcpToolLoop(
     builtinExecutor: options.builtinExecutor,
     builtinExecutors: options.builtinExecutors,
     maxImmediateRounds: options.maxImmediateRounds,
+    consumeBudget: options.consumeBudget,
+    toolExecutionDeadlineAt: options.toolExecutionDeadlineAt,
     signal: options.signal,
   });
 }
