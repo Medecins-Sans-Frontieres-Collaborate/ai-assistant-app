@@ -1,9 +1,18 @@
 import {
+  ASYNC_DOCUMENT_TRANSLATION_FORMATS,
+  DOCUMENT_TRANSLATION_FORMATS,
+  requiresAsyncTranslation,
+} from '@/types/documentTranslation';
+
+import {
   AUDIO_VIDEO_EXTENSIONS,
+  DOCUMENT_TRANSLATION_ACCEPT_TYPES,
+  DOCUMENT_TRANSLATION_EXTENSIONS,
   TRANSCRIPTION_ACCEPT_TYPES,
   WHISPER_NATIVE_EXTENSIONS,
   isAudioVideoFile,
   isAudioVideoFileByTypeOrName,
+  isDocumentTranslatableFile,
   isDocumentTranslatableUpload,
   isWhisperNativeFormat,
 } from '@/lib/constants/fileTypes';
@@ -36,6 +45,72 @@ describe('isDocumentTranslatableUpload', () => {
       isDocumentTranslatableUpload('archive.zip', 'application/octet-stream'),
     ).toBe(false);
     expect(isDocumentTranslatableUpload('archive.zip', null)).toBe(false);
+  });
+});
+
+// The upload list is derived from the two lists in types/documentTranslation.
+// These lock what it holds and its order (the order is shown to people and
+// sent as the file input's accept value), so deriving it changed nothing.
+describe('DOCUMENT_TRANSLATION_EXTENSIONS', () => {
+  const expectedExtensions = [
+    '.pdf',
+    '.txt',
+    '.html',
+    '.htm',
+    '.docx',
+    '.xlsx',
+    '.pptx',
+    '.pptm',
+    '.ppsx',
+    '.potx',
+    '.ppt',
+    '.msg',
+    '.xlf',
+    '.xliff',
+    '.csv',
+    '.tsv',
+    '.tab',
+    '.mhtml',
+    '.mht',
+  ];
+
+  it('holds exactly the translatable formats, in the order they are shown', () => {
+    expect([...DOCUMENT_TRANSLATION_EXTENSIONS]).toEqual(expectedExtensions);
+    expect(new Set(DOCUMENT_TRANSLATION_EXTENSIONS).size).toBe(
+      expectedExtensions.length,
+    );
+  });
+
+  it('takes in every format of both lists it is derived from', () => {
+    for (const format of [
+      ...ASYNC_DOCUMENT_TRANSLATION_FORMATS,
+      ...DOCUMENT_TRANSLATION_FORMATS,
+    ]) {
+      expect(DOCUMENT_TRANSLATION_EXTENSIONS, format).toContain(format);
+      expect(isDocumentTranslatableFile(`file${format}`), format).toBe(true);
+    }
+    // A PDF is only in the batch list; it must not be lost.
+    expect(DOCUMENT_TRANSLATION_FORMATS).not.toContain('.pdf');
+    expect(requiresAsyncTranslation('scan.pdf')).toBe(true);
+    expect(isDocumentTranslatableFile('scan.PDF')).toBe(true);
+  });
+
+  it('refuses formats neither list names', () => {
+    for (const name of [
+      'old.doc',
+      'sheet.xls',
+      'notes.md',
+      'photo.png',
+      'pdf',
+    ]) {
+      expect(isDocumentTranslatableFile(name), name).toBe(false);
+    }
+  });
+
+  it('ends the accept value with the extensions, in order', () => {
+    expect(
+      DOCUMENT_TRANSLATION_ACCEPT_TYPES.endsWith(expectedExtensions.join(',')),
+    ).toBe(true);
   });
 });
 
