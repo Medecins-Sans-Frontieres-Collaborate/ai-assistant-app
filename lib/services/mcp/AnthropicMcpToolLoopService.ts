@@ -74,6 +74,10 @@ export interface AnthropicMcpToolLoopOptions {
   builtinExecutor?: ToolLoopCoreOptions<Anthropic.MessageParam>['builtinExecutor'];
   builtinExecutors?: ToolLoopCoreOptions<Anthropic.MessageParam>['builtinExecutors'];
   maxImmediateRounds?: number;
+  /** Daily connector call budget hook (see ToolLoopCoreOptions). */
+  consumeBudget?: ToolLoopCoreOptions<Anthropic.MessageParam>['consumeBudget'];
+  /** When resumed tool calls must hand over (see ToolLoopCoreOptions). */
+  toolExecutionDeadlineAt?: number;
   /** Aborts every model round (see McpToolLoopOptions.signal). */
   signal?: AbortSignal;
 }
@@ -221,6 +225,8 @@ export async function runAnthropicMcpToolLoop(
     builtinExecutor: options.builtinExecutor,
     builtinExecutors: options.builtinExecutors,
     maxImmediateRounds: options.maxImmediateRounds,
+    consumeBudget: options.consumeBudget,
+    toolExecutionDeadlineAt: options.toolExecutionDeadlineAt,
     signal: options.signal,
   });
 }
