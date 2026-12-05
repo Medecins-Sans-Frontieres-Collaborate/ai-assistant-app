@@ -213,7 +213,9 @@ describe('ConnectorsSection', () => {
 
     expect(screen.getByText('My Server')).toBeInTheDocument();
     expect(screen.getByText('https://mcp.example.com')).toBeInTheDocument();
-    expect(screen.getByLabelText('Edit MCP server')).toBeInTheDocument();
+    // The buttons name the server they act on.
+    expect(screen.getByLabelText('Edit My Server')).toBeInTheDocument();
+    expect(screen.getByLabelText('Disconnect My Server')).toBeInTheDocument();
   });
   it('"Use your own OAuth app" reveals client credential fields and the callback URL', () => {
     render(<ConnectorsSection />);
