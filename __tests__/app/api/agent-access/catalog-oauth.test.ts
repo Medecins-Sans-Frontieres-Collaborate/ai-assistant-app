@@ -36,6 +36,15 @@ const mockEnv = vi.hoisted(() => ({
 
 vi.mock('@/auth', () => ({ auth: mockAuth }));
 vi.mock('@/config/environment', () => ({ env: mockEnv }));
+// Adds invented connector templates: one deployment app can also be stored
+// for a template individuals sign in to.
+vi.mock('@/config/mcpConnectorPresets', async (importOriginal) => {
+  const { withTestConnectorTemplates } =
+    await import('@/__tests__/fixtures/mcp/connectorTemplates');
+  return withTestConnectorTemplates(
+    await importOriginal<typeof import('@/config/mcpConnectorPresets')>(),
+  );
+});
 vi.mock('@/lib/services/agentAccess/AgentAccessService', () => ({
   AgentAccessService: {
     getInstance: () => ({
@@ -197,6 +206,28 @@ describe('catalog-oauth GET', () => {
     expect(JSON.stringify(data)).not.toContain('clientSecret');
   });
 
+  it('lists sign-in capable connector templates next to the catalog entries', async () => {
+    const { data } = await parseJsonResponse(await GET());
+    const entries = data.entries as Array<{
+      catalogKey: string;
+      name: string;
+      supportsDynamicRegistration: boolean;
+    }>;
+    const byKey = new Map(entries.map((entry) => [entry.catalogKey, entry]));
+
+    expect(byKey.get('lumenhall')).toMatchObject({
+      name: 'Lumenhall',
+      supportsDynamicRegistration: false,
+      adminConfigured: false,
+    });
+    expect(byKey.get('lumenhall-regional')).toMatchObject({
+      supportsDynamicRegistration: true,
+    });
+    // Admin-only templates keep their client on the connector record.
+    expect(byKey.has('netsuite')).toBe(false);
+    expect(byKey.has('matomo')).toBe(false);
+  });
+
   it('degrades to storageUnavailable instead of 500 on a listing failure', async () => {
     vi.mocked(listAllCatalogOauthApps).mockRejectedValue(new Error('boom'));
     const response = await GET();
@@ -234,6 +265,25 @@ describe('catalog-oauth PUT', () => {
   it('rejects unknown or non-OAuth catalog keys', async () => {
     const response = await PUT(
       putRequest({ catalogKey: 'not-a-connector', clientId: 'x' }),
+    );
+    expect(response.status).toBe(400);
+    expect(writeCatalogOauthApp).not.toHaveBeenCalled();
+  });
+
+  it('stores an app for a connector template individuals sign in to', async () => {
+    const response = await PUT(
+      putRequest({ catalogKey: 'lumenhall', clientId: 'invented-client' }),
+    );
+    expect(response.status).toBe(200);
+    const written = vi.mocked(writeCatalogOauthApp).mock
+      .calls[0][1] as CatalogOauthApp;
+    expect(written.id).toBe('lumenhall');
+    expect(written.clientId).toBe('invented-client');
+  });
+
+  it('rejects an admin-only template: its client lives on the connector record', async () => {
+    const response = await PUT(
+      putRequest({ catalogKey: 'netsuite', clientId: 'invented-client' }),
     );
     expect(response.status).toBe(400);
     expect(writeCatalogOauthApp).not.toHaveBeenCalled();
