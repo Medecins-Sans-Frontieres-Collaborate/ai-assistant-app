@@ -11,6 +11,7 @@ import {
   M365_BUILTIN_SERVER_LABEL,
 } from '@/lib/services/m365/tools/toolCatalog';
 import {
+  type M365Group,
   M365_OPEN_SERVER_ID,
   M365_OPEN_SERVER_LABEL,
 } from '@/lib/services/m365/tools/toolGroups';
@@ -50,8 +51,16 @@ export function partitionBuiltinMcpEntries(
 /**
  * The synthetic server that carries m365_open (toolGroups.ts). Built by
  * the server alongside the toolset's own entry; never client-sent.
+ *
+ * @param offeredGroups - The groups this turn offers the user
+ *   (offeredM365Groups in groupOpener.ts), so the system prompt lists
+ *   exactly the groups m365_open declares. Leave out when the user's
+ *   consent is not known: the prompt then describes the whole catalog.
+ * @returns The server entry for the tool loop.
  */
-export function buildBuiltinM365OpenServer(): ResolvedMcpServer {
+export function buildBuiltinM365OpenServer(
+  offeredGroups?: readonly M365Group[],
+): ResolvedMcpServer {
   return {
     id: M365_OPEN_SERVER_ID,
     label: M365_OPEN_SERVER_LABEL,
@@ -60,6 +69,7 @@ export function buildBuiltinM365OpenServer(): ResolvedMcpServer {
     auth: { style: 'none' },
     trusted: true,
     provenance: 'builtin',
+    ...(offeredGroups && { offeredGroups }),
   };
 }
 
