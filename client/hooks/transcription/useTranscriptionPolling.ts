@@ -33,6 +33,7 @@ import {
 import { useChatInputStore } from '@/client/stores/chatInputStore';
 import { useChatStore } from '@/client/stores/chatStore';
 import { useConversationStore } from '@/client/stores/conversationStore';
+import { resolveCompletedTranscriptionMetadata } from '@/lib/constants/transcriptionLanguages';
 
 /** Display durations for transcription-related toasts. */
 const TOAST_DURATION_MS = {
@@ -446,9 +447,12 @@ export function useTranscriptionPolling(): void {
       if (data.status === 'Succeeded' && data.transcript) {
         // Persist server metadata even after reconnect, with request metadata
         // as a fallback for older status endpoints. Never infer Speech Batch support.
-        const languageMetadata =
-          data.languageMetadata ??
-          pendingConversationTranscription.languageMetadata;
+        // A "speakers could not be separated" notice lives only on the
+        // request metadata, so it is carried onto the server's.
+        const languageMetadata = resolveCompletedTranscriptionMetadata(
+          data.languageMetadata,
+          pendingConversationTranscription.languageMetadata,
+        );
         console.log(
           `[useTranscriptionPolling] Conversation transcription completed: ${filename}`,
         );
