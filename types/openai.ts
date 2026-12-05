@@ -105,6 +105,17 @@ export interface OpenAIModel {
    */
   thinkingApi?: 'adaptive' | 'budget';
   /**
+   * Whether this Claude model accepts a FORCED tool call (`tool_choice` of
+   * `{type:'tool'}` or `{type:'any'}`). Absent = true. Fable 5.1/5.2,
+   * Opus 5.5 and Sonnet 5.5 answer a forced call with a 400 ("tool_choice:
+   * type "tool" and "any" are not supported for this model"), so they carry
+   * `false`, and callers that need exactly one tool call ask for it in the
+   * prompt under `tool_choice: auto` instead (see
+   * StandardChatService.completeStructuredDecision). Read through
+   * supportsForcedToolChoice() so the default lives in one place.
+   */
+  supportsForcedToolChoice?: boolean;
+  /**
    * Azure OpenAI Responses API support. Flagged models route their plain
    * streaming/non-streaming chat through `responses.create` (reasoning
    * summaries become visible thinking); unflagged models — and every MCP,
@@ -393,6 +404,14 @@ export enum OpenAIModelID {
   // ("Sol Pro" is the same deployment with reasoning.mode=pro, not a separate
   // model). Foundational version 6.1; no defaultRank — cost policy.
   GPT_6_1_SOL = 'gpt-6.1-sol',
+  // GPT-6 siblings added 2026-12-05 as catalog metadata ahead of deployment.
+  // They share version numbers with the two above (6: Astra + Luna, 6.1: Sol
+  // + Terra, 6.2: Astra + Sol), so every GPT-6 model now carries a
+  // sub-variant: Astra 0, Sol 1, Terra 2, Luna 3. No defaultRank: cost policy.
+  GPT_6_LUNA = 'gpt-6-luna',
+  GPT_6_1_TERRA = 'gpt-6.1-terra',
+  GPT_6_2_SOL = 'gpt-6.2-sol',
+  GPT_6_2_ASTRA = 'gpt-6.2-astra',
   // Rolling alias Azure names as the replacement for retired gpt-*-chat
   // model versions; the deployment is upgraded in place as new chat models ship.
   GPT_CHAT_LATEST = 'gpt-chat-latest',
@@ -411,8 +430,17 @@ export enum OpenAIModelID {
   // use the ADAPTIVE thinking API — see `thinkingApi` below.
   CLAUDE_OPUS_5 = 'claude-opus-5',
   CLAUDE_FABLE_5_1 = 'claude-fable-5-1',
+  // Claude 5.5 generation and Fable 5.2 (catalog metadata added 2026-12-05,
+  // ahead of deployment). All adaptive-thinking; Opus 5.5, Sonnet 5.5 and
+  // Fable 5.2 (like Fable 5.1) reject a forced tool call: see
+  // `supportsForcedToolChoice`.
+  CLAUDE_OPUS_5_5 = 'claude-opus-5-5',
+  CLAUDE_SONNET_5_5 = 'claude-sonnet-5-5',
+  CLAUDE_HAIKU_5_5 = 'claude-haiku-5-5',
+  CLAUDE_FABLE_5_2 = 'claude-fable-5-2',
   // Other providers
   KIMI_K2_6 = 'Kimi-K2.6',
+  KIMI_K3_1_PRO = 'Kimi-K3.1-Pro',
   LLAMA_4_MAVERICK = 'Llama-4-Maverick-17B-128E-Instruct-FP8',
   LLAMA_4_SCOUT = 'Llama-4-Scout-17B-16E-Instruct',
   LLAMA_3_3_70B = 'Llama-3.3-70B-Instruct',
@@ -473,8 +501,12 @@ export const DEFAULT_MODEL_ORDER: OpenAIModelID[] = [
   // version chips in the details panel rather than list rows, so position
   // below only breaks ties (usage mode, equal versionRank) and orders the
   // flattened edit-order list.
+  OpenAIModelID.GPT_6_2_ASTRA,
+  OpenAIModelID.GPT_6_2_SOL,
   OpenAIModelID.GPT_6_1_SOL,
+  OpenAIModelID.GPT_6_1_TERRA,
   OpenAIModelID.GPT_6_ASTRA,
+  OpenAIModelID.GPT_6_LUNA,
   OpenAIModelID.GPT_5_6_SOL,
   OpenAIModelID.GPT_5_6_TERRA,
   OpenAIModelID.GPT_5_6_LUNA,
@@ -499,15 +531,20 @@ export const DEFAULT_MODEL_ORDER: OpenAIModelID[] = [
   OpenAIModelID.GPT_o3,
   OpenAIModelID.GPT_o4_MINI,
   OpenAIModelID.GPT_o3_MINI,
+  OpenAIModelID.CLAUDE_FABLE_5_2,
   OpenAIModelID.CLAUDE_FABLE_5_1,
   OpenAIModelID.CLAUDE_FABLE_5,
+  OpenAIModelID.CLAUDE_OPUS_5_5,
+  OpenAIModelID.CLAUDE_SONNET_5_5,
   OpenAIModelID.CLAUDE_SONNET_5,
   OpenAIModelID.CLAUDE_OPUS_4_7,
   OpenAIModelID.CLAUDE_OPUS_4_6,
+  OpenAIModelID.CLAUDE_HAIKU_5_5,
   OpenAIModelID.CLAUDE_HAIKU_4_5,
   OpenAIModelID.CLAUDE_SONNET_4_5,
   OpenAIModelID.CLAUDE_OPUS_4_5,
   OpenAIModelID.CLAUDE_OPUS_4_1,
+  OpenAIModelID.KIMI_K3_1_PRO,
   OpenAIModelID.DEEPSEEK_V4_PRO,
   OpenAIModelID.DEEPSEEK_V4_FLASH,
   OpenAIModelID.DEEPSEEK_R1_0528,
@@ -573,6 +610,7 @@ const openAIModelSchema = z.object({
   supportsCodeInterpreter: z.boolean().optional(),
   supportsExtendedThinking: z.boolean().optional(),
   thinkingApi: z.enum(['adaptive', 'budget']).optional(),
+  supportsForcedToolChoice: z.boolean().optional(),
   supportsResponsesApi: z.boolean().optional(),
   deploymentName: z.string().optional(),
   modelSource: z.string().optional(),
@@ -715,6 +753,19 @@ export function getModelHosting(
   model: Pick<OpenAIModel, 'hosting'>,
 ): NonNullable<OpenAIModel['hosting']> {
   return model.hosting ?? 'azure';
+}
+
+/**
+ * Whether a forced tool call may be sent to this model, with the default
+ * applied: only an explicit `supportsForcedToolChoice: false` forbids it.
+ *
+ * @param model - The model's metadata.
+ * @returns False for models that reject `tool_choice` `tool` / `any`.
+ */
+export function supportsForcedToolChoice(
+  model: Pick<OpenAIModel, 'supportsForcedToolChoice'>,
+): boolean {
+  return model.supportsForcedToolChoice !== false;
 }
 
 /** Curation tier with its default applied (see getModelHosting). */
