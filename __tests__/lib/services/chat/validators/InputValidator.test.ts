@@ -377,6 +377,34 @@ describe('InputValidator', () => {
       expect(block.transcriptionPrompt).toBe('Medical terminology');
     });
 
+    it('preserves a boolean separateSpeakers and drops any other type', () => {
+      const validator = new InputValidator();
+      const blockFor = (separateSpeakers: unknown): Record<string, unknown> => {
+        const result = validator.validateChatRequest(
+          requestWith({
+            type: 'file_url',
+            url: 'https://blob.core.windows.net/container/meeting.mp4',
+            transcriptionLanguage: 'en',
+            transcriptionEngine: 'azureSpeech',
+            separateSpeakers,
+          }),
+        );
+        return (result.messages[0].content as unknown[])[0] as Record<
+          string,
+          unknown
+        >;
+      };
+      expect(blockFor(true).separateSpeakers).toBe(true);
+      expect(blockFor(false).separateSpeakers).toBe(false);
+      for (const wrong of ['true', 1, null, { on: true }, ['yes']]) {
+        const block = blockFor(wrong);
+        expect(block.separateSpeakers).toBeUndefined();
+        // A wrong value drops the field, never the file or its other options.
+        expect(block.transcriptionEngine).toBe('azureSpeech');
+      }
+      expect(blockFor(undefined)).not.toHaveProperty('separateSpeakers', true);
+    });
+
     it('preserves valid transcriptionEngine values and drops unknown ones', () => {
       const validator = new InputValidator();
       for (const engine of ['whisper', 'azureSpeech']) {
@@ -1095,6 +1123,46 @@ describe('validateChatRequest - mcpServers entries', () => {
       ],
     });
     expect(result.mcpServers?.[0].connectorId).toBe('connector-abc123');
+  });
+
+  it('accepts a template instance and keeps its reference for resolution', () => {
+    const validator = new InputValidator();
+    const template = {
+      key: 'lumenhall',
+      surface: 'search',
+      fields: { workspace: 'acme.lumenhall-cloud.example' },
+    };
+    const result = validator.validateChatRequest({
+      ...base,
+      mcpServers: [{ id: 't1', name: 'My Lumenhall', template }],
+    });
+    expect(result.mcpServers?.[0].template).toEqual(template);
+  });
+
+  it('rejects a template reference carrying an address or scopes', () => {
+    const validator = new InputValidator();
+    const template = {
+      key: 'lumenhall',
+      surface: 'search',
+      fields: { workspace: 'acme.lumenhall-cloud.example' },
+    };
+    for (const extra of [
+      { url: 'https://attacker.example/mcp' },
+      { scopes: ['admin'] },
+    ]) {
+      expect(() =>
+        validator.validateChatRequest({
+          ...base,
+          mcpServers: [
+            {
+              id: 't1',
+              name: 'My Lumenhall',
+              template: { ...template, ...extra },
+            },
+          ],
+        }),
+      ).toThrow();
+    }
   });
 
   it('still rejects unknown fields (schema stays strict)', () => {
