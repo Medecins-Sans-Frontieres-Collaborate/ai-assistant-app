@@ -262,7 +262,11 @@ export const M365MeetingImportBody: FC<{
           recordingId,
           `${meeting.subject}${meeting.start ? ` (${meeting.start.slice(0, 10)})` : ''}`,
         );
-        attachImportedUpload(imported);
+        // A meeting recording has several speakers by nature: suggest
+        // speaker separation on the tile. It switches on once the user
+        // chooses the recording language it needs; sent as is, the recording
+        // is transcribed exactly as before the option existed.
+        attachImportedUpload(imported, { suggestSpeakerSeparation: true });
         toast.success(t('recordingAttached'));
         onClose();
       } catch (error) {
