@@ -11,6 +11,10 @@
  * dropped; meeting Q&A cares about who said what, not millisecond offsets.
  */
 import { htmlToPlainTextFragment } from '@/lib/utils/shared/html/stripTags';
+import {
+  SpeakerTurn,
+  buildSpeakerParagraphs,
+} from '@/lib/utils/shared/transcription/speakerParagraphs';
 
 const VOICE_SPAN_REGEX = /<v(?:\.[^ >]*)?\s+([^>]*)>([\s\S]*?)<\/v>/g;
 /**
@@ -39,7 +43,7 @@ export interface MeetingTranscriptResult {
 
 export function parseVttTranscript(vtt: string): MeetingTranscriptResult {
   const lines = vtt.split(/\r?\n/);
-  const cues: { speaker: string; text: string }[] = [];
+  const cues: SpeakerTurn[] = [];
   const speakers: string[] = [];
 
   let inCue = false;
@@ -70,26 +74,13 @@ export function parseVttTranscript(vtt: string): MeetingTranscriptResult {
     }
   }
 
-  // Merge consecutive same-speaker cues into single paragraphs.
-  const paragraphs: string[] = [];
-  let currentSpeaker: string | null = null;
-  let currentParts: string[] = [];
-  const flush = () => {
-    if (currentParts.length === 0) return;
-    const body = currentParts.join(' ');
-    paragraphs.push(currentSpeaker ? `${currentSpeaker}: ${body}` : body);
-    currentParts = [];
+  // Consecutive cues of one speaker become one "Name: text" paragraph; the
+  // convention is defined once, in speakerParagraphs.ts.
+  return {
+    text: buildSpeakerParagraphs(cues),
+    speakers,
+    cueCount: cues.length,
   };
-  for (const cue of cues) {
-    if (cue.speaker !== currentSpeaker) {
-      flush();
-      currentSpeaker = cue.speaker;
-    }
-    currentParts.push(cue.text);
-  }
-  flush();
-
-  return { text: paragraphs.join('\n\n'), speakers, cueCount: cues.length };
 }
 
 /** "Weekly sync" + 2026-07-30 → "Weekly sync (2026-07-30) transcript.txt" */
