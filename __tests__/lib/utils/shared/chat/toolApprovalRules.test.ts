@@ -2,6 +2,7 @@ import {
   ToolApprovalRule,
   defaultToolApproval,
   evaluateToolApprovalRules,
+  isAlwaysConfirmTool,
   resolveToolApproval,
 } from '@/lib/utils/shared/chat/toolApprovalRules';
 
@@ -81,6 +82,13 @@ describe('what a tool does with no rule', () => {
       'approve',
     );
     expect(defaultToolApproval('builtin-m365', 'mail_search')).toBe('approve');
+    // The meeting tools only read: no card for finding or reading one.
+    expect(defaultToolApproval('builtin-m365', 'meetings_find')).toBe(
+      'approve',
+    );
+    expect(defaultToolApproval('builtin-m365', 'meetings_transcript')).toBe(
+      'approve',
+    );
     // Writes are not auto-approved by default (they confirm every time).
     expect(defaultToolApproval('builtin-m365', 'calendar_create_event')).toBe(
       'ask',
@@ -88,6 +96,38 @@ describe('what a tool does with no rule', () => {
     expect(defaultToolApproval('github', 'calendar_list_events')).toBe('ask');
     expect(defaultToolApproval(null, 'mail_search')).toBe('ask');
     expect(defaultToolApproval('builtin-m365', null)).toBe('ask');
+  });
+
+  it('asks before a Microsoft 365 tool that spends an allowance, but lets a rule silence it', () => {
+    // files_translate writes nothing to Microsoft 365, yet it is not a
+    // plain read: it spends the daily translation allowance.
+    expect(defaultToolApproval('builtin-m365', 'files_translate')).toBe('ask');
+    // Its read-only neighbours are unaffected.
+    expect(defaultToolApproval('builtin-m365', 'files_read')).toBe('approve');
+    expect(defaultToolApproval('builtin-m365', 'files_search')).toBe('approve');
+    // The name alone decides nothing on another connector.
+    expect(defaultToolApproval('github', 'files_translate')).toBe('ask');
+
+    const call = {
+      serverId: 'builtin-m365',
+      toolName: 'files_translate',
+      serverLabel: 'Microsoft 365',
+    };
+    expect(resolveToolApproval([], call)).toBe('ask');
+    // Unlike an always-confirm write, the user's own rule applies.
+    expect(isAlwaysConfirmTool('builtin-m365', 'files_translate')).toBe(false);
+    expect(
+      resolveToolApproval(
+        [rule({ toolName: 'files_translate', action: 'approve' })],
+        call,
+      ),
+    ).toBe('approve');
+    expect(
+      resolveToolApproval(
+        [rule({ toolName: 'files_translate', action: 'reject' })],
+        call,
+      ),
+    ).toBe('reject');
   });
 });
 
@@ -129,5 +169,55 @@ describe('resolveToolApproval', () => {
     expect(resolveToolApproval([rule('ask'), rule('reject')], read)).toBe(
       'reject',
     );
+  });
+});
+
+describe('tools of a connector template instance', () => {
+  // A user's instance is an ordinary remote connector: its id is the random
+  // one the form made, and nothing about its template changes the policy.
+  const INSTANCE_ID = '7b0c9a52-3f1e-4c8d-9a6b-2d5e8f1a4c37';
+  const DATABRICKS_TOOLS = [
+    'genie_ask',
+    'genie_poll_response',
+    'genie_get_query_result',
+    'genie_cancel_response',
+    'execute_sql',
+    'execute_sql_read_only',
+    'poll_sql_result',
+  ];
+
+  it.each(DATABRICKS_TOOLS)('%s asks by default', (toolName) => {
+    expect(defaultToolApproval(INSTANCE_ID, toolName)).toBe('ask');
+    expect(
+      resolveToolApproval([], {
+        serverId: INSTANCE_ID,
+        toolName,
+        serverLabel: 'Finance SQL',
+      }),
+    ).toBe('ask');
+  });
+
+  it.each(DATABRICKS_TOOLS)(
+    '%s has no always-confirm status: the user own rule decides',
+    (toolName) => {
+      expect(isAlwaysConfirmTool(INSTANCE_ID, toolName)).toBe(false);
+      const call = {
+        serverId: INSTANCE_ID,
+        toolName,
+        serverLabel: 'Finance SQL',
+      };
+      expect(
+        resolveToolApproval([rule({ toolName, action: 'approve' })], call),
+      ).toBe('approve');
+      expect(
+        resolveToolApproval([rule({ toolName, action: 'reject' })], call),
+      ).toBe('reject');
+    },
+  );
+
+  it('does not inherit the Microsoft 365 read default', () => {
+    // The control: the same read-shaped name runs unprompted only there.
+    expect(defaultToolApproval('builtin-m365', 'mail_search')).toBe('approve');
+    expect(defaultToolApproval(INSTANCE_ID, 'mail_search')).toBe('ask');
   });
 });
