@@ -634,6 +634,13 @@ describe('M365MeetingImportModal — import concurrency', () => {
     });
 
     expect(attachImportedUpload).toHaveBeenCalledTimes(1);
+    // A meeting recording is attached with speaker separation suggested,
+    // never selected: it cannot run until a language is chosen, and a
+    // recording sent as attached must be transcribed as it always was.
+    expect(attachImportedUpload).toHaveBeenCalledWith(
+      expect.objectContaining({ uri: '/api/file/blob-1' }),
+      { suggestSpeakerSeparation: true },
+    );
     expect(toastSuccess).toHaveBeenCalledTimes(1);
     expect(onClose).toHaveBeenCalledTimes(1);
   });
