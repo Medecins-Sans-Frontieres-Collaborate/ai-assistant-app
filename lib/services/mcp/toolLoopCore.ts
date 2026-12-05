@@ -31,7 +31,8 @@ import { McpPendingToolCall, McpPlan, McpPlanStep } from '@/types/mcp';
 import { Citation } from '@/types/rag';
 
 import { connectMcp, isMcpAuthError } from './McpClientService';
-import type { BuiltinExecutor } from './builtinExecutor';
+import type { McpConnection, McpToolCallResult } from './McpClientService';
+import type { BuiltinExecutor, BuiltinToolResult } from './builtinExecutor';
 import {
   deniedCallToOutcomeMarker,
   pendingCallToConsentMarker,
@@ -46,8 +47,13 @@ import {
 } from './mcpPlan';
 import { buildConnectorInstructionsAddendum } from './mcpSystemContext';
 import { AssembledToolCall } from './openaiToolCallAccumulator';
+import {
+  POLL_BUDGET_MARGIN_MS,
+  findStartPollPair,
+  runStartPollCall,
+} from './pollContinuation';
 import { parseToolArguments, partitionApprovals } from './toolLoopReducer';
-import { fromModelToolName } from './toolNameMapping';
+import { fromModelToolName, toModelToolName } from './toolNameMapping';
 import {
   McpToolDefinition,
   getCachedTools,
@@ -93,6 +99,19 @@ export const TOOL_CALL_CONCURRENCY = 4;
  * context window — a 2 MB connector payload must not blow the next round.
  */
 export const MAX_MODEL_TOOL_RESULT_CHARS = 60_000;
+/**
+ * Daily budget of remote connector tool calls (config/limits.ts). One unit
+ * per approved call that is actually sent to a connector: a start call the
+ * loop follows with polls (pollContinuation.ts) is one call. Builtin
+ * executors meter themselves (the Microsoft 365 executor has its own keys).
+ */
+export const MCP_TOOL_CALLS_PER_DAY_LIMIT_KEY = 'feature.mcp.toolCallsPerDay';
+/** What the model is told when the daily connector budget is used up. */
+export const CONNECTOR_BUDGET_MESSAGE =
+  'Daily connector tool limit reached. The call was not made. Try again tomorrow.';
+/** Loader line while the loop waits for a started job (messages/en.json). */
+export const WAITING_FOR_TOOL_RESULT_ACTIVITY_KEY =
+  'chat.activity.waitingForToolResult';
 
 /** Cap a tool result for the model, with an explicit, actionable trailer. */
 /**
@@ -104,7 +123,7 @@ function recordText(
   executor: BuiltinExecutor | undefined,
   toolName: string,
   args: unknown,
-  result: { resultText: string; isError: boolean },
+  result: BuiltinToolResult,
 ): string {
   return executor?.recordOutput
     ? executor.recordOutput(toolName, args, result)
@@ -260,6 +279,24 @@ export interface ToolLoopCoreOptions<TMessage> {
   builtinExecutors?: Record<string, BuiltinExecutor>;
   /** Internal read-only tool rounds are separate from connector approval rounds. */
   maxImmediateRounds?: number;
+  /**
+   * Daily budget hook for remote connector calls: receives
+   * MCP_TOOL_CALLS_PER_DAY_LIMIT_KEY once per approved call, just before it
+   * is sent. False means the budget is used up: the call is not made and
+   * the model gets CONNECTOR_BUDGET_MESSAGE. Absent means unmetered. Same
+   * contract as the Microsoft 365 executor's `consumeBudget`.
+   */
+  consumeBudget?: (limitKey: string) => Promise<boolean>;
+  /**
+   * Epoch milliseconds by which resumed tool calls should have returned, so
+   * that the model still has its own wait before the caller's timer on the
+   * whole stage fires (that timer spans resumed tool execution AND the
+   * model's time to first byte). A start-and-poll call hands its job over
+   * to the model at this point instead of polling into the timer, which
+   * would end the turn and lose the job's handle. Absent: only the per-call
+   * budget applies.
+   */
+  toolExecutionDeadlineAt?: number;
   /**
    * Request-level cancellation (stage timeout, request guard, client gone).
    * Checked before every tool dispatch and model round so an abandoned turn
@@ -624,8 +661,61 @@ export async function runToolLoopCore<TMessage>(
                   : await connectMcp(server);
               try {
                 checkAborted();
+                // What a builtin attaches for the browser only (the card of
+                // a started translation); never part of the model's text.
+                let documentTranslation: BuiltinToolResult['documentTranslation'];
+                // Charged here and not earlier: a call that was denied,
+                // could not be parsed, or never reached its connector costs
+                // nothing. A start call and its polls are this one unit.
+                const budgetExhausted =
+                  !!connection &&
+                  !!options.consumeBudget &&
+                  !(await options.consumeBudget(
+                    MCP_TOOL_CALLS_PER_DAY_LIMIT_KEY,
+                  ));
+                const startPollPair = connection
+                  ? findStartPollPair(server, call.toolName)
+                  : undefined;
+                const callConnector = (
+                  live: McpConnection,
+                ): Promise<McpToolCallResult> =>
+                  startPollPair
+                    ? // The polls of a declared start tool are part of this
+                      // approved call (pollContinuation.ts).
+                      runStartPollCall({
+                        connection: live,
+                        pair: startPollPair,
+                        startArguments: args,
+                        // Whichever comes first: this call's own budget,
+                        // or the time the turn has for tools at all.
+                        deadlineAt:
+                          Math.min(
+                            startedAt + TOOL_CALL_BUDGET_MS,
+                            options.toolExecutionDeadlineAt ??
+                              Number.POSITIVE_INFINITY,
+                          ) - POLL_BUDGET_MARGIN_MS,
+                        pollToolModelName: toModelToolName(
+                          server.id,
+                          startPollPair.pollTool,
+                        ),
+                        signal: options.signal,
+                        onProgress: (elapsedSeconds) =>
+                          write(
+                            emitAgentActivity(
+                              WAITING_FOR_TOOL_RESULT_ACTIVITY_KEY,
+                              {
+                                tool: call.toolName,
+                                service: server.label,
+                                seconds: String(elapsedSeconds),
+                              },
+                            ),
+                          ),
+                      })
+                    : live.callTool(call.toolName, args);
                 const result = connection
-                  ? await budgeted(connection.callTool(call.toolName, args))
+                  ? budgetExhausted
+                    ? { text: CONNECTOR_BUDGET_MESSAGE, isError: true }
+                    : await budgeted(callConnector(connection))
                   : await budgeted(
                       (options.builtinExecutors?.[server.id] ??
                         options.builtinExecutor)!
@@ -639,10 +729,13 @@ export async function runToolLoopCore<TMessage>(
                               }),
                             ),
                         })
-                        .then((r) => ({
-                          text: r.resultText,
-                          isError: r.isError,
-                        })),
+                        .then((r: BuiltinToolResult) => {
+                          documentTranslation = r.documentTranslation;
+                          return {
+                            text: r.resultText,
+                            isError: r.isError,
+                          };
+                        }),
                     );
                 const resumedExecutor = connection
                   ? undefined
@@ -661,22 +754,30 @@ export async function runToolLoopCore<TMessage>(
                             {
                               resultText: result.text,
                               isError: result.isError,
+                              // The summary line of a started translation
+                              // is worded from its reference.
+                              ...(documentTranslation && {
+                                documentTranslation,
+                              }),
                             },
                           ),
                           isError: result.isError,
+                          documentTranslation,
                         }
                       : result,
                     Date.now() - startedAt,
                   ),
                 );
-                options.onToolCall?.({
-                  toolName: call.toolName,
-                  serverId: server.id,
-                  serverLabel: server.label,
-                  durationMs: Date.now() - startedAt,
-                  success: !result.isError,
-                  errorMessage: result.isError ? result.text : undefined,
-                });
+                // A call refused by the daily budget was never executed.
+                if (!budgetExhausted)
+                  options.onToolCall?.({
+                    toolName: call.toolName,
+                    serverId: server.id,
+                    serverLabel: server.label,
+                    durationMs: Date.now() - startedAt,
+                    success: !result.isError,
+                    errorMessage: result.isError ? result.text : undefined,
+                  });
                 let resultText = result.isError
                   ? `Tool failed: ${result.text}`
                   : capToolResultForModel(result.text) || '(empty result)';
@@ -684,6 +785,7 @@ export async function runToolLoopCore<TMessage>(
                 // model a single adjusted-arguments retry nudge; the step is
                 // marked so a second emptiness moves on quietly.
                 if (
+                  !budgetExhausted &&
                   turnPlan &&
                   matchedStepIndex !== null &&
                   !turnPlan.steps[matchedStepIndex].retried &&
@@ -1037,7 +1139,7 @@ export async function runToolLoopCore<TMessage>(
             };
             const startedAt = Date.now();
             checkAborted();
-            const outcome = await budgeted(
+            const outcome: BuiltinToolResult = await budgeted(
               executor.callTool(resolved.toolName, immediateArgs),
             ).catch((error: unknown) => ({
               resultText:
@@ -1056,6 +1158,7 @@ export async function runToolLoopCore<TMessage>(
                     outcome,
                   ),
                   isError: outcome.isError,
+                  documentTranslation: outcome.documentTranslation,
                 },
                 Date.now() - startedAt,
               ),
@@ -1093,8 +1196,8 @@ export async function runToolLoopCore<TMessage>(
           }
           const continuationState = Object.fromEntries(
             Object.entries(options.builtinExecutors ?? {})
-              .filter(([, executor]) => executor.continuationState)
-              .map(([id, executor]) => [id, executor.continuationState!()]),
+              .map(([id, executor]) => [id, executor.continuationState?.()])
+              .filter(([, state]) => state !== undefined),
           );
           for (const call of approvalCalls) {
             const resolved = fromModelToolName(call.name, serversWithTools);
@@ -1125,13 +1228,27 @@ export async function runToolLoopCore<TMessage>(
               );
               continue;
             }
+            // A builtin may restate the call so it survives the pause: the
+            // resumed request is a different request, and what the card
+            // shows must be what then runs.
+            const heldArguments =
+              resolved.server.provenance === 'builtin'
+                ? options.builtinExecutors?.[
+                    resolved.server.id
+                  ]?.approvalArguments?.(
+                    resolved.toolName,
+                    parseToolArguments(call.argumentsJson),
+                  )
+                : undefined;
             write(
               pendingCallToConsentMarker(
                 {
                   id: call.id,
                   serverId: resolved.server.id,
                   toolName: resolved.toolName,
-                  argumentsJson: call.argumentsJson,
+                  argumentsJson: heldArguments
+                    ? JSON.stringify(heldArguments)
+                    : call.argumentsJson,
                 },
                 resolved.server.label,
                 // Proof of issuance for the resume's limits check — see
