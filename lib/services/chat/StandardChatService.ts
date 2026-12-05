@@ -46,7 +46,7 @@ import { RequestTelemetry } from '@/lib/types/logging';
 import { ApprovalResponse, Message } from '@/types/chat';
 import { ExtractionResponseFormat } from '@/types/extractionRecipe';
 import { McpPendingToolCall, McpPlan } from '@/types/mcp';
-import { OpenAIModel } from '@/types/openai';
+import { OpenAIModel, supportsForcedToolChoice } from '@/types/openai';
 import { Citation } from '@/types/rag';
 import { Tone } from '@/types/tone';
 
@@ -78,6 +78,7 @@ import {
   StructuredDecisionProvider,
   StructuredDecisionResult,
   StructuredDecisionTarget,
+  decisionToolInstruction,
   extractJsonObject,
   fallbackDecisionMaxTokens,
   schemaInstruction,
@@ -193,6 +194,18 @@ export interface StandardChatRequest {
    * resolved once in createLimitsMiddleware. Absent → the compiled default.
    */
   mcpMaxRounds?: number;
+  /**
+   * Daily budget hook for remote connector tool calls
+   * (`feature.mcp.toolCallsPerDay`), bound to the request's resolved limits
+   * by StandardChatHandler. Absent means unmetered.
+   */
+  mcpConsumeBudget?: (limitKey: string) => Promise<boolean>;
+  /**
+   * Epoch milliseconds by which resumed connector tool calls should have
+   * returned, leaving the model its own wait inside the stage timer (see
+   * ToolLoopCoreOptions.toolExecutionDeadlineAt). Absent: no such bound.
+   */
+  mcpToolExecutionDeadlineAt?: number;
   /**
    * Models this caller is blocked from by admin usage limits
    * (docs/LIMITS.md). Excluded from the DeploymentNotFound fallback chain so
@@ -327,9 +340,11 @@ export class StandardChatService
    * lib/services/chat/routing/structuredDecisionFallback.ts).
    *
    * Per SDK: Azure OpenAI is held to the JSON schema by the API; Anthropic
-   * is forced to call a tool whose input schema is the decision schema;
-   * other OpenAI-compatible Foundry models get the schema in the system
-   * prompt and their reply is parsed tolerantly. The caller validates.
+   * answers through a tool whose input schema is the decision schema (the
+   * call is forced where the model accepts that, and asked for in the
+   * prompt where it does not: `supportsForcedToolChoice`); other
+   * OpenAI-compatible Foundry models get the schema in the system prompt
+   * and their reply is parsed tolerantly. The caller validates.
    *
    * @param target - The chat model and the caller's residency.
    * @param params - The router's request (messages, json_schema, budget).
@@ -371,11 +386,20 @@ export class StandardChatService
         throw new Error('No Anthropic Foundry client configured for decision');
       const toolName = format?.name ?? 'decision';
       const { system, messages } = toAnthropicMessages(params.messages);
+      // Newer Claude models answer a forced call with a 400, so for them the
+      // tool is offered under `auto` and the prompt asks for the call. `auto`
+      // cannot guarantee one: a decision written as text is still accepted
+      // below, and anything else fails this fallback as before.
+      const isForced = supportsForcedToolChoice(model);
       const response = await client.messages.create(
         {
           model: deployment,
           max_tokens: maxTokens,
-          system,
+          system: isForced
+            ? system
+            : [system, decisionToolInstruction(toolName)]
+                .filter(Boolean)
+                .join('\n\n'),
           messages,
           tools: [
             {
@@ -384,15 +408,29 @@ export class StandardChatService
               input_schema: schema as Anthropic.Tool.InputSchema,
             },
           ],
-          tool_choice: { type: 'tool', name: toolName },
+          tool_choice: isForced
+            ? { type: 'tool', name: toolName }
+            : { type: 'auto', disable_parallel_tool_use: true },
         },
         { signal: callSignal },
       );
-      const call = response.content.find((block) => block.type === 'tool_use');
-      if (!call || call.type !== 'tool_use')
-        throw new Error(`${model.id} returned no decision`);
+      const call = response.content.find(
+        (block): block is Anthropic.ToolUseBlock =>
+          block.type === 'tool_use' && block.name === toolName,
+      );
+      const text = call
+        ? JSON.stringify(call.input)
+        : extractJsonObject(
+            response.content
+              .filter(
+                (block): block is Anthropic.TextBlock => block.type === 'text',
+              )
+              .map((block) => block.text)
+              .join('\n'),
+          );
+      if (!text) throw new Error(`${model.id} returned no decision`);
       return {
-        text: JSON.stringify(call.input),
+        text,
         model,
         region,
         usage: {
@@ -1014,6 +1052,8 @@ export class StandardChatService
         approvalResponses: request.approvalResponses,
         loopRound: request.mcpLoopRound ?? 0,
         maxRounds: request.mcpMaxRounds,
+        consumeBudget: request.mcpConsumeBudget,
+        toolExecutionDeadlineAt: request.mcpToolExecutionDeadlineAt,
         userId: request.user?.id ?? request.user?.mail ?? 'unknown',
         citations: request.citations,
         planner: request.mcpServers.some(
@@ -1579,6 +1619,8 @@ export class StandardChatService
       approvalResponses: request.approvalResponses,
       loopRound: request.mcpLoopRound ?? 0,
       maxRounds: request.mcpMaxRounds,
+      consumeBudget: request.mcpConsumeBudget,
+      toolExecutionDeadlineAt: request.mcpToolExecutionDeadlineAt,
       userId: request.user?.id ?? request.user?.mail ?? 'unknown',
       citations: request.citations,
       planner: planning?.planner,
