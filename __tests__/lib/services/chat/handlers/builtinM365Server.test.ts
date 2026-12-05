@@ -1,4 +1,5 @@
 import {
+  buildBuiltinM365OpenServer,
   buildBuiltinM365Server,
   partitionBuiltinMcpEntries,
 } from '@/lib/services/chat/handlers/builtinM365Server';
@@ -62,6 +63,34 @@ describe('partitionBuiltinMcpEntries', () => {
     // resolution where it needs the custom-URL gate like anything else.
     expect(result.builtinRequested).toBe(false);
     expect(result.rest).toEqual([impostor]);
+  });
+});
+
+describe('buildBuiltinM365OpenServer', () => {
+  const base = {
+    id: 'builtin-m365-open',
+    label: 'Microsoft 365',
+    url: '',
+    transport: 'streamable-http',
+    auth: { style: 'none' },
+    trusted: true,
+    provenance: 'builtin',
+  };
+
+  it('carries the groups the turn offers, an empty list included', () => {
+    expect(buildBuiltinM365OpenServer(['mail', 'meetings'])).toEqual({
+      ...base,
+      offeredGroups: ['mail', 'meetings'],
+    });
+    // "Nothing offered" is an answer, distinct from "not known".
+    expect(buildBuiltinM365OpenServer([])).toEqual({
+      ...base,
+      offeredGroups: [],
+    });
+  });
+
+  it('says nothing about groups when the consent is not known', () => {
+    expect(buildBuiltinM365OpenServer()).toEqual(base);
   });
 });
 
