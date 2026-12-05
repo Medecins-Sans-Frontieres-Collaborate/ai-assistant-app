@@ -1,5 +1,11 @@
 import { createBlobStorageClient } from '@/lib/services/blobStorageFactory';
 import { partitionBuiltinMcpEntries } from '@/lib/services/chat/handlers/builtinM365Server';
+import { DOCUMENT_TRANSLATION_AVAILABLE_NOTICE } from '@/lib/services/chat/routing/documentTranslationIntent';
+import {
+  documentTranslationOffer,
+  documentTranslationRouterHint,
+  documentTranslationToolAvailable,
+} from '@/lib/services/chat/tools/documentTranslationAccess';
 import { consumeToolBudget } from '@/lib/services/limits/toolBudget';
 import { getAzureMonitorLogger } from '@/lib/services/observability';
 import { recordTokenUsage } from '@/lib/services/observability/tokenUsageRecorder';
@@ -294,7 +300,21 @@ export class ToolRouterEnricher extends BasePipelineStage {
     return interpreterRequested(context);
   }
 
+  /**
+   * Runs when a tool may be routed (search or code execution requested),
+   * and also when neither is but the turn has one decision left to make:
+   * whether it asks for a whole-file translation, on a model where the
+   * translation tool is listed only on request.
+   */
   shouldRun(context: ChatContext): boolean {
+    return (
+      this.toolsRequested(context) ||
+      documentTranslationOffer(context) === 'on-request'
+    );
+  }
+
+  /** Whether web search or code execution is requested for this turn. */
+  private toolsRequested(context: ChatContext): boolean {
     return this.searchRequested(context) || this.interpreterRequested(context);
   }
 
@@ -327,8 +347,36 @@ export class ToolRouterEnricher extends BasePipelineStage {
     return rawUserPrompt.length >= ToolRouterEnricher.PASTED_CONTENT_MIN_CHARS;
   }
 
+  /**
+   * Whether this request continues a round of the tool loop instead of
+   * opening a turn: it resumes calls that were held for approval, or its
+   * last message is not the user's (the paused round's reply comes last).
+   * Nothing is routed for such a request. Routing reads the LAST message,
+   * which would be the assistant's own sentence: a search decided from it
+   * would run and be written into the assistant's message, and a native
+   * interpreter turn would download every attachment again only to drop
+   * it. The round's tools were decided when the turn opened.
+   *
+   * @param context - The chat context of the request.
+   * @returns True for a continued round. Pure: no I/O.
+   */
+  private static continuesToolLoopRound(context: ChatContext): boolean {
+    if (context.mcpPendingToolCalls?.length) return true;
+    const messages = context.messages ?? [];
+    return messages[messages.length - 1]?.role !== 'user';
+  }
+
   protected async executeStage(context: ChatContext): Promise<ChatContext> {
-    const routed = this.applyRouterNotes(await this.routeTools(context));
+    const toolsRouted =
+      this.toolsRequested(context) &&
+      !ToolRouterEnricher.continuesToolLoopRound(context)
+        ? await this.routeTools(context)
+        : context;
+    const routed = this.applyRouterNotes(
+      ToolRouterEnricher.withoutNativeInterpreterForTranslation(
+        await this.decideDocumentTranslation(toolsRouted),
+      ),
+    );
     // The system prompt advertised file generation whenever the interpreter
     // mode is on. If this turn's model cannot run code natively and no
     // sub-tool run happened, withdraw that claim, or the model narrates a
@@ -339,12 +387,129 @@ export class ToolRouterEnricher extends BasePipelineStage {
       console.log(
         '[ToolRouterEnricher] No code ran for a non-native model; withdrawing the file-generation claim',
       );
+      // A turn that lists the translation tool can still produce that one
+      // file: say so, or the notice talks the model out of the tool, or
+      // out of the file the tool has just handed over. Keyed on the tool
+      // being listed, whatever listed it: the router's yes, a resumed
+      // approval (the round that reports the result), or a model on which
+      // the tool is always listed.
+      const translationNotice = documentTranslationToolAvailable(routed)
+        ? `\n\n${DOCUMENT_TRANSLATION_AVAILABLE_NOTICE}`
+        : '';
       return {
         ...routed,
-        systemPrompt: `${routed.systemPrompt}\n\n${INTERPRETER_UNAVAILABLE_NOTICE}`,
+        systemPrompt: `${routed.systemPrompt}\n\n${INTERPRETER_UNAVAILABLE_NOTICE}${translationNotice}`,
       };
     }
     return routed;
+  }
+
+  /**
+   * Records the pre-model answer to "does this turn ask for a whole-file
+   * translation?" on the context, and logs it. The log line carries the
+   * outcome and who was asked, never the message or a file name.
+   *
+   * @param context - A turn whose translation tool is listed on request.
+   * @param wanted - The model's answer; null when the call failed or
+   *   timed out, which is recorded as "not requested".
+   * @param askedIn - Whether the answer came with the tool router's own
+   *   decision or from the one-field call.
+   */
+  private static withDocumentTranslationDecision(
+    context: ChatContext,
+    wanted: boolean | null,
+    askedIn: 'tool router call' | 'own call',
+  ): ChatContext {
+    if (wanted === null) {
+      console.warn(
+        `[ToolRouterEnricher] Whole-file translation decision unavailable (${askedIn}); translate_document is not offered and the turn stays on the Responses path`,
+      );
+    } else {
+      console.log(
+        `[ToolRouterEnricher] Whole-file translation requested: ${wanted} (${askedIn})${wanted ? '; translate_document is offered and the turn takes the tool loop' : ''}`,
+      );
+    }
+    return { ...context, documentTranslationRequested: wanted === true };
+  }
+
+  /**
+   * Makes the translation decision for a turn that needs one and did not
+   * get it from the tool router's own call: the router was skipped (search
+   * and code execution off, forced, or deferred to the native interpreter)
+   * or returned early. One helper-model call, only on turns where a
+   * translatable file is in reach and the tool is listed on request
+   * (documentTranslationOffer). Every other turn is returned unchanged.
+   *
+   * The call is best-effort (ToolRouterService.classifyDocumentTranslation:
+   * a short deadline, no second chance on the user's chat model). A failed
+   * or timed-out call leaves the tool off and the turn on the Responses
+   * path. It is logged and not shown: these are turns on which the person
+   * may have switched every tool off, and "tool routing unavailable" would
+   * report a tool they never asked for.
+   */
+  private async decideDocumentTranslation(
+    context: ChatContext,
+  ): Promise<ChatContext> {
+    if (documentTranslationOffer(context) !== 'on-request') return context;
+    // Answered already, inside the router's combined decision.
+    if (context.documentTranslationRequested !== undefined) return context;
+    // A code run (the document-trim pipeline) already did this turn's work
+    // on the file: there is no translation left to ask about.
+    if (context.codeInterpreterAttempted) return context;
+
+    // The user's own words: the enriched copy of the last message may
+    // already carry search results or tool output in front of them.
+    const lastMessage = context.messages[context.messages.length - 1];
+    const wanted = await this.toolRouterService.classifyDocumentTranslation({
+      onUsage: (usage, model) =>
+        recordTokenUsage(usage, model, context.user, false, context.telemetry),
+      messages: context.messages,
+      currentMessage: this.extractTextFromContent(lastMessage.content),
+      candidates:
+        documentTranslationRouterHint(context).documentTranslationCandidates ??
+        [],
+      region: auxiliaryRegion(context.user.region, context.hostedRegion),
+      signal: context.stageSignal,
+    });
+    return ToolRouterEnricher.withDocumentTranslationDecision(
+      context,
+      wanted,
+      'own call',
+    );
+  }
+
+  /**
+   * A turn that lists the translation tool runs on the chat.completions
+   * tool loop, which cannot carry the native code interpreter. When the
+   * enricher had already staged that interpreter, withdraw it together
+   * with the notes that only describe its sandbox, so the model is not
+   * told about a sandbox the turn no longer has. The system prompt's claim
+   * is withdrawn by executeStage (interpreterAdvertisedButUnavailable).
+   * Every other turn is returned unchanged, a resumed round included:
+   * nothing is staged for it (continuesToolLoopRound).
+   */
+  private static withoutNativeInterpreterForTranslation(
+    context: ChatContext,
+  ): ChatContext {
+    if (
+      !context.nativeCodeInterpreter ||
+      !documentTranslationToolAvailable(context)
+    ) {
+      return context;
+    }
+    console.log(
+      '[ToolRouterEnricher] Whole-file translation tool listed; native code interpreter withdrawn for this turn (tool loop)',
+    );
+    const sandboxNotes = new Set(context.nativeInterpreterNotes ?? []);
+    const routerNotes = (context.routerNotes ?? []).filter(
+      (note) => !sandboxNotes.has(note),
+    );
+    return {
+      ...context,
+      nativeCodeInterpreter: undefined,
+      nativeInterpreterNotes: undefined,
+      routerNotes: routerNotes.length ? routerNotes : undefined,
+    };
   }
 
   /** Prepends the accumulated `routerNotes` to the last message, once. */
@@ -625,20 +790,25 @@ export class ToolRouterEnricher extends BasePipelineStage {
         '[ToolRouterEnricher] Native code interpreter — deferring to the Responses path',
       );
       const staged = await this.stageInterpreterInputFiles(context);
-      context = ToolRouterEnricher.withRouterNote(
-        {
-          ...context,
-          nativeCodeInterpreter: {
-            forced: context.interpreterMode === InterpreterMode.ALWAYS,
-            inputFiles: staged.files,
-          },
-        },
+      const sandboxNotes = [
         ToolRouterEnricher.unmountedFilesNote(staged.unmounted),
-      );
-      context = ToolRouterEnricher.withRouterNote(
-        context,
         ToolRouterEnricher.mountedWithoutTextNote(staged.mountedWithoutText),
-      );
+      ].filter((note): note is string => note !== undefined);
+      context = {
+        ...context,
+        nativeCodeInterpreter: {
+          forced: context.interpreterMode === InterpreterMode.ALWAYS,
+          inputFiles: staged.files,
+        },
+        // Remembered apart, so they can be dropped with the interpreter if
+        // the turn leaves the Responses path for a whole-file translation.
+        ...(sandboxNotes.length
+          ? { nativeInterpreterNotes: sandboxNotes }
+          : {}),
+      };
+      for (const note of sandboxNotes) {
+        context = ToolRouterEnricher.withRouterNote(context, note);
+      }
     }
     const interpreterRequested = interpreterRequestedAny && !nativeInterpreter;
 
@@ -719,6 +889,9 @@ export class ToolRouterEnricher extends BasePipelineStage {
         context.forcedSkillIds ?? [],
         currentMessage,
       );
+      // One rule (documentTranslationOffer) for what the router is told
+      // about the translation tool and for what the handler lists.
+      const translationHint = documentTranslationRouterHint(context);
       decided = await this.toolRouterService.determineTool({
         onUsage: (usage, model) =>
           recordTokenUsage(
@@ -747,12 +920,23 @@ export class ToolRouterEnricher extends BasePipelineStage {
           this.hasUserProvidedContent(context, rawUserPrompt),
         hasAccountTools: partitionBuiltinMcpEntries(context.mcpServers)
           .builtinRequested,
+        // Listed already: the router leaves translation requests to it.
+        // Listed on request: the router also answers whether this turn
+        // asks for a whole-file translation, in this same call.
+        ...translationHint,
         searchDecided: planForcedSearch,
         searchFanOut: plansQueries,
         ...(skillCatalog.length
           ? { skillCatalog, signal: context.stageSignal }
           : {}),
       });
+      if (translationHint.documentTranslationCandidates?.length) {
+        context = ToolRouterEnricher.withDocumentTranslationDecision(
+          context,
+          decided.wantsDocumentTranslation ?? null,
+          'tool router call',
+        );
+      }
       if (skillCatalog.length) {
         context = {
           ...context,
