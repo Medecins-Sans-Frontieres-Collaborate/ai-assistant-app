@@ -1,3 +1,5 @@
+import { isHostnameAllowed } from '@/lib/utils/shared/mcp/connectorTemplate';
+
 import { McpServerRequestEntry } from '@/types/mcp';
 
 import {
@@ -12,6 +14,11 @@ import {
   ResolvedMcpServer,
   resolveMcpServers,
 } from '@/config/mcpCatalog';
+import {
+  MCP_CONNECTOR_TEMPLATES,
+  McpConnectorTemplate,
+  getConnectorTemplate,
+} from '@/config/mcpConnectorPresets';
 
 /**
  * Server-side OAuth discovery for MCP connectors — the security chokepoint
@@ -33,7 +40,20 @@ import {
  * URL itself — never taken from the request. Needed for providers that
  * publish no discovery metadata at all (NetSuite's endpoints are
  * per-account). Those endpoints are re-validated here too.
+ *
+ * A user's template instance is the same idea with a different author: its
+ * endpoints are expanded from the TEMPLATE (config/mcpConnectorPresets.ts)
+ * with validated field values and held to the template's allowed hosts. The
+ * request names a template, a surface and field values; it never carries an
+ * endpoint or a scope. A template that spells out no endpoints is discovered
+ * like any other server, and every discovered endpoint is then held to the
+ * same allowed hosts (assertEndpointsWithinTemplateHosts).
  */
+
+/** Error code: sign-in needs a pre-registered client id and none is available. */
+export const OAUTH_CLIENT_ID_REQUIRED_CODE = 'OAUTH_CLIENT_ID_REQUIRED';
+/** Error code: the connector's template does not offer OAuth sign-in. */
+export const OAUTH_NOT_OFFERED_CODE = 'OAUTH_NOT_OFFERED';
 
 /** Minimal slice of RFC 8414 authorization-server metadata we rely on. */
 export interface McpAuthServerMetadata {
@@ -102,15 +122,76 @@ async function validateDiscoveredEndpoint(
 }
 
 /**
- * Resolves a client-sent server entry and discovers its OAuth endpoints.
- * Throws McpOauthError with a client-safe message; never echoes tokens.
+ * Holds DISCOVERED endpoints of a user's template instance to the template's
+ * allowed hosts, exactly as endpoints the template spells out are held when
+ * it is expanded.
+ *
+ * The host of a template instance is typed by the user, so the metadata it
+ * publishes is the user's to choose as well. Without this check a template
+ * that relies on discovery would let that metadata name a token endpoint
+ * anywhere on the internet, and the token route would post the
+ * authorization code, the refresh token and a deployment-wide client secret
+ * to it.
+ *
+ * Runs on a cached context too: the cache is keyed by URL alone and may have
+ * been filled for an entry that is not a template instance.
+ *
+ * @param resolved - The server-resolved entry.
+ * @param context - The discovered endpoints.
+ * @throws McpOauthError (502, OAUTH_DISCOVERY_REJECTED) when an endpoint is
+ *   outside the template's hosts, or the template can no longer be found.
  */
-export async function resolveOauthContext(
+function assertEndpointsWithinTemplateHosts(
+  resolved: ResolvedMcpServer,
+  context: Pick<McpOauthContext, 'authorizationServerUrl' | 'metadata'>,
+): void {
+  // Only a user's template instance carries an OAuth policy.
+  if (!resolved.oauthPolicy) return;
+  const template = resolved.templateSurface
+    ? getConnectorTemplate(resolved.templateSurface.templateKey)
+    : undefined;
+  const allowedSuffixes = template?.allowedHostSuffixes ?? [];
+  const endpoints = [
+    context.authorizationServerUrl,
+    context.metadata.issuer,
+    context.metadata.authorization_endpoint,
+    context.metadata.token_endpoint,
+    context.metadata.registration_endpoint,
+  ].filter((url): url is string => url !== undefined);
+  const isWithinTemplateHosts = (url: string): boolean => {
+    try {
+      return isHostnameAllowed(new URL(url).hostname, allowedSuffixes);
+    } catch {
+      return false;
+    }
+  };
+  if (!endpoints.every(isWithinTemplateHosts)) {
+    throw new McpOauthError(
+      'A discovered sign-in endpoint is outside the hosts this connector allows',
+      502,
+      'OAUTH_DISCOVERY_REJECTED',
+    );
+  }
+}
+
+/**
+ * Resolves a client-sent server entry for an OAuth route, without any
+ * network access: the gate on user-added servers, catalog / connector /
+ * template resolution, and the template's "is OAuth offered" rule.
+ *
+ * @param entry - The client-sent entry. Any token on it is dropped.
+ * @param options - Carries the access-checked connector resolver.
+ * @returns The server-resolved config.
+ * @throws McpOauthError with a client-safe message when the entry is
+ *   refused (MCP_CUSTOM_DISABLED, MCP_SERVER_REJECTED, OAUTH_NOT_OFFERED).
+ */
+export function resolveOauthServer(
   entry: McpServerRequestEntry,
   options: ResolveOauthContextOptions = {},
-): Promise<McpOauthContext> {
+): ResolvedMcpServer {
   // A connector is server-resolved like a catalog entry, so it is not
-  // "custom" and must not be gated by the arbitrary-URL flag.
+  // "custom" and must not be gated by the arbitrary-URL flag. A template
+  // instance IS user-added and stays behind that gate.
   const isCustom =
     entry.catalogKey === undefined && entry.connectorId === undefined;
   if (isCustom && !env.MCP_CUSTOM_SERVERS_ENABLED) {
@@ -130,6 +211,7 @@ export async function resolveOauthContext(
         catalogKey: entry.catalogKey,
         connectorId: entry.connectorId,
         url: entry.url,
+        template: entry.template,
       },
     ],
     {
@@ -147,8 +229,53 @@ export async function resolveOauthContext(
       'MCP_SERVER_REJECTED',
     );
   }
+  if (resolved.oauthPolicy && !resolved.oauthPolicy.allowed) {
+    throw new McpOauthError(
+      'This connector does not offer sign-in. Use an access token instead.',
+      400,
+      OAUTH_NOT_OFFERED_CODE,
+    );
+  }
+  return resolved;
+}
 
-  // Admin-stored endpoints replace discovery outright: providers that need
+/**
+ * Refuses dynamic client registration for a template instance whose template
+ * forbids it. Called by the register route once it knows no client id is
+ * available (the user's own app, an admin record, env), BEFORE any request
+ * to the provider, so sign-in never starts.
+ *
+ * @param resolved - The server-resolved entry.
+ * @throws McpOauthError (409, OAUTH_CLIENT_ID_REQUIRED) with a message that
+ *   is safe to show the user.
+ */
+export function assertDynamicRegistrationAllowed(
+  resolved: ResolvedMcpServer,
+): void {
+  if (
+    resolved.oauthPolicy &&
+    !resolved.oauthPolicy.allowDynamicClientRegistration
+  ) {
+    throw new McpOauthError(
+      'This connector needs a client ID from an app registered with the provider. Enter your own OAuth app, or ask your administrator to set one up.',
+      409,
+      OAUTH_CLIENT_ID_REQUIRED_CODE,
+    );
+  }
+}
+
+/**
+ * Resolves a client-sent server entry and discovers its OAuth endpoints.
+ * Throws McpOauthError with a client-safe message; never echoes tokens.
+ */
+export async function resolveOauthContext(
+  entry: McpServerRequestEntry,
+  options: ResolveOauthContextOptions = {},
+): Promise<McpOauthContext> {
+  const resolved = resolveOauthServer(entry, options);
+
+  // Explicit endpoints (admin-stored, or expanded from a template) replace
+  // discovery outright: providers that need
   // them publish no metadata to discover, and mixing the two sources would
   // make it ambiguous which one is authoritative. No cache involvement —
   // building this context is pure, and caching would serve a 5-min-stale
@@ -181,6 +308,7 @@ export async function resolveOauthContext(
 
   const cached = cache.get(resolved.url);
   if (cached && cached.expiresAt > Date.now()) {
+    assertEndpointsWithinTemplateHosts(resolved, cached.context);
     return { ...cached.context, resolved };
   }
 
@@ -216,6 +344,10 @@ export async function resolveOauthContext(
     'registration_endpoint',
     metadata.registration_endpoint,
   );
+  assertEndpointsWithinTemplateHosts(resolved, {
+    authorizationServerUrl: info.authorizationServerUrl,
+    metadata,
+  });
 
   const resourceCandidate = (
     info as { resourceMetadata?: { resource?: string } }
@@ -348,14 +480,41 @@ async function getAdminCatalogOauthClient(
   }
 }
 
+/** Whether individuals can sign in to instances of this template with OAuth. */
+function isIndividualOauthTemplate(template: McpConnectorTemplate): boolean {
+  return (
+    template.audiences.includes('individual') &&
+    template.authStyles.includes('oauth')
+  );
+}
+
+/**
+ * The key a deployment-wide OAuth app is stored under for an entry that is
+ * not an admin connector: the catalog key, or the template key of a user's
+ * template instance. One namespace (asserted disjoint by the test suite), so
+ * an admin record or an MCP_OAUTH_* env app serves either kind.
+ *
+ * Follows resolveMcpServers' precedence: a catalog key wins over a template.
+ */
+function deploymentOauthAppKey(
+  entry: Pick<McpServerRequestEntry, 'catalogKey' | 'template'>,
+): string | undefined {
+  if (entry.catalogKey !== undefined) return entry.catalogKey;
+  if (entry.template === undefined) return undefined;
+  const template = getConnectorTemplate(entry.template.key);
+  return template && isIndividualOauthTemplate(template)
+    ? template.key
+    : undefined;
+}
+
 export async function getOauthClientCredentials(
-  entry: Pick<McpServerRequestEntry, 'catalogKey' | 'connectorId'>,
+  entry: Pick<McpServerRequestEntry, 'catalogKey' | 'connectorId' | 'template'>,
 ): Promise<{ clientId: string; clientSecret?: string } | null> {
   if (entry.connectorId === undefined) {
-    if (entry.catalogKey === undefined) return null;
+    const appKey = deploymentOauthAppKey(entry);
+    if (appKey === undefined) return null;
     return (
-      (await getAdminCatalogOauthClient(entry.catalogKey)) ??
-      getStaticOauthClient(entry.catalogKey)
+      (await getAdminCatalogOauthClient(appKey)) ?? getStaticOauthClient(appKey)
     );
   }
 
@@ -429,6 +588,15 @@ export async function getCatalogOauthAppAvailability(): Promise<
       entry.supportsDynamicRegistration === true ||
       service.getCatalogOauthApp(entry.key) !== null ||
       getStaticOauthClient(entry.key) !== null;
+  }
+  // Templates individuals can sign in to: "available" means a click can
+  // succeed without the user bringing their own app.
+  for (const template of MCP_CONNECTOR_TEMPLATES) {
+    if (!isIndividualOauthTemplate(template)) continue;
+    availability[template.key] =
+      template.allowDynamicClientRegistration ||
+      service.getCatalogOauthApp(template.key) !== null ||
+      getStaticOauthClient(template.key) !== null;
   }
   return availability;
 }
