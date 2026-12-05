@@ -3,6 +3,7 @@ import { Session } from 'next-auth';
 import {
   UnknownDocumentSourceError,
   readDocumentSource,
+  readUploadedFile,
   storeUploadedFile,
   storedUploadBytes,
 } from '@/lib/services/documents/sources/documentSources';
@@ -106,6 +107,79 @@ describe('the upload source', () => {
     await expect(
       readDocumentSource(SESSION, { kind: 'nowhere', id: 'x', type: 'pdf' }),
     ).rejects.toBeInstanceOf(UnknownDocumentSourceError);
+  });
+});
+
+describe('readUploadedFile', () => {
+  const DOCX = Buffer.from('PK a word document');
+  /** A streamed import is named by a UUID, not by its hash. */
+  const STREAMED_ID = '0b9f6c1e-52d4-4a8b-9c3e-7f1a2b3c4d5e.docx';
+
+  beforeEach(() => {
+    blobs.clear();
+    blobs.set(`u1/uploads/files/${sha(DOCX)}.docx`, DOCX);
+    blobs.set(`u1/uploads/files/${STREAMED_ID}`, DOCX);
+    blobs.set(
+      `u1/uploads/files/${sha(PNG)}.png`,
+      Buffer.from(`data:image/png;base64,${PNG.toString('base64')}`),
+    );
+  });
+
+  it('reads a chat attachment from its /api/file address', async () => {
+    const hashed = await readUploadedFile(
+      SESSION,
+      `/api/file/${sha(DOCX)}.docx`,
+    );
+    expect(hashed?.data.equals(DOCX)).toBe(true);
+    expect(hashed?.type).toBe('docx');
+
+    const streamed = await readUploadedFile(
+      SESSION,
+      `/api/file/${STREAMED_ID}`,
+    );
+    expect(streamed?.data.equals(DOCX)).toBe(true);
+  });
+
+  it('gives an image attachment as its bytes', async () => {
+    const image = await readUploadedFile(SESSION, `/api/file/${sha(PNG)}.png`);
+    expect(image?.data.equals(PNG)).toBe(true);
+  });
+
+  it('answers null for anything that is not this person’s upload', async () => {
+    const id = `${sha(DOCX)}.docx`;
+    const refused = [
+      // Another person's address resolves under the reader's own prefix.
+      `/api/file/${'c'.repeat(64)}.docx`,
+      // No extension, so no type.
+      `/api/file/${sha(DOCX)}`,
+      // Not the upload route, a full URL, a query, or a path that climbs.
+      `/api/document-translation/content/${id}`,
+      `https://example.org/api/file/${id}`,
+      `/api/file/${id}?download=1`,
+      `/api/file/../files/${id}`,
+      `/api/file/u2/uploads/files/${id}`,
+      // An id that is neither a hash nor a UUID.
+      '/api/file/report.docx',
+      '',
+    ];
+    for (const fileUrl of refused) {
+      expect(await readUploadedFile(SESSION, fileUrl), fileUrl).toBeNull();
+    }
+    expect(
+      await readUploadedFile(
+        { user: { id: 'u2' } } as Session,
+        `/api/file/${id}`,
+      ),
+    ).toBeNull();
+  });
+
+  it('lets a store failure through', async () => {
+    await expect(
+      readUploadedFile(
+        { user: { id: 'broken' } } as Session,
+        `/api/file/${sha(DOCX)}.docx`,
+      ),
+    ).rejects.toThrow('store down');
   });
 });
 
