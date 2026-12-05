@@ -2,6 +2,10 @@
  * Shared file type constants used across the application.
  * Centralized to ensure consistency and easy maintenance.
  */
+import {
+  ASYNC_DOCUMENT_TRANSLATION_FORMATS,
+  DOCUMENT_TRANSLATION_FORMATS,
+} from '@/types/documentTranslation';
 
 /**
  * Audio and video file extensions supported for transcription.
@@ -165,33 +169,22 @@ export const ATTACH_ACCEPT_TYPES = [
 ].join(',');
 
 /**
- * Document file extensions supported for Azure Document Translation.
- * These formats support synchronous single-file translation.
+ * Document file extensions supported for Azure Document Translation: the
+ * one list of what can be uploaded for translation.
+ *
+ * Derived from the two lists in types/documentTranslation, so a format is
+ * added in one place: every format of the batch path (PDF and
+ * presentations, see requiresAsyncTranslation) and every format of
+ * DOCUMENT_TRANSLATION_FORMATS, which names all but PDF.
  */
-export const DOCUMENT_TRANSLATION_EXTENSIONS = [
-  // PDFs are translated via the ASYNC batch API (the sync endpoint can't
-  // handle them) — see requiresAsyncTranslation in types/documentTranslation.
-  '.pdf',
-  '.txt',
-  '.html',
-  '.htm',
-  '.docx',
-  '.xlsx',
-  '.pptx',
-  // Other presentations go the batch path too; see PRESENTATION_EXTENSIONS.
-  '.pptm',
-  '.ppsx',
-  '.potx',
-  '.ppt',
-  '.msg',
-  '.xlf',
-  '.xliff',
-  '.csv',
-  '.tsv',
-  '.tab',
-  '.mhtml',
-  '.mht',
-] as const;
+export const DOCUMENT_TRANSLATION_EXTENSIONS: readonly string[] = [
+  // Batch-only formats first (PDF), then the rest in their own order.
+  ...ASYNC_DOCUMENT_TRANSLATION_FORMATS.filter(
+    (format) =>
+      !(DOCUMENT_TRANSLATION_FORMATS as readonly string[]).includes(format),
+  ),
+  ...DOCUMENT_TRANSLATION_FORMATS,
+];
 
 /**
  * Glossary file extensions supported for document translation.
