@@ -63,6 +63,9 @@ export async function GET(request: NextRequest) {
         description: connector.description,
         authStyle: connector.authStyle,
         tokenHelpUrl: connector.tokenHelpUrl,
+        // Keys only, so the row can label a preview or beta surface.
+        templateKey: connector.templateKey,
+        templateSurfaceKey: connector.templateSurfaceKey,
         // Whether a "Connect with …" click can succeed: an OAuth connector
         // needs a configured client, otherwise the flow falls back to DCR
         // which most tenant servers do not support.
