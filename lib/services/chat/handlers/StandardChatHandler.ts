@@ -10,12 +10,17 @@ import {
   buildAttachmentServer,
   createAttachmentReader,
 } from '@/lib/services/chat/tools/attachmentReader';
+import {
+  buildDocumentTranslationServer,
+  documentTranslationToolFor,
+} from '@/lib/services/chat/tools/documentTranslationTool';
 import { consumeToolBudget } from '@/lib/services/limits/toolBudget';
 import type { M365BuiltinExecutor } from '@/lib/services/m365/tools/executor';
 import { createM365ToolExecutor } from '@/lib/services/m365/tools/executor';
 import {
   createM365GroupOpener,
   groupsOfPendingCalls,
+  offeredM365Groups,
 } from '@/lib/services/m365/tools/groupOpener';
 import { M365_BUILTIN_SERVER_ID } from '@/lib/services/m365/tools/toolCatalog';
 import { M365_OPEN_SERVER_ID } from '@/lib/services/m365/tools/toolGroups';
@@ -42,6 +47,7 @@ import { composeExtractionPrompt } from '@/lib/utils/server/extraction/composeEx
 import { proposeFlatSchema } from '@/lib/utils/server/extraction/proposeFlatSchema';
 import { recipesToResponseFormat } from '@/lib/utils/server/extraction/recipeToJsonSchema';
 import { sanitizeForLog } from '@/lib/utils/server/log/logSanitization';
+import { DOCUMENT_TRANSLATION_SERVER_ID } from '@/lib/utils/shared/chat/documentTranslationToolCalls';
 
 import {
   ExtractionDataset,
@@ -86,6 +92,27 @@ type MessageContent =
  * Excludes 'file_url' which is an internal type for file references.
  */
 const ALLOWED_CONTENT_TYPES = ['text', 'image_url'];
+
+/**
+ * When the tool calls this turn resumes should have returned, so that the
+ * model still has its own wait before the stage timer fires. The stage
+ * timer covers both (ChatPipeline), and the turn budget says how much of it
+ * was set aside for the tools (turnBudget.ts).
+ *
+ * @param context - The turn, as the stage received it.
+ * @returns Epoch milliseconds, or undefined when the stage has no deadline
+ *   or no turn budget (nothing to derive a bound from).
+ */
+export function toolExecutionDeadlineAt(
+  context: Pick<ChatContext, 'stageDeadline' | 'turnBudget'>,
+): number | undefined {
+  if (context.stageDeadline === undefined || !context.turnBudget) {
+    return undefined;
+  }
+  const modelWaitMs =
+    context.turnBudget.modelMs - context.turnBudget.resumedToolMs;
+  return context.stageDeadline - modelWaitMs;
+}
 
 /**
  * StandardChatHandler executes the final chat request.
@@ -458,11 +485,23 @@ export class StandardChatHandler extends BasePipelineStage {
               );
               resolvedMcpServers.push(buildBuiltinM365Server());
               const toolset = builtinExecutor;
+              const groupListing = {
+                listAvailableTools: () => toolset.listAvailableTools!(),
+                listUncheckedGroups: async () =>
+                  (await toolset.listUncheckedGroups?.()) ?? [],
+              };
+              // Determined once, from the user's consent (cached), and
+              // given to both the prompt's group list and m365_open, so
+              // the turn never describes a group it cannot open.
+              const offeredGroups = await offeredM365Groups(groupListing);
               builtinExecutors[M365_OPEN_SERVER_ID] = createM365GroupOpener({
                 opened: openedGroups,
-                listAvailableTools: () => toolset.listAvailableTools!(),
+                ...groupListing,
+                offeredGroups,
               });
-              resolvedMcpServers.push(buildBuiltinM365OpenServer());
+              resolvedMcpServers.push(
+                buildBuiltinM365OpenServer(offeredGroups),
+              );
             }
           }
 
@@ -509,6 +548,15 @@ export class StandardChatHandler extends BasePipelineStage {
               resolvedMcpServers.push(buildAttachmentServer());
               builtinExecutors[ATTACHMENT_SERVER_ID] = reader;
             }
+          }
+
+          // Whole-file translation: listed only when a translatable file is
+          // in reach and the turn can run built-in tools. The gate is read
+          // from the context alone; no client-sent marker turns it on.
+          const translationTool = documentTranslationToolFor(context);
+          if (translationTool) {
+            resolvedMcpServers.push(buildDocumentTranslationServer());
+            builtinExecutors[DOCUMENT_TRANSLATION_SERVER_ID] = translationTool;
           }
 
           // Custom-source (byom) routing: only the credential middleware can
@@ -567,6 +615,11 @@ export class StandardChatHandler extends BasePipelineStage {
             mcpLoopRound: context.mcpLoopRound,
             mcpMaxRounds:
               context.limits?.ceilings['feature.mcp.roundsPerRequest'],
+            // One unit of the daily connector budget per approved remote
+            // call; the loop names the key (toolLoopCore.ts).
+            mcpConsumeBudget: (limitKey) =>
+              consumeToolBudget(context, limitKey),
+            mcpToolExecutionDeadlineAt: toolExecutionDeadlineAt(context),
             blockedModelIds: context.limits?.blockedModelIds,
             mcpPlan: context.mcpPlan,
             approvalResponses: context.approvalResponses,
