@@ -38,7 +38,127 @@ selection is applied only if it fits the budget.
   page over the budget still gets the "too long" message.
 
 Whole-file, layout-preserving translation is the separate chat feature
-(`/api/document-translation/*`). For PDFs it also offers:
+(`/api/document-translation/*`). Starting one is a server function,
+`startDocumentTranslation`
+(`lib/services/documentTranslation/startDocumentTranslation.ts`), which the
+translate route and server-side callers share: it validates the request
+first, then charges the daily allowances, and gives them back whenever the
+translation does not start. It fails only with a `DocumentTranslationError`
+carrying a stable code.
+
+In chat the model can start one itself through the built-in
+`translate_document` tool (server id `builtin-translation`,
+`lib/services/chat/tools/documentTranslationTool.ts`):
+
+- **When it is listed.** Only when a translatable file is in reach and the
+  turn can run built-in tools. In reach means the file arrived recently:
+  a user message among the last three attached it, or a reply between them
+  generated it (`TRANSLATION_FILE_RECENT_USER_MESSAGES`). Later turns do
+  not carry the tool; the person attaches the file again or uses the
+  dialog. A request that resumes a held call always gets the tool, on
+  every model: it is never an agent turn (`shouldExecuteAsAgent`), and
+  nothing is routed or staged for it again (the router reads the last
+  message, which is then the assistant's). A structured-extraction turn
+  never lists the tool. One rule decides this for the handler and for the pre-model
+  tool router: `documentTranslationOffer`
+  (`lib/services/chat/tools/documentTranslationAccess.ts`), read by the
+  handler as `documentTranslationToolAvailable` and by the router as
+  `documentTranslationRouterHint`.
+- **Azure Responses-API models** (the GPT-5 family and the o-series).
+  Listing any tool server moves a turn off the Responses path onto the
+  chat.completions tool loop, which has no reasoning summaries, no
+  deployment-not-found fallback chain and no native code interpreter
+  (`toolServerLeavesResponsesPath`, the one statement of that condition,
+  also read by the native code interpreter and the skills gates). When a
+  connector or the Microsoft 365 tools are on, the turn is on the loop
+  already and the tool is listed as on any other model. The condition
+  reads the request's MCP entries as sent, so an entry that resolves to no
+  server (a revoked connector) counts too. Otherwise it is listed on request: the tool router
+  also answers `wantsDocumentTranslation` (the user asks for an attached
+  file translated as a whole, or with its formatting kept, not a question,
+  a summary or a passage), and only a yes lists the tool, for that turn.
+  The answer is one more field of the router's decision when the router
+  runs (`documentTranslationCandidates`; the wording is in the prompt only
+  then). When it does not run (search and code execution off, a forced
+  search, a native code interpreter turn with search off) the enricher
+  makes one small helper call for that field alone
+  (`ToolRouterService.classifyDocumentTranslation`). That call is
+  best-effort: 4 seconds (`DOCUMENT_TRANSLATION_DECISION_TIMEOUT_MS`), its
+  own 60 output tokens (`DOCUMENT_TRANSLATION_CALL_TOKENS`) and no second
+  chance on the user's chat model. A failed or timed-out call leaves the
+  tool off and the turn on Responses; the log line says so without the
+  message or a file name, and nothing is shown to the person. In the
+  router's combined decision a reply that leaves the field out keeps its
+  search decision and counts as no answer. A turn the person forced to run
+  code ("Run code") is not asked. On a yes, a staged native code
+  interpreter is withdrawn for the turn. Whenever the tool is listed and
+  the system prompt says that code execution and file generation are
+  unavailable, it also says that the translation tool is the exception
+  (`DOCUMENT_TRANSLATION_AVAILABLE_NOTICE`): on the first round, on the
+  round resumed after an approval, and on models outside the Responses
+  path.
+- **What it costs.** One tool definition on a turn that lists the tool. On
+  a Responses-path turn with a translatable file in reach: a few tokens of
+  the router's call when the router runs, one short helper-model call when
+  it does not. Nothing on any other turn, and nothing on the request that
+  resumes a held call.
+- **How it runs.** Formats translated at once run inside the request. A
+  PDF or a presentation, which is charged against the daily page
+  allowance, pauses once for the person's approval and then only submits
+  the batch job.
+- **Across the approval pause.** The request that resumes a held call is a
+  new request. The held call is restated with its file's upload address
+  and its language code (`approvalArguments`), so it does not depend on
+  the paused request's file numbers. The translations already done in the
+  turn travel in the signed continuation token (`continuationState`): a
+  repeat of one is answered without translating or charging, and the model
+  is told about them. Approving is not metered as a second chat message
+  (`continuationServerCount`).
+- **Time.** A call stops itself 15 seconds before the tool loop's 120
+  second budget (`CHAT_TRANSLATION_DEADLINE_MS`), and when the turn is
+  abandoned. `startDocumentTranslation` takes the `signal`, cancels the
+  requests to the Translator and gives back what it reserved.
+- **File names.** A name is data. It reaches a tool definition or a
+  result only through `fileNameForModel` (no control characters or
+  quotation marks, at most 120 characters), and in a result it is placed
+  at the end, labelled as data.
+- **What comes back.** The model gets a short sentence. The browser gets
+  the reference on the tool-call record (`document_translation`), which
+  the reply's card is drawn from. It goes through
+  `toCardTranslationReference` first: the storage path (`blobPath`, which
+  starts with the person's directory id) stays on the server.
+- **The card.** `DocumentTranslationCards` renders one
+  `DocumentTranslationViewer` per record under the reply's text
+  (`AssistantMessage`). The viewer takes either the marker the dialog
+  writes (`content`) or the record's reference (`reference`). When a
+  pending job ends, the stored record is replaced through
+  `conversationStore.settleDocumentTranslation`: with the finished
+  reference, or with a failure the browser records
+  (`DocumentTranslationFailedReference`, `failed: true`). A reload then
+  shows the outcome and does not poll again. A job that ends while its
+  reply is still streaming has no stored record yet: the outcome waits in
+  the viewer and is written as soon as the record exists. One polite status line per
+  card tells screen readers that a translation is running, ready or
+  failed; the card never moves focus.
+
+A file in OneDrive or SharePoint is translated the same way by
+`files_translate` in the files group of the Microsoft 365 toolset
+(`lib/services/m365/tools/filesTranslateTool.ts`). It takes the `fileId`
+that `files_search` returns, reads the file with the person's own access,
+and keeps the file's folder on the reference (`m365Source`), so the card
+offers "Save next to original". Nothing is written to Microsoft 365 by the
+tool itself. It asks before running for every format (`askByDefault` in
+the catalog): approval for Microsoft 365 tools is decided by tool name,
+before the file's format is known. A person's own "always approve" rule
+applies to it. The consent card names the file by the `fileName` the model
+wrote, so the tool checks that name against the file's real name before
+translating and refuses a call that names another file; a call without a
+name gets the default card, which shows its arguments. The tool is part of
+the Microsoft 365 toolset (`m365Tools`), not of the `m365Translation`
+flag, which gates the OneDrive entry points of the dialog and the
+save-back buttons on the card.
+
+For PDFs the feature also offers:
 
 - `GET /api/document-translation/pages/{jobId}?from=&to=`: source and
   translated text per page (built once, cached as a blob), at most 25 pages
