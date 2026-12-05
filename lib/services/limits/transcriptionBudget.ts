@@ -20,7 +20,7 @@ import {
 import { buildPrincipal } from '@/lib/services/limits/principal';
 import { capOf } from '@/lib/services/limits/recordedCap';
 import { ResolvedLimit } from '@/lib/services/limits/resolver';
-import { reserve } from '@/lib/services/limits/usageStore';
+import { release, reserve } from '@/lib/services/limits/usageStore';
 
 import { getAudioDuration } from '@/lib/utils/server/audio/audioSplitter';
 import { sanitizeForLog } from '@/lib/utils/server/log/logSanitization';
@@ -31,10 +31,27 @@ export interface TranscriptionGuardResult {
   allowed: boolean;
   /** User-facing reason when denied. */
   message?: string;
+  /**
+   * Gives the reserved minutes back. Present only when minutes were actually
+   * debited; call it when the recording ends up not transcribed (the
+   * transcription failed or was cancelled). Never throws: a failed refund is
+   * logged and leaves the minutes charged.
+   */
+  release?: () => Promise<void>;
 }
 
 const ALLOWED: TranscriptionGuardResult = { allowed: true };
 
+/**
+ * Reserves the minutes of a recording against the caller's daily
+ * transcription allowance, before any transcription work.
+ *
+ * @param session - The caller's session; without a user id nothing is metered.
+ * @param audioPath - Local path of the audio that will be transcribed.
+ * @returns `allowed: true` (with `release` when minutes were debited), or
+ *   `allowed: false` with a user-facing `message`. Never throws: any internal
+ *   failure allows the transcription (fail open).
+ */
 export async function guardTranscriptionMinutes(
   session: Session | null | undefined,
   audioPath: string,
@@ -70,7 +87,18 @@ export async function guardTranscriptionMinutes(
         failMode: policy.failMode,
       },
     );
-    if (result.allowed || !result.denial) return ALLOWED;
+    if (result.allowed || !result.denial) {
+      // Only a reservation that ACTUALLY debited counters can be given back:
+      // releasing after a fail-open would decrement usage never charged.
+      const debited = result.debited;
+      if (!debited?.length) return ALLOWED;
+      const userId = principal.userId;
+      const timezone = policy.timezone;
+      return {
+        allowed: true,
+        release: () => release(userId, 'day', debited, { timezone }),
+      };
+    }
 
     const decision = applyMode(policy, principal, {
       limitKey: result.denial.limitKey,
