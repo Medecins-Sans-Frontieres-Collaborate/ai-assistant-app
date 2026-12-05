@@ -18,6 +18,7 @@ import { isValidFileId } from '@/lib/utils/server/file/fileId';
 import {
   DocumentSource,
   isValidDocumentSource,
+  uploadSource,
 } from '@/lib/utils/shared/documents/documentSource';
 
 /** A source's file as read. */
@@ -152,3 +153,31 @@ export const uploadDocumentSource: DocumentSourceReader = {
 };
 
 registerDocumentSource(uploadDocumentSource);
+
+/**
+ * The bytes of one of a person's uploads, from its address: what a chat
+ * attachment's `file_url` holds (`/api/file/<id>.<ext>`).
+ *
+ * Read from the person's own storage, never over HTTP. Only their uploads
+ * are reachable: the address must have exactly that shape, and the id is
+ * looked up under their own prefix, so someone else's address finds
+ * nothing.
+ *
+ * @param session - The signed-in person.
+ * @param fileUrl - The upload's address, `/api/file/<id>.<ext>`.
+ * @returns The file and its type (extension, lowercase, no dot), or null
+ *   when the address is not an upload's or this person has no such file.
+ * @throws The store's error when reading fails for another reason.
+ *
+ * @example
+ * const file = await readUploadedFile(session, '/api/file/3f2a...c1.docx');
+ * if (file) translate(file.data, `report.${file.type}`);
+ */
+export async function readUploadedFile(
+  session: Session,
+  fileUrl: string,
+): Promise<DocumentFile | null> {
+  const source = uploadSource(fileUrl);
+  if (!source) return null;
+  return uploadDocumentSource.read(session, source);
+}
