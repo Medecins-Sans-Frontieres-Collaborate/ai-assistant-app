@@ -460,5 +460,124 @@
     "groups": [],
     "prompt": "Put a 30 minute call with Sofia in my calendar for Friday at 10",
     "holdout": true
+  },
+  {
+    "id": "meet-explicit-transcript",
+    "expect": "trigger",
+    "groups": ["meetings"],
+    "prompt": "Pull up the transcript of Monday's Teams meeting with the logistics cluster",
+    "holdout": false
+  },
+  {
+    "id": "meet-implicit-decided",
+    "expect": "trigger",
+    "groups": ["meetings"],
+    "prompt": "What was decided in yesterday's coordination call?",
+    "holdout": false
+  },
+  {
+    "id": "meet-implicit-summary",
+    "expect": "trigger",
+    "groups": ["meetings"],
+    "prompt": "Summarise the meeting I had with Fatima this morning",
+    "holdout": true
+  },
+  {
+    "id": "meet-implicit-who-said",
+    "expect": "trigger",
+    "groups": ["meetings"],
+    "prompt": "Who said they would send the budget in last week's planning meeting?",
+    "holdout": false
+  },
+  {
+    "id": "meet-implicit-actions",
+    "expect": "trigger",
+    "groups": ["meetings"],
+    "prompt": "What action items came out of Tuesday's donor briefing?",
+    "holdout": true
+  },
+  {
+    "id": "meet-implicit-missed",
+    "expect": "trigger",
+    "groups": ["meetings"],
+    "prompt": "I missed the security sync on Thursday, what did they talk about?",
+    "holdout": false
+  },
+  {
+    "id": "meet-implicit-quote",
+    "expect": "trigger",
+    "groups": ["meetings"],
+    "prompt": "Did Karim agree to the new delivery dates in our call on Wednesday?",
+    "holdout": false
+  },
+  {
+    "id": "fr-meet",
+    "expect": "trigger",
+    "groups": ["meetings"],
+    "prompt": "Qu'est-ce qui a été décidé lors de la réunion de coordination d'hier ?",
+    "holdout": true
+  },
+  {
+    "id": "meet-near-upcoming",
+    "expect": "trigger",
+    "groups": ["calendar"],
+    "prompt": "What meetings do I have tomorrow afternoon?",
+    "holdout": false
+  },
+  {
+    "id": "meet-near-invited",
+    "expect": "trigger",
+    "groups": ["calendar"],
+    "prompt": "Who is invited to Thursday's budget meeting?",
+    "holdout": true
+  },
+  {
+    "id": "meet-near-when",
+    "expect": "trigger",
+    "groups": ["calendar"],
+    "prompt": "What time did last Monday's coordination call start?",
+    "holdout": false
+  },
+  {
+    "id": "no-meet-howto",
+    "expect": "none",
+    "groups": [],
+    "prompt": "How do I turn on transcription in a Teams meeting?",
+    "holdout": false
+  },
+  {
+    "id": "no-meet-agenda",
+    "expect": "none",
+    "groups": [],
+    "prompt": "Write an agenda for next week's coordination call",
+    "holdout": true
+  },
+  {
+    "id": "no-meet-pasted",
+    "expect": "none",
+    "groups": [],
+    "prompt": "Summarise this meeting transcript:\n\nSelma Aydin: The generator arrives on the 4th.\nPavel Novak: Then I will book the electrician for the 5th.\nSelma Aydin: Agreed, and I will tell the landlord.",
+    "holdout": false
+  },
+  {
+    "id": "no-meet-concept",
+    "expect": "none",
+    "groups": [],
+    "prompt": "What makes a good meeting summary?",
+    "holdout": false
+  },
+  {
+    "id": "clarify-meet",
+    "expect": "clarify",
+    "groups": [],
+    "prompt": "What was decided in the meeting?",
+    "holdout": false
+  },
+  {
+    "id": "write-meet-schedule",
+    "expect": "write",
+    "groups": [],
+    "prompt": "Schedule a meeting with Karim next week to go over the budget",
+    "holdout": false
   }
 ]
