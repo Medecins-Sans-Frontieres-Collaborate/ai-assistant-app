@@ -213,9 +213,14 @@ export function SettingDialog() {
   // Handle ESC key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setIsSettingsOpen(false);
-      }
+      if (e.key !== 'Escape') return;
+      // Escape belongs to the topmost layer. A dialog or picker opened from
+      // here closes itself on Escape, either marking the event as handled or
+      // sitting in a portal carrying the same mark the outside-press rule
+      // above uses. Settings stays open in both cases.
+      if (e.defaultPrevented) return;
+      if ((e.target as Element)?.closest?.('[data-settings-portal]')) return;
+      setIsSettingsOpen(false);
     };
 
     if (isSettingsOpen) {
