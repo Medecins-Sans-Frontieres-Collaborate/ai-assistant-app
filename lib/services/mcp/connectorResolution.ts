@@ -101,6 +101,15 @@ export async function createConnectorResolver(
             },
           }
         : {}),
+      // Reference only: the URL above is the admin's, not re-derived.
+      ...(connector.templateKey && connector.templateSurfaceKey
+        ? {
+            templateSurface: {
+              templateKey: connector.templateKey,
+              surfaceKey: connector.templateSurfaceKey,
+            },
+          }
+        : {}),
       // Admin-authored and URL-validated at write time (https + public-shaped
       // host), so the per-request DNS guard is skipped exactly as for catalog
       // entries.
