@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 
 import { perConversationStorage } from '@/lib/utils/app/storage/perConversationStorage';
 import { evictActiveFilesOverCap } from '@/lib/utils/shared/chat/activeFileEviction';
+import { settleDocumentTranslation } from '@/lib/utils/shared/chat/documentTranslationToolCalls';
 import {
   migrateLegacyMessages,
   needsMigration,
@@ -18,6 +19,7 @@ import {
   ToolCallRecord,
   isAssistantMessageGroup,
 } from '@/types/chat';
+import type { DocumentTranslationCardReference } from '@/types/documentTranslation';
 import { FolderInterface } from '@/types/folder';
 import { WorkflowState, isConversationWorkflowType } from '@/types/workflow';
 import {
@@ -269,6 +271,22 @@ interface ConversationStore {
     messageIndex: number,
     toolCalls: ToolCallRecord[],
   ) => void;
+  /**
+   * Records how a batch document translation ended: replaces the pending
+   * reference on the stored tool-call record of that job (whichever
+   * conversation and reply version holds it) with the finished reference
+   * or the failure, so a reload shows the outcome and the card does not
+   * poll again. Persisted like every other conversation change.
+   *
+   * @param jobId - The batch job whose outcome is known.
+   * @param outcome - The reference to store in place of the pending one.
+   * @returns True when a pending record of that job was found and replaced;
+   *   false when there was none (nothing is written).
+   */
+  settleDocumentTranslation: (
+    jobId: string,
+    outcome: DocumentTranslationCardReference,
+  ) => boolean;
 }
 
 /**
@@ -1053,6 +1071,30 @@ export const useConversationStore = create<ConversationStore>()(
             ),
           };
         }),
+
+      settleDocumentTranslation: (jobId, outcome) => {
+        let settled = false;
+        set((state) => {
+          const conversations = state.conversations.map((conversation) => {
+            // A job belongs to one reply: stop looking once it is found.
+            if (settled) return conversation;
+            const messages = settleDocumentTranslation(
+              conversation.messages,
+              jobId,
+              outcome,
+            );
+            if (messages === conversation.messages) return conversation;
+            settled = true;
+            return {
+              ...conversation,
+              messages,
+              updatedAt: new Date().toISOString(),
+            };
+          });
+          return settled ? { conversations } : state;
+        });
+        return settled;
+      },
     }),
     {
       name: 'conversation-storage',
