@@ -116,6 +116,21 @@ export function schemaInstruction(schema: Record<string, unknown>): string {
   );
 }
 
+/**
+ * Instruction appended to the system prompt for Claude models that reject a
+ * forced tool call: the tool stays declared under `tool_choice: auto` and
+ * the prompt asks for the one call the API can no longer guarantee.
+ *
+ * @param toolName - The decision tool the model must call.
+ * @returns The instruction text.
+ */
+export function decisionToolInstruction(toolName: string): string {
+  return (
+    `Answer by calling the ${toolName} tool exactly once, with arguments ` +
+    'that match its input schema. Do not reply with text.'
+  );
+}
+
 type RouterMessage = { role: string; content?: unknown };
 
 /** Plain text of a router message (the router only sends text). */
