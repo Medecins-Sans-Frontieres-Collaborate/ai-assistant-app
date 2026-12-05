@@ -16,6 +16,9 @@ import { NextRequest } from 'next/server';
 import { GRAPH_V1 } from '@/lib/services/m365/graphApi';
 import {
   MAX_ARTIFACT_PROBES,
+  MEETING_PROBE_SCOPES,
+  MEETING_RECORDING_SCOPE,
+  MEETING_TRANSCRIPT_PROBE_SCOPES,
   PROBE_BUDGET_MS,
   PROBE_CONCURRENCY,
   probeMeetingArtifacts,
@@ -190,6 +193,124 @@ describe('token minting', () => {
       probeMeetingArtifacts(req, [candidate('k1'), candidate('k2')]),
     ).rejects.toMatchObject({ kind: 'consent_missing', status: 403 });
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe('probing without the recording scope', () => {
+  const CONSENT_ERROR =
+    'AADSTS65001: The user or administrator has not consented…';
+  /** Consent is missing for exactly these scopes. */
+  function consentMissingFor(missing: string[]): void {
+    vi.mocked(getGraphAccessToken).mockImplementation(
+      async (_req: unknown, scopes: string[]) =>
+        scopes.some((scope) => missing.includes(scope))
+          ? { accessToken: null, grantedScopes: [], error: CONSENT_ERROR }
+          : { accessToken: 'tok-transcripts', grantedScopes: [] },
+    );
+  }
+  const withTranscriptAndRecording = routeByKey({
+    k1: {
+      resolve: () => jsonResponse(onlineMeeting('k1')),
+      transcripts: () =>
+        jsonResponse({
+          value: [{ id: 't1', createdDateTime: '2026-07-31T10:04:00Z' }],
+        }),
+      recordings: () => jsonResponse({ value: [{ id: 'r1' }] }),
+    },
+    k2: { resolve: () => jsonResponse(onlineMeeting('k2')) },
+  });
+
+  it('keeps the three scopes apart from the two a transcript needs', () => {
+    expect(MEETING_PROBE_SCOPES).toEqual([
+      ...MEETING_TRANSCRIPT_PROBE_SCOPES,
+      MEETING_RECORDING_SCOPE,
+    ]);
+    expect(MEETING_TRANSCRIPT_PROBE_SCOPES).not.toContain(
+      MEETING_RECORDING_SCOPE,
+    );
+  });
+
+  it('answers for transcripts only, and says so, when the caller allows it', async () => {
+    consentMissingFor([MEETING_RECORDING_SCOPE]);
+    fetchMock.mockImplementation(withTranscriptAndRecording);
+
+    const result = await probeMeetingArtifacts(
+      req,
+      [candidate('k1'), candidate('k2')],
+      { recordings: 'if_granted' },
+    );
+
+    expect(result.recordingsSkipped).toBe(true);
+    expect(statusOf(result, 'k1')).toMatchObject({
+      status: 'available',
+      resources: {
+        transcripts: [{ id: 't1', created: '2026-07-31T10:04:00Z' }],
+        recordings: [],
+      },
+    });
+    // A skipped listing is not a failed one.
+    expect(statusOf(result, 'k1')?.partial).toBeUndefined();
+    expect(statusOf(result, 'k2')?.status).toBe('none');
+    // The recordings listing could only be denied, so it is never asked.
+    const urls = fetchMock.mock.calls.map((call) => String(call[0]));
+    expect(urls.some((url) => url.includes('/transcripts'))).toBe(true);
+    expect(urls.some((url) => url.includes('/recordings'))).toBe(false);
+    expect(
+      vi.mocked(getGraphAccessToken).mock.calls.map((call) => call[1]),
+    ).toEqual([MEETING_PROBE_SCOPES, MEETING_TRANSCRIPT_PROBE_SCOPES]);
+    for (const call of fetchMock.mock.calls) {
+      expect(
+        (call[1] as RequestInit & { headers: Record<string, string> }).headers
+          .Authorization,
+      ).toBe('Bearer tok-transcripts');
+    }
+  });
+
+  it('still throws without the recording scope unless the caller allows it', async () => {
+    consentMissingFor([MEETING_RECORDING_SCOPE]);
+    await expect(
+      probeMeetingArtifacts(req, [candidate('k1')]),
+    ).rejects.toMatchObject({ kind: 'consent_missing' });
+    await expect(
+      probeMeetingArtifacts(req, [candidate('k1')], { recordings: 'required' }),
+    ).rejects.toMatchObject({ kind: 'consent_missing' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('throws when a transcript scope is the one missing, allowed or not', async () => {
+    consentMissingFor(['OnlineMeetingTranscript.Read.All']);
+    await expect(
+      probeMeetingArtifacts(req, [candidate('k1')], {
+        recordings: 'if_granted',
+      }),
+    ).rejects.toMatchObject({ kind: 'consent_missing', status: 403 });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('does not fall back on a failure that is not about consent', async () => {
+    vi.mocked(getGraphAccessToken).mockResolvedValue({
+      accessToken: null,
+      grantedScopes: [],
+      error: 'No refresh token available',
+    });
+    await expect(
+      probeMeetingArtifacts(req, [candidate('k1')], {
+        recordings: 'if_granted',
+      }),
+    ).rejects.toMatchObject({ kind: 'not_connected' });
+    expect(getGraphAccessToken).toHaveBeenCalledTimes(1);
+  });
+
+  it('lists recordings as usual, in one mint, when the scope is granted', async () => {
+    fetchMock.mockImplementation(withTranscriptAndRecording);
+    const result = await probeMeetingArtifacts(req, [candidate('k1')], {
+      recordings: 'if_granted',
+    });
+    expect(result.recordingsSkipped).toBeUndefined();
+    expect(statusOf(result, 'k1')?.resources?.recordings).toEqual([
+      { id: 'r1', created: undefined },
+    ]);
+    expect(getGraphAccessToken).toHaveBeenCalledTimes(1);
   });
 });
 
