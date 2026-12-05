@@ -1,13 +1,30 @@
 'use client';
 
-import { FC, useId, useState } from 'react';
+import { FC, useEffect, useId, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 
 import { useTranslations } from 'next-intl';
 
+import {
+  expandConnectorTemplate,
+  findTemplateSurface,
+  getSurfaceHostFieldKeys,
+  getTemplateTokenHelpUrl,
+  normalizeTemplateFieldValues,
+} from '@/lib/utils/shared/mcp/connectorTemplate';
+
+import {
+  ConnectorTemplateFields,
+  TemplateFieldProblem,
+  useTemplateText,
+} from '@/components/Settings/Connectors/ConnectorTemplateFields';
+
 import { AdminStoredConnector } from './types';
 
-import { MCP_CONNECTOR_PRESETS } from '@/config/mcpConnectorPresets';
+import {
+  McpConnectorTemplate,
+  getConnectorTemplatesFor,
+} from '@/config/mcpConnectorPresets';
 
 interface ConnectorEditorProps {
   /** null = create (POST); otherwise edit (PUT with If-Match). */
@@ -44,6 +61,9 @@ export const ConnectorEditor: FC<ConnectorEditorProps> = ({
   onConflictReload,
 }) => {
   const t = useTranslations('agentAccess');
+  const tConnectors = useTranslations('connectors');
+  const templateText = useTemplateText();
+  const adminTemplates = getConnectorTemplatesFor('admin');
 
   const [name, setName] = useState(existing?.connector.name ?? '');
   const [description, setDescription] = useState(
@@ -75,7 +95,39 @@ export const ConnectorEditor: FC<ConnectorEditorProps> = ({
   const [oauthRefreshUrl, setOauthRefreshUrl] = useState(
     existing?.connector.oauthRefreshUrl ?? '',
   );
-  const [setupHint, setSetupHint] = useState<string | null>(null);
+  const [template, setTemplate] = useState<McpConnectorTemplate | null>(null);
+  const [surfaceKey, setSurfaceKey] = useState('');
+  const [templateValues, setTemplateValues] = useState<Record<string, string>>(
+    {},
+  );
+  // Shown once the admin has left a field, not while it is being typed. A
+  // host the template does not list is said on the host field; the URL box
+  // stays editable either way: the admin host rules decide in the end.
+  const [templateErrors, setTemplateErrors] = useState<
+    Record<string, TemplateFieldProblem | undefined>
+  >({});
+  const [conflictingSurfaceKey, setConflictingSurfaceKey] = useState<
+    string | undefined
+  >(undefined);
+  // A surface can ask the admin to confirm its warning before publishing.
+  const [isSurfaceAcknowledged, setIsSurfaceAcknowledged] = useState(false);
+  // Set by a Save pressed without it: the reason is then said at the box.
+  const [isAcknowledgementMissing, setIsAcknowledgementMissing] =
+    useState(false);
+  const editorRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (!isAcknowledgementMissing) return;
+    // The box is far above Save: go to it, which also scrolls it into view.
+    editorRef.current
+      ?.querySelector<HTMLElement>('[aria-invalid="true"]')
+      ?.focus();
+  }, [isAcknowledgementMissing]);
+  // The name and token link this editor last filled in by itself. A later
+  // choice replaces them only while the box still holds that value.
+  const [offeredName, setOfferedName] = useState<string | null>(null);
+  const [offeredTokenHelpUrl, setOfferedTokenHelpUrl] = useState<string | null>(
+    null,
+  );
   const [isSaving, setIsSaving] = useState(false);
   const [isConflict, setIsConflict] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -83,26 +135,124 @@ export const ConnectorEditor: FC<ConnectorEditorProps> = ({
 
   const hasStoredSecret = existing?.connector.hasClientSecret ?? false;
 
-  const applyPreset = (key: string) => {
-    const preset = MCP_CONNECTOR_PRESETS.find((p) => p.key === key);
-    if (!preset) return;
-    // Prefill only — the admin still replaces the {placeholder}, and the
-    // server re-validates the final URL.
-    setName((current) => current || preset.label);
-    setDescription((current) => current || preset.description);
-    setUrl(preset.urlTemplate);
-    setTransport(preset.transport);
-    setAuthStyle(
-      preset.authStyle === 'oauth' && !secretSealingAvailable
-        ? 'bearer'
-        : preset.authStyle,
+  /**
+   * Writes a template surface into the URL and OAuth boxes. With every field
+   * valid the boxes hold the expanded addresses; until then they hold the
+   * raw templates, whose `{placeholders}` block Save, so the admin can also
+   * finish them by hand as before. Prefill only: the server re-validates the
+   * saved URL under the admin host rules either way.
+   */
+  const applyTemplate = (
+    next: McpConnectorTemplate,
+    nextSurfaceKey: string,
+    values: Record<string, string>,
+  ): void => {
+    const surface =
+      next.surfaces.find((item) => item.key === nextSurfaceKey) ??
+      next.surfaces[0];
+    if (!surface) return;
+    const expansion = expandConnectorTemplate(next, {
+      surfaceKey: surface.key,
+      fieldValues: values,
+      audience: 'admin',
+    });
+    const expanded = expansion.ok ? expansion : null;
+    // Offered again on every change, like the addresses below: the vendor
+    // name with what is connected, and the token page for the typed host.
+    const nextName =
+      next.surfaces.length > 1
+        ? tConnectors('templateInstanceName', {
+            template: next.label,
+            surface: templateText(surface.label),
+          })
+        : next.label;
+    setName((current) =>
+      current.trim() === '' || current === offeredName ? nextName : current,
     );
-    setTokenHelpUrl(preset.tokenHelpUrl ?? '');
-    setScopes((preset.oauthScopes ?? []).join(' '));
-    setOauthAuthorizationUrl(preset.oauthAuthorizationUrlTemplate ?? '');
-    setOauthTokenUrl(preset.oauthTokenUrlTemplate ?? '');
-    setOauthRefreshUrl(preset.oauthRefreshUrlTemplate ?? '');
-    setSetupHint(preset.setupHint);
+    setOfferedName(nextName);
+    const nextTokenHelpUrl =
+      getTemplateTokenHelpUrl(
+        next,
+        expanded ? new URL(expanded.url).hostname : undefined,
+      ) ?? '';
+    setTokenHelpUrl((current) =>
+      current.trim() === '' || current === offeredTokenHelpUrl
+        ? nextTokenHelpUrl
+        : current,
+    );
+    setOfferedTokenHelpUrl(nextTokenHelpUrl);
+    setUrl(expanded?.url ?? surface.urlTemplate);
+    setTransport(surface.transport);
+    setScopes((surface.oauthScopes ?? []).join(' '));
+    setOauthAuthorizationUrl(
+      expanded?.oauthEndpoints?.authorizationUrl ??
+        next.oauthEndpoints?.authorizationUrlTemplate ??
+        '',
+    );
+    setOauthTokenUrl(
+      expanded?.oauthEndpoints?.tokenUrl ??
+        next.oauthEndpoints?.tokenUrlTemplate ??
+        '',
+    );
+    setOauthRefreshUrl(
+      expanded?.oauthEndpoints?.refreshUrl ??
+        next.oauthEndpoints?.refreshUrlTemplate ??
+        '',
+    );
+  };
+
+  /**
+   * Judges the template values once the admin leaves a field. Only values
+   * that were typed are judged: an untouched required field is not an error
+   * yet, the templated URL already blocks Save.
+   */
+  const judgeTemplateValues = (
+    next: McpConnectorTemplate,
+    nextSurfaceKey: string,
+    values: Readonly<Record<string, string>>,
+  ): void => {
+    const surface = findTemplateSurface(next, nextSurfaceKey);
+    if (!surface) return;
+    const expansion = expandConnectorTemplate(next, {
+      surfaceKey: surface.key,
+      fieldValues: values,
+      audience: 'admin',
+    });
+    const typedErrors: Record<string, TemplateFieldProblem | undefined> = {};
+    if (!expansion.ok) {
+      for (const [key, code] of Object.entries(expansion.fieldErrors ?? {})) {
+        if (values[key]?.trim()) typedErrors[key] = code;
+      }
+      if (expansion.code === 'host_not_allowed') {
+        for (const key of getSurfaceHostFieldKeys(next, surface)) {
+          typedErrors[key] = 'host_not_allowed';
+        }
+      }
+    }
+    setTemplateErrors(typedErrors);
+    setConflictingSurfaceKey(
+      expansion.ok ? undefined : expansion.conflictingSurfaceKey,
+    );
+  };
+
+  const selectTemplate = (key: string): void => {
+    const next = adminTemplates.find((item) => item.key === key) ?? null;
+    setTemplate(next);
+    setTemplateValues({});
+    setTemplateErrors({});
+    setConflictingSurfaceKey(undefined);
+    setIsSurfaceAcknowledged(false);
+    setIsAcknowledgementMissing(false);
+    setSurfaceKey(next?.surfaces[0]?.key ?? '');
+    if (!next) return;
+    setDescription((current) => current || templateText(next.description));
+    const preferredStyle = next.authStyles[0] ?? 'bearer';
+    setAuthStyle(
+      preferredStyle === 'oauth' && !secretSealingAvailable
+        ? 'bearer'
+        : preferredStyle,
+    );
+    applyTemplate(next, next.surfaces[0]?.key ?? '', {});
   };
 
   const urlStillTemplated = /\{[^}]+\}/.test(url);
@@ -114,6 +264,13 @@ export const ConnectorEditor: FC<ConnectorEditorProps> = ({
   const endpointsCoherent = oauthAuthorizationUrl.trim()
     ? oauthTokenUrl.trim().length > 0
     : !oauthTokenUrl.trim() && !oauthRefreshUrl.trim();
+  const needsAcknowledgement =
+    !existing &&
+    !!template?.surfaces.find((item) => item.key === surfaceKey)
+      ?.acknowledgement;
+  // The acknowledgement is deliberately not part of this: a disabled button
+  // cannot say why it is disabled, so Save stays available and answers a
+  // missing acknowledgement at the checkbox (handleSave).
   const canSave =
     name.trim().length > 0 &&
     url.trim().length > 0 &&
@@ -127,6 +284,10 @@ export const ConnectorEditor: FC<ConnectorEditorProps> = ({
         (oauthClientSecret.trim().length > 0 || hasStoredSecret)));
 
   const handleSave = async () => {
+    if (needsAcknowledgement && !isSurfaceAcknowledged) {
+      setIsAcknowledgementMissing(true);
+      return;
+    }
     setIsSaving(true);
     setSaveError(null);
     try {
@@ -163,6 +324,11 @@ export const ConnectorEditor: FC<ConnectorEditorProps> = ({
             : {}),
           ...(isOauth && oauthRefreshUrl.trim()
             ? { oauthRefreshUrl: oauthRefreshUrl.trim() }
+            : {}),
+          // Which template surface this started from, so generic mechanisms
+          // can find its metadata. It carries no authority over the URL.
+          ...(template && surfaceKey
+            ? { templateKey: template.key, templateSurfaceKey: surfaceKey }
             : {}),
         }),
       });
@@ -221,7 +387,10 @@ export const ConnectorEditor: FC<ConnectorEditorProps> = ({
   }
 
   return (
-    <div className="mt-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 p-4">
+    <div
+      ref={editorRef}
+      className="mt-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 p-4"
+    >
       <p className="mb-3 text-sm font-semibold text-black dark:text-white">
         {existing ? t('editConnectorTitle') : t('newConnectorTitle')}
       </p>
@@ -236,21 +405,64 @@ export const ConnectorEditor: FC<ConnectorEditorProps> = ({
               id={`${baseId}-preset`}
               className={inputClass}
               defaultValue=""
-              onChange={(e) => applyPreset(e.target.value)}
+              onChange={(e) => selectTemplate(e.target.value)}
             >
               <option value="">{t('connectorPresetNone')}</option>
-              {MCP_CONNECTOR_PRESETS.map((preset) => (
-                <option key={preset.key} value={preset.key}>
-                  {preset.label}
+              {adminTemplates.map((item) => (
+                <option key={item.key} value={item.key}>
+                  {item.label}
                 </option>
               ))}
             </select>
-            {setupHint && (
-              <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                {setupHint}
-              </p>
-            )}
           </div>
+        )}
+
+        {!existing && template && (
+          <ConnectorTemplateFields
+            template={template}
+            surfaceKey={surfaceKey}
+            values={templateValues}
+            errors={templateErrors}
+            conflictingSurfaceKey={conflictingSurfaceKey}
+            isSignInChosen={authStyle === 'oauth'}
+            onSurfaceChange={(key) => {
+              setSurfaceKey(key);
+              setIsSurfaceAcknowledged(false);
+              setIsAcknowledgementMissing(false);
+              applyTemplate(template, key, templateValues);
+              judgeTemplateValues(template, key, templateValues);
+            }}
+            acknowledged={isSurfaceAcknowledged}
+            onAcknowledgedChange={(next) => {
+              setIsSurfaceAcknowledged(next);
+              setIsAcknowledgementMissing(false);
+            }}
+            isAcknowledgementMissing={isAcknowledgementMissing}
+            onValueChange={(fieldKey, value) => {
+              const nextValues = { ...templateValues, [fieldKey]: value };
+              setTemplateValues(nextValues);
+              // Nothing is called wrong while it is being typed.
+              setTemplateErrors((prev) => ({ ...prev, [fieldKey]: undefined }));
+              applyTemplate(template, surfaceKey, nextValues);
+            }}
+            onFieldBlur={() => {
+              const surface = findTemplateSurface(template, surfaceKey);
+              if (!surface) return;
+              // A pasted address becomes the host name it holds first.
+              const values = {
+                ...normalizeTemplateFieldValues(
+                  template,
+                  surface,
+                  templateValues,
+                ),
+              };
+              setTemplateValues(values);
+              applyTemplate(template, surfaceKey, values);
+              judgeTemplateValues(template, surfaceKey, values);
+            }}
+            labelClassName={labelClass}
+            inputClassName={inputClass}
+          />
         )}
 
         <div>
