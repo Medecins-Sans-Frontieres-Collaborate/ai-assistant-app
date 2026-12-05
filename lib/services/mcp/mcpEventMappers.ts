@@ -1,3 +1,7 @@
+import {
+  type DocumentTranslationResultReference,
+  toCardTranslationReference,
+} from '@/types/documentTranslation';
 import { McpPendingToolCall } from '@/types/mcp';
 
 import { AssembledToolCall } from './openaiToolCallAccumulator';
@@ -40,12 +44,28 @@ export function pendingCallToConsentMarker(
   });
 }
 
-/** Record marker for an executed (or failed) tool call. */
+/**
+ * Record marker for an executed (or failed) tool call.
+ *
+ * @param call - The call the record is for.
+ * @param serverLabel - Display label of the server that owns the tool.
+ * @param result - What the tool returned, or why it could not run. A
+ *   successful result may carry `documentTranslation`, the translation a
+ *   built-in tool started or finished; it travels on the record as
+ *   `document_translation`, without its storage path
+ *   (toCardTranslationReference), and is dropped from a failed one.
+ * @param durationMs - Wall-clock time the call took.
+ * @returns The TOOL_CALL_RECORD marker text to write to the stream.
+ */
 export function toolResultToRecordMarker(
   call: McpPendingToolCall,
   serverLabel: string,
   result:
-    | { text: string; isError: boolean }
+    | {
+        text: string;
+        isError: boolean;
+        documentTranslation?: DocumentTranslationResultReference;
+      }
     | { errorMessage: string; errorKind?: 'auth' },
   durationMs: number,
 ): string {
@@ -64,6 +84,14 @@ export function toolResultToRecordMarker(
       : {}),
     duration_ms: durationMs,
     approval_request_id: call.id,
+    ...(!failed && 'text' in result && result.documentTranslation
+      ? {
+          // Without the storage path: the browser has no use for it.
+          document_translation: toCardTranslationReference(
+            result.documentTranslation,
+          ),
+        }
+      : {}),
   });
 }
 
