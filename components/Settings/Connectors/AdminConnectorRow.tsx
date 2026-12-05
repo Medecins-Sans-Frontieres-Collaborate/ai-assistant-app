@@ -15,6 +15,7 @@ import { useMcpTools } from '@/client/hooks/settings/useMcpTools';
 
 import { connectMcpOauth } from '@/client/services/mcp/mcpOauth';
 
+import { useTemplateText } from './ConnectorTemplateFields';
 import { ToolCountDisclosure } from './ToolCountDisclosure';
 import { validateMcpServer } from './validateMcpServer';
 
@@ -22,6 +23,7 @@ import {
   McpServerConfig,
   useSettingsStore,
 } from '@/client/stores/settingsStore';
+import { getServerTemplateSurface } from '@/config/mcpCatalog';
 
 interface AdminConnectorRowProps {
   connector: AvailableConnector;
@@ -50,6 +52,7 @@ export const AdminConnectorRow: FC<AdminConnectorRowProps> = ({
   onDismiss,
 }) => {
   const t = useTranslations('connectors');
+  const templateText = useTemplateText();
   const tCommon = useTranslations('common');
   const addMcpServer = useSettingsStore((s) => s.addMcpServer);
   const updateMcpServer = useSettingsStore((s) => s.updateMcpServer);
@@ -75,6 +78,20 @@ export const AdminConnectorRow: FC<AdminConnectorRowProps> = ({
   // offering a button that round-trips to an error.
   const canStartOauth =
     connector.authStyle === 'oauth' && connector.oauthAppConfigured;
+
+  // A connector made from a preview or beta template surface says so, and
+  // repeats its template's line about where results go.
+  const templateSurface = getServerTemplateSurface({
+    templateSurface:
+      connector.templateKey && connector.templateSurfaceKey
+        ? {
+            templateKey: connector.templateKey,
+            surfaceKey: connector.templateSurfaceKey,
+          }
+        : undefined,
+  });
+  const maturity = templateSurface?.surface.maturity ?? 'ga';
+  const dataNotice = templateSurface?.template.dataNotice;
 
   /** Shared shape for both connect paths — the URL is always server-resolved. */
   const baseConfig = {
@@ -173,6 +190,11 @@ export const AdminConnectorRow: FC<AdminConnectorRowProps> = ({
             <span className="rounded-sm bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 text-[10px] font-medium text-gray-600 dark:text-gray-300">
               {t('managedByOrg')}
             </span>
+            {maturity !== 'ga' && (
+              <span className="rounded-sm border border-amber-300 dark:border-amber-700 px-1.5 py-0.5 text-[10px] font-medium text-amber-800 dark:text-amber-300">
+                {t(`templateMaturity.${maturity}`)}
+              </span>
+            )}
             {isConnected && !needsReauth && (
               <span className="inline-flex items-center gap-1 rounded-sm bg-green-100 dark:bg-green-900/30 px-1.5 py-0.5 text-[10px] font-medium text-green-800 dark:text-green-300">
                 <IconCheck size={12} aria-hidden="true" />
@@ -190,6 +212,11 @@ export const AdminConnectorRow: FC<AdminConnectorRowProps> = ({
           {connector.description && (
             <p className="mt-0.5 text-sm text-gray-600 dark:text-gray-400">
               {connector.description}
+            </p>
+          )}
+          {dataNotice && (
+            <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+              {templateText(dataNotice)}
             </p>
           )}
 
