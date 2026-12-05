@@ -73,6 +73,7 @@ import {
   type DigestChannelRef,
   type DigestSourceKind,
 } from '@/types/m365Digest';
+import type { McpTemplateReference } from '@/types/mcp';
 import {
   DEFAULT_MODEL_ORDER,
   ModelListSource,
@@ -223,8 +224,19 @@ export interface McpServerConfig {
    */
   connectorId?: string;
   name: string;
-  /** '' for curated entries and connectors; user-entered https URL otherwise. */
+  /**
+   * '' for curated entries, connectors and template instances; user-entered
+   * https URL otherwise.
+   */
   url: string;
+  /**
+   * Present ⇒ made from a connector template (config/mcpConnectorPresets.ts).
+   * Holds the template key, the surface key and the values the user typed;
+   * no URL is stored, because the server rebuilds it from the template on
+   * every request and validates each value. Still a user-added server, so
+   * it sits behind the same flag and opt-in as a free URL.
+   */
+  template?: McpTemplateReference;
   /** How this server authenticates (mirrors the catalog for curated entries). */
   authMode: McpAuthMode;
   /**
