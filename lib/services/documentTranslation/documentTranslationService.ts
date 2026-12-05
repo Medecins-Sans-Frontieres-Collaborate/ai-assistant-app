@@ -59,11 +59,13 @@ export class DocumentTranslationService {
    *
    * @param documentBuffer - Binary content of the document to translate
    * @param filename - Original filename (used for content-type detection)
-   * @param options - Translation options including target language
+   * @param options - Translation options including target language, and
+   *   optionally a `signal` that cancels the request to the service
    * @param glossaryBuffer - Optional glossary file content
    * @param glossaryFilename - Optional glossary filename (for content-type detection)
    * @returns Promise resolving to the translated document as a Buffer
-   * @throws Error if translation fails
+   * @throws Error if translation fails, or the signal's reason when
+   *   `options.signal` is aborted before the service answered
    */
   async translateDocument(
     documentBuffer: Buffer,
@@ -122,6 +124,7 @@ export class DocumentTranslationService {
         // Note: Content-Type is automatically set by FormData
       },
       body: formData,
+      signal: options.signal,
     });
 
     if (!response.ok) {
@@ -182,7 +185,11 @@ export class DocumentTranslationService {
    * job succeeds (status route). NOTE: the target blob must not exist yet;
    * Azure writes it on completion.
    *
+   * @param options - The staged source and target links, the languages and
+   *   optionally a `signal` that cancels the submit request.
    * @returns The batch operation id (from the Operation-Location header)
+   * @throws Error when the submit is refused, or the signal's reason when
+   *   `options.signal` is aborted before the service answered
    * @see https://learn.microsoft.com/en-us/azure/ai-services/translator/document-translation/reference/rest-api-guide
    */
   async submitBatchTranslation(options: {
@@ -193,6 +200,7 @@ export class DocumentTranslationService {
     category?: string;
     glossaryUrl?: string;
     glossaryFormat?: string;
+    signal?: AbortSignal;
   }): Promise<string> {
     const token = await this.tokenProvider();
     const url = new URL(`${this.endpoint}/translator/document/batches`);
@@ -236,6 +244,7 @@ export class DocumentTranslationService {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(body),
+      signal: options.signal,
     });
 
     if (response.status !== 202) {
