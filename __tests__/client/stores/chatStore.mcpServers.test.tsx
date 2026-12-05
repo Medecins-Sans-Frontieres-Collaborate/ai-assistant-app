@@ -133,6 +133,129 @@ describe('chatStore MCP wiring', () => {
     ]);
   });
 
+  it('sends a template instance as its reference only, behind the same two gates', async () => {
+    const reference = {
+      key: 'lumenhall',
+      surface: 'search',
+      fields: { workspace: 'acme.lumenhall-cloud.example' },
+    };
+    const templateServer = {
+      id: 't1',
+      name: 'My Lumenhall',
+      // A stale or tampered stored url must never ride along.
+      url: 'https://stale.example/mcp',
+      template: reference,
+      authMode: 'bearer' as const,
+      authToken: 'invented-token-value',
+      enabled: true,
+      createdAt: 'now',
+    };
+    useSettingsStore.setState({ mcpServers: [templateServer] });
+
+    // Narrower than a free URL, but still a server the user added: neither
+    // the opt-in alone nor the flag alone is enough.
+    await useChatStore.getState().sendChatRequest(makeConversation());
+    expect(sentOptions().mcpServers).toBeUndefined();
+
+    chatSpy.mockClear();
+    useSettingsStore.setState({
+      allowArbitraryMcpServers: true,
+      mcpArbitraryFlagEnabled: false,
+    });
+    await useChatStore.getState().sendChatRequest(makeConversation());
+    expect(sentOptions().mcpServers).toBeUndefined();
+
+    chatSpy.mockClear();
+    useSettingsStore.setState({
+      allowArbitraryMcpServers: false,
+      mcpArbitraryFlagEnabled: true,
+    });
+    await useChatStore.getState().sendChatRequest(makeConversation());
+    expect(sentOptions().mcpServers).toBeUndefined();
+
+    chatSpy.mockClear();
+    useSettingsStore.setState({
+      allowArbitraryMcpServers: true,
+      mcpArbitraryFlagEnabled: true,
+    });
+    await useChatStore.getState().sendChatRequest(makeConversation());
+    const sent = sentOptions().mcpServers as Array<Record<string, unknown>>;
+    expect(sent).toEqual([
+      {
+        id: 't1',
+        name: 'My Lumenhall',
+        template: reference,
+        authToken: 'invented-token-value',
+      },
+    ]);
+    expect(sent[0]).not.toHaveProperty('url');
+  });
+
+  it('sends only the template instances that are on for this chat, so only their tools are declared', async () => {
+    // Three instances of one template side by side. Tool definitions are
+    // listed per server the request carries, so an instance that is not
+    // sent costs no tokens.
+    const instance = (id: string, surface: string, enabled: boolean) => ({
+      id,
+      name: `Databricks ${surface}`,
+      url: '',
+      template: {
+        key: 'databricks',
+        surface,
+        fields: {
+          'workspace-host': 'adb-1234567890123456.7.azuredatabricks.net',
+          'workspace-id': '1234567890123456',
+        },
+      },
+      authMode: 'bearer' as const,
+      authToken: 'invented-token-value',
+      enabled,
+      createdAt: 'now',
+    });
+    useSettingsStore.setState({
+      mcpServers: [
+        instance('dbx-genie', 'genie', true),
+        instance('dbx-sql', 'sql', false),
+        instance('dbx-custom', 'custom', true),
+      ],
+      allowArbitraryMcpServers: true,
+      mcpArbitraryFlagEnabled: true,
+    });
+    const sentIds = () =>
+      (sentOptions().mcpServers as Array<{ id: string }> | undefined)?.map(
+        (server) => server.id,
+      );
+
+    // Turned off in settings: not sent.
+    await useChatStore.getState().sendChatRequest(makeConversation());
+    expect(sentIds()).toEqual(['dbx-genie', 'dbx-custom']);
+
+    // Turned off for this chat only: not sent here.
+    chatSpy.mockClear();
+    await useChatStore
+      .getState()
+      .sendChatRequest(
+        makeConversation({ disabledMcpServerIds: ['dbx-custom'] }),
+      );
+    expect(sentIds()).toEqual(['dbx-genie']);
+
+    // Pinned: the turn carries that instance alone.
+    chatSpy.mockClear();
+    await useChatStore
+      .getState()
+      .sendChatRequest(makeConversation({ pinnedMcpServerId: 'dbx-custom' }));
+    expect(sentIds()).toEqual(['dbx-custom']);
+
+    // All off for this chat: no connector entries at all.
+    chatSpy.mockClear();
+    await useChatStore.getState().sendChatRequest(
+      makeConversation({
+        disabledMcpServerIds: ['dbx-genie', 'dbx-custom'],
+      }),
+    );
+    expect(sentIds()).toBeUndefined();
+  });
+
   it('never sends MCP servers on agent invocations', async () => {
     useSettingsStore.setState({ mcpServers: [githubServer] });
 
