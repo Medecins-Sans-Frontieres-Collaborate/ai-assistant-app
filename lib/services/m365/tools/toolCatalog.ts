@@ -27,8 +27,21 @@ export interface M365ToolSpec {
   scopes: string[];
   /** Write tool: consent card every time; approve rules ignored. */
   alwaysConfirm?: boolean;
+  /**
+   * Asks before running unless the user has made their own rule for it
+   * (an "always approve" rule or a conversation's "approve all" applies,
+   * unlike `alwaysConfirm`). For a tool that writes nothing to Microsoft
+   * 365 but spends something of the user's, such as a daily allowance.
+   */
+  askByDefault?: boolean;
   /** Daily budget key; absent = the generic feature.m365.toolCallsPerDay. */
   budgetKey?: string;
+  /**
+   * The name of another catalog tool this one is useless without, because
+   * only that tool yields an argument this one requires. The tool is
+   * listed only when that one is, whatever its own scopes allow.
+   */
+  needsTool?: string;
   /** JSON Schema for the tool arguments (MCP inputSchema shape). */
   inputSchema: Record<string, unknown>;
 }
@@ -560,6 +573,93 @@ export const M365_TOOL_SPECS: M365ToolSpec[] = [
     },
   },
   {
+    name: 'files_translate',
+    description:
+      'Translate ONE file found by files_search as a whole file, keeping its layout and formatting. The user gets the translated file to download in this chat; nothing changes in OneDrive or SharePoint. Use it only when the user wants the file itself translated. For questions about the content, a summary or a translated passage, use files_read and answer in chat. The user confirms before it runs.',
+    scopes: ['Files.ReadWrite.All'],
+    // Creates a file in the app, not in Microsoft 365, but spends the
+    // daily translation allowance: it asks unless the user made a rule.
+    askByDefault: true,
+    inputSchema: {
+      type: 'object',
+      properties: {
+        fileId: { type: 'string', description: 'fileId from files_search' },
+        fileName: {
+          type: 'string',
+          description:
+            "The file name exactly as files_search showed it. The user sees it when confirming; a name that is not the file's own is refused.",
+        },
+        language: {
+          type: 'string',
+          description:
+            'Target language: English name or code (French, fr, zh-Hans). If the user named none, ask them first.',
+        },
+        source_language: {
+          type: 'string',
+          description:
+            'Source language, only when the user stated it. Detected when left out.',
+        },
+      },
+      required: ['fileId', 'language'],
+    },
+  },
+  {
+    name: 'meetings_find',
+    description:
+      'Find PAST Teams meetings on the user\'s calendar by words from the subject or a participant\'s name, and/or a date range, and say for each whether its Teams transcript can be read. Use it first for "what was decided in yesterday\'s call", "summarise the meeting with Ana", "who said they would send the budget". Leave query out to list every meeting in the period; dates default to the last 14 days and a call covers at most 31 days. Relay honestly what it reports as not reachable or not checked. Not for upcoming meetings or free time: that is the calendar group.',
+    // The calendar read, plus what the artifact probe needs to resolve a
+    // meeting and list its transcripts. The recording scope is deliberately
+    // not required: the probe also lists recordings where it is granted and
+    // says so where it is not, so this tool is available whenever
+    // meetings_transcript is (a reader with no way to get a meeting id
+    // would be useless).
+    scopes: [
+      'Calendars.ReadWrite',
+      'OnlineMeetings.Read',
+      'OnlineMeetingTranscript.Read.All',
+    ],
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: {
+          type: 'string',
+          description:
+            'Distinctive words from the subject or a participant name; omit to list all',
+        },
+        startDate: dateProp('Start of the period (default 14 days back)'),
+        endDate: dateProp('End of the period (default now)'),
+      },
+    },
+  },
+  {
+    name: 'meetings_transcript',
+    description:
+      'Read the Teams transcript of ONE meeting found by meetings_find, with speaker names, to answer from or summarise. Long transcripts come in parts. A recurring meeting has one transcript per occurrence: pass the date meetings_find gave for the occurrence wanted; without a date the most recent is returned and the others are listed. When several meetings are plausible, show them and let the user choose instead.',
+    // No recording is read, so the recording scope is not required.
+    scopes: ['OnlineMeetings.Read', 'OnlineMeetingTranscript.Read.All'],
+    // Only meetings_find yields a meetingId, and it also needs the calendar.
+    needsTool: 'meetings_find',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        meetingId: {
+          type: 'string',
+          description: 'meetingId from meetings_find',
+        },
+        date: {
+          type: 'string',
+          description:
+            'Which transcript when there are several: a day (2026-08-03) or a listed day and time. Default: the most recent',
+        },
+        from: {
+          type: 'number',
+          description: 'Character to continue from (default 0)',
+        },
+      },
+      required: ['meetingId'],
+    },
+  },
+  {
     name: 'comms_triage',
     description:
       'One pass over everything that reached the user in a period (inbox, junk folder, Teams chats, invitations): what needs their reply, what is asked of them, what is waiting on others, what is spam and what looks suspicious. Use for "triage", "what did I miss", "what do I need to answer", "any phishing?". Give `since` when the user states or implies a period ("since Monday", "while I was away last week"); leave it out to cover since their last working day. Do not ask which period first.',
@@ -655,6 +755,15 @@ export const M365_TOOL_SPECS: M365ToolSpec[] = [
 /** Raw (un-namespaced) names of tools that must confirm on every call. */
 export const M365_ALWAYS_CONFIRM_TOOLS: ReadonlySet<string> = new Set(
   M365_TOOL_SPECS.filter((spec) => spec.alwaysConfirm).map((s) => s.name),
+);
+
+/**
+ * Raw names of tools that ask before running when the user has no rule for
+ * them (`askByDefault`). Every other tool that is not always-confirm runs
+ * without a prompt.
+ */
+export const M365_ASK_BY_DEFAULT_TOOLS: ReadonlySet<string> = new Set(
+  M365_TOOL_SPECS.filter((spec) => spec.askByDefault).map((s) => s.name),
 );
 
 /** Every distinct scope the toolset can mint — the consent-probe set. */
