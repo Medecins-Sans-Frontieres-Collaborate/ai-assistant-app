@@ -88,6 +88,69 @@ describe('toolResultToRecordMarker', () => {
     expect(truncated.length).toBeLessThan(40_000);
     expect(truncated).toContain('truncated 10000 characters');
   });
+
+  describe('a translation reference from a built-in tool', () => {
+    const reference = {
+      async: true as const,
+      jobId: '5b0c1d7e-9a42-4f3b-8c6d-1e2f3a4b5c6d',
+      originalFilename: 'Contract.pdf',
+      originalFileUrl:
+        '/api/document-translation/content/5b0c1d7e-9a42-4f3b-8c6d-1e2f3a4b5c6d?filename=Contract.pdf&ext=pdf&original=true',
+      translatedFilename: 'Contract_fr.pdf',
+      targetLanguage: 'fr',
+      targetLanguageName: 'French',
+      fileExtension: 'pdf',
+      submittedAt: '2026-12-04T10:15:00.000Z',
+    };
+    const payloadOf = (marker: string) =>
+      scanStreamEvents(marker, 0).events[0].payload as Record<string, unknown>;
+
+    it('travels on the record of a successful call', () => {
+      const payload = payloadOf(
+        toolResultToRecordMarker(
+          call,
+          'Document translation',
+          {
+            text: 'The translation has started.',
+            isError: false,
+            documentTranslation: reference,
+          },
+          900,
+        ),
+      );
+      expect(payload.document_translation).toEqual(reference);
+      expect(payload.output).toBe('The translation has started.');
+    });
+
+    it('is dropped from the record of a failed call', () => {
+      const payload = payloadOf(
+        toolResultToRecordMarker(
+          call,
+          'Document translation',
+          {
+            text: 'Not started.',
+            isError: true,
+            documentTranslation: reference,
+          },
+          900,
+        ),
+      );
+      expect(payload.status).toBe('failed');
+      expect(payload).not.toHaveProperty('document_translation');
+    });
+
+    it('is absent from a record whose result has none', () => {
+      const payload = payloadOf(
+        toolResultToRecordMarker(
+          call,
+          'GitHub',
+          { text: '3 open PRs', isError: false },
+          420,
+        ),
+      );
+      expect(payload).not.toHaveProperty('document_translation');
+    });
+  });
 });
 
 describe('deniedCallToOutcomeMarker', () => {
