@@ -21,6 +21,19 @@ vi.mock('@/lib/services/m365/tools/executor', async (importOriginal) => {
   return { ...actual, createM365ToolExecutor: createM365ToolExecutorSpy };
 });
 
+// The consent probe mints Graph tokens; these tests decide its answer.
+const probeScopesMock = vi.hoisted(() => vi.fn());
+vi.mock('@/lib/services/m365/tools/scopeProbe', () => ({
+  probeScopes: probeScopesMock,
+}));
+
+// The daily-budget helper, so a test can see which context and key the
+// handler binds the connector budget hook to.
+const consumeToolBudgetMock = vi.hoisted(() => vi.fn(async () => true));
+vi.mock('@/lib/services/limits/toolBudget', () => ({
+  consumeToolBudget: consumeToolBudgetMock,
+}));
+
 // buildFinalMessages/executeStage are private/protected; expose them via a
 // narrow cast for unit tests.
 type HandlerInternals = {
@@ -363,6 +376,11 @@ describe('StandardChatHandler — builtin M365 server seam', () => {
     const handler = new StandardChatHandler({
       handleChat,
     } as unknown as StandardChatService) as unknown as HandlerInternals;
+    // Nothing consented unless a test says otherwise.
+    probeScopesMock.mockResolvedValue({
+      granted: new Set<string>(),
+      unverified: new Set<string>(),
+    });
     return { handler, handleChat };
   }
 
@@ -380,6 +398,24 @@ describe('StandardChatHandler — builtin M365 server seam', () => {
       ...overrides,
     };
   }
+
+  it('hands the tool loop a connector budget hook bound to this request', async () => {
+    const { handler, handleChat } = createM365Setup();
+    const context = m365Context();
+
+    await handler.executeStage(context);
+
+    const hook = handleChat.mock.calls[0][0].mcpConsumeBudget as (
+      limitKey: string,
+    ) => Promise<boolean>;
+    consumeToolBudgetMock.mockClear();
+    await expect(hook('feature.mcp.toolCallsPerDay')).resolves.toBe(true);
+    expect(consumeToolBudgetMock).toHaveBeenCalledTimes(1);
+    expect(consumeToolBudgetMock).toHaveBeenCalledWith(
+      context,
+      'feature.mcp.toolCallsPerDay',
+    );
+  });
 
   it('builds the synthetic builtin server + executor when session and request are present', async () => {
     const { handler, handleChat } = createM365Setup();
@@ -406,6 +442,8 @@ describe('StandardChatHandler — builtin M365 server seam', () => {
         auth: { style: 'none' },
         trusted: true,
         provenance: 'builtin',
+        // No scope is granted here, so no group is offered.
+        offeredGroups: [],
       },
     ]);
     // Nothing is listed until a group is opened, and opening runs inside
@@ -416,6 +454,42 @@ describe('StandardChatHandler — builtin M365 server seam', () => {
     expect(request.builtinExecutor).toBeDefined();
     expect(typeof request.builtinExecutor.listTools).toBe('function');
     expect(typeof request.builtinExecutor.callTool).toBe('function');
+  });
+
+  it('gives the prompt and m365_open the same groups: those the consent covers, plus those it could not verify', async () => {
+    const { handler, handleChat } = createM365Setup();
+    // Mail and calendar granted; the transcript scopes failed to verify;
+    // everything else refused.
+    probeScopesMock.mockResolvedValue({
+      granted: new Set(['Mail.Read', 'Calendars.ReadWrite']),
+      unverified: new Set([
+        'OnlineMeetings.Read',
+        'OnlineMeetingTranscript.Read.All',
+      ]),
+    });
+
+    await handler.executeStage(m365Context());
+
+    const request = handleChat.mock.calls[0][0];
+    const openServer = request.mcpServers.find(
+      (server: { id: string }) => server.id === 'builtin-m365-open',
+    );
+    expect(openServer.offeredGroups).toContain('mail');
+    expect(openServer.offeredGroups).toContain('calendar');
+    expect(openServer.offeredGroups).toContain('meetings');
+    expect(openServer.offeredGroups).not.toContain('tasks');
+    expect(openServer.offeredGroups).not.toContain('files');
+
+    const opener = request.builtinExecutors['builtin-m365-open'];
+    const [declared] = await opener.listTools();
+    expect(declared.inputSchema.properties.groups.items.enum).toEqual(
+      openServer.offeredGroups,
+    );
+    // The unverified group answers "try again", not "not granted".
+    const unchecked = await opener.callTool('m365_open', {
+      groups: ['meetings'],
+    });
+    expect(unchecked.resultText).toMatch(/^Could not be checked just now/);
   });
 
   it('skips the builtin server (no throw) when the context has no request', async () => {
@@ -547,6 +621,220 @@ describe('StandardChatHandler — attachment reader', () => {
     );
     const without = handler.buildFinalMessages(summarized(MISTRAL));
     expect(without[0].content as string).toContain('cannot be passed to you');
+  });
+});
+
+describe('StandardChatHandler: whole-file translation tool', () => {
+  const TRANSLATION_SERVER_ID = 'builtin-translation';
+  const CLAUDE = {
+    id: 'claude-sonnet-5',
+    sdk: 'anthropic-foundry',
+    supportsTools: true,
+  } as unknown as ChatContext['model'];
+  const MISTRAL = {
+    id: 'Mistral-Large-3',
+    sdk: 'openai',
+  } as unknown as ChatContext['model'];
+  const REPORT_URL = `/api/file/${'a'.repeat(64)}.docx`;
+
+  function setup() {
+    const handleChat = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ text: 'ok' }), {
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    );
+    const handler = new StandardChatHandler({
+      handleChat,
+    } as unknown as StandardChatService) as unknown as HandlerInternals;
+    return { handler, handleChat };
+  }
+
+  const withFile = (
+    model: ChatContext['model'],
+    filename: string,
+    url: string,
+  ): ChatContext =>
+    createTestChatContext({
+      model,
+      messages: [
+        {
+          role: 'user',
+          messageType: MessageType.FILE,
+          content: [
+            { type: 'text', text: 'Translate this into French' },
+            { type: 'file_url', url, originalFilename: filename },
+          ],
+        },
+      ],
+    });
+
+  const textOnly = (model: ChatContext['model']): ChatContext =>
+    createTestChatContext({
+      model,
+      messages: [
+        {
+          role: 'user',
+          content: 'Translate "bonjour" into English',
+          messageType: MessageType.TEXT,
+        },
+      ],
+    });
+
+  it('lists the tool when a translatable file is attached', async () => {
+    const { handler, handleChat } = setup();
+    await handler.executeStage(
+      withFile(CLAUDE, 'Annual report 2026.docx', REPORT_URL),
+    );
+    const request = handleChat.mock.calls[0][0];
+    expect(request.mcpServers).toEqual([
+      expect.objectContaining({
+        id: TRANSLATION_SERVER_ID,
+        provenance: 'builtin',
+        url: '',
+      }),
+    ]);
+    const tool = request.builtinExecutors[TRANSLATION_SERVER_ID];
+    expect(tool.immediate).toBe(true);
+    const tools = await tool.listTools();
+    expect(tools.map((entry: { name: string }) => entry.name)).toEqual([
+      'translate_document',
+    ]);
+    expect(JSON.stringify(tools[0].inputSchema)).toContain(
+      'Annual report 2026.docx',
+    );
+  });
+
+  it('lists no such server on a turn without files', async () => {
+    const { handler, handleChat } = setup();
+    await handler.executeStage(textOnly(CLAUDE));
+    const request = handleChat.mock.calls[0][0];
+    expect(request.mcpServers).toBeUndefined();
+    expect(request.builtinExecutors).not.toHaveProperty(TRANSLATION_SERVER_ID);
+  });
+
+  it('lists no such server when the attached file is not translatable', async () => {
+    const { handler, handleChat } = setup();
+    await handler.executeStage(
+      withFile(CLAUDE, 'photo.png', `/api/file/${'b'.repeat(64)}.png`),
+    );
+    const request = handleChat.mock.calls[0][0];
+    expect(request.mcpServers).toBeUndefined();
+    expect(request.builtinExecutors).not.toHaveProperty(TRANSLATION_SERVER_ID);
+  });
+
+  it('lists no such server for a model without tools', async () => {
+    const { handler, handleChat } = setup();
+    await handler.executeStage(
+      withFile(MISTRAL, 'Annual report 2026.docx', REPORT_URL),
+    );
+    const request = handleChat.mock.calls[0][0];
+    expect(request.mcpServers).toBeUndefined();
+  });
+
+  describe('on an Azure Responses-API model with no connector', () => {
+    const GPT = {
+      id: 'gpt-5.2',
+      sdk: 'azure-openai',
+      supportsCodeInterpreter: true,
+      supportsResponsesApi: true,
+      supportsTools: true,
+    } as unknown as ChatContext['model'];
+    const report = (): ChatContext =>
+      withFile(GPT, 'Annual report 2026.docx', REPORT_URL);
+    /** The servers the turn is sent with; none keeps it on Responses. */
+    const serversFor = async (context: ChatContext) => {
+      const { handler, handleChat } = setup();
+      await handler.executeStage(context);
+      return handleChat.mock.calls[0][0].mcpServers as
+        | Array<{ id: string }>
+        | undefined;
+    };
+
+    it('lists the tool only when the router found the turn asks for the file translated', async () => {
+      expect(
+        await serversFor({ ...report(), documentTranslationRequested: true }),
+      ).toEqual([expect.objectContaining({ id: TRANSLATION_SERVER_ID })]);
+    });
+
+    it.each([
+      ['the router said no, or failed', false],
+      ['the router did not run', undefined],
+    ])(
+      'sends no tool server when %s: the turn stays on Responses',
+      async (_label, documentTranslationRequested) => {
+        expect(
+          await serversFor({ ...report(), documentTranslationRequested }),
+        ).toBeUndefined();
+      },
+    );
+
+    it('lists it without the router once a connector has the turn on the tool loop', async () => {
+      const servers = await serversFor({
+        ...report(),
+        mcpServers: [{ id: 'builtin-m365', builtin: true }],
+      } as ChatContext);
+      expect(servers?.map((server) => server.id)).toContain(
+        TRANSLATION_SERVER_ID,
+      );
+    });
+
+    it('always lists it for a request that resumes a held translation', async () => {
+      const resumed = {
+        ...textOnly(GPT),
+        mcpPendingToolCalls: [
+          {
+            id: 'call_Yb3Held0Translation',
+            serverId: TRANSLATION_SERVER_ID,
+            toolName: 'translate_document',
+            argumentsJson: JSON.stringify({
+              file: 'Annual report 2026.docx',
+              language: 'fr',
+              file_ref: REPORT_URL,
+            }),
+          },
+        ],
+      } as ChatContext;
+      expect(await serversFor(resumed)).toEqual([
+        expect.objectContaining({ id: TRANSLATION_SERVER_ID }),
+      ]);
+    });
+
+    it('never lists it on a yes with no translatable file in reach', async () => {
+      expect(
+        await serversFor({
+          ...textOnly(GPT),
+          documentTranslationRequested: true,
+        }),
+      ).toBeUndefined();
+    });
+  });
+
+  it('ignores a client-sent marker for the server id', async () => {
+    // The marker neither lists the tool on a turn without a file...
+    const { handler, handleChat } = setup();
+    await handler.executeStage({
+      ...textOnly(CLAUDE),
+      mcpServers: [
+        { id: TRANSLATION_SERVER_ID, name: 'Translation', builtin: true },
+      ],
+    } as ChatContext);
+    expect(handleChat.mock.calls[0][0].mcpServers).toBeUndefined();
+
+    // ...nor reaches network resolution or doubles the server on one with.
+    await handler.executeStage({
+      ...withFile(CLAUDE, 'Annual report 2026.docx', REPORT_URL),
+      mcpServers: [
+        {
+          id: TRANSLATION_SERVER_ID,
+          name: 'Translation',
+          builtin: true,
+          url: 'https://attacker.example.org/mcp',
+        },
+      ],
+    } as ChatContext);
+    const servers = handleChat.mock.calls[1][0].mcpServers;
+    expect(servers).toHaveLength(1);
+    expect(servers[0]).toMatchObject({ id: TRANSLATION_SERVER_ID, url: '' });
   });
 });
 
