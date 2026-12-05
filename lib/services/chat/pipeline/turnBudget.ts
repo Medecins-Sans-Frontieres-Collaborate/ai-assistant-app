@@ -32,6 +32,13 @@ export interface TurnWorkload {
   webSearch: boolean;
   /** The user's model timeout (time to first byte), already clamped. */
   modelTimeoutMs: number;
+  /**
+   * The longest the approved tool calls this turn resumes may run before
+   * the model is called; 0 for a turn that resumes none. The model handler
+   * stage executes them first, under the same timer as the model's first
+   * byte, so the timer has to cover both.
+   */
+  resumedToolMs: number;
 }
 
 /** Timers for one turn. */
@@ -44,8 +51,16 @@ export interface TurnBudget {
   fileStageMs: number;
   /** Guard for everything before the model handler starts. */
   preModelMs: number;
-  /** Model time-to-first-byte (never below the user's own setting). */
+  /**
+   * Model handler stage: resumed tool calls, then the model's time to first
+   * byte (never below the user's own setting).
+   */
   modelMs: number;
+  /**
+   * The share of `modelMs` set aside for resumed tool calls; the rest is
+   * the model's. 0 for a turn that resumes none.
+   */
+  resumedToolMs: number;
 }
 
 /** The compiled defaults a plain turn keeps (see ChatPipeline STAGE_TIMEOUTS). */
@@ -161,10 +176,24 @@ export function planTurnBudget(workload: TurnWorkload): TurnBudget {
       MODEL_FLOOR_PER_DOCUMENT_MS * documents +
       (workload.webSearch ? MODEL_FLOOR_SEARCH_MS : 0)
     : 0;
-  const modelMs = clampTimer(
+  const modelWaitMs = clampTimer(
     Math.max(workload.modelTimeoutMs, modelFloor),
     workload.modelTimeoutMs,
   );
+  // Approved calls run before the model inside the same stage. Their time
+  // is added on top of the model's wait, never taken out of it; under the
+  // ceiling the tools give way so the model keeps its full wait.
+  const modelMs = clampTimer(
+    modelWaitMs + Math.max(0, workload.resumedToolMs),
+    modelWaitMs,
+  );
 
-  return { interpreterMs, toolStageMs, fileStageMs, preModelMs, modelMs };
+  return {
+    interpreterMs,
+    toolStageMs,
+    fileStageMs,
+    preModelMs,
+    modelMs,
+    resumedToolMs: modelMs - modelWaitMs,
+  };
 }
