@@ -48,10 +48,20 @@ export const MAX_ARTIFACT_PROBES = 25;
 /** Cooperative wall clock: checked before a probe starts, never mid-flight. */
 export const PROBE_BUDGET_MS = 12_000;
 
-export const MEETING_PROBE_SCOPES = [
+/**
+ * What resolving a meeting and listing its transcripts needs. No recording
+ * is touched with these, so a tenant that granted transcripts but not
+ * recordings can still be probed for transcripts.
+ */
+export const MEETING_TRANSCRIPT_PROBE_SCOPES = [
   'OnlineMeetings.Read',
   'OnlineMeetingTranscript.Read.All',
-  'OnlineMeetingRecording.Read.All',
+];
+/** The scope the recordings listing needs on top of the transcript scopes. */
+export const MEETING_RECORDING_SCOPE = 'OnlineMeetingRecording.Read.All';
+export const MEETING_PROBE_SCOPES = [
+  ...MEETING_TRANSCRIPT_PROBE_SCOPES,
+  MEETING_RECORDING_SCOPE,
 ];
 
 let nowFn: () => number = () => Date.now();
@@ -94,6 +104,25 @@ export interface M365ProbeResult {
   budgetExhausted: boolean;
   /** Graph returned 429 at some point during the fan-out. */
   throttled: boolean;
+  /**
+   * The recordings listing was not run for any meeting, because the
+   * recording scope is not granted and the caller allowed that
+   * ({@link ProbeMeetingArtifactsOptions.recordings} 'if_granted'). Every
+   * outcome then speaks for transcripts only: 'none' means "no transcript",
+   * and says nothing about recordings.
+   */
+  recordingsSkipped?: boolean;
+}
+
+export interface ProbeMeetingArtifactsOptions {
+  /**
+   * 'required' (default): the probe mints all of MEETING_PROBE_SCOPES and
+   * throws when the recording scope is not granted. 'if_granted': when
+   * exactly that consent is missing, the probe runs on
+   * MEETING_TRANSCRIPT_PROBE_SCOPES, skips the recordings listing and sets
+   * `recordingsSkipped`.
+   */
+  recordings?: 'required' | 'if_granted';
 }
 
 interface GraphMeetingArtifact {
@@ -120,24 +149,73 @@ function toArtifacts(artifacts: GraphMeetingArtifact[] | undefined) {
 /**
  * The join URL is a full URL, not a Graph id: double the quotes for the
  * OData string literal, then percent-encode the result. Identical to the
- * lazy resolve path in the route — the two must not drift.
+ * lazy resolve path (resolveMeetingResources in meetingService.ts), which
+ * calls this same function so the two cannot drift.
+ *
+ * @param joinWebUrl - The Teams join URL from the calendar event.
+ * @returns The Graph path, relative to /v1.0, that lists the user's online
+ *   meetings with that join URL.
  */
-function joinUrlFilter(joinWebUrl: string): string {
+export function joinUrlFilter(joinWebUrl: string): string {
   const escaped = joinWebUrl.replace(/'/g, "''");
   return `/me/onlineMeetings?$filter=JoinWebUrl%20eq%20'${encodeURIComponent(escaped)}'`;
 }
 
+/**
+ * Mints the one token a probe fan-out uses.
+ *
+ * @returns The token, and whether it leaves the recordings out.
+ * @throws M365Error (consent_missing / not_connected / graph_error): a
+ *   listing that cannot probe at all is a real error, not a partial result.
+ */
+async function mintProbeToken(
+  req: NextRequest,
+  recordings: 'required' | 'if_granted',
+): Promise<{ token: string; recordingsSkipped: boolean }> {
+  try {
+    return {
+      token: await mintGraphToken(req, MEETING_PROBE_SCOPES),
+      recordingsSkipped: false,
+    };
+  } catch (error) {
+    const consentMissing =
+      error instanceof M365Error && error.kind === 'consent_missing';
+    if (recordings !== 'if_granted' || !consentMissing) throw error;
+    // Consent is missing for at least one of the three scopes. If it is a
+    // transcript scope this second mint throws the same error; if it was
+    // only the recording scope, transcripts can still be probed.
+    return {
+      token: await mintGraphToken(req, MEETING_TRANSCRIPT_PROBE_SCOPES),
+      recordingsSkipped: true,
+    };
+  }
+}
+
+/**
+ * Finds out, for each candidate meeting, whether a transcript or recording
+ * is attached to it and reachable by the signed-in user.
+ *
+ * @param req - The incoming request (carries the session for the token).
+ * @param candidates - The meetings to probe; at most MAX_ARTIFACT_PROBES
+ *   are probed and the rest come back 'unprobed'.
+ * @param options - See {@link ProbeMeetingArtifactsOptions}.
+ * @returns One outcome per candidate and what limited the fan-out. A
+ *   failure on one meeting is an outcome, never a throw.
+ * @throws M365Error when the probe's token cannot be minted.
+ */
 export async function probeMeetingArtifacts(
   req: NextRequest,
   candidates: M365MeetingEntry[],
+  options: ProbeMeetingArtifactsOptions = {},
 ): Promise<M365ProbeResult> {
   if (candidates.length === 0) {
     return { outcomes: [], budgetExhausted: false, throttled: false };
   }
 
-  // Throws (consent_missing / not_connected / graph_error) — a listing that
-  // cannot probe at all is a real error, not a partial result.
-  const token = await mintGraphToken(req, MEETING_PROBE_SCOPES);
+  const { token, recordingsSkipped } = await mintProbeToken(
+    req,
+    options.recordings ?? 'required',
+  );
 
   const startedAt = nowFn();
   const schedule = createLimiter(PROBE_CONCURRENCY);
@@ -204,9 +282,12 @@ export async function probeMeetingArtifacts(
       get<{ value?: GraphMeetingArtifact[] }>(
         `/me/onlineMeetings/${id}/transcripts`,
       ).catch((error: unknown) => error as Error),
-      get<{ value?: GraphMeetingArtifact[] }>(
-        `/me/onlineMeetings/${id}/recordings`,
-      ).catch((error: unknown) => error as Error),
+      // Without the recording scope this listing could only be denied.
+      recordingsSkipped
+        ? Promise.resolve<{ value?: GraphMeetingArtifact[] }>({ value: [] })
+        : get<{ value?: GraphMeetingArtifact[] }>(
+            `/me/onlineMeetings/${id}/recordings`,
+          ).catch((error: unknown) => error as Error),
     ]);
 
     const transcriptFailure = transcripts instanceof Error ? transcripts : null;
@@ -290,5 +371,6 @@ export async function probeMeetingArtifacts(
     ],
     budgetExhausted,
     throttled,
+    ...(recordingsSkipped && { recordingsSkipped: true }),
   };
 }
