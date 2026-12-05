@@ -231,6 +231,40 @@ describe('createConnectorResolver', () => {
     expect(resolve(CONNECTOR.id)).not.toHaveProperty('oauthEndpoints');
   });
 
+  it('carries the template surface a connector was created from', async () => {
+    serviceMock.getConnectorById.mockReturnValue({
+      ...CONNECTOR,
+      templateKey: 'netsuite',
+      templateSurfaceKey: 'all',
+    });
+
+    const resolved = (await createConnectorResolver(session))(CONNECTOR.id);
+
+    expect(resolved?.templateSurface).toEqual({
+      templateKey: 'netsuite',
+      surfaceKey: 'all',
+    });
+    // The record carries its own client and scopes: the user-instance
+    // sign-in policy must never apply to an admin connector.
+    expect(resolved).not.toHaveProperty('oauthPolicy');
+    expect(resolved?.url).toBe(CONNECTOR.url);
+    expect(resolved?.trusted).toBe(true);
+  });
+
+  it('carries no template surface for a connector made from scratch or half-referenced', async () => {
+    expect(
+      (await createConnectorResolver(session))(CONNECTOR.id),
+    ).not.toHaveProperty('templateSurface');
+
+    serviceMock.getConnectorById.mockReturnValue({
+      ...CONNECTOR,
+      templateKey: 'netsuite',
+    });
+    expect(
+      (await createConnectorResolver(session))(CONNECTOR.id),
+    ).not.toHaveProperty('templateSurface');
+  });
+
   it('maps the none auth style', async () => {
     serviceMock.getConnectorById.mockReturnValue({
       ...CONNECTOR,
