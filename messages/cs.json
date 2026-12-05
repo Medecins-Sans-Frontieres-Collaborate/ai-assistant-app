@@ -819,7 +819,8 @@
       "retryingModel": "Model je zaneprázdněný — opakuji za {seconds}s (pokus {attempt})…",
       "resumingResponse": "Spojení s modelem bylo přerušeno — pokračuji tam, kde bylo zastaveno…",
       "continuingResponse": "Odpověď dosáhla délkového limitu — pokračuji…",
-      "trimmingContext": "Konverzace je na model příliš dlouhá — zkracuji starší historii a opakuji pokus…"
+      "trimmingContext": "Konverzace je na model příliš dlouhá — zkracuji starší historii a opakuji pokus…",
+      "waitingForToolResult": "Čeká se na {tool} na {service} ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "Použito {count, plural, one {# nástroj} few {# nástroje} other {# nástrojů}}",
@@ -887,7 +888,13 @@
       "approveAllButton": "Schválit vše",
       "denyAllButton": "Odmítnout vše",
       "applySkillTitle": "Použít dovednost „{skill}“?",
-      "skillConsentNote": "Administrátor nastavil tuto dovednost tak, aby bylo nutné se před použitím zeptat. Schválením se použije její doporučení pouze pro tuto odpověď."
+      "skillConsentNote": "Administrátor nastavil tuto dovednost tak, aby bylo nutné se před použitím zeptat. Schválením se použije její doporučení pouze pro tuto odpověď.",
+      "translateDocumentTitle": "Přeložit {file} do jazyka {language}?",
+      "translateDocumentTitleNumbered": "Přeložit přiložený soubor {number} do jazyka {language}?",
+      "translateDocumentGeneric": "Přeložit tento soubor?",
+      "translateDocumentNote": "Překlad PDF nebo prezentace využívá stránky z vašeho denního limitu pro překlad. Přeložený soubor se zobrazí pod odpovědí, jakmile bude připraven.",
+      "translateDocumentNoteNoPages": "Přeložený soubor se zobrazí pod odpovědí, jakmile bude připraven.",
+      "fullArgumentLabel": "Úplný text {argument}"
     },
     "openImage": "Otevřít obrázek",
     "copyMessage": "Kopírovat zprávu",
@@ -1914,6 +1921,51 @@
       "name": "GPT-6.1 Sol",
       "description": "Vylepšená verze GPT-6 Sol pro náročnou práci s kódem, dokumenty a aplikacemi. Schopnosti téměř jako Astra, ale za zlomek ceny za token.",
       "tagline": "Schopnosti blízko Astra, výrazně nižší cena"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "Lehká a rychlá varianta generace GPT-6 od OpenAI. Nejlepší pro rychlé dotazy a jednoduché úkoly, přibližně za poloviční cenu oproti GPT-5.6 Luna.",
+      "tagline": "Lehké a rychlé GPT-6"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "Vyvážená varianta generace GPT-6 od OpenAI. Vhodná pro každodenní psaní, analýzu a programování za poloviční cenu oproti GPT-6.1 Sol.",
+      "tagline": "Vyvážené GPT-6 pro každý den"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "Nejnovější Sol s aktuálnějšími znalostmi než GPT-6.1 Sol za stejnou cenu. Pro náročnou práci napříč kódem, dokumenty a aplikacemi.",
+      "tagline": "Nejnovější Sol, stejná cena"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "Nejnovější vlajkový model OpenAI. Navržený pro náročnou komplexní práci: hloubkový výzkum, složitou analýzu, softwarové inženýrství a dlouhé vícekrokové úkoly. Stojí méně než GPT-6 Astra.",
+      "tagline": "Nejnovější vlajkový model GPT, nižší cena"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Nejnovější Opus od Anthropic. Vynikající pro dlouhé psaní, výzkum, programování a pečlivou analýzu, s nižší cenou než Opus 5. Přemýšlení je vždy zapnuté.",
+      "tagline": "Nejnovější Opus, nižší cena"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "Nejnovější vyvážený Claude. Silný pro každodenní psaní, analýzu a programování s rychlými odpověďmi.",
+      "tagline": "Nejnovější vyvážený Claude"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "Nejrychlejší Claude za desetinu ceny Haiku 4.5. Vhodný pro rychlé úkoly, kde je rychlost důležitější než hloubka.",
+      "tagline": "Rychlý Claude s nízkou cenou"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Nejschopnější model Anthropic pro nejnáročnější úlohy vyžadující uvažování, výzkum a programování, s nižší cenou než Fable 5.1. Přemýšlení je vždy zapnuté, takže každý krok stojí více než u Opus.",
+      "tagline": "Špičkový model Anthropic"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Větší model od Moonshot AI pro náročnější agentní úkoly, programování a dlouhé dokumenty. Stojí přibližně dvaapůlkrát více než Kimi K2.6.",
+      "tagline": "Větší Kimi pro náročnější práci"
     }
   },
   "searchMode": {
@@ -2183,7 +2235,8 @@
     "savingToOneDrive": "Ukládám na OneDrive…",
     "savedToOneDrive": "{name} byl uložen na OneDrive.",
     "saveForbidden": "Nemáte oprávnění zapisovat do této složky.",
-    "saveToOneDriveFailed": "Nepodařilo se uložit na OneDrive — zkuste to prosím znovu."
+    "saveToOneDriveFailed": "Nepodařilo se uložit na OneDrive — zkuste to prosím znovu.",
+    "speakerLabel": "Mluvčí {number}"
   },
   "userMessage": {
     "open": "Otevřít",
@@ -2428,7 +2481,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (experimentální)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (nativní podpora)"
+    "engineAzureSpeechNative": "Azure Speech (nativní podpora)",
+    "separateSpeakersLabel": "Rozlišit mluvčí",
+    "separateSpeakersLanguageHint": "Výše vyberte jazyk nahrávky. Mluvčí lze rozlišit pouze tehdy, když je nastaven.",
+    "speakersNotSeparatedTitle": "Mluvčí nejsou rozlišeni",
+    "speakersNotSeparatedWarning": "Mluvčí se nepodařilo rozlišit, proto byla tato nahrávka přepsána bez označení mluvčích.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "Tato nahrávka byla přepsána bez označení mluvčích, protože nebyl vybrán jazyk nahrávky. Chcete-li získat označení mluvčích, vyberte jazyk a odešlete nahrávku znovu. Opětovné odeslání se znovu započítá do vašeho limitu pro přepis.",
+      "unsupportedLanguage": "Tato nahrávka byla přepsána bez označení mluvčích, protože rozlišení mluvčích není pro její jazyk k dispozici. Opětovné odeslání to nezmění.",
+      "notConfigured": "Tato nahrávka byla přepsána bez označení mluvčích, protože rozlišení mluvčích není na tomto serveru nastaveno. Opětovné odeslání to nezmění.",
+      "tooLarge": "Tato nahrávka byla přepsána bez označení mluvčích, protože soubor překračuje velikostní limit pro rozlišení mluvčích. Chcete-li získat označení mluvčích, odešlete kratší část nahrávky. To se znovu započítá do vašeho limitu pro přepis.",
+      "tooLong": "Tato nahrávka byla přepsána bez označení mluvčích, protože je pro rozlišení mluvčích příliš dlouhá. Chcete-li získat označení mluvčích, odešlete kratší část nahrávky. To se znovu započítá do vašeho limitu pro přepis.",
+      "serviceFailed": "Tato nahrávka byla přepsána bez označení mluvčích, protože ji služba pro rozlišení mluvčích nedokázala zpracovat. Pokud ji odešlete znovu později, může to fungovat, a znovu se to započítá do vašeho limitu pro přepis."
+    }
   },
   "Add your personal instructions to customize how the AI responds_ These are combined with core behavior guidelines that ensure helpful, accurate, and safe responses_": "Přidejte své vlastní pokyny pro přizpůsobení odpovědí AI. Tyto pokyny se kombinují se základními zásadami chování, které zajišťují užitečné, přesné a bezpečné odpovědi.",
   "Tip: Type \"/\" to select from saved prompt templates_": "Tip: Napište „/“ pro výběr z uložených šablon zadání.",
@@ -2545,7 +2610,7 @@
     "unofficialLanguageWarning": "Tento jazyk není oficiálně podporován. Kvalita překladu nebyla ověřena. Nechte výsledek před sdílením zkontrolovat rodilým či plynulým mluvčím.",
     "translationSubmitted": "Překlad zahájen — PDF soubory se zpracovávají na pozadí.",
     "pendingTitle": "Překládá se {filename}…",
-    "pendingHint": "PDF překlady probíhají na pozadí a mohou trvat několik minut. Můžete pokračovat v práci — tato karta se aktualizuje, jakmile bude dokument připraven, i po znovunačtení.",
+    "pendingHint": "Tento překlad běží na pozadí a může trvat několik minut. Můžete pokračovat v práci. Tato karta se aktualizuje, jakmile bude soubor připraven, i po znovunačtení.",
     "asyncFailed": "Překlad dokumentu selhal: {error}",
     "jobNotFound": "úloha překladu již není dostupná. Zkuste to prosím znovu.",
     "retryPolling": "Zkontrolovat znovu",
@@ -2561,7 +2626,15 @@
     "saveForbidden": "Nemáte oprávnění zapisovat do této složky — vyberte jinou pomocí „Uložit na OneDrive“.",
     "saveToOneDriveFailed": "Nepodařilo se uložit na OneDrive — zkuste to prosím znovu.",
     "textVersion": "Textová verze (DOCX)",
-    "textVersionHint": "Editovatelný Word soubor s přeloženým textem, jedna stránka na každou zdrojovou stránku. Přeložený soubor si zachovává původní rozvržení."
+    "textVersionHint": "Editovatelný Word soubor s přeloženým textem, jedna stránka na každou zdrojovou stránku. Přeložený soubor si zachovává původní rozvržení.",
+    "translatingInto": "Překládá se do jazyka {language}",
+    "cardLabel": "Překlad souboru {filename}",
+    "statusPending": "Překládá se {filename} do jazyka {language}. Může to trvat několik minut.",
+    "statusReady": "Překlad souboru {filename} je připraven ke stažení.",
+    "statusFailed": "Překlad souboru {filename} se nezdařil.",
+    "failedTitle": "Soubor {filename} nebylo možné přeložit",
+    "failedJobNotFound": "Úloha překladu již není k dispozici. Požádejte o překlad znovu.",
+    "failedNoDetail": "Překladová služba neuvedla žádný důvod. O překlad můžete požádat znovu."
   },
   "terms": {
     "officialLanguages": "Oficiální verze:",
@@ -5179,7 +5252,84 @@
     "filterPlaceholder": "Hledat konektory",
     "noMatches": "Žádné konektory neodpovídají „{query}“.",
     "enabledLabel": "Povoleno",
-    "enabledToggle": "Povolit {name}"
+    "enabledToggle": "Povolit {name}",
+    "templateSelectLabel": "Typ konektoru",
+    "templateCustomOption": "Vlastní server MCP (zadejte adresu)",
+    "templateSurfaceLabel": "Co připojit",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "Obecně dostupné",
+      "preview": "Náhled",
+      "beta": "Beta"
+    },
+    "templateFieldRequired": "Pole {field} je povinné",
+    "templateFieldInvalid": "Pole {field} nemá očekávaný formát",
+    "templateFieldTooLong": "Pole {field} je příliš dlouhé",
+    "templateRejected": "Tyto hodnoty nebylo možné převést na platnou adresu. Zkontrolujte je a zkuste to znovu.",
+    "templateAddressPreview": "Připojí se k {url}",
+    "templateScopesHint": "Rozsahy přístupu, které tato možnost vyžaduje: {scopes}",
+    "templateAcknowledgementRequired": "Před pokračováním zaškrtněte políčko pro potvrzení.",
+    "templateFieldHostNotAllowed": "Pole {field} musí končit jednou z těchto možností: {endings}",
+    "templateFieldReserved": "Pole {field} je adresa „{surface}“. Místo toho ji vyberte v části „Co připojit“.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "Upravit {name}",
+    "disconnectNamed": "Odpojit {name}",
+    "tokenReenterNote": "Uložený token patří k předchozí adrese a pro tuto se nepoužije. Zadejte token pro tuto adresu.",
+    "oauthClientIdRequired": "Tento konektor potřebuje client ID z aplikace zaregistrované u poskytovatele. Níže zadejte vlastní aplikaci OAuth nebo požádejte správce, aby ji nastavil.",
+    "ownAppRequiredHint": "Tento poskytovatel neregistruje aplikace automaticky, takže přihlášení vyžaduje client ID aplikace zaregistrované u poskytovatele.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "ID účtu NetSuite",
+        "accountIdHelp": "Tak, jak se zobrazuje ve vaší adrese NetSuite, například 1234567 nebo 1234567-sb1 pro sandbox.",
+        "surfaceAll": "Všechny nástroje NetSuite",
+        "description": "Dotazujte se na záznamy NetSuite a aktualizujte je.",
+        "setupHint": "V NetSuite vytvořte záznam integrace se zapnutým OAuth 2.0 a adresou callback tohoto webu (adresa tohoto webu následovaná /mcp-oauth-callback) jako redirect URI. NetSuite vyžaduje přesnou shodu včetně koncového lomítka. Níže vložte client ID a secret daného záznamu. Uživatelé se musí přihlašovat rolí jinou než Administrator."
+      },
+      "matomo": {
+        "hostLabel": "Hostitel Matomo",
+        "hostHelp": "Název hostitele vašeho webu Matomo bez https://.",
+        "surfaceReports": "Analytické reporty",
+        "description": "Dotazujte se na analytické reporty Matomo.",
+        "setupHint": "V Matomo povolte plugin McpServer (v Matomo Cloud je součástí, on-premise se instaluje ručně). Každý uživatel vloží svůj vlastní ověřovací token."
+      },
+      "databricks": {
+        "description": "Ptejte se Genie na svá data v Databricks, spouštějte SQL, prohledávejte index nebo volejte funkci.",
+        "setupHint": "Než se kdokoli bude moci přihlásit, musí správce účtu Databricks přidat připojení aplikace OAuth v konzoli účtu (Settings, App connections). Potřebuje adresu callback této aplikace, což je adresa tohoto webu následovaná /mcp-oauth-callback, a níže zobrazené rozsahy přístupu podle toho, co připojujete. Konzole nemusí uvádět všechny rozsahy; jeden z těch, které neuvádí, je nutné na připojení nastavit přes Databricks account API. Databricks neregistruje aplikace automaticky, takže přihlášení vyžaduje client ID tohoto připojení. Nové připojení může začít fungovat až za 30 minut.",
+        "notePermissions": "Každý se přihlašuje sám za sebe, takže o tom, co může vidět a měnit, rozhodují jeho vlastní oprávnění v Unity Catalog.",
+        "notePreviews": "Možnosti označené jako Náhled nebo Beta fungují až poté, co je správce zapne v Databricks.",
+        "dataNotice": "Výsledky vrácené pracovním prostorem se odesílají chatovacímu modelu.",
+        "bearerNote": "Osobní přístupový token Databricks má dlouhou platnost: funguje, dokud nevyprší nebo není zneplatněn. Přihlášení je bezpečnější. Pokud vložíte token, nastavte mu krátkou platnost.",
+        "workspaceHostLabel": "Hostitel pracovního prostoru",
+        "workspaceHostHelp": "Název hostitele v adrese vašeho pracovního prostoru. Můžete vložit celou adresu: vše kromě názvu hostitele se odstraní. Jsou podporovány pracovní prostory Azure, AWS a Google Cloud.",
+        "workspaceIdLabel": "ID pracovního prostoru",
+        "workspaceIdHelp": "Volitelné. Číslo za o= v adrese vašeho pracovního prostoru; v Azure je to také číslo za adb- v názvu hostitele. Pokud adresa neobsahuje o=, ponechte pole prázdné.",
+        "genieAgentIdLabel": "ID agenta Genie",
+        "genieAgentIdHelp": "Otevřete agenta Genie v Databricks a zkopírujte ID z karty Settings (dříve ID prostoru).",
+        "catalogLabel": "Katalog",
+        "catalogHelp": "První část úplného názvu, například main v main.tools.lookup_customer.",
+        "schemaLabel": "Schéma",
+        "indexLabel": "Název indexu",
+        "functionLabel": "Název funkce",
+        "serverPathLabel": "Cesta serveru",
+        "serverPathHelp": "Část adresy serveru za hostitelem workspace, bez úvodního lomítka. Pro službu registrovanou v Unity Gateway: ai-gateway/mcp-services/ následované jejím třídílným názvem. Genie, SQL a další uvedené možnosti mají vlastní volbu v části Co připojit.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Pokládejte otázky v běžném jazyce napříč workspace. Uživatelé potřebují oprávnění EXECUTE k system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "Jeden agent Genie",
+        "surfaceGenieAgentHelp": "Pokládejte otázky jednomu vybranému agentovi Genie. Čte data a nemění je. Správce workspace musí na stránce Previews pro workspace zapnout Managed MCP Servers.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "Spouští příkazy SQL ve skladu SQL. Správce účtu musí v konzoli účtu zapnout náhled Enhanced Unity Gateway.",
+        "surfaceAiSearch": "Index AI Search",
+        "surfaceAiSearchHelp": "Prohledává jeden index AI Search (dříve Vector Search). Správce workspace musí na stránce Previews pro workspace zapnout Managed MCP Servers.",
+        "surfaceFunction": "Funkce Unity Catalog",
+        "surfaceFunctionHelp": "Volá jednu funkci registrovanou v Unity Catalog. Správce workspace musí na stránce Previews pro workspace zapnout Managed MCP Servers.",
+        "surfaceCustom": "Jiný MCP server ve workspace",
+        "surfaceCustomHelp": "Váš vlastní MCP server na adrese v hostiteli workspace, například služba registrovaná v Unity Gateway. Přihlášení vyžaduje scope ai-gateway. Servery hostované jako Databricks Apps mají vlastní adresu a zde je nelze připojit.",
+        "sqlWarning": "Příkazy SQL mohou měnit nebo mazat data, pokud workspace neblokuje zápis. Spouštějí se ve skladu SQL workspace a na náklady workspace. Každý příkaz vyžaduje vaše schválení a nejprve se zobrazí celý, pokud se nerozhodnete nástroj schvalovat vždy.",
+        "sqlAcknowledgement": "Rozumím, že příkazy mohou měnit data a že používají sklad SQL workspace."
+      }
+    },
+    "ownAppHintRequired": "Zaregistrujte OAuth aplikaci ve svém účtu {name} s níže uvedenou callback URL a poté sem vložte její client ID. Tato pole ponechte prázdná pouze v případě, že je váš administrátor již nastavil pro všechny."
   },
   "modelSources": {
     "connectButtonShort": "Připojit zdroj modelu",
@@ -6430,7 +6580,8 @@
       "m365MailDeepScansPerDay": "Hloubkové skeny pošty za den",
       "m365DigestRunsPerDay": "Denní počet spuštění souhrnu",
       "translationPagesPerDay": "Přeložené stránky dokumentu za den",
-      "ocrPagesPerDay": "OCR stránek za den"
+      "ocrPagesPerDay": "OCR stránek za den",
+      "mcpToolCallsPerDay": "Volání nástrojů konektorů za den"
     },
     "valueModeLabel": "Typ limitu",
     "valueAmountLabel": "Množství limitu",
@@ -6514,7 +6665,8 @@
       "m365MailDeepScansPerDay": "Složené analýzy e-mailů (souhrny, hluboké vyhledávání, závazky) za den. Každý sken je jedna jednotka, nezávisle na počtu vnitřních čtení.",
       "m365DigestRunsPerDay": "Microsoft 365 denný souhrn spuštění za den. Jedno spuštění znamená desítky čtení Graph a dvě volání analýzy modelu; výběr období umožňuje snadné opakování, proto je výchozí limit přísný.",
       "translationPagesPerDay": "PDF stránky odeslané k překladu dokumentu za den.",
-      "ocrPagesPerDay": "PDF stránky přečtené pomocí OCR (rozpoznávání textu ve skenovaných dokumentech) za den."
+      "ocrPagesPerDay": "PDF stránky přečtené pomocí OCR (rozpoznávání textu ve skenovaných dokumentech) za den.",
+      "mcpToolCallsPerDay": "Volání nástrojů konektorů za den napříč všemi konektory. Volání, které čeká na vlastní výsledek, se započítá jednou. Po překročení limitu nástroje místo selhání chatu vrátí výsledek „zkuste to znovu zítra“."
     },
     "scopeFamily": "Rodina",
     "scopeModel": "Model",

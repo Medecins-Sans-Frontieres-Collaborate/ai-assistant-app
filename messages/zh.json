@@ -850,7 +850,8 @@
       "retryingModel": "模型繁忙 — {seconds}秒后重试（第{attempt}次）…",
       "resumingResponse": "与模型的连接中断 — 正在恢复先前内容…",
       "continuingResponse": "答案达到长度限制 — 正在继续…",
-      "trimmingContext": "对话内容过长 — 正在裁剪较早历史并重试…"
+      "trimmingContext": "对话内容过长 — 正在裁剪较早历史并重试…",
+      "waitingForToolResult": "正在等待 {service} 上的 {tool}（{seconds} 秒）…"
     },
     "toolSummary": {
       "usedTools": "已用 {count, plural, one {# 个工具} other {# 个工具}}",
@@ -918,7 +919,13 @@
       "approveAllButton": "全部允许",
       "denyAllButton": "全部拒绝",
       "applySkillTitle": "要应用技能“{skill}”吗？",
-      "skillConsentNote": "管理员已设置此技能在应用前需征得同意。批准后仅加载本次回答的指导内容。"
+      "skillConsentNote": "管理员已设置此技能在应用前需征得同意。批准后仅加载本次回答的指导内容。",
+      "translateDocumentTitle": "将 {file} 翻译成 {language} 吗？",
+      "translateDocumentTitleNumbered": "将附件 {number} 翻译成 {language} 吗？",
+      "translateDocumentGeneric": "翻译此文件吗？",
+      "translateDocumentNote": "翻译 PDF 或演示文稿会占用您每日翻译配额中的页数。翻译完成后，译文文件会显示在回复下方。",
+      "translateDocumentNoteNoPages": "翻译完成后，译文文件会显示在回复下方。",
+      "fullArgumentLabel": "{argument} 的完整文本"
     },
     "openImage": "打开图片",
     "copyMessage": "复制消息",
@@ -1945,6 +1952,51 @@
       "name": "GPT-6.1 Sol",
       "description": "对GPT-6 Sol的升级，适用于代码、文档及应用的高强度工作。以更少的Token成本接近Astra的能力。",
       "tagline": "近乎Astra能力，成本大幅降低"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "OpenAI GPT-6 系列中轻量、快速的层级。最适合快速提问和简单任务，成本约为 GPT-5.6 Luna 的一半。",
+      "tagline": "轻量、快速的 GPT-6"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "OpenAI GPT-6 系列中均衡的层级。适合日常写作、分析和编程，成本为 GPT-6.1 Sol 的一半。",
+      "tagline": "均衡的日常 GPT-6"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "最新的 Sol，价格相同，但知识比 GPT-6.1 Sol 更新。适用于代码、文档和应用中的高要求工作。",
+      "tagline": "最新 Sol，同样价格"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "OpenAI 最新的旗舰模型。专为高要求的端到端工作打造：深度研究、复杂分析、软件工程和长篇多步骤任务。成本低于 GPT-6 Astra。",
+      "tagline": "最新 GPT 旗舰，更低成本"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Anthropic 最新的 Opus。非常适合长篇写作、研究、编程和细致分析，成本低于 Opus 5。Thinking 始终开启。",
+      "tagline": "最新 Opus，更低成本"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "最新的均衡型 Claude。具备强大的日常写作、分析和编程能力，并能快速响应。",
+      "tagline": "最新的均衡型 Claude"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "速度最快的 Claude，成本仅为 Haiku 4.5 的十分之一。适合速度比深度更重要的快速任务。",
+      "tagline": "快速、低成本的 Claude"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Anthropic 能力最强的模型，适用于最困难的推理、研究和编程任务，成本低于 Fable 5.1。Thinking 始终开启，因此每轮成本都高于 Opus。",
+      "tagline": "Anthropic 的前沿模型"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Moonshot AI 的更大模型，适用于更复杂的 agentic 任务、编程和长文档。成本约为 Kimi K2.6 的 2.5 倍。",
+      "tagline": "更适合高难度工作的更大 Kimi"
     }
   },
   "searchMode": {
@@ -2214,7 +2266,8 @@
     "savingToOneDrive": "正在保存到 OneDrive…",
     "savedToOneDrive": "已将 {name} 保存到 OneDrive。",
     "saveForbidden": "您没有向该文件夹写入的权限。",
-    "saveToOneDriveFailed": "无法保存到 OneDrive，请重试。"
+    "saveToOneDriveFailed": "无法保存到 OneDrive，请重试。",
+    "speakerLabel": "说话人 {number}"
   },
   "userMessage": {
     "open": "打开",
@@ -2459,7 +2512,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper（实验性）",
     "engineAzureSpeech": "Azure 语音",
-    "engineAzureSpeechNative": "Azure 语音（原生支持）"
+    "engineAzureSpeechNative": "Azure 语音（原生支持）",
+    "separateSpeakersLabel": "区分说话人",
+    "separateSpeakersLanguageHint": "请在上方选择录音语言。只有设置后，才能区分说话人。",
+    "speakersNotSeparatedTitle": "未区分说话人",
+    "speakersNotSeparatedWarning": "无法区分说话人，因此此录音转写时未添加说话人标签。",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "由于未选择录音语言，此录音转写时未添加说话人标签。若要获取说话人标签，请选择语言后重新发送录音。重新发送会再次占用您的转写配额。",
+      "unsupportedLanguage": "由于该语言不支持说话人区分，此录音转写时未添加说话人标签。重新发送也不会改变这一点。",
+      "notConfigured": "由于此服务器尚未配置说话人区分功能，此录音转写时未添加说话人标签。重新发送也不会改变这一点。",
+      "tooLarge": "由于文件大小超出说话人区分的限制，此录音转写时未添加说话人标签。若要获取说话人标签，请发送较短的录音片段。这会再次占用您的转写配额。",
+      "tooLong": "由于录音时长超出说话人区分的限制，此录音转写时未添加说话人标签。若要获取说话人标签，请发送较短的录音片段。这会再次占用您的转写配额。",
+      "serviceFailed": "由于说话人区分服务无法处理此录音，此录音转写时未添加说话人标签。稍后重新发送可能会成功，但也会再次占用您的转写配额。"
+    }
   },
   "Add your personal instructions to customize how the AI responds_ These are combined with core behavior guidelines that ensure helpful, accurate, and safe responses_": "添加您的个性化指令，以自定义 AI 的回应方式。这些将与核心行为准则结合，以确保回应的有用性、准确性和安全性。",
   "Tip: Type \"/\" to select from saved prompt templates_": "提示：输入 “/” 以选择已保存的提示模板。",
@@ -2576,7 +2641,7 @@
     "unofficialLanguageWarning": "此语言尚未获得官方支持。翻译质量未经验证。请在分享之前让流利或母语者进行审阅。",
     "translationSubmitted": "已开始翻译 — PDF将在后台处理。",
     "pendingTitle": "正在翻译 {filename}…",
-    "pendingHint": "PDF翻译在后台运行，可能需几分钟。您可继续工作——文档准备好后卡片会自动更新，即使刷新后也是如此。",
+    "pendingHint": "此翻译在后台运行，可能需要几分钟时间。您可以继续工作。文件准备好后，此卡片会更新，即使重新加载后也是如此。",
     "asyncFailed": "文档翻译失败：{error}",
     "jobNotFound": "翻译任务已不可用。请重试。",
     "retryPolling": "再次检查",
@@ -2592,7 +2657,15 @@
     "saveForbidden": "您没有向该文件夹写入的权限，请使用“保存到 OneDrive”选择其他文件夹。",
     "saveToOneDriveFailed": "无法保存到 OneDrive，请重试。",
     "textVersion": "文本版本（DOCX）",
-    "textVersionHint": "可编辑的 Word 文件，包含翻译文本，每页对应原文一页。翻译文件本身保留原始格式。"
+    "textVersionHint": "可编辑的 Word 文件，包含翻译文本，每页对应原文一页。翻译文件本身保留原始格式。",
+    "translatingInto": "正在翻译成 {language}",
+    "cardLabel": "{filename} 的翻译",
+    "statusPending": "正在将 {filename} 翻译成 {language}。这可能需要几分钟时间。",
+    "statusReady": "{filename} 的译文已可下载。",
+    "statusFailed": "{filename} 的翻译失败。",
+    "failedTitle": "无法翻译 {filename}",
+    "failedJobNotFound": "该翻译任务已不可用。请再次请求翻译。",
+    "failedNoDetail": "翻译服务未提供原因。您可以再次请求翻译。"
   },
   "terms": {
     "officialLanguages": "官方版本：",
@@ -5210,7 +5283,84 @@
     "filterPlaceholder": "搜索连接器",
     "noMatches": "没有与“{query}”匹配的连接器。",
     "enabledLabel": "已启用",
-    "enabledToggle": "启用 {name}"
+    "enabledToggle": "启用 {name}",
+    "templateSelectLabel": "连接器类型",
+    "templateCustomOption": "自定义 MCP 服务器（输入地址）",
+    "templateSurfaceLabel": "要连接的内容",
+    "templateSurfaceOption": "{surface}（{maturity}）",
+    "templateMaturity": {
+      "ga": "正式发布",
+      "preview": "预览",
+      "beta": "测试版"
+    },
+    "templateFieldRequired": "{field}为必填项",
+    "templateFieldInvalid": "{field}的格式不正确",
+    "templateFieldTooLong": "{field}过长",
+    "templateRejected": "这些值无法转换为有效地址。请检查后重试。",
+    "templateAddressPreview": "连接到 {url}",
+    "templateScopesHint": "此选项需要的访问范围：{scopes}",
+    "templateAcknowledgementRequired": "请先勾选复选框确认，然后再继续。",
+    "templateFieldHostNotAllowed": "{field}必须以下列之一结尾：{endings}",
+    "templateFieldReserved": "{field} 是“{surface}”的地址。请改为在“要连接的内容”中选择该项。",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}：{surface}",
+    "editServerNamed": "编辑 {name}",
+    "disconnectNamed": "断开 {name}",
+    "tokenReenterNote": "已保存的令牌属于之前的地址，不适用于此地址。请输入此地址对应的令牌。",
+    "oauthClientIdRequired": "此连接器需要使用在提供方注册的应用的客户端 ID。请在下方输入您自己的 OAuth 应用，或请管理员为您设置。",
+    "ownAppRequiredHint": "此提供方不会自动注册应用，因此登录需要使用在该提供方注册的应用的客户端 ID。",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "NetSuite 账户 ID",
+        "accountIdHelp": "与您 NetSuite 地址中显示的一致，例如 1234567，或沙盒环境使用 1234567-sb1。",
+        "surfaceAll": "所有 NetSuite 工具",
+        "description": "查询并更新 NetSuite 记录。",
+        "setupHint": "在 NetSuite 中创建一个启用了 OAuth 2.0 的集成记录，并将此应用的回调地址（本站点地址后接 /mcp-oauth-callback）设为其重定向 URI。NetSuite 要求完全匹配，包括末尾斜杠。请在下方粘贴该记录的客户端 ID 和密钥。用户必须使用非管理员角色登录。"
+      },
+      "matomo": {
+        "hostLabel": "Matomo 主机",
+        "hostHelp": "您的 Matomo 站点的主机名，不含 https://。",
+        "surfaceReports": "分析报告",
+        "description": "查询 Matomo 分析报告。",
+        "setupHint": "在 Matomo 中启用 McpServer 插件（Matomo Cloud 已内置，本地部署需手动安装）。每位用户需粘贴自己的 auth token。"
+      },
+      "databricks": {
+        "description": "向 Genie 询问您的 Databricks 数据、运行 SQL、搜索索引或调用函数。",
+        "setupHint": "在任何人可以登录之前，Databricks 账户管理员必须先在账户控制台中添加一个 OAuth 应用连接（Settings，App connections）。该连接需要使用此应用的回调地址，即本站点地址后接 /mcp-oauth-callback，以及下方所示与所连接内容对应的访问范围。控制台可能不会列出所有范围；其中一个未列出的范围必须通过 Databricks account API 在该连接上设置。Databricks 不会自动注册应用，因此登录需要该连接的客户端 ID。新建连接最多可能需要 30 分钟后才会生效。",
+        "notePermissions": "每个人都以自己的身份登录，因此他们各自的 Unity Catalog 权限决定了他们能查看和更改的内容。",
+        "notePreviews": "标记为“预览”或“测试版”的选项，仅在管理员已在 Databricks 中启用后才可使用。",
+        "dataNotice": "工作区返回的结果会发送给聊天模型。",
+        "bearerNote": "Databricks 个人访问令牌的有效期较长：在过期或被撤销之前都会一直有效。登录更安全。如果您要粘贴令牌，请为其设置较短的有效期。",
+        "workspaceHostLabel": "工作区主机",
+        "workspaceHostHelp": "您的工作区地址中的主机名。您也可以粘贴完整地址：除主机名外的其他内容都会被移除。支持 Azure、AWS 和 Google Cloud 工作区。",
+        "workspaceIdLabel": "工作区 ID",
+        "workspaceIdHelp": "可选。工作区地址中 o= 后面的数字；在 Azure 上，它也是主机名中 adb- 后面的数字。如果地址中没有 o=，请留空。",
+        "genieAgentIdLabel": "Genie agent ID",
+        "genieAgentIdHelp": "在 Databricks 中打开 Genie agent，并从其 Settings 选项卡复制 ID（此前称为空间 ID）。",
+        "catalogLabel": "Catalog",
+        "catalogHelp": "完整名称的第一部分，例如在 main.tools.lookup_customer 中的 main。",
+        "schemaLabel": "Schema",
+        "indexLabel": "索引名称",
+        "functionLabel": "函数名称",
+        "serverPathLabel": "服务器路径",
+        "serverPathHelp": "服务器地址中位于工作区主机之后的部分，不含开头的斜杠。对于在 Unity Gateway 中注册的服务：ai-gateway/mcp-services/ 后接其三部分名称。Genie、SQL 和其他列出的选项在“连接内容”下有各自的选择。",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "以自然语言在整个工作区中提问。用户需要具有 system.ai.genie_one_mcp 的 EXECUTE 权限。",
+        "surfaceGenieAgent": "单个 Genie 代理",
+        "surfaceGenieAgentHelp": "向单个精选的 Genie 代理提问。它会读取数据，但不会更改数据。工作区管理员必须在工作区的 Previews 页面启用 Managed MCP Servers。",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "在 SQL 仓库上运行 SQL 语句。账户管理员必须在账户控制台中启用 Enhanced Unity Gateway 预览。",
+        "surfaceAiSearch": "AI Search 索引",
+        "surfaceAiSearchHelp": "搜索单个 AI Search 索引（原 Vector Search）。工作区管理员必须在工作区的 Previews 页面启用 Managed MCP Servers。",
+        "surfaceFunction": "Unity Catalog 函数",
+        "surfaceFunctionHelp": "调用在 Unity Catalog 中注册的单个函数。工作区管理员必须在工作区的 Previews 页面启用 Managed MCP Servers。",
+        "surfaceCustom": "工作区中的其他 MCP 服务器",
+        "surfaceCustomHelp": "您自己部署在工作区主机地址上的 MCP 服务器，例如在 Unity Gateway 中注册的服务。登录时会请求 ai-gateway scope。作为 Databricks Apps 托管的服务器有其自己的地址，无法在此处连接。",
+        "sqlWarning": "SQL 语句可能会更改或删除数据，除非工作区阻止写入。它们会在工作区的 SQL 仓库上运行，费用由工作区承担。每条语句都会先完整显示并请求您的批准，除非您选择始终批准该工具。",
+        "sqlAcknowledgement": "我理解这些语句可能会更改数据，并且会使用工作区的 SQL 仓库。"
+      }
+    },
+    "ownAppHintRequired": "在您的 {name} 账户中注册一个 OAuth 应用，并使用下方的回调 URL，然后将其客户端 ID 粘贴到此处。仅当您的管理员已为所有人完成设置时，才将这些框留空。"
   },
   "modelSources": {
     "connectButtonShort": "连接模型来源",
@@ -6461,7 +6611,8 @@
       "m365MailDeepScansPerDay": "每日邮件深度扫描次数",
       "m365DigestRunsPerDay": "每日摘要运行次数",
       "translationPagesPerDay": "每日文档翻译页数",
-      "ocrPagesPerDay": "每日 OCR 页数"
+      "ocrPagesPerDay": "每日 OCR 页数",
+      "mcpToolCallsPerDay": "连接器工具每日调用次数"
     },
     "valueModeLabel": "限额类型",
     "valueAmountLabel": "限额数量",
@@ -6545,7 +6696,8 @@
       "m365MailDeepScansPerDay": "每天的综合邮件分析（摘要、深度搜索、承诺）。每次分析计为一个预算单位，与内部读取次数无关。",
       "m365DigestRunsPerDay": "Microsoft 365 每日摘要运行次数。一次运行包含多次 Graph 读取和两次分析模型调用；周期选择器让复运行变得容易，因此默认限制较严。",
       "translationPagesPerDay": "每日提交用于文档翻译的 PDF 页数。",
-      "ocrPagesPerDay": "每天通过 OCR（扫描文档文本识别）读取的 PDF 页数。"
+      "ocrPagesPerDay": "每天通过 OCR（扫描文档文本识别）读取的 PDF 页数。",
+      "mcpToolCallsPerDay": "所有连接器的连接器工具每日调用总次数。等待其自身结果的调用计为一次。超过限制后，工具会返回“请明天再试”的结果，而不是导致聊天失败。"
     },
     "scopeFamily": "系列",
     "scopeModel": "模型",

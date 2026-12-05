@@ -765,7 +765,8 @@
       "retryingModel": "النموذج مشغول — إعادة المحاولة خلال {seconds} ثانية (المحاولة رقم {attempt})…",
       "resumingResponse": "انقطع الاتصال بالنموذج — جارٍ استئناف من حيث توقف…",
       "continuingResponse": "وصل الرد إلى الحد الأقصى للطول — جارٍ المتابعة…",
-      "trimmingContext": "المحادثة طويلة جدًا بالنسبة للنموذج — جارٍ تقليص السجل القديم وإعادة المحاولة…"
+      "trimmingContext": "المحادثة طويلة جدًا بالنسبة للنموذج — جارٍ تقليص السجل القديم وإعادة المحاولة…",
+      "waitingForToolResult": "بانتظار {tool} على {service} ({seconds} ث)..."
     },
     "toolSummary": {
       "usedTools": "تم استخدام {count, plural, one {أداة واحدة} other {{count} أدوات}}",
@@ -833,7 +834,13 @@
       "approveAllButton": "الموافقة على الكل",
       "denyAllButton": "رفض الكل",
       "applySkillTitle": "تطبيق المهارة \"{skill}\"؟",
-      "skillConsentNote": "قام المسؤول بتعيين هذه المهارة ليتم طلب الموافقة قبل تطبيقها. بالموافقة، سيتم تحميل إرشاداتها لهذا الجواب فقط."
+      "skillConsentNote": "قام المسؤول بتعيين هذه المهارة ليتم طلب الموافقة قبل تطبيقها. بالموافقة، سيتم تحميل إرشاداتها لهذا الجواب فقط.",
+      "translateDocumentTitle": "ترجمة {file} إلى {language}؟",
+      "translateDocumentTitleNumbered": "ترجمة الملف المرفق {number} إلى {language}؟",
+      "translateDocumentGeneric": "ترجمة هذا الملف؟",
+      "translateDocumentNote": "تؤدي ترجمة ملف PDF أو عرض تقديمي إلى استهلاك صفحات من حصتك اليومية للترجمة. سيظهر الملف المترجم أسفل الرد عندما يصبح جاهزًا.",
+      "translateDocumentNoteNoPages": "سيظهر الملف المترجم أسفل الرد عندما يصبح جاهزًا.",
+      "fullArgumentLabel": "النص الكامل لـ {argument}"
     },
     "openImage": "فتح الصورة",
     "copyMessage": "نسخ الرسالة",
@@ -1914,6 +1921,51 @@
       "name": "GPT-6.1 Sol",
       "description": "ترقية لـ GPT-6 Sol لأعمال البرمجة والوثائق والتطبيقات المتقدمة. يقترب من قدرات Astra بتكلفة رمزية لكل رمز.",
       "tagline": "قدرات قريبة من Astra، تكلفة أقل بكثير"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "الفئة الخفيفة والسريعة من جيل GPT-6 من OpenAI. الأنسب للأسئلة السريعة والمهام البسيطة، بتكلفة تقارب نصف تكلفة GPT-5.6 Luna.",
+      "tagline": "GPT-6 خفيف وسريع"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "الفئة المتوازنة من جيل GPT-6 من OpenAI. مناسبة للكتابة اليومية والتحليل والبرمجة بتكلفة تبلغ نصف تكلفة GPT-6.1 Sol.",
+      "tagline": "GPT-6 متوازن للاستخدام اليومي"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "أحدث إصدار من Sol، بمعرفة أحدث من GPT-6.1 Sol وبالسعر نفسه. للأعمال المتطلبة عبر البرمجة والمستندات والتطبيقات.",
+      "tagline": "أحدث Sol، بالسعر نفسه"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "أحدث نموذج رائد من OpenAI. مصمم للأعمال المتطلبة من البداية إلى النهاية: البحث المتعمق، والتحليل المعقد، وهندسة البرمجيات، والمهام الطويلة متعددة الخطوات. تكلفته أقل من GPT-6 Astra.",
+      "tagline": "أحدث نموذج GPT رائد، بتكلفة أقل"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "أحدث إصدار Opus من Anthropic. ممتاز للكتابة الطويلة والبحث والبرمجة والتحليل الدقيق، وبتكلفة أقل من Opus 5. التفكير مفعّل دائمًا.",
+      "tagline": "أحدث Opus، بتكلفة أقل"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "أحدث Claude متوازن. قوي في الكتابة اليومية والتحليل والبرمجة مع استجابات سريعة.",
+      "tagline": "أحدث Claude متوازن"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "أسرع Claude، بتكلفة تعادل عُشر تكلفة Haiku 4.5. مناسب للمهام السريعة التي تكون فيها السرعة أهم من العمق.",
+      "tagline": "Claude سريع ومنخفض التكلفة"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "أكثر نماذج Anthropic قدرة، لأصعب مهام الاستدلال والبحث والبرمجة، وبتكلفة أقل من Fable 5.1. التفكير مفعّل دائمًا، لذا تكون تكلفة كل تفاعل أعلى من Opus.",
+      "tagline": "نموذج Anthropic الحدودي"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "النموذج الأكبر من Moonshot AI، للمهام الوكيلة الأكثر صعوبة، والبرمجة، والمستندات الطويلة. تكلفته تعادل نحو ضعفين ونصف مقارنةً بـ Kimi K2.6.",
+      "tagline": "Kimi أكبر للأعمال الأصعب"
     }
   },
   "searchMode": {
@@ -2183,7 +2235,8 @@
     "savingToOneDrive": "جاري الحفظ في OneDrive…",
     "savedToOneDrive": "تم حفظ {name} في OneDrive.",
     "saveForbidden": "ليست لديك صلاحية الكتابة في هذا المجلد.",
-    "saveToOneDriveFailed": "تعذر الحفظ في OneDrive — يرجى المحاولة مجددًا."
+    "saveToOneDriveFailed": "تعذر الحفظ في OneDrive — يرجى المحاولة مجددًا.",
+    "speakerLabel": "المتحدث {number}"
   },
   "userMessage": {
     "open": "فتح",
@@ -2428,7 +2481,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (تجريبي)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (دعم أصلي)"
+    "engineAzureSpeechNative": "Azure Speech (دعم أصلي)",
+    "separateSpeakersLabel": "فصل المتحدثين",
+    "separateSpeakersLanguageHint": "اختر لغة التسجيل أعلاه. لا يمكن فصل المتحدثين إلا عند تحديدها.",
+    "speakersNotSeparatedTitle": "لم يتم فصل المتحدثين",
+    "speakersNotSeparatedWarning": "تعذر فصل المتحدثين، لذلك تم نسخ هذا التسجيل دون تسميات للمتحدثين.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "تم نسخ هذا التسجيل دون تسميات للمتحدثين لأنه لم يتم اختيار لغة التسجيل. للحصول على تسميات للمتحدثين، اختر اللغة وأرسل التسجيل مرة أخرى. سيُحتسب إرساله مرة أخرى ضمن حصتك للنسخ مرة ثانية.",
+      "unsupportedLanguage": "تم نسخ هذا التسجيل دون تسميات للمتحدثين لأن فصل المتحدثين غير متاح لهذه اللغة. لن يؤدي إرساله مرة أخرى إلى تغيير ذلك.",
+      "notConfigured": "تم نسخ هذا التسجيل دون تسميات للمتحدثين لأن فصل المتحدثين غير مُعدّ على هذا الخادم. لن يؤدي إرساله مرة أخرى إلى تغيير ذلك.",
+      "tooLarge": "تم نسخ هذا التسجيل دون تسميات للمتحدثين لأن حجم الملف يتجاوز الحد المسموح لفصل المتحدثين. للحصول على تسميات للمتحدثين، أرسل جزءًا أقصر من التسجيل. وسيُحتسب ذلك مرة أخرى ضمن حصتك للنسخ.",
+      "tooLong": "تم نسخ هذا التسجيل دون تسميات للمتحدثين لأنه طويل جدًا بالنسبة إلى فصل المتحدثين. للحصول على تسميات للمتحدثين، أرسل جزءًا أقصر من التسجيل. وسيُحتسب ذلك مرة أخرى ضمن حصتك للنسخ.",
+      "serviceFailed": "تم نسخ هذا التسجيل دون تسميات للمتحدثين لأن خدمة فصل المتحدثين تعذّر عليها معالجته. قد ينجح إرساله مرة أخرى لاحقًا، وسيُحتسب ذلك مرة ثانية ضمن حصتك للنسخ."
+    }
   },
   "Add your personal instructions to customize how the AI responds_ These are combined with core behavior guidelines that ensure helpful, accurate, and safe responses_": "أضف تعليماتك الشخصية لتخصيص كيفية استجابة الذكاء الاصطناعي. يتم دمج هذه التعليمات مع إرشادات السلوك الأساسية لضمان استجابات مفيدة ودقيقة وآمنة.",
   "Tip: Type \"/\" to select from saved prompt templates_": "نصيحة: اكتب \"/\" لاختيار قالب طلب محفوظ.",
@@ -2545,7 +2610,7 @@
     "unofficialLanguageWarning": "هذه اللغة غير مدعومة رسميًا. لم يتم التحقق من جودة الترجمة. يرجى مراجعة النتيجة من قبل متحدث بطلاقة أو ناطق أصلي قبل مشاركتها.",
     "translationSubmitted": "تم بدء الترجمة — تتم معالجة ملفات PDF في الخلفية.",
     "pendingTitle": "يتم ترجمة {filename}…",
-    "pendingHint": "تتم ترجمات ملفات PDF في الخلفية وقد تستغرق عدة دقائق. يمكنك متابعة عملك — سيتم تحديث هذه البطاقة عند جاهزية المستند، حتى بعد إعادة التحميل.",
+    "pendingHint": "تعمل هذه الترجمة في الخلفية وقد تستغرق بضع دقائق. يمكنك متابعة العمل. ستتحدّث هذه البطاقة عندما يصبح الملف جاهزًا، حتى بعد إعادة التحميل.",
     "asyncFailed": "فشل ترجمة المستند: {error}",
     "jobNotFound": "وظيفة الترجمة لم تعد متاحة. الرجاء المحاولة مرة أخرى.",
     "retryPolling": "التحقق مرة أخرى",
@@ -2561,7 +2626,15 @@
     "saveForbidden": "ليست لديك صلاحية الكتابة في هذا المجلد — يرجى اختيار مجلد آخر باستخدام \"حفظ في OneDrive\".",
     "saveToOneDriveFailed": "تعذر الحفظ في OneDrive — يرجى المحاولة مجددًا.",
     "textVersion": "نسخة النص (DOCX)",
-    "textVersionHint": "ملف Word قابل للتعديل يحتوي على النص المترجم، صفحة لكل صفحة مصدرية. يحتفظ ملف الترجمة بتنسيق الصفحة الأصلي."
+    "textVersionHint": "ملف Word قابل للتعديل يحتوي على النص المترجم، صفحة لكل صفحة مصدرية. يحتفظ ملف الترجمة بتنسيق الصفحة الأصلي.",
+    "translatingInto": "جارٍ الترجمة إلى {language}",
+    "cardLabel": "ترجمة {filename}",
+    "statusPending": "جارٍ ترجمة {filename} إلى {language}. قد يستغرق ذلك بضع دقائق.",
+    "statusReady": "أصبحت ترجمة {filename} جاهزة للتنزيل.",
+    "statusFailed": "فشلت ترجمة {filename}.",
+    "failedTitle": "تعذرت ترجمة {filename}",
+    "failedJobNotFound": "لم تعد مهمة الترجمة متاحة. اطلب الترجمة مرة أخرى.",
+    "failedNoDetail": "لم تقدّم خدمة الترجمة سببًا. يمكنك طلب الترجمة مرة أخرى."
   },
   "terms": {
     "officialLanguages": "النسخة الرسمية:",
@@ -5179,7 +5252,84 @@
     "filterPlaceholder": "بحث في الروابط",
     "noMatches": "لا يوجد روابط مطابقة لـ \"{query}\".",
     "enabledLabel": "مفعّل",
-    "enabledToggle": "تفعيل {name}"
+    "enabledToggle": "تفعيل {name}",
+    "templateSelectLabel": "نوع الموصل",
+    "templateCustomOption": "خادم MCP مخصص (أدخل عنوانًا)",
+    "templateSurfaceLabel": "ما الذي تريد ربطه",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "متاح عمومًا",
+      "preview": "معاينة",
+      "beta": "بيتا"
+    },
+    "templateFieldRequired": "حقل {field} مطلوب",
+    "templateFieldInvalid": "{field} ليس بالتنسيق المتوقع",
+    "templateFieldTooLong": "{field} طويل جدًا",
+    "templateRejected": "تعذر تحويل هذه القيم إلى عنوان صالح. تحقق منها وحاول مرة أخرى.",
+    "templateAddressPreview": "يتصل بـ {url}",
+    "templateScopesHint": "نطاقات الوصول التي يحتاجها هذا الخيار: {scopes}",
+    "templateAcknowledgementRequired": "حدد المربع للتأكيد قبل المتابعة.",
+    "templateFieldHostNotAllowed": "يجب أن ينتهي {field} بأحد ما يلي: {endings}",
+    "templateFieldReserved": "{field} هو عنوان “{surface}”. اختر ذلك بدلًا من ذلك ضمن “ما الذي تريد ربطه”.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "تعديل {name}",
+    "disconnectNamed": "فصل {name}",
+    "tokenReenterNote": "الرمز المحفوظ يخص العنوان السابق ولا يُستخدم لهذا العنوان. أدخل الرمز الخاص بهذا العنوان.",
+    "oauthClientIdRequired": "يحتاج هذا الموصل إلى client ID من تطبيق مسجل لدى المزوّد. أدخل تطبيق OAuth الخاص بك أدناه، أو اطلب من المسؤول إعداد واحد.",
+    "ownAppRequiredHint": "هذا المزوّد لا يسجل التطبيقات تلقائيًا، لذا يتطلب تسجيل الدخول client ID لتطبيق مسجل لدى المزوّد.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "معرّف حساب NetSuite",
+        "accountIdHelp": "كما يظهر في عنوان NetSuite الخاص بك، مثل 1234567، أو 1234567-sb1 لبيئة sandbox.",
+        "surfaceAll": "جميع أدوات NetSuite",
+        "description": "الاستعلام عن سجلات NetSuite وتحديثها.",
+        "setupHint": "أنشئ سجل تكامل في NetSuite مع تمكين OAuth 2.0 وعنوان callback لهذا التطبيق (عنوان هذا الموقع متبوعًا بـ /mcp-oauth-callback) كـ redirect URI. يتطلب NetSuite تطابقًا تامًا، بما في ذلك الشرطة المائلة النهائية. ألصق client ID وsecret الخاصين بالسجل أدناه. يجب على المستخدمين تسجيل الدخول بدور غير Administrator."
+      },
+      "matomo": {
+        "hostLabel": "مضيف Matomo",
+        "hostHelp": "اسم المضيف لموقع Matomo الخاص بك، بدون https://.",
+        "surfaceReports": "تقارير التحليلات",
+        "description": "الاستعلام عن تقارير تحليلات Matomo.",
+        "setupHint": "فعّل المكون الإضافي McpServer في Matomo (مضمن في Matomo Cloud، ويُثبَّت يدويًا في البيئات المحلية). يقوم كل مستخدم بلصق auth token الخاص به."
+      },
+      "databricks": {
+        "description": "اسأل Genie عن بيانات Databricks الخاصة بك، أو شغّل SQL، أو ابحث في فهرس، أو استدعِ دالة.",
+        "setupHint": "قبل أن يتمكن أي شخص من تسجيل الدخول، يجب على مسؤول حساب Databricks إضافة اتصال تطبيق OAuth في وحدة تحكم الحساب (Settings, App connections). يحتاج ذلك إلى عنوان callback لهذا التطبيق، وهو عنوان هذا الموقع متبوعًا بـ /mcp-oauth-callback، وإلى نطاقات الوصول الموضحة أدناه لما تريد ربطه. قد لا تعرض وحدة التحكم كل النطاقات؛ وهناك نطاق لا تعرضه يجب تعيينه على الاتصال عبر Databricks account API. لا يسجل Databricks التطبيقات تلقائيًا، لذا يتطلب تسجيل الدخول client ID لذلك الاتصال. قد يستغرق عمل اتصال جديد ما يصل إلى 30 دقيقة.",
+        "notePermissions": "يسجل كل شخص الدخول بنفسه، لذا تحدد أذونات Unity Catalog الخاصة به ما يمكنه رؤيته وتغييره.",
+        "notePreviews": "الخيارات المعلّمة بأنها معاينة أو بيتا لا تعمل إلا بعد أن يقوم مسؤول بتفعيلها في Databricks.",
+        "dataNotice": "تُرسل النتائج التي يعيدها workspace إلى نموذج الدردشة.",
+        "bearerNote": "يكون Databricks personal access token طويل الأمد: إذ يستمر في العمل حتى تنتهي صلاحيته أو يُلغى. تسجيل الدخول أكثر أمانًا. إذا قمت بلصق رمز، فامنحه مدة صلاحية قصيرة.",
+        "workspaceHostLabel": "مضيف workspace",
+        "workspaceHostHelp": "اسم المضيف في عنوان workspace الخاص بك. يمكنك لصق العنوان كاملًا: ستتم إزالة كل شيء عدا اسم المضيف. تُقبل مساحات العمل على Azure وAWS وGoogle Cloud.",
+        "workspaceIdLabel": "معرّف workspace",
+        "workspaceIdHelp": "اختياري. الرقم الذي يأتي بعد o= في عنوان workspace الخاص بك؛ وفي Azure يكون أيضًا الرقم الذي يأتي بعد adb- في اسم المضيف. اتركه فارغًا إذا لم يكن العنوان يحتوي على o=.",
+        "genieAgentIdLabel": "معرّف وكيل Genie",
+        "genieAgentIdHelp": "افتح وكيل Genie في Databricks وانسخ المعرّف من علامة التبويب Settings الخاصة به (وكان يُعرف سابقًا باسم معرّف المساحة).",
+        "catalogLabel": "الكتالوج",
+        "catalogHelp": "الجزء الأول من الاسم الكامل، مثل main في main.tools.lookup_customer.",
+        "schemaLabel": "المخطط",
+        "indexLabel": "اسم الفهرس",
+        "functionLabel": "اسم الوظيفة",
+        "serverPathLabel": "مسار الخادم",
+        "serverPathHelp": "الجزء من عنوان الخادم الذي يأتي بعد مضيف مساحة العمل، من دون شرطة مائلة في البداية. بالنسبة إلى خدمة مسجّلة في Unity Gateway: ‏ai-gateway/mcp-services/ متبوعًا باسمها الثلاثي الأجزاء. لدى Genie وSQL والخيارات الأخرى المدرجة اختيارها الخاص ضمن \"ما الذي تريد الاتصال به\".",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "اطرح أسئلة بلغة بسيطة عبر مساحة العمل. يحتاج المستخدمون إلى إذن EXECUTE على system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "وكيل Genie واحد",
+        "surfaceGenieAgentHelp": "اطرح أسئلة على وكيل Genie مُعدّ بعناية. يقرأ البيانات ولا يغيّرها. يجب على مسؤول مساحة العمل تشغيل Managed MCP Servers في صفحة Previews الخاصة بمساحة العمل.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "يشغّل عبارات SQL على مستودع SQL. يجب على مسؤول الحساب تشغيل معاينة Enhanced Unity Gateway في وحدة تحكم الحساب.",
+        "surfaceAiSearch": "فهرس AI Search",
+        "surfaceAiSearchHelp": "يبحث في فهرس AI Search واحد (المعروف سابقًا باسم Vector Search). يجب على مسؤول مساحة العمل تشغيل Managed MCP Servers في صفحة Previews الخاصة بمساحة العمل.",
+        "surfaceFunction": "وظيفة Unity Catalog",
+        "surfaceFunctionHelp": "يستدعي وظيفة واحدة مسجّلة في Unity Catalog. يجب على مسؤول مساحة العمل تشغيل Managed MCP Servers في صفحة Previews الخاصة بمساحة العمل.",
+        "surfaceCustom": "خادم MCP آخر على مساحة العمل",
+        "surfaceCustomHelp": "خادم MCP خاص بك على عنوان ضمن مضيف مساحة العمل، مثل خدمة مسجّلة في Unity Gateway. يطلب تسجيل الدخول نطاق ai-gateway. الخوادم المستضافة كتطبيقات Databricks Apps لها عنوانها الخاص ولا يمكن الاتصال بها هنا.",
+        "sqlWarning": "يمكن لعبارات SQL تغيير البيانات أو حذفها ما لم تمنع مساحة العمل عمليات الكتابة. تُشغَّل هذه العبارات على مستودع SQL الخاص بمساحة العمل، وعلى نفقة مساحة العمل. يتطلب كل بيان موافقتك ويُعرض كاملًا أولًا، ما لم تختر الموافقة دائمًا على الأداة.",
+        "sqlAcknowledgement": "أفهم أن العبارات قد تغيّر البيانات وأنها تستخدم مستودع SQL الخاص بمساحة العمل."
+      }
+    },
+    "ownAppHintRequired": "سجّل تطبيق OAuth في حساب {name} الخاص بك باستخدام عنوان URL الخاص بمعاودة الاتصال أدناه، ثم ألصق معرّف العميل الخاص به هنا. اترك هذه الحقول فارغة فقط إذا كان المسؤول قد أعدّ واحدًا بالفعل للجميع."
   },
   "modelSources": {
     "connectButtonShort": "ربط مصدر نموذج",
@@ -6430,7 +6580,8 @@
       "m365MailDeepScansPerDay": "عمليات الفحص العميق للبريد يوميًا",
       "m365DigestRunsPerDay": "عدد مرات تشغيل الملخص اليومي في اليوم",
       "translationPagesPerDay": "عدد صفحات ترجمة الوثائق في اليوم",
-      "ocrPagesPerDay": "صفحات OCR يومياً"
+      "ocrPagesPerDay": "صفحات OCR يومياً",
+      "mcpToolCallsPerDay": "استدعاءات أدوات الموصل يوميًا"
     },
     "valueModeLabel": "نوع الحد",
     "valueAmountLabel": "قيمة الحد",
@@ -6514,7 +6665,8 @@
       "m365MailDeepScansPerDay": "تحليلات البريد الإلكتروني المركبة (التلخيصات، البحث العميق، الالتزامات) يوميًا. كل عملية فحص تُحسب كوحدة واحدة بغض النظر عن عدد القراءات الداخلية.",
       "m365DigestRunsPerDay": "عدد مرات تشغيل الملخص اليومي لـ Microsoft 365 في اليوم. كل تشغيل يتضمن عشرات قراءات Graph بالإضافة إلى مكالمتين لنموذج التحليل؛ أداة اختيار الفترة تجعل إعادة التشغيل سهلة، لذا الإعداد الافتراضي محدود.",
       "translationPagesPerDay": "صفحات PDF المقدمة لترجمة الوثائق يومياً.",
-      "ocrPagesPerDay": "صفحات PDF التي تُقرأ باستخدام OCR (التعرف على النص للوثائق الممسوحة) يومياً."
+      "ocrPagesPerDay": "صفحات PDF التي تُقرأ باستخدام OCR (التعرف على النص للوثائق الممسوحة) يومياً.",
+      "mcpToolCallsPerDay": "استدعاءات أدوات الموصل يوميًا، عبر جميع الموصلات. يُحتسب الاستدعاء الذي ينتظر نتيجته الخاصة مرة واحدة. عند تجاوز الحد، تُرجع الأدوات نتيجة \"حاول مرة أخرى غدًا\" بدلًا من إفساد المحادثة."
     },
     "scopeFamily": "العائلة",
     "scopeModel": "النموذج",

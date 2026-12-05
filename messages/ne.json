@@ -877,7 +877,8 @@
       "retryingModel": "मोडेल ब्यस्त छ — {seconds} सेकेन्डमा पुन: प्रयास गर्दैछ (प्रयास {attempt})…",
       "resumingResponse": "मोडेलसँगको जडान छुट्यो — छोडिएको स्थानबाट पुन: सञ्चालन गर्दैछ…",
       "continuingResponse": "उत्तरको लम्बाइको सीमा पुगेको छ — जारी राख्दैछ…",
-      "trimmingContext": "वार्ता मोडेलका लागि धेरै लामो छ — पुरानो इतिहास हटाउँदै पुन: प्रयास गर्दैछ…"
+      "trimmingContext": "वार्ता मोडेलका लागि धेरै लामो छ — पुरानो इतिहास हटाउँदै पुन: प्रयास गर्दैछ…",
+      "waitingForToolResult": "{service} मा {tool} को लागि पर्खिँदै ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "{count, plural, one {# उपकरण} other {# उपकरणहरू}} प्रयोग गरियो",
@@ -945,7 +946,13 @@
       "approveAllButton": "सबै अनुमोदन गर्नुहोस्",
       "denyAllButton": "सबै अस्वीकार गर्नुहोस्",
       "applySkillTitle": "“{skill}” सीप प्रयोग गर्ने हो?",
-      "skillConsentNote": "यो सीप लागू गर्नु अघि अनुमति माग्न एडमिनले सेट गर्नुभएको छ। स्वीकृत गरेपछि यस उत्तरका लागि मात्र मार्गदर्शन लोड हुन्छ।"
+      "skillConsentNote": "यो सीप लागू गर्नु अघि अनुमति माग्न एडमिनले सेट गर्नुभएको छ। स्वीकृत गरेपछि यस उत्तरका लागि मात्र मार्गदर्शन लोड हुन्छ।",
+      "translateDocumentTitle": "{file} लाई {language} मा अनुवाद गर्ने?",
+      "translateDocumentTitleNumbered": "संलग्न फाइल {number} लाई {language} मा अनुवाद गर्ने?",
+      "translateDocumentGeneric": "यो फाइल अनुवाद गर्ने?",
+      "translateDocumentNote": "PDF वा प्रस्तुति अनुवाद गर्दा तपाईंको दैनिक अनुवाद सीमाबाट पृष्ठहरू प्रयोग हुन्छन्। अनुवादित फाइल तयार भएपछि जवाफको तल देखिन्छ।",
+      "translateDocumentNoteNoPages": "अनुवादित फाइल तयार भएपछि जवाफको तल देखिन्छ।",
+      "fullArgumentLabel": "{argument} को पूरा पाठ"
     },
     "openImage": "चित्र खोल्नुहोस्",
     "copyMessage": "सन्देश प्रतिलिपि गर्नुहोस्",
@@ -1063,7 +1070,8 @@
     "savingToOneDrive": "OneDrive मा सुरक्षित गर्दै…",
     "savedToOneDrive": "{name} OneDrive मा सुरक्षित गरियो।",
     "saveForbidden": "तपाईंलाई त्यो फोल्डरमा लेख्न अनुमति छैन।",
-    "saveToOneDriveFailed": "OneDrive मा सुरक्षित गर्न सकेन — कृपया पुनः प्रयास गर्नुहोस्।"
+    "saveToOneDriveFailed": "OneDrive मा सुरक्षित गर्न सकेन — कृपया पुनः प्रयास गर्नुहोस्।",
+    "speakerLabel": "वक्ता {number}"
   },
   "sidebar": {
     "collapseSidebar": "साइडबार सङ्कुचित गर्नुहोस्",
@@ -2068,6 +2076,51 @@
       "name": "GPT-6.1 Sol",
       "description": "कोड, कागजातहरू, र अनुप्रयोगहरूमा माग हुने कार्यका लागि GPT-6 Sol को स्तरोन्नति। कम टोकन लागतमा Astra को क्षमतासम्म पुग्दै।",
       "tagline": "Astra-जस्तै क्षमता, धेरै कम लागत"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "OpenAI को GPT-6 पुस्ताको हल्का र छिटो स्तर। छिटो प्रश्न र सरल कार्यहरूका लागि उपयुक्त, GPT-5.6 Luna को करिब आधा लागतमा।",
+      "tagline": "हल्का, छिटो GPT-6"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "OpenAI को GPT-6 पुस्ताको सन्तुलित स्तर। दैनिक लेखन, विश्लेषण, र कोडिङका लागि राम्रो, GPT-6.1 Sol को आधा लागतमा।",
+      "tagline": "सन्तुलित दैनिक GPT-6"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "सबैभन्दा नयाँ Sol, उही मूल्यमा GPT-6.1 Sol भन्दा अझ नयाँ ज्ञानसहित। कोड, कागजात, र एप्लिकेशनहरूमा मागपूर्ण कामका लागि।",
+      "tagline": "सबैभन्दा नयाँ Sol, उही मूल्य"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "OpenAI को सबैभन्दा नयाँ प्रमुख मोडेल। मागपूर्ण सुरु-देखि-अन्तसम्मका कामका लागि बनाइएको: गहिरो अनुसन्धान, जटिल विश्लेषण, सफ्टवेयर इन्जिनियरिङ, र लामो बहु-चरणीय कार्यहरू। GPT-6 Astra भन्दा कम लागत पर्छ।",
+      "tagline": "सबैभन्दा नयाँ GPT प्रमुख मोडेल, कम लागत"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Anthropic को सबैभन्दा नयाँ Opus। लामो लेखन, अनुसन्धान, कोडिङ, र सावधानीपूर्वक विश्लेषणका लागि उत्कृष्ट, Opus 5 भन्दा कम लागतमा। Thinking सधैं सक्रिय हुन्छ।",
+      "tagline": "सबैभन्दा नयाँ Opus, कम लागत"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "सबैभन्दा नयाँ सन्तुलित Claude। छिटो प्रतिक्रियासहित दैनिक लेखन, विश्लेषण, र कोडिङमा बलियो।",
+      "tagline": "सबैभन्दा नयाँ सन्तुलित Claude"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "सबैभन्दा छिटो Claude, Haiku 4.5 को लागतको दशौं भागमा। गहिराइभन्दा गति बढी महत्त्वपूर्ण हुने छिटो कार्यहरूका लागि राम्रो।",
+      "tagline": "छिटो, कम-लागत Claude"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Anthropic को सबैभन्दा सक्षम मोडेल, सबैभन्दा कठिन तर्क, अनुसन्धान, र कोडिङ कार्यहरूका लागि, Fable 5.1 भन्दा कम लागतमा। Thinking सधैं सक्रिय हुन्छ, त्यसैले प्रत्येक टर्नको लागत Opus भन्दा बढी पर्छ।",
+      "tagline": "Anthropic को फ्रन्टियर मोडेल"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Moonshot AI को ठूलो मोडेल, अझ कठिन agentic कार्यहरू, कोडिङ, र लामो कागजातहरूका लागि। Kimi K2.6 भन्दा करिब साढे दुई गुणा बढी लागत पर्छ।",
+      "tagline": "अझ कठिन कामका लागि ठूलो Kimi"
     }
   },
   "searchMode": {
@@ -2502,7 +2555,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (प्रयोगात्मक)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (मूल समर्थन)"
+    "engineAzureSpeechNative": "Azure Speech (मूल समर्थन)",
+    "separateSpeakersLabel": "वक्ताहरू छुट्याउनुहोस्",
+    "separateSpeakersLanguageHint": "माथि रेकर्डिङको भाषा छान्नुहोस्। यो सेट गरिएको अवस्थामा मात्र वक्ताहरू छुट्याउन सकिन्छ।",
+    "speakersNotSeparatedTitle": "वक्ताहरू छुट्याइएनन्",
+    "speakersNotSeparatedWarning": "वक्ताहरू छुट्याउन सकिएन, त्यसैले यो रेकर्डिङ वक्ता लेबल बिना ट्रान्सक्राइब गरियो।",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "यो रेकर्डिङ वक्ता लेबल बिना ट्रान्सक्राइब गरियो, किनभने रेकर्डिङको भाषा छानिएको थिएन। वक्ता लेबल पाउन भाषा छान्नुहोस् र रेकर्डिङ फेरि पठाउनुहोस्। फेरि पठाउँदा तपाईंको ट्रान्सक्रिप्सन सीमामा दोस्रो पटक गणना हुन्छ।",
+      "unsupportedLanguage": "यो रेकर्डिङ वक्ता लेबल बिना ट्रान्सक्राइब गरियो, किनभने यसको भाषाका लागि वक्ता छुट्याउने सुविधा उपलब्ध छैन। यसलाई फेरि पठाउँदा पनि यो परिवर्तन हुने छैन।",
+      "notConfigured": "यो रेकर्डिङ वक्ता लेबल बिना ट्रान्सक्राइब गरियो, किनभने यस सर्भरमा वक्ता छुट्याउने सुविधा सेटअप गरिएको छैन। यसलाई फेरि पठाउँदा पनि यो परिवर्तन हुने छैन।",
+      "tooLarge": "यो रेकर्डिङ वक्ता लेबल बिना ट्रान्सक्राइब गरियो, किनभने फाइल वक्ता छुट्याउने आकार सीमाभन्दा ठूलो छ। वक्ता लेबल पाउन रेकर्डिङको छोटो भाग पठाउनुहोस्। यसले तपाईंको ट्रान्सक्रिप्सन सीमामा फेरि गणना हुन्छ।",
+      "tooLong": "यो रेकर्डिङ वक्ता लेबल बिना ट्रान्सक्राइब गरियो, किनभने यो वक्ता छुट्याउनका लागि धेरै लामो छ। वक्ता लेबल पाउन रेकर्डिङको छोटो भाग पठाउनुहोस्। यसले तपाईंको ट्रान्सक्रिप्सन सीमामा फेरि गणना हुन्छ।",
+      "serviceFailed": "यो रेकर्डिङ वक्ता लेबल बिना ट्रान्सक्राइब गरियो, किनभने वक्ता छुट्याउने सेवाले यसलाई प्रशोधन गर्न सकेन। पछि फेरि पठाउँदा काम गर्न सक्छ, र यसले तपाईंको ट्रान्सक्रिप्सन सीमामा दोस्रो पटक गणना हुन्छ।"
+    }
   },
   "documentTranslation": {
     "title": "कागजात अनुवाद",
@@ -2543,7 +2608,7 @@
     "unofficialLanguageWarning": "यो भाषा औपचारिक रूपमा समर्थित छैन। अनुवादको गुणस्तर पुष्टि गरिएको छैन। कृपया परिणाम साझा गर्नु अघि दक्ष वा मूलभाषी व्यक्तिबाट समीक्षा गर्न लगाउनुहोस्।",
     "translationSubmitted": "अनुवाद सुरु भयो — PDF हरू पृष्ठभूमिमा प्रक्रिया भइरहेका छन्।",
     "pendingTitle": "{filename} अनुवाद हुँदैछ…",
-    "pendingHint": "PDF अनुवादहरू पृष्ठभूमिमा चल्छन् र केहि मिनेट लाग्न सक्छ। तपाईंले काम गर्न जारी राख्न सक्नुहुन्छ — यो कार्डले कागजात तयार भएपछि, पुनःलोड गरेपनि, अद्यावधिक गर्छ।",
+    "pendingHint": "यो अनुवाद पृष्ठभूमिमा चल्छ र केही मिनेट लाग्न सक्छ। तपाईंले काम जारी राख्न सक्नुहुन्छ। फाइल तयार भएपछि, पुनःलोड गरेपछि पनि, यो कार्ड अद्यावधिक हुन्छ।",
     "asyncFailed": "कागजात अनुवाद असफल भयो: {error}",
     "jobNotFound": "अनुवाद कार्य अब उपलब्ध छैन। कृपया फेरि प्रयास गर्नुहोस्।",
     "retryPolling": "फेरि जाँच गर्नुहोस्",
@@ -2559,7 +2624,15 @@
     "saveForbidden": "तपाईंलाई त्यो फोल्डरमा लेख्न अनुमति छैन — “OneDrive मा सुरक्षित गर्नुहोस्”सँग अर्को फोल्डर छान्नुहोस्।",
     "saveToOneDriveFailed": "OneDrive मा सुरक्षित गर्न सकेन — कृपया पुनः प्रयास गर्नुहोस्।",
     "textVersion": "पाठ संस्करण (DOCX)",
-    "textVersionHint": "अनुवादित पाठ सहित सम्पादनयोग्य Word फाइल, प्रत्येक स्रोत पृष्ठका लागि एक पृष्ठ। अनुवादित फाइलमा मौलिक रूपरेखा जस्ताको तस्तै रहन्छ।"
+    "textVersionHint": "अनुवादित पाठ सहित सम्पादनयोग्य Word फाइल, प्रत्येक स्रोत पृष्ठका लागि एक पृष्ठ। अनुवादित फाइलमा मौलिक रूपरेखा जस्ताको तस्तै रहन्छ।",
+    "translatingInto": "{language} मा अनुवाद हुँदैछ",
+    "cardLabel": "{filename} को अनुवाद",
+    "statusPending": "{filename} लाई {language} मा अनुवाद हुँदैछ। यसमा केही मिनेट लाग्न सक्छ।",
+    "statusReady": "{filename} को अनुवाद डाउनलोडका लागि तयार छ।",
+    "statusFailed": "{filename} को अनुवाद असफल भयो।",
+    "failedTitle": "{filename} अनुवाद गर्न सकिएन",
+    "failedJobNotFound": "अनुवाद कार्य अब उपलब्ध छैन। कृपया फेरि अनुवाद अनुरोध गर्नुहोस्।",
+    "failedNoDetail": "अनुवाद सेवाले कुनै कारण दिएन। तपाईं फेरि अनुवाद अनुरोध गर्न सक्नुहुन्छ।"
   },
   "agentsTab": {
     "organizationAgents": {
@@ -5163,7 +5236,84 @@
     "filterPlaceholder": "कनेक्टर खोज्नुहोस्",
     "noMatches": "“{query}” सँग मेल खाने कनेक्टर भेटिएन।",
     "enabledLabel": "सक्रिय गरिएको",
-    "enabledToggle": "{name} सक्रिय गर्नुहोस्"
+    "enabledToggle": "{name} सक्रिय गर्नुहोस्",
+    "templateSelectLabel": "कनेक्टर प्रकार",
+    "templateCustomOption": "कस्टम MCP server (ठेगाना प्रविष्ट गर्नुहोस्)",
+    "templateSurfaceLabel": "केसँग जडान गर्ने",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "सामान्य रूपमा उपलब्ध",
+      "preview": "पूर्वावलोकन",
+      "beta": "बीटा"
+    },
+    "templateFieldRequired": "{field} आवश्यक छ",
+    "templateFieldInvalid": "{field} अपेक्षित ढाँचामा छैन",
+    "templateFieldTooLong": "{field} धेरै लामो छ",
+    "templateRejected": "यी मानहरूलाई मान्य ठेगानामा रूपान्तरण गर्न सकिएन। तिनलाई जाँच गरी फेरि प्रयास गर्नुहोस्।",
+    "templateAddressPreview": "{url} मा जडान गर्छ",
+    "templateScopesHint": "यो विकल्पलाई आवश्यक पहुँच scopes: {scopes}",
+    "templateAcknowledgementRequired": "अगाडि बढ्नु अघि पुष्टि गर्न बाकसमा टिक गर्नुहोस्।",
+    "templateFieldHostNotAllowed": "{field} यीमध्ये कुनै एकमा अन्त्य हुनुपर्छ: {endings}",
+    "templateFieldReserved": "{field} “{surface}” को ठेगाना हो। यसको सट्टा “केसँग जडान गर्ने” अन्तर्गत त्यो चयन गर्नुहोस्।",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "{name} सम्पादन गर्नुहोस्",
+    "disconnectNamed": "{name} विच्छेद गर्नुहोस्",
+    "tokenReenterNote": "सुरक्षित गरिएको token अघिल्लो ठेगानासँग सम्बन्धित छ र यसका लागि प्रयोग हुँदैन। यो ठेगानाको token प्रविष्ट गर्नुहोस्।",
+    "oauthClientIdRequired": "यो कनेक्टरलाई provider मा दर्ता गरिएको app बाट client ID चाहिन्छ। तल आफ्नो OAuth app प्रविष्ट गर्नुहोस्, वा प्रशासकलाई एउटा सेटअप गर्न अनुरोध गर्नुहोस्।",
+    "ownAppRequiredHint": "यो provider ले apps स्वतः दर्ता गर्दैन, त्यसैले साइन-इनका लागि provider मा दर्ता गरिएको app को client ID आवश्यक पर्छ।",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "NetSuite account ID",
+        "accountIdHelp": "तपाईंको NetSuite ठेगानामा देखिए जस्तै, उदाहरणका लागि 1234567, वा sandbox का लागि 1234567-sb1।",
+        "surfaceAll": "सबै NetSuite tools",
+        "description": "NetSuite रेकर्डहरू query र update गर्नुहोस्।",
+        "setupHint": "NetSuite मा OAuth 2.0 सक्षम गरिएको integration record बनाउनुहोस् र यसको redirect URI का रूपमा यो app को callback ठेगाना (यस साइटको ठेगाना पछि /mcp-oauth-callback) राख्नुहोस्। NetSuite लाई trailing slash सहित ठ्याक्कै मिल्दो ठेगाना चाहिन्छ। record को client ID र secret तल पेस्ट गर्नुहोस्। प्रयोगकर्ताहरूले Administrator नभएको role प्रयोग गरेर साइन इन गर्नुपर्छ।"
+      },
+      "matomo": {
+        "hostLabel": "Matomo host",
+        "hostHelp": "https:// बिना तपाईंको Matomo साइटको host name।",
+        "surfaceReports": "Analytics reports",
+        "description": "Matomo analytics reports query गर्नुहोस्।",
+        "setupHint": "Matomo मा McpServer plugin सक्षम गर्नुहोस् (Matomo Cloud मा bundled, on-premise मा manually install गरिएको)। प्रत्येक प्रयोगकर्ताले आफ्नो auth token आफैं पेस्ट गर्छन्।"
+      },
+      "databricks": {
+        "description": "तपाईंको Databricks data बारे Genie सँग सोध्नुहोस्, SQL चलाउनुहोस्, index खोज्नुहोस् वा function call गर्नुहोस्।",
+        "setupHint": "कसैले साइन इन गर्नुअघि, Databricks account admin ले account console (Settings, App connections) मा OAuth app connection थप्नुपर्छ। यसलाई यो app को callback ठेगाना चाहिन्छ, जुन यस साइटको ठेगाना पछि /mcp-oauth-callback हो, र तपाईंले के जडान गर्नुहुन्छ त्यसका लागि तल देखाइएका access scopes चाहिन्छ। console ले सबै scope नदेखाउन सक्छ; यसले नदेखाउने एउटा scope Databricks account API मार्फत connection मा सेट गर्नुपर्छ। Databricks ले apps स्वतः दर्ता गर्दैन, त्यसैले साइन-इनका लागि त्यो connection को client ID चाहिन्छ। नयाँ connection काम गर्न 30 मिनेटसम्म लाग्न सक्छ।",
+        "notePermissions": "प्रत्येक व्यक्ति आफैंका रूपमा साइन इन गर्छन्, त्यसैले उनीहरूको आफ्नै Unity Catalog permissions ले उनीहरूले के हेर्न र परिवर्तन गर्न सक्छन् भन्ने निर्धारण गर्छ।",
+        "notePreviews": "Preview वा Beta भनेर चिन्ह लगाइएका विकल्पहरू Databricks मा admin ले तिनलाई सक्रिय गरेपछि मात्र काम गर्छन्।",
+        "dataNotice": "workspace ले फर्काएका परिणामहरू chat model मा पठाइन्छन्।",
+        "bearerNote": "Databricks personal access token लामो समयसम्म मान्य रहन्छ: यसको म्याद सकिएसम्म वा रद्द नगरिएसम्म यसले काम गरिरहन्छ। साइन इन गर्नु बढी सुरक्षित हुन्छ। यदि तपाईं token पेस्ट गर्नुहुन्छ भने, त्यसलाई छोटो अवधि दिनुहोस्।",
+        "workspaceHostLabel": "Workspace host",
+        "workspaceHostHelp": "तपाईंको workspace को ठेगानामा भएको host name। तपाईं पूरा ठेगाना पेस्ट गर्न सक्नुहुन्छ: host name बाहेक सबै हटाइन्छ। Azure, AWS र Google Cloud workspaces स्वीकार गरिन्छन्।",
+        "workspaceIdLabel": "Workspace ID",
+        "workspaceIdHelp": "वैकल्पिक। तपाईंको workspace को ठेगानामा o= पछि आउने संख्या; Azure मा यो host name मा adb- पछि आउने संख्या पनि हो। यदि ठेगानामा o= छैन भने यसलाई खाली छोड्नुहोस्।",
+        "genieAgentIdLabel": "Genie agent ID",
+        "genieAgentIdHelp": "Databricks मा Genie agent खोल्नुहोस् र यसको Settings tab बाट ID प्रतिलिपि गर्नुहोस् (पहिले space ID भनिन्थ्यो)।",
+        "catalogLabel": "Catalog",
+        "catalogHelp": "पूरा नामको पहिलो भाग, उदाहरणका लागि main.tools.lookup_customer मा main।",
+        "schemaLabel": "Schema",
+        "indexLabel": "इन्डेक्स नाम",
+        "functionLabel": "फङ्सन नाम",
+        "serverPathLabel": "सर्भर पाथ",
+        "serverPathHelp": "workspace host पछि आउने सर्भर ठेगानाको भाग, अगाडि slash बिना। Unity Gateway मा दर्ता गरिएको सेवाका लागि: ai-gateway/mcp-services/ पछि यसको तीन-भागको नाम। Genie, SQL र अन्य सूचीबद्ध विकल्पहरूको आफ्नै छनोट What to connect अन्तर्गत छ।",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "workspace भरि साधारण भाषामा प्रश्न सोध्नुहोस्। मानिसहरूलाई system.ai.genie_one_mcp मा EXECUTE चाहिन्छ।",
+        "surfaceGenieAgent": "एक Genie एजेन्ट",
+        "surfaceGenieAgentHelp": "एउटा क्युरेट गरिएको Genie एजेन्टलाई प्रश्न सोध्नुहोस्। यसले डेटा पढ्छ र परिवर्तन गर्दैन। workspace admin ले workspace Previews पृष्ठमा Managed MCP Servers सक्रिय गर्नुपर्छ।",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "SQL warehouse मा SQL statements चलाउँछ। account admin ले account console मा Enhanced Unity Gateway preview सक्रिय गर्नुपर्छ।",
+        "surfaceAiSearch": "AI Search इन्डेक्स",
+        "surfaceAiSearchHelp": "एउटा AI Search इन्डेक्स (पहिले Vector Search) खोज्छ। workspace admin ले workspace Previews पृष्ठमा Managed MCP Servers सक्रिय गर्नुपर्छ।",
+        "surfaceFunction": "Unity Catalog फङ्सन",
+        "surfaceFunctionHelp": "Unity Catalog मा दर्ता गरिएको एउटा फङ्सन कल गर्छ। workspace admin ले workspace Previews पृष्ठमा Managed MCP Servers सक्रिय गर्नुपर्छ।",
+        "surfaceCustom": "workspace मा अर्को MCP server",
+        "surfaceCustomHelp": "workspace host मा रहेको ठेगानामा तपाईंको आफ्नै MCP server, जस्तै Unity Gateway मा दर्ता गरिएको सेवा। Sign-in ले ai-gateway scope माग्छ। Databricks Apps को रूपमा होस्ट गरिएका server हरूको आफ्नै ठेगाना हुन्छ र यहाँ जडान गर्न सकिँदैन।",
+        "sqlWarning": "workspace ले लेखाइ रोक्दैन भने SQL statements ले डेटा परिवर्तन वा मेटाउन सक्छ। यी workspace को SQL warehouse मा, workspace कै लागतमा चल्छन्। तपाईंले टूललाई सधैं अनुमोदन गर्ने विकल्प नछानेसम्म, प्रत्येक statement ले तपाईंको अनुमोदन माग्छ र पहिले पूरा रूपमा देखाइन्छ।",
+        "sqlAcknowledgement": "म बुझ्छु कि statements ले डेटा परिवर्तन गर्न सक्छन् र तिनले workspace को SQL warehouse प्रयोग गर्छन्।"
+      }
+    },
+    "ownAppHintRequired": "तलको callback URL सहित आफ्नो {name} account मा एउटा OAuth app दर्ता गर्नुहोस्, त्यसपछि यसको client ID यहाँ paste गर्नुहोस्। तपाईंको administrator ले सबैका लागि पहिले नै एउटा सेटअप गरिसकेको भए मात्र यी बक्सहरू खाली छोड्नुहोस्।"
   },
   "modelSources": {
     "connectButtonShort": "मोडेल स्रोत जडान गर्नुहोस्",
@@ -6414,7 +6564,8 @@
       "m365MailDeepScansPerDay": "मेल डीप स्क्यानहरू प्रति दिन",
       "m365DigestRunsPerDay": "प्रति दिन डेली डाइजेस्ट रनहरू",
       "translationPagesPerDay": "दैनिक अनुवाद गर्न मिल्ने पृष्ठहरू",
-      "ocrPagesPerDay": "प्रति दिन OCR पृष्ठहरू"
+      "ocrPagesPerDay": "प्रति दिन OCR पृष्ठहरू",
+      "mcpToolCallsPerDay": "प्रति दिन connector tool calls"
     },
     "valueModeLabel": "सीमाको प्रकार",
     "valueAmountLabel": "सीमाको परिमाण",
@@ -6498,7 +6649,8 @@
       "m365MailDeepScansPerDay": "मेलमा Composite विश्लेषण (Digest, गहिरो खोज, प्रतिबद्धता) प्रति दिन। प्रत्येक स्क्यान छुट्टै Budget unit हो, त्यसभित्र कति पढाइ भए पनि।",
       "m365DigestRunsPerDay": "Microsoft 365 डेली डाइजेस्ट हरेक दिन कति पटक चलाउन सकिन्छ। एक पटकको रनमा दर्जनौं Graph पढाइ र दुईवटा विश्लेषण मोडल कलहरू हुन्छन्; अवधि चयन गर्न सकिने भएकाले पुनः रन गर्न सजिलो छ, त्यसैले डिफल्ट सीमा कडा छ।",
       "translationPagesPerDay": "प्रति दिन कति PDF पृष्ठहरू अनुवादका लागि बुझाइएको हो।",
-      "ocrPagesPerDay": "प्रति दिन OCR (स्क्यान गरिएका कागजातको पाठ पहिचान) प्रयोग गरी पढिएका PDF पृष्ठहरू।"
+      "ocrPagesPerDay": "प्रति दिन OCR (स्क्यान गरिएका कागजातको पाठ पहिचान) प्रयोग गरी पढिएका PDF पृष्ठहरू।",
+      "mcpToolCallsPerDay": "सबै connectors मा प्रति दिन connector tools का calls। आफ्नै नतिजा पर्खने call लाई एक पटक गनिन्छ। सीमा नाघेपछि, chat असफल बनाउनुको सट्टा tools ले “भोलि फेरि प्रयास गर्नुहोस्” भन्ने नतिजा फर्काउँछन्।"
     },
     "scopeFamily": "परिवार",
     "scopeModel": "मोडेल",

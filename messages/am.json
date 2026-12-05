@@ -762,7 +762,8 @@
       "retryingModel": "ሞዴሉ ተግባራዊ ነው — በ {seconds} ሴኮንድ ውስጥ እንደገና ሞከርን (አድርጎ {attempt})…",
       "resumingResponse": "ከሞዴሉ ጋር ግንኙነቱ ቆልፏል — ከተቋረጠበት ቦታ ቀጥሏል…",
       "continuingResponse": "መልስ የርዝመት ግስጋሴን ደረሰ — ቀጥሏል…",
-      "trimmingContext": "ውይይቱ ለሞዴሉ ከፍተኛ ነው — የቆዩትን ታሪክ ቀውጥ እና እንደገና ሞከር…"
+      "trimmingContext": "ውይይቱ ለሞዴሉ ከፍተኛ ነው — የቆዩትን ታሪክ ቀውጥ እና እንደገና ሞከር…",
+      "waitingForToolResult": "በ {service} ላይ {tool} በመጠበቅ ላይ ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "{count, plural, one {# መሳሪያ} other {# መሳሪያዎች}} ተጠቅመዋል",
@@ -830,7 +831,13 @@
       "approveAllButton": "ሁሉንም ይፍቀዱ",
       "denyAllButton": "ሁሉንም አይፈቀዱ",
       "applySkillTitle": "የ“{skill}” ክህሎት አግባ?",
-      "skillConsentNote": "መካን ይህን ክህሎት ለመተግበር በፊት እንዲያስተውሉ ያዘጋጀዋል። ማጽደቅ የዚህ መልስ አግልግሎትን ብቻ ይጫናል።"
+      "skillConsentNote": "መካን ይህን ክህሎት ለመተግበር በፊት እንዲያስተውሉ ያዘጋጀዋል። ማጽደቅ የዚህ መልስ አግልግሎትን ብቻ ይጫናል።",
+      "translateDocumentTitle": "{file}ን ወደ {language} ትርጉም ለመቀየር?",
+      "translateDocumentTitleNumbered": "የተያያዘውን ፋይል {number} ወደ {language} ትርጉም ለመቀየር?",
+      "translateDocumentGeneric": "ይህን ፋይል መተርጎም?",
+      "translateDocumentNote": "PDF ወይም ፕሬዘንቴሽን መተርጎም ከዕለታዊ የትርጉም ፍቃድዎ ገጾችን ይጠቀማል። የተተረጎመው ፋይል ዝግጁ ሲሆን ከምላሹ በታች ይታያል።",
+      "translateDocumentNoteNoPages": "የተተረጎመው ፋይል ዝግጁ ሲሆን ከምላሹ በታች ይታያል።",
+      "fullArgumentLabel": "የ {argument} ሙሉ ጽሑፍ"
     },
     "openImage": "ምስሉን ክፈት",
     "copyMessage": "መልእክት ቅዳ",
@@ -1911,6 +1918,51 @@
       "name": "GPT-6.1 Sol",
       "description": "ከGPT-6 Sol የተሻሻለ አዳዲስ ስራዎች በcode, ሰነዶችና መተግበሪያዎች ላይ ለጠናካቸው ተግባራት። ስልኩ ከAstra በጣም ይኩራል እና የቶክን ዋግ አንዱን ነፃ ነው።",
       "tagline": "የAstra ችሎታ ወይዘሮ በዝቅተኛ ዋጋ"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "የOpenAI GPT-6 ትውልድ ቀላልና ፈጣን ደረጃ። ለፈጣን ጥያቄዎችና ቀላል ተግባራት ተስማሚ ሲሆን ወጪውም ከGPT-5.6 Luna ግማሽ ያህል ነው።",
+      "tagline": "ቀላል፣ ፈጣን GPT-6"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "የOpenAI GPT-6 ትውልድ ሚዛናዊ ደረጃ። ለዕለታዊ ጽሑፍ፣ ትንተና እና coding ጥሩ ሲሆን ወጪውም ከGPT-6.1 Sol ግማሽ ነው።",
+      "tagline": "ሚዛናዊ ዕለታዊ GPT-6"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "ከGPT-6.1 Sol የበለጠ አዲስ እውቀት ያለው አዲሱ Sol በተመሳሳይ ዋጋ። ለcode፣ ሰነዶች እና መተግበሪያዎች ውስጥ ከባድ ስራዎች ተስማሚ ነው።",
+      "tagline": "አዲሱ Sol፣ ተመሳሳይ ዋጋ"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "የOpenAI አዲሱ ዋና ሞዴል። ለከባድ end-to-end ስራዎች የተሠራ፦ ጥልቅ ምርምር፣ ውስብስብ ትንተና፣ software engineering እና ረጅም ባለብዙ ደረጃ ተግባራት። ከGPT-6 Astra ያነሰ ወጪ አለው።",
+      "tagline": "አዲሱ GPT ዋና ሞዴል፣ ዝቅተኛ ወጪ"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "የAnthropic አዲሱ Opus። ለረጅም ጽሑፍ፣ ምርምር፣ coding እና ጥንቃቄ ያለው ትንተና በጣም ተስማሚ ሲሆን ከOpus 5 ዝቅተኛ ወጪ አለው። Thinking ሁልጊዜ ንቁ ነው።",
+      "tagline": "አዲሱ Opus፣ ዝቅተኛ ወጪ"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "አዲሱ ሚዛናዊ Claude። ለዕለታዊ ጽሑፍ፣ ትንተና እና coding ፈጣን ምላሾች ጋር ጠንካራ ነው።",
+      "tagline": "አዲሱ ሚዛናዊ Claude"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "በጣም ፈጣኑ Claude ሲሆን ወጪውም ከHaiku 4.5 አንድ አስረኛ ብቻ ነው። ፍጥነት ከጥልቀት የበለጠ በሚያስፈልግባቸው ፈጣን ተግባራት ጥሩ ነው።",
+      "tagline": "ፈጣን፣ ዝቅተኛ ወጪ ያለው Claude"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "የAnthropic ከፍተኛ ችሎታ ያለው ሞዴል ሲሆን ለእጅግ አስቸጋሪ ምክንያታዊ ሂደቶች፣ ምርምር እና coding ተግባራት ተስማሚ ነው፣ ከFable 5.1 ዝቅተኛ ወጪ ጋር። Thinking ሁልጊዜ ንቁ ስለሆነ እያንዳንዱ ዙር ከOpus የበለጠ ወጪ አለው።",
+      "tagline": "የAnthropic frontier ሞዴል"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "የMoonshot AI ትልቁ ሞዴል ሲሆን ለከባድ agentic ተግባራት፣ coding እና ረጅም ሰነዶች ተስማሚ ነው። ወጪው ከKimi K2.6 ወደ ሁለት ተኩል እጥፍ ያህል ነው።",
+      "tagline": "ለከባድ ስራ የተሻለ ትልቅ Kimi"
     }
   },
   "searchMode": {
@@ -2183,7 +2235,8 @@
     "savingToOneDrive": "ወደ OneDrive በማቀመጥ…",
     "savedToOneDrive": "{name} ወደ OneDrive ተቀመጠ።",
     "saveForbidden": "ወደዚያ ፎልደር ለመጻፍ ፍቃድ የሎትም።",
-    "saveToOneDriveFailed": "ወደ OneDrive ማስቀመጥ አልተቻለም — እባኮትን ደግመው ይሞክሩ።"
+    "saveToOneDriveFailed": "ወደ OneDrive ማስቀመጥ አልተቻለም — እባኮትን ደግመው ይሞክሩ።",
+    "speakerLabel": "ተናጋሪ {number}"
   },
   "userMessage": {
     "open": "ክፈት",
@@ -2428,7 +2481,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (እየተፈተነ ያለ)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (የተወሰነ ድጋፍ)"
+    "engineAzureSpeechNative": "Azure Speech (የተወሰነ ድጋፍ)",
+    "separateSpeakersLabel": "ተናጋሪዎችን ለይ",
+    "separateSpeakersLanguageHint": "ከላይ የመቅጃውን ቋንቋ ይምረጡ። ተናጋሪዎች ሊለዩ የሚችሉት ይህ ሲዘጋጅ ብቻ ነው።",
+    "speakersNotSeparatedTitle": "ተናጋሪዎች አልተለዩም",
+    "speakersNotSeparatedWarning": "ተናጋሪዎችን መለየት አልተቻለም፣ ስለዚህ ይህ መቅጃ ያለ ተናጋሪ መለያዎች ተጽፎ ተቀይሯል።",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "ይህ መቅጃ ያለ ተናጋሪ መለያዎች ተጽፎ የተቀየረው የመቅጃ ቋንቋ ስላልተመረጠ ነው። የተናጋሪ መለያዎችን ለማግኘት ቋንቋውን ይምረጡ እና መቅጃውን እንደገና ይላኩ። እንደገና መላክ ከየትራንስክሪፕሽን ፍቃድዎ ሁለተኛ ጊዜ ይቆጠራል።",
+      "unsupportedLanguage": "ይህ መቅጃ ያለ ተናጋሪ መለያዎች ተጽፎ የተቀየረው ለዚህ ቋንቋ የተናጋሪ መለየት ስለማይደገፍ ነው። እንደገና መላክ ይህን አያስቀይርም።",
+      "notConfigured": "ይህ መቅጃ ያለ ተናጋሪ መለያዎች ተጽፎ የተቀየረው በዚህ server ላይ የተናጋሪ መለየት ስላልተዘጋጀ ነው። እንደገና መላክ ይህን አያስቀይርም።",
+      "tooLarge": "ይህ መቅጃ ያለ ተናጋሪ መለያዎች ተጽፎ የተቀየረው ፋይሉ ለተናጋሪ መለየት ከመጠን ገደቡ በላይ ስለሆነ ነው። የተናጋሪ መለያዎችን ለማግኘት ከመቅጃው አጭር ክፍል ይላኩ። ይህም ከየትራንስክሪፕሽን ፍቃድዎ እንደገና ይቆጠራል።",
+      "tooLong": "ይህ መቅጃ ያለ ተናጋሪ መለያዎች ተጽፎ የተቀየረው ለተናጋሪ መለየት በጣም ረጅም ስለሆነ ነው። የተናጋሪ መለያዎችን ለማግኘት ከመቅጃው አጭር ክፍል ይላኩ። ይህም ከየትራንስክሪፕሽን ፍቃድዎ እንደገና ይቆጠራል።",
+      "serviceFailed": "ይህ መቅጃ ያለ ተናጋሪ መለያዎች ተጽፎ የተቀየረው የተናጋሪ መለየት አገልግሎቱ ማስኬድ ስላልቻለ ነው። በኋላ እንደገና መላክ ሊሰራ ይችላል፣ እናም ከየትራንስክሪፕሽን ፍቃድዎ ሁለተኛ ጊዜ ይቆጠራል።"
+    }
   },
   "Add your personal instructions to customize how the AI responds_ These are combined with core behavior guidelines that ensure helpful, accurate, and safe responses_": "የእርስዎን የግል መመሪያዎች ያክሉ እና የAI ምላሽን ያስተካክሉ። እነዚህ ጥሩ፣ ትክክለኛ እና ደህና የሆኑ ምላሾችን ለመስጠት ከመሠረታዊ መመሪያዎች ጋር ይጣፉ።",
   "Tip: Type \"/\" to select from saved prompt templates_": "ምክር፦ \"/\" በመተግበር ከተቀመጡት ማስጠንቀቂያ አብነቶች ይምረጡ።",
@@ -2545,7 +2610,7 @@
     "unofficialLanguageWarning": "ይህ ቋንቋ በመደበኛ ሁኔታ አልተደገፈም። የትርጉም ጥራት አልተረጋገጠም። ውጤቱን ከመካፈልዎ በፊት በቋንቋው በተለመዱ ወይም በተፈጥሯ ተናጋሪ ይግለጹት።",
     "translationSubmitted": "ትርጉም ቀዳሚ ጀምሯል — PDFዎች በመካከለኛ ቅድሚያ እየተሰሩ ናቸው።",
     "pendingTitle": "{filename} ትርጉም በሂደት ላይ…",
-    "pendingHint": "የPDF ትርጉሞች በመካከለኛ ይሄዳሉ እና ጥቂት ደቂቃዎች ሊውሉ ይችላሉ። ስራዎን ቀጥሉ — ሰነዱ ተዘጋጅቶ ሲሆን ይህ ካርድ ይዘመናል፣ እንኳን ከእንደገና አከፋፈል በኋላም።",
+    "pendingHint": "ይህ ትርጉም በበስተጀርባ ይሰራል እና ጥቂት ደቂቃዎች ሊወስድ ይችላል። ስራዎን መቀጠል ይችላሉ። ፋይሉ ዝግጁ ሲሆን ይህ ካርድ ይዘምናል፣ እንዲሁም ከreload በኋላም።",
     "asyncFailed": "የሰነዱ ትርጉም አልተሳካም፡ {error}",
     "jobNotFound": "የትርጉም ስራው አልተገኘም። እባክዎ እንደገና ይሞክሩ።",
     "retryPolling": "እንደገና ይፈትሹ",
@@ -2561,7 +2626,15 @@
     "saveForbidden": "ወደዚያ ፎልደር ለመጻፍ ፍቃድ የሎትም — ሌላ ፎልደር “ወደ OneDrive አስቀምጥ”ን ይምረጡ።",
     "saveToOneDriveFailed": "ወደ OneDrive ማስቀመጥ አልተቻለም — እባኮትን ደግመው ይሞክሩ።",
     "textVersion": "የጽሑፍ እትም (DOCX)",
-    "textVersionHint": "የትርጉም ጽሑፍ ውስጥ አንድ ገፅ በየምንጩ ገፅ ላይ የሚያሳይ ማስተካከያ የሚቻለው የWord ፋይል። የተተረጎመው ፋይል አንደኛውን ቅጥ ያቆያል።"
+    "textVersionHint": "የትርጉም ጽሑፍ ውስጥ አንድ ገፅ በየምንጩ ገፅ ላይ የሚያሳይ ማስተካከያ የሚቻለው የWord ፋይል። የተተረጎመው ፋይል አንደኛውን ቅጥ ያቆያል።",
+    "translatingInto": "ወደ {language} በመተርጎም ላይ",
+    "cardLabel": "የ{filename} ትርጉም",
+    "statusPending": "{filename}ን ወደ {language} በመተርጎም ላይ። ይህ ጥቂት ደቂቃዎች ሊወስድ ይችላል።",
+    "statusReady": "የ{filename} ትርጉም ለማውረድ ዝግጁ ነው።",
+    "statusFailed": "የ{filename} ትርጉም አልተሳካም።",
+    "failedTitle": "{filename} መተርጎም አልተቻለም",
+    "failedJobNotFound": "የትርጉም ሥራው ከእንግዲህ አይገኝም። ትርጉሙን እንደገና ይጠይቁ።",
+    "failedNoDetail": "የትርጉም አገልግሎቱ ምንም ምክንያት አልሰጠም። ትርጉሙን እንደገና መጠየቅ ይችላሉ።"
   },
   "terms": {
     "officialLanguages": "አካባቢ ትክክለኛ ቅጽ:",
@@ -5179,7 +5252,84 @@
     "filterPlaceholder": "አገናኞችን ፈልግ",
     "noMatches": "“{query}” የሚስማማ አገናኞች የሉም።",
     "enabledLabel": "ተከፍቷል",
-    "enabledToggle": "{name} አንቀሳቅስ"
+    "enabledToggle": "{name} አንቀሳቅስ",
+    "templateSelectLabel": "የኮኔክተር አይነት",
+    "templateCustomOption": "ብጁ MCP ሰርቨር (አድራሻ ያስገቡ)",
+    "templateSurfaceLabel": "ምን እንደሚገናኝ",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "በአጠቃላይ የሚገኝ",
+      "preview": "ቅድመ እይታ",
+      "beta": "ቤታ"
+    },
+    "templateFieldRequired": "{field} ያስፈልጋል",
+    "templateFieldInvalid": "{field} በሚጠበቀው ቅርጸት ውስጥ አይደለም",
+    "templateFieldTooLong": "{field} በጣም ረጅም ነው",
+    "templateRejected": "እነዚህ እሴቶች ወደ ትክክለኛ አድራሻ መቀየር አልቻሉም። ያረጋግጡና እንደገና ይሞክሩ።",
+    "templateAddressPreview": "ወደ {url} ይገናኛል",
+    "templateScopesHint": "ይህ አማራጭ የሚፈልጋቸው የመዳረሻ ስኮፖች: {scopes}",
+    "templateAcknowledgementRequired": "ከመቀጠልዎ በፊት ለማረጋገጥ ሳጥኑን ምልክት ያድርጉ።",
+    "templateFieldHostNotAllowed": "{field} በሚከተሉት አንዱ መጨረስ አለበት: {endings}",
+    "templateFieldReserved": "{field} የ“{surface}” አድራሻ ነው። በምትኩ ይህን ከ“ምን እንደሚገናኝ” ስር ይምረጡ።",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "{name}ን ያርትዑ",
+    "disconnectNamed": "{name}ን ግንኙነት አቋርጥ",
+    "tokenReenterNote": "የተቀመጠው token የቀድሞው አድራሻ ነው እና ለዚህ አይጠቀምም። የዚህን አድራሻ token ያስገቡ።",
+    "oauthClientIdRequired": "ይህ ኮኔክተር ከአቅራቢው ጋር ተመዝግቦ ካለ መተግበሪያ client ID ይፈልጋል። ከታች የራስዎን OAuth app ያስገቡ፣ ወይም አስተዳዳሪዎ እንዲያዘጋጅልዎ ይጠይቁ።",
+    "ownAppRequiredHint": "ይህ አቅራቢ መተግበሪያዎችን በራስ-ሰር አይመዘግብም፣ ስለዚህ ለመግባት ከአቅራቢው ጋር የተመዘገበ መተግበሪያ client ID ያስፈልጋል።",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "የNetSuite account ID",
+        "accountIdHelp": "በእርስዎ NetSuite አድራሻ ላይ እንደሚታየው፣ ለምሳሌ 1234567፣ ወይም ለ sandbox 1234567-sb1።",
+        "surfaceAll": "ሁሉም የNetSuite መሳሪያዎች",
+        "description": "የNetSuite መዝገቦችን ይጠይቁ እና ያዘምኑ።",
+        "setupHint": "በNetSuite ውስጥ OAuth 2.0 የነቃበትን integration record ይፍጠሩ፣ እና የዚህ መተግበሪያ callback አድራሻ (የዚህ ጣቢያ አድራሻ በመከተል /mcp-oauth-callback) እንደ redirect URI ያስገቡ። NetSuite ትክክለኛ ተመሳሳይነት ይፈልጋል፣ የመጨረሻ slash ንም ጨምሮ። የመዝገቡን client ID እና secret ከታች ያስገቡ። ተጠቃሚዎች በAdministrator ያልሆነ ሚና መግባት አለባቸው።"
+      },
+      "matomo": {
+        "hostLabel": "የMatomo host",
+        "hostHelp": "የእርስዎ Matomo ጣቢያ host name፣ https:// ሳይካተት።",
+        "surfaceReports": "የትንታኔ ሪፖርቶች",
+        "description": "የMatomo ትንታኔ ሪፖርቶችን ይጠይቁ።",
+        "setupHint": "በMatomo ውስጥ McpServer plugin ን አንቃ (በMatomo Cloud ውስጥ አብሮ የሚመጣ፣ on-premise ላይ በእጅ የሚጫን)። እያንዳንዱ ተጠቃሚ የራሱን auth token ያስገባል።"
+      },
+      "databricks": {
+        "description": "ስለ እርስዎ Databricks ውሂብ Genieን ይጠይቁ፣ SQL ያሂዱ፣ index ይፈልጉ ወይም function ይጥሩ።",
+        "setupHint": "ማንም ከመግባቱ በፊት፣ የDatabricks account admin በaccount console ውስጥ (Settings, App connections) የOAuth app connection መጨመር አለበት። ይህ የዚህን መተግበሪያ callback አድራሻ ይፈልጋል፣ እሱም የዚህ ጣቢያ አድራሻ በመከተል /mcp-oauth-callback ነው፣ እና ከታች ለሚገናኙት ነገሮች የሚታዩትን የመዳረሻ ስኮፖች። console ሁሉንም ስኮፖች ላያሳይ ይችላል፤ ከማያሳያቸው አንዱ በDatabricks account API በኩል በconnection ላይ መቀናበር አለበት። Databricks መተግበሪያዎችን በራስ-ሰር አይመዘግብም፣ ስለዚህ ለመግባት የዚያ connection client ID ያስፈልጋል። አዲስ connection እስከ 30 ደቂቃ ድረስ እንዲሰራ ሊወስድ ይችላል።",
+        "notePermissions": "እያንዳንዱ ሰው በራሱ ይገባል፣ ስለዚህ የራሳቸው Unity Catalog ፍቃዶች ምን ማየት እና መቀየር እንደሚችሉ ይወስናሉ።",
+        "notePreviews": "Preview ወይም Beta ተብለው የተሰየሙ አማራጮች አስተዳዳሪ በDatabricks ውስጥ ካበራቸው ብቻ ይሰራሉ።",
+        "dataNotice": "workspace የሚመልሳቸው ውጤቶች ወደ chat model ይላካሉ።",
+        "bearerNote": "የDatabricks personal access token ለረጅም ጊዜ የሚቆይ ነው፤ እስኪያልቅ ወይም እስኪሰረዝ ድረስ ይሰራል። በመግባት መጠቀም የበለጠ ደህንነቱ የተጠበቀ ነው። token ካስገቡ፣ አጭር የቆይታ ጊዜ ይስጡት።",
+        "workspaceHostLabel": "የWorkspace host",
+        "workspaceHostHelp": "በእርስዎ workspace አድራሻ ውስጥ ያለው host name። ሙሉ አድራሻውን መለጠፍ ይችላሉ፤ ከ host name ውጭ ያለው ሁሉ ይወገዳል። Azure፣ AWS እና Google Cloud workspaces ይቀበላሉ።",
+        "workspaceIdLabel": "የWorkspace ID",
+        "workspaceIdHelp": "አማራጭ። በእርስዎ workspace አድራሻ ውስጥ ከ o= በኋላ ያለው ቁጥር፤ በAzure ላይ እንዲሁም በ host name ውስጥ ከ adb- በኋላ ያለው ቁጥር ነው። አድራሻው o= ከሌለው ባዶ ይተዉት።",
+        "genieAgentIdLabel": "የGenie agent ID",
+        "genieAgentIdHelp": "በDatabricks ውስጥ Genie agent ን ይክፈቱ እና ID ን ከSettings tab ይቅዱ (ቀደም ሲል space ID ተብሎ ይጠራ ነበር)።",
+        "catalogLabel": "Catalog",
+        "catalogHelp": "የሙሉ ስም የመጀመሪያው ክፍል፣ ለምሳሌ main.tools.lookup_customer ውስጥ main።",
+        "schemaLabel": "Schema",
+        "indexLabel": "የኢንዴክስ ስም",
+        "functionLabel": "የፋንክሽን ስም",
+        "serverPathLabel": "የሰርቨር መንገድ",
+        "serverPathHelp": "ከworkspace host በኋላ ያለው የሰርቨሩ አድራሻ ክፍል ነው፣ የመጀመሪያ slash ሳይኖረው። በUnity Gateway ውስጥ ለተመዘገበ አገልግሎት፦ ai-gateway/mcp-services/ ከዚያም ባለሶስት ክፍል ስሙን ይከተሉ። Genie፣ SQL እና ሌሎች የተዘረዘሩ አማራጮች በ What to connect ስር የራሳቸው ምርጫ አላቸው።",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "በworkspace ውስጥ በቀላል ቋንቋ ጥያቄዎችን ይጠይቁ። ሰዎች በ system.ai.genie_one_mcp ላይ EXECUTE ፍቃድ ሊኖራቸው ይገባል።",
+        "surfaceGenieAgent": "አንድ Genie agent",
+        "surfaceGenieAgentHelp": "አንድ የተመረጠ Genie agent ይጠይቁ። ውሂብን ያነባል እንጂ አይቀይረውም። የworkspace admin በworkspace Previews ገጽ ላይ Managed MCP Servers ማስነሳት አለበት።",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "በSQL warehouse ላይ የSQL መግለጫዎችን ያስኬዳል። የaccount admin በaccount console ውስጥ Enhanced Unity Gateway preview ማስነሳት አለበት።",
+        "surfaceAiSearch": "የAI Search ኢንዴክስ",
+        "surfaceAiSearchHelp": "አንድ የAI Search ኢንዴክስን ይፈልጋል (ከዚህ በፊት Vector Search ተብሎ ይጠራ ነበር)። የworkspace admin በworkspace Previews ገጽ ላይ Managed MCP Servers ማስነሳት አለበት።",
+        "surfaceFunction": "የUnity Catalog ፋንክሽን",
+        "surfaceFunctionHelp": "በUnity Catalog ውስጥ የተመዘገበ አንድ ፋንክሽን ይጠራል። የworkspace admin በworkspace Previews ገጽ ላይ Managed MCP Servers ማስነሳት አለበት።",
+        "surfaceCustom": "በworkspace ላይ ሌላ MCP server",
+        "surfaceCustomHelp": "በworkspace host ላይ ባለ አድራሻ ያለ የራስዎ MCP server፣ ለምሳሌ በUnity Gateway ውስጥ የተመዘገበ አገልግሎት። ግባ ሲደረግ ai-gateway scope ይጠየቃል። እንደ Databricks Apps የሚስተናገዱ ሰርቨሮች የራሳቸው አድራሻ አላቸው እና እዚህ ሊገናኙ አይችሉም።",
+        "sqlWarning": "workspace ጽሑፍ ማስገባትን ካልከለከለ በስተቀር SQL መግለጫዎች ውሂብን ሊቀይሩ ወይም ሊሰርዙ ይችላሉ። እነሱ በworkspace ወጪ በworkspace የSQL warehouse ላይ ይሰራሉ። ሁልጊዜ መሣሪያውን እንዲፈቀድ ካልመረጡ በስተቀር፣ እያንዳንዱ መግለጫ ፈቃድዎን ይጠይቃል እና በመጀመሪያ ሙሉ በሙሉ ይታያል።",
+        "sqlAcknowledgement": "መግለጫዎች ውሂብን ሊቀይሩ እንደሚችሉ እና የworkspace የSQL warehouse እንደሚጠቀሙ እረዳለሁ።"
+      }
+    },
+    "ownAppHintRequired": "ከታች ባለው callback URL ጋር በእርስዎ {name} መለያ ውስጥ የOAuth app ይመዝግቡ፣ ከዚያም የclient ID እዚህ ይለጥፉ። እነዚህን ሳጥኖች ባዶ የሚተዉት አስተዳዳሪዎ አስቀድሞ ለሁሉም ካዘጋጀው ብቻ ነው።"
   },
   "modelSources": {
     "connectButtonShort": "የሞዴል ምንጭ ያገናኙ",
@@ -6430,7 +6580,8 @@
       "m365MailDeepScansPerDay": "የኢሜይል ደርድር በቀን",
       "m365DigestRunsPerDay": "ዕንድነት በዕለት የሚሰራው ማጠቃለያ",
       "translationPagesPerDay": "በቀን የሰነድ ትርጉም ገፆች",
-      "ocrPagesPerDay": "ዕለት በየቀኑ የኦሲአር ገፆች"
+      "ocrPagesPerDay": "ዕለት በየቀኑ የኦሲአር ገፆች",
+      "mcpToolCallsPerDay": "በቀን የconnector መሣሪያ ጥሪዎች"
     },
     "valueModeLabel": "የገደብ አይነት",
     "valueAmountLabel": "የገደብ መጠን",
@@ -6514,7 +6665,8 @@
       "m365MailDeepScansPerDay": "የተደበቀ የኢሜይል አስተ تحليل (ዳይጀስት፣ ጥልቅ ፍለጋ፣ ተግባራት) በቀን። እያንዳንዱ ፍለጋ አንድ ጀብዱ ነው፤ የውስጥ ንባቦች አይቀመጡበትም።",
       "m365DigestRunsPerDay": "Microsoft 365 ዕለታዊ ማጠቃለያ በዕለት የሚሰራው፡ አንድ ማጠቃለያ ብዙ የGraph እየተነበበ ከመድረክ ተጠቃሚዎች ተጠቃሚዎችን ያካትታል፣ እና ሁለት የትንበያ-ሞዴል ጥሪዎች አሉ፡ የፈተናው የወቅት መለያያ እንደገና ማድረግ አሳካኝ ያደርገዋል፣ ስለዚህ የችሎታው ድፍረት አጠቃላይ ነው።",
       "translationPagesPerDay": "በቀን ለሰነድ ትርጉም የሚቀርቡ የPDF ገፆች።",
-      "ocrPagesPerDay": "በኦሲአር (የተሰነዱ ሰነዶች ተግባራዊ ጽሑፍ መለያ) የተነቡ የPDF ገፆች በየቀኑ።"
+      "ocrPagesPerDay": "በኦሲአር (የተሰነዱ ሰነዶች ተግባራዊ ጽሑፍ መለያ) የተነቡ የPDF ገፆች በየቀኑ።",
+      "mcpToolCallsPerDay": "በሁሉም connectors ላይ በቀን የሚደረጉ የconnector መሣሪያ ጥሪዎች። የራሱን ውጤት የሚጠብቅ ጥሪ አንድ ጊዜ ብቻ ይቆጠራል። ገደቡን ከተሻገረ በኋላ መሣሪያዎች ቻቱን ከማሳካት ይልቅ “ነገ እንደገና ይሞክሩ” የሚል ውጤት ይመልሳሉ።"
     },
     "scopeFamily": "ቤተሰብ",
     "scopeModel": "ሞዴል",

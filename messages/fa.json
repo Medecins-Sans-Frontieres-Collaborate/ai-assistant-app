@@ -747,7 +747,8 @@
       "retryingModel": "مدل مشغول است — تلاش مجدد در {seconds} ثانیه (بار {attempt})...",
       "resumingResponse": "اتصال به مدل قطع شد — ادامه از جای قبلی...",
       "continuingResponse": "پاسخ به حد طول رسید — ادامه می‌یابد...",
-      "trimmingContext": "گفت‌وگو برای مدل خیلی طولانی است — تاریخچه قدیمی حذف و تلاش مجدد..."
+      "trimmingContext": "گفت‌وگو برای مدل خیلی طولانی است — تاریخچه قدیمی حذف و تلاش مجدد...",
+      "waitingForToolResult": "در انتظار {tool} در {service} ({seconds} ثانیه)…"
     },
     "toolSummary": {
       "usedTools": "{count, plural, one {# ابزار} other {# ابزار}} استفاده شده",
@@ -815,7 +816,13 @@
       "approveAllButton": "تأیید همه",
       "denyAllButton": "رد همه",
       "applySkillTitle": "مهارت «{skill}» اعمال شود؟",
-      "skillConsentNote": "یک مدیر تنظیم کرده که پیش از اعمال این مهارت تأیید گرفته شود. با تأیید، راهنمایی آن فقط برای این پاسخ بارگذاری می‌شود."
+      "skillConsentNote": "یک مدیر تنظیم کرده که پیش از اعمال این مهارت تأیید گرفته شود. با تأیید، راهنمایی آن فقط برای این پاسخ بارگذاری می‌شود.",
+      "translateDocumentTitle": "{file} به {language} ترجمه شود؟",
+      "translateDocumentTitleNumbered": "فایل پیوست‌شده {number} به {language} ترجمه شود؟",
+      "translateDocumentGeneric": "این فایل ترجمه شود؟",
+      "translateDocumentNote": "ترجمه PDF یا فایل ارائه از سهمیه روزانه ترجمه شما صفحه مصرف می‌کند. فایل ترجمه‌شده پس از آماده شدن، زیر پاسخ نمایش داده می‌شود.",
+      "translateDocumentNoteNoPages": "فایل ترجمه‌شده پس از آماده شدن، زیر پاسخ نمایش داده می‌شود.",
+      "fullArgumentLabel": "متن کامل {argument}"
     },
     "openImage": "باز کردن تصویر",
     "copyMessage": "کپی پیام",
@@ -1544,7 +1551,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (آزمایشی)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (پشتیبانی بومی)"
+    "engineAzureSpeechNative": "Azure Speech (پشتیبانی بومی)",
+    "separateSpeakersLabel": "تفکیک گویندگان",
+    "separateSpeakersLanguageHint": "زبان ضبط را در بالا انتخاب کنید. تفکیک گویندگان فقط زمانی ممکن است که زبان تنظیم شده باشد.",
+    "speakersNotSeparatedTitle": "گویندگان تفکیک نشدند",
+    "speakersNotSeparatedWarning": "امکان تفکیک گویندگان وجود نداشت، بنابراین این ضبط بدون برچسب گوینده رونویسی شد.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "این ضبط بدون برچسب گوینده رونویسی شد، زیرا هیچ زبانی برای ضبط انتخاب نشده بود. برای دریافت برچسب گوینده، زبان را انتخاب کنید و ضبط را دوباره ارسال کنید. ارسال دوباره آن، یک بار دیگر از سهمیه رونویسی شما کم می‌کند.",
+      "unsupportedLanguage": "این ضبط بدون برچسب گوینده رونویسی شد، زیرا تفکیک گویندگان برای زبان آن در دسترس نیست. ارسال دوباره آن این وضعیت را تغییر نمی‌دهد.",
+      "notConfigured": "این ضبط بدون برچسب گوینده رونویسی شد، زیرا تفکیک گویندگان روی این سرور تنظیم نشده است. ارسال دوباره آن این وضعیت را تغییر نمی‌دهد.",
+      "tooLarge": "این ضبط بدون برچسب گوینده رونویسی شد، زیرا اندازه فایل از محدودیت تفکیک گویندگان بیشتر است. برای دریافت برچسب گوینده، بخش کوتاه‌تری از ضبط را ارسال کنید. این کار دوباره از سهمیه رونویسی شما کم می‌کند.",
+      "tooLong": "این ضبط بدون برچسب گوینده رونویسی شد، زیرا برای تفکیک گویندگان بیش از حد طولانی است. برای دریافت برچسب گوینده، بخش کوتاه‌تری از ضبط را ارسال کنید. این کار دوباره از سهمیه رونویسی شما کم می‌کند.",
+      "serviceFailed": "این ضبط بدون برچسب گوینده رونویسی شد، زیرا سرویس تفکیک گویندگان نتوانست آن را پردازش کند. ممکن است ارسال دوباره آن در زمان دیگری موفق شود، و یک بار دیگر از سهمیه رونویسی شما کم می‌کند."
+    }
   },
   "transcriptionComplete": "تبدیل گفتار کامل شد! متن به ورودی چت اضافه شد.",
   "No prompts found": "هیچ پرامپتی یافت نشد",
@@ -2066,6 +2085,51 @@
       "name": "GPT-6.1 Sol",
       "description": "ارتقاء مدل GPT-6 Sol برای کارهای سنگین در کد، اسناد و برنامه‌ها. توانایی نزدیک به Astra با هزینه بسیار کمتر بابت هر توکن.",
       "tagline": "توان نزدیک به Astra، هزینه بسیار پایین‌تر"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "رده سبک و سریع از نسل GPT-6 اوپن‌ای‌آی. بهترین گزینه برای پرسش‌های سریع و کارهای ساده، با حدود نیمی از هزینه GPT-5.6 Luna.",
+      "tagline": "GPT-6 سبک و سریع"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "رده متعادل از نسل GPT-6 اوپن‌ای‌آی. مناسب برای نوشتن روزمره، تحلیل و کدنویسی با نیمی از هزینه GPT-6.1 Sol.",
+      "tagline": "GPT-6 متعادل برای استفاده روزمره"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "جدیدترین Sol، با دانش به‌روزتر از GPT-6.1 Sol و با همان قیمت. برای کارهای demanding در کد، اسناد و برنامه‌ها.",
+      "tagline": "جدیدترین Sol، همان قیمت"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "جدیدترین مدل پرچم‌دار اوپن‌ای‌آی. ساخته‌شده برای کارهای end-to-end demanding: پژوهش عمیق، تحلیل پیچیده، مهندسی نرم‌افزار و وظایف طولانی چندمرحله‌ای. هزینه آن از GPT-6 Astra کمتر است.",
+      "tagline": "جدیدترین مدل پرچم‌دار GPT، با هزینه کمتر"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "جدیدترین Opus از Anthropic. عالی برای نوشتار طولانی، پژوهش، کدنویسی و تحلیل دقیق، با هزینه‌ای کمتر از Opus 5. Thinking همیشه فعال است.",
+      "tagline": "جدیدترین Opus، با هزینه کمتر"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "جدیدترین Claude متعادل. نوشتن روزمره، تحلیل و کدنویسی قدرتمند با پاسخ‌های سریع.",
+      "tagline": "جدیدترین Claude متعادل"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "سریع‌ترین Claude، با یک‌دهم هزینه Haiku 4.5. مناسب برای کارهای سریع که در آن‌ها سرعت از عمق مهم‌تر است.",
+      "tagline": "Claude سریع و کم‌هزینه"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "توانمندترین مدل Anthropic، برای سخت‌ترین وظایف استدلال، پژوهش و کدنویسی، با هزینه‌ای کمتر از Fable 5.1. Thinking همیشه فعال است، بنابراین هر نوبت از Opus هزینه بیشتری دارد.",
+      "tagline": "مدل frontier از Anthropic"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "مدل بزرگ‌تر Moonshot AI، برای وظایف عامل‌محور دشوارتر، کدنویسی و اسناد طولانی. هزینه آن حدود دو و نیم برابر Kimi K2.6 است.",
+      "tagline": "Kimi بزرگ‌تر برای کارهای سخت‌تر"
     }
   },
   "searchMode": {
@@ -2335,7 +2399,8 @@
     "savingToOneDrive": "در حال ذخیره‌سازی در OneDrive…",
     "savedToOneDrive": "{name} در OneDrive ذخیره شد.",
     "saveForbidden": "شما اجازه نوشتن در آن پوشه را ندارید.",
-    "saveToOneDriveFailed": "ذخیره‌سازی در OneDrive موفق نبود — لطفاً دوباره تلاش کنید."
+    "saveToOneDriveFailed": "ذخیره‌سازی در OneDrive موفق نبود — لطفاً دوباره تلاش کنید.",
+    "speakerLabel": "گوینده {number}"
   },
   "userMessage": {
     "open": "باز کردن",
@@ -2545,7 +2610,7 @@
     "unofficialLanguageWarning": "این زبان به صورت رسمی پشتیبانی نمی‌شود. کیفیت ترجمه تأیید نشده است. لطفاً قبل از به اشتراک‌گذاری، نتیجه را توسط یک فرد مسلط یا بومی بررسی کنید.",
     "translationSubmitted": "ترجمه آغاز شد — PDFها در پس‌زمینه پردازش می‌شوند.",
     "pendingTitle": "در حال ترجمه {filename}...",
-    "pendingHint": "ترجمه PDFها در پس‌زمینه انجام می‌شود و ممکن است چند دقیقه طول بکشد. می‌توانید به کار خود ادامه دهید — این کارت هنگام آماده شدن سند به‌روزرسانی می‌شود، حتی پس از بارگذاری مجدد.",
+    "pendingHint": "این ترجمه در پس‌زمینه انجام می‌شود و ممکن است چند دقیقه طول بکشد. می‌توانید به کار خود ادامه دهید. این کارت هنگام آماده شدن فایل به‌روزرسانی می‌شود، حتی پس از بارگذاری مجدد.",
     "asyncFailed": "ترجمه سند با خطا مواجه شد: {error}",
     "jobNotFound": "فرآیند ترجمه دیگر در دسترس نیست. لطفا دوباره تلاش کنید.",
     "retryPolling": "بررسی مجدد",
@@ -2561,7 +2626,15 @@
     "saveForbidden": "شما اجازه نوشتن در آن پوشه را ندارید — با «ذخیره‌سازی در OneDrive» پوشه دیگری انتخاب کنید.",
     "saveToOneDriveFailed": "ذخیره‌سازی در OneDrive موفق نبود — لطفاً دوباره تلاش کنید.",
     "textVersion": "نسخه متنی (DOCX)",
-    "textVersionHint": "یک فایل Word قابل ویرایش با متن ترجمه‌شده، هر صفحه برای یک صفحه منبع. فایل ترجمه‌شده چیدمان اصلی را حفظ می‌کند."
+    "textVersionHint": "یک فایل Word قابل ویرایش با متن ترجمه‌شده، هر صفحه برای یک صفحه منبع. فایل ترجمه‌شده چیدمان اصلی را حفظ می‌کند.",
+    "translatingInto": "در حال ترجمه به {language}",
+    "cardLabel": "ترجمه {filename}",
+    "statusPending": "در حال ترجمه {filename} به {language}. این کار ممکن است چند دقیقه طول بکشد.",
+    "statusReady": "ترجمه {filename} برای دانلود آماده است.",
+    "statusFailed": "ترجمه {filename} ناموفق بود.",
+    "failedTitle": "ترجمه {filename} ممکن نبود",
+    "failedJobNotFound": "وظیفه ترجمه دیگر در دسترس نیست. دوباره درخواست ترجمه بدهید.",
+    "failedNoDetail": "سرویس ترجمه هیچ دلیلی ارائه نکرد. می‌توانید دوباره درخواست ترجمه بدهید."
   },
   "terms": {
     "officialLanguages": "نسخه رسمی:",
@@ -5179,7 +5252,84 @@
     "filterPlaceholder": "جستجو در اتصالات",
     "noMatches": "هیچ اتصال‌دهنده‌ای با «{query}» یافت نشد.",
     "enabledLabel": "فعال شده",
-    "enabledToggle": "فعال‌سازی {name}"
+    "enabledToggle": "فعال‌سازی {name}",
+    "templateSelectLabel": "نوع اتصال‌دهنده",
+    "templateCustomOption": "سرور MCP سفارشی (یک نشانی وارد کنید)",
+    "templateSurfaceLabel": "موردی که باید متصل شود",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "در دسترس عمومی",
+      "preview": "پیش‌نمایش",
+      "beta": "بتا"
+    },
+    "templateFieldRequired": "{field} الزامی است",
+    "templateFieldInvalid": "{field} در قالب مورد انتظار نیست",
+    "templateFieldTooLong": "{field} بیش از حد طولانی است",
+    "templateRejected": "این مقادیر را نمی‌توان به یک نشانی معتبر تبدیل کرد. آن‌ها را بررسی کنید و دوباره تلاش کنید.",
+    "templateAddressPreview": "به {url} متصل می‌شود",
+    "templateScopesHint": "محدوده‌های دسترسی موردنیاز این گزینه: {scopes}",
+    "templateAcknowledgementRequired": "برای تأیید پیش از ادامه، تیک بزنید.",
+    "templateFieldHostNotAllowed": "{field} باید به یکی از این موارد ختم شود: {endings}",
+    "templateFieldReserved": "{field} نشانی «{surface}» است. به‌جای آن، آن را در بخش «چه چیزی متصل شود» انتخاب کنید.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "ویرایش {name}",
+    "disconnectNamed": "قطع اتصال {name}",
+    "tokenReenterNote": "توکن ذخیره‌شده متعلق به نشانی قبلی است و برای این نشانی استفاده نمی‌شود. توکن این نشانی را وارد کنید.",
+    "oauthClientIdRequired": "این اتصال‌دهنده به یک client ID از یک app ثبت‌شده نزد ارائه‌دهنده نیاز دارد. app OAuth خودتان را در زیر وارد کنید، یا از مدیر خود بخواهید یکی تنظیم کند.",
+    "ownAppRequiredHint": "این ارائه‌دهنده appها را به‌صورت خودکار ثبت نمی‌کند، بنابراین ورود نیازمند client ID یک app ثبت‌شده نزد ارائه‌دهنده است.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "شناسه حساب NetSuite",
+        "accountIdHelp": "همان‌طور که در نشانی NetSuite شما دیده می‌شود، برای مثال 1234567، یا 1234567-sb1 برای sandbox.",
+        "surfaceAll": "همه ابزارهای NetSuite",
+        "description": "پرس‌وجو و به‌روزرسانی رکوردهای NetSuite.",
+        "setupHint": "در NetSuite یک integration record با OAuth 2.0 فعال و نشانی callback این app (نشانی این سایت به‌همراه /mcp-oauth-callback) به‌عنوان redirect URI آن ایجاد کنید. NetSuite به تطابق دقیق نیاز دارد، شامل اسلش پایانی. client ID و secret این record را در زیر وارد کنید. کاربران باید با نقشی غیر از Administrator وارد شوند."
+      },
+      "matomo": {
+        "hostLabel": "میزبان Matomo",
+        "hostHelp": "نام میزبان سایت Matomo شما، بدون https://.",
+        "surfaceReports": "گزارش‌های تحلیلی",
+        "description": "پرس‌وجوی گزارش‌های تحلیلی Matomo.",
+        "setupHint": "پلاگین McpServer را در Matomo فعال کنید (در Matomo Cloud به‌صورت همراه ارائه می‌شود، و در نصب on-premise باید دستی نصب شود). هر کاربر توکن احراز هویت خودش را وارد می‌کند."
+      },
+      "databricks": {
+        "description": "از Genie درباره داده‌های Databricks خود بپرسید، SQL اجرا کنید، در یک index جست‌وجو کنید یا یک function را فراخوانی کنید.",
+        "setupHint": "پیش از آن‌که کسی بتواند وارد شود، یک مدیر حساب Databricks باید یک اتصال OAuth app در account console اضافه کند (Settings, App connections). این اتصال به نشانی callback این app نیاز دارد، یعنی نشانی این سایت به‌همراه /mcp-oauth-callback، و همچنین به محدوده‌های دسترسی نشان‌داده‌شده در زیر برای موردی که متصل می‌کنید. ممکن است console همه scopeها را فهرست نکند؛ یکی از scopeهایی که فهرست نمی‌شود باید از طریق Databricks account API روی اتصال تنظیم شود. Databricks appها را به‌صورت خودکار ثبت نمی‌کند، بنابراین ورود به client ID همان اتصال نیاز دارد. ممکن است فعال شدن یک اتصال جدید تا 30 دقیقه طول بکشد.",
+        "notePermissions": "هر شخص با حساب خودش وارد می‌شود، بنابراین مجوزهای Unity Catalog خودش تعیین می‌کند چه چیزی را می‌تواند ببیند و تغییر دهد.",
+        "notePreviews": "گزینه‌هایی که با Preview یا Beta مشخص شده‌اند فقط زمانی کار می‌کنند که یک مدیر آن‌ها را در Databricks فعال کرده باشد.",
+        "dataNotice": "نتایجی که توسط workspace بازگردانده می‌شوند به مدل چت ارسال می‌شوند.",
+        "bearerNote": "توکن دسترسی شخصی Databricks ماندگاری بالایی دارد: تا زمانی که منقضی یا لغو نشود کار می‌کند. ورود ایمن‌تر است. اگر توکن وارد می‌کنید، برای آن طول عمر کوتاهی تعیین کنید.",
+        "workspaceHostLabel": "میزبان workspace",
+        "workspaceHostHelp": "نام میزبان در نشانی workspace شما. می‌توانید کل نشانی را وارد کنید: هر چیزی به‌جز نام میزبان حذف می‌شود. workspaceهای Azure، AWS و Google Cloud پذیرفته می‌شوند.",
+        "workspaceIdLabel": "شناسه workspace",
+        "workspaceIdHelp": "اختیاری. عدد بعد از o= در نشانی workspace شما؛ در Azure همچنین همان عدد بعد از adb- در نام میزبان است. اگر نشانی o= ندارد، آن را خالی بگذارید.",
+        "genieAgentIdLabel": "شناسه عامل Genie",
+        "genieAgentIdHelp": "عامل Genie را در Databricks باز کنید و شناسه را از زبانه Settings آن کپی کنید (که قبلاً شناسه فضا بود).",
+        "catalogLabel": "کاتالوگ",
+        "catalogHelp": "بخش اول نام کامل، برای مثال main در main.tools.lookup_customer.",
+        "schemaLabel": "اسکیما",
+        "indexLabel": "نام ایندکس",
+        "functionLabel": "نام تابع",
+        "serverPathLabel": "مسیر سرور",
+        "serverPathHelp": "بخشی از آدرس سرور پس از میزبان workspace، بدون اسلش ابتدایی. برای سرویسی که در Unity Gateway ثبت شده است: ai-gateway/mcp-services/ و سپس نام سه‌بخشی آن. Genie، SQL و سایر گزینه‌های فهرست‌شده، انتخاب جداگانه خود را در بخش «به چه چیزی متصل شود» دارند.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "در سراسر workspace با زبان ساده سؤال بپرسید. کاربران به مجوز EXECUTE برای system.ai.genie_one_mcp نیاز دارند.",
+        "surfaceGenieAgent": "یک عامل Genie",
+        "surfaceGenieAgentHelp": "از یک عامل Genie منتخب سؤال بپرسید. این عامل داده‌ها را می‌خواند و آن‌ها را تغییر نمی‌دهد. مدیر workspace باید Managed MCP Servers را در صفحه Previews مربوط به workspace فعال کند.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "دستورات SQL را روی یک SQL warehouse اجرا می‌کند. مدیر حساب باید پیش‌نمایش Enhanced Unity Gateway را در کنسول حساب فعال کند.",
+        "surfaceAiSearch": "ایندکس AI Search",
+        "surfaceAiSearchHelp": "در یک ایندکس AI Search (که قبلاً Vector Search نام داشت) جستجو می‌کند. مدیر workspace باید Managed MCP Servers را در صفحه Previews مربوط به workspace فعال کند.",
+        "surfaceFunction": "تابع Unity Catalog",
+        "surfaceFunctionHelp": "یک تابع ثبت‌شده در Unity Catalog را فراخوانی می‌کند. مدیر workspace باید Managed MCP Servers را در صفحه Previews مربوط به workspace فعال کند.",
+        "surfaceCustom": "یک سرور MCP دیگر در workspace",
+        "surfaceCustomHelp": "سرور MCP اختصاصی شما در یک آدرس روی میزبان workspace، مانند سرویسی که در Unity Gateway ثبت شده است. ورود، scope مربوط به ai-gateway را درخواست می‌کند. سرورهایی که به‌صورت Databricks Apps میزبانی می‌شوند، آدرس جداگانه خود را دارند و از اینجا قابل اتصال نیستند.",
+        "sqlWarning": "دستورات SQL می‌توانند داده‌ها را تغییر دهند یا حذف کنند، مگر اینکه workspace نوشتن را مسدود کرده باشد. این دستورات روی SQL warehouse مربوط به workspace و با هزینه workspace اجرا می‌شوند. هر دستور برای تأیید شما درخواست می‌کند و ابتدا به‌طور کامل نمایش داده می‌شود، مگر اینکه انتخاب کنید این ابزار همیشه تأیید شود.",
+        "sqlAcknowledgement": "می‌دانم که دستورات می‌توانند داده‌ها را تغییر دهند و از SQL warehouse مربوط به workspace استفاده می‌کنند."
+      }
+    },
+    "ownAppHintRequired": "یک برنامه OAuth را در حساب {name} خود با URL بازگشت تماس زیر ثبت کنید، سپس client ID آن را اینجا جای‌گذاری کنید. فقط در صورتی این کادرها را خالی بگذارید که مدیر شما قبلاً یکی را برای همه تنظیم کرده باشد."
   },
   "modelSources": {
     "connectButtonShort": "اتصال به منبع مدل",
@@ -6430,7 +6580,8 @@
       "m365MailDeepScansPerDay": "تعداد اسکن عمیق ایمیل در روز",
       "m365DigestRunsPerDay": "اجرای خلاصه روزانه در هر روز",
       "translationPagesPerDay": "تعداد صفحات ترجمه سند در روز",
-      "ocrPagesPerDay": "صفحات OCR در روز"
+      "ocrPagesPerDay": "صفحات OCR در روز",
+      "mcpToolCallsPerDay": "فراخوانی ابزارهای کانکتور در روز"
     },
     "valueModeLabel": "نوع محدودیت",
     "valueAmountLabel": "مقدار محدودیت",
@@ -6514,7 +6665,8 @@
       "m365MailDeepScansPerDay": "تجزیه‌وتحلیل‌های ترکیبی ایمیل (خلاصه‌ها، جستجوی عمیق، تعهدات) در روز. هر تجزیه‌وتحلیل یک واحد بودجه محسوب می‌شود بدون توجه به تعداد دفعات خواندن داخلی.",
       "m365DigestRunsPerDay": "اجرای خلاصه روزانه Microsoft 365 در هر روز. هر اجرا شامل چندین خوانش Graph و دو فراخوانی مدل تحلیل است؛ انتخاب دوره، اجرای مجدد را آسان می‌کند، بنابراین مقدار پیش‌فرض محدود است.",
       "translationPagesPerDay": "صفحات PDF ارسال‌شده برای ترجمه سند در روز.",
-      "ocrPagesPerDay": "تعداد صفحات PDF خوانده‌شده با OCR (شناسایی متن در اسناد اسکن‌شده) در روز."
+      "ocrPagesPerDay": "تعداد صفحات PDF خوانده‌شده با OCR (شناسایی متن در اسناد اسکن‌شده) در روز.",
+      "mcpToolCallsPerDay": "فراخوانی ابزارهای کانکتور در هر روز، در همه کانکتورها. فراخوانی‌ای که منتظر نتیجه خودش می‌ماند، یک بار محاسبه می‌شود. پس از رسیدن به سقف، ابزارها به‌جای خراب کردن چت، نتیجه «فردا دوباره تلاش کنید» را برمی‌گردانند."
     },
     "scopeFamily": "خانواده",
     "scopeModel": "مدل",

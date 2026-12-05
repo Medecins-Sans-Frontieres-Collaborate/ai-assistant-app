@@ -795,7 +795,8 @@
       "retryingModel": "Malli on varattu — yritetään uudelleen {seconds}s kuluttua (yritys {attempt})…",
       "resumingResponse": "Yhteys malliin katkesi — jatketaan siitä, mihin jäätiin…",
       "continuingResponse": "Vastaus saavutti pituusrajan — jatketaan…",
-      "trimmingContext": "Keskustelu on liian pitkä mallille — vanhempaa historiaa poistetaan ja yritetään uudelleen…"
+      "trimmingContext": "Keskustelu on liian pitkä mallille — vanhempaa historiaa poistetaan ja yritetään uudelleen…",
+      "waitingForToolResult": "Odotetaan työkalua {tool} palvelussa {service} ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "Käytetty {count, plural, one {# työkalu} other {# työkalua}}",
@@ -863,7 +864,13 @@
       "approveAllButton": "Hyväksy kaikki",
       "denyAllButton": "Hylkää kaikki",
       "applySkillTitle": "Käytetäänkö taitoa ”{skill}”?",
-      "skillConsentNote": "Ylläpitäjä on asettanut tämän taidon kysymään luvan ennen käyttöä. Hyväksyminen tuo ohjeet vain tähän vastaukseen."
+      "skillConsentNote": "Ylläpitäjä on asettanut tämän taidon kysymään luvan ennen käyttöä. Hyväksyminen tuo ohjeet vain tähän vastaukseen.",
+      "translateDocumentTitle": "Käännetäänkö {file} kielelle {language}?",
+      "translateDocumentTitleNumbered": "Käännetäänkö liitetty tiedosto {number} kielelle {language}?",
+      "translateDocumentGeneric": "Käännetäänkö tämä tiedosto?",
+      "translateDocumentNote": "PDF-tiedoston tai esityksen kääntäminen kuluttaa sivuja päivittäisestä käännöskiintiöstäsi. Käännetty tiedosto näkyy vastauksen alla, kun se on valmis.",
+      "translateDocumentNoteNoPages": "Käännetty tiedosto näkyy vastauksen alla, kun se on valmis.",
+      "fullArgumentLabel": "Argumentin {argument} koko teksti"
     },
     "openImage": "Avaa kuva",
     "copyMessage": "Kopioi viesti",
@@ -1544,7 +1551,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (kokeellinen)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (natiivisti tuettu)"
+    "engineAzureSpeechNative": "Azure Speech (natiivisti tuettu)",
+    "separateSpeakersLabel": "Erota puhujat",
+    "separateSpeakersLanguageHint": "Valitse tallenteen kieli yllä. Puhujat voidaan erottaa vain, kun se on asetettu.",
+    "speakersNotSeparatedTitle": "Puhujia ei eroteltu",
+    "speakersNotSeparatedWarning": "Puhujia ei voitu erotella, joten tämä tallenne litteroitiin ilman puhujatunnisteita.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "Tämä tallenne litteroitiin ilman puhujatunnisteita, koska tallenteen kieltä ei valittu. Saadaksesi puhujatunnisteet valitse kieli ja lähetä tallenne uudelleen. Uudelleen lähettäminen kuluttaa litterointikiintiötäsi toisen kerran.",
+      "unsupportedLanguage": "Tämä tallenne litteroitiin ilman puhujatunnisteita, koska puhujien erottelu ei ole saatavilla sen kielelle. Sen lähettäminen uudelleen ei muuta tätä.",
+      "notConfigured": "Tämä tallenne litteroitiin ilman puhujatunnisteita, koska puhujien erottelua ei ole määritetty tällä palvelimella. Sen lähettäminen uudelleen ei muuta tätä.",
+      "tooLarge": "Tämä tallenne litteroitiin ilman puhujatunnisteita, koska tiedosto ylittää puhujien erottelun kokorajan. Saadaksesi puhujatunnisteet lähetä lyhyempi osa tallenteesta. Se kuluttaa litterointikiintiötäsi uudelleen.",
+      "tooLong": "Tämä tallenne litteroitiin ilman puhujatunnisteita, koska se on liian pitkä puhujien erotteluun. Saadaksesi puhujatunnisteet lähetä lyhyempi osa tallenteesta. Se kuluttaa litterointikiintiötäsi uudelleen.",
+      "serviceFailed": "Tämä tallenne litteroitiin ilman puhujatunnisteita, koska puhujien erottelupalvelu ei pystynyt käsittelemään sitä. Sen lähettäminen myöhemmin uudelleen voi toimia, ja se kuluttaa litterointikiintiötäsi toisen kerran."
+    }
   },
   "transcriptionComplete": "Puhtaaksikirjoitus valmis! Teksti lisätty keskusteluun.",
   "No prompts found": "Kehotteita ei löytynyt",
@@ -2066,6 +2085,51 @@
       "name": "GPT-6.1 Sol",
       "description": "Päivitys GPT-6 Sol -malliin vaativaan työskentelyyn koodin, dokumenttien ja sovellusten parissa. Lähestyy Astra-mallin kyvykkyyttä murto-osalla token-hinnasta.",
       "tagline": "Lähes Astra-tason kyvykkyys, huomattavasti edullisemmin"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "OpenAI:n GPT-6-sukupolven kevyt ja nopea taso. Paras nopeisiin kysymyksiin ja yksinkertaisiin tehtäviin, noin puolella GPT-5.6 Lunan hinnasta.",
+      "tagline": "Kevyt, nopea GPT-6"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "OpenAI:n GPT-6-sukupolven tasapainoinen taso. Sopii hyvin päivittäiseen kirjoittamiseen, analyysiin ja koodaukseen puolella GPT-6.1 Solin hinnasta.",
+      "tagline": "Tasapainoinen GPT-6 arkeen"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "Uusin Sol, jossa on ajantasaisempi tietämys kuin GPT-6.1 Solissa samaan hintaan. Vaativaan työhön koodin, asiakirjojen ja sovellusten parissa.",
+      "tagline": "Uusin Sol, sama hinta"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "OpenAI:n uusin lippulaivamalli. Rakennettu vaativaan päästä päähän -työhön: syvälliseen tutkimukseen, monimutkaiseen analyysiin, ohjelmistokehitykseen ja pitkiin monivaiheisiin tehtäviin. Maksaa vähemmän kuin GPT-6 Astra.",
+      "tagline": "Uusin GPT-lippulaiva, alempi hinta"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Anthropicin uusin Opus. Erinomainen pitkään kirjoittamiseen, tutkimukseen, koodaukseen ja huolelliseen analyysiin, edullisemmin kuin Opus 5. Ajattelu on aina käytössä.",
+      "tagline": "Uusin Opus, alempi hinta"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "Uusin tasapainoinen Claude. Vahva päivittäisessä kirjoittamisessa, analyysissä ja koodauksessa nopeilla vastauksilla.",
+      "tagline": "Uusin tasapainoinen Claude"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "Nopein Claude, kymmenesosalla Haiku 4.5:n hinnasta. Sopii hyvin nopeisiin tehtäviin, joissa nopeus on tärkeämpää kuin syvällisyys.",
+      "tagline": "Nopea, edullinen Claude"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Anthropicin kyvykkäin malli vaikeimpiin päättely-, tutkimus- ja koodaustehtäviin, edullisemmin kuin Fable 5.1. Ajattelu on aina käytössä, joten jokainen vuoro maksaa enemmän kuin Opusilla.",
+      "tagline": "Anthropicin frontier-malli"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Moonshot AI:n suurempi malli vaikeampiin agenttimaisiin tehtäviin, koodaukseen ja pitkiin asiakirjoihin. Maksaa noin kaksi ja puoli kertaa enemmän kuin Kimi K2.6.",
+      "tagline": "Suurempi Kimi vaativampaan työhön"
     }
   },
   "searchMode": {
@@ -2335,7 +2399,8 @@
     "savingToOneDrive": "Tallennetaan OneDriveen…",
     "savedToOneDrive": "Tallennettu {name} OneDriveen.",
     "saveForbidden": "Sinulla ei ole oikeutta tallentaa tähän kansioon.",
-    "saveToOneDriveFailed": "Tallennus OneDriveen epäonnistui — yritä uudelleen."
+    "saveToOneDriveFailed": "Tallennus OneDriveen epäonnistui — yritä uudelleen.",
+    "speakerLabel": "Puhuja {number}"
   },
   "userMessage": {
     "open": "Avaa",
@@ -2545,7 +2610,7 @@
     "unofficialLanguageWarning": "Tätä kieltä ei tueta virallisesti. Käännöksen laatua ei ole varmennettu. Pyydä tuloksen tarkistusta sujuvalta tai äidinkielenään puhuvalta henkilöltä ennen jakamista.",
     "translationSubmitted": "Käännös aloitettu — PDF-tiedostot käsitellään taustalla.",
     "pendingTitle": "Käännetään tiedostoa {filename}…",
-    "pendingHint": "PDF-käännökset suoritetaan taustalla ja voivat kestää muutaman minuutin. Voit jatkaa työskentelyä — tämä kortti päivittyy, kun asiakirja on valmis, myös uudelleenlatauksen jälkeen.",
+    "pendingHint": "Tämä käännös suoritetaan taustalla ja voi kestää muutaman minuutin. Voit jatkaa työskentelyä. Tämä kortti päivittyy, kun tiedosto on valmis, myös uudelleenlatauksen jälkeen.",
     "asyncFailed": "Asiakirjan käännös epäonnistui: {error}",
     "jobNotFound": "Käännöstehtävä ei ole enää saatavilla. Yritä uudelleen.",
     "retryPolling": "Tarkista uudestaan",
@@ -2561,7 +2626,15 @@
     "saveForbidden": "Sinulla ei ole oikeutta tallentaa tähän kansioon — valitse toinen \"Tallenna OneDriveen\" -toiminnolla.",
     "saveToOneDriveFailed": "Tallennus OneDriveen epäonnistui — yritä uudelleen.",
     "textVersion": "Tekstiversio (DOCX)",
-    "textVersionHint": "Muokattava Word-tiedosto, jossa käännetty teksti, yksi sivu vastaavalle lähdesivulle. Käännetty tiedosto säilyttää alkuperäisen ulkoasun."
+    "textVersionHint": "Muokattava Word-tiedosto, jossa käännetty teksti, yksi sivu vastaavalle lähdesivulle. Käännetty tiedosto säilyttää alkuperäisen ulkoasun.",
+    "translatingInto": "Käännetään kielelle {language}",
+    "cardLabel": "Tiedoston {filename} käännös",
+    "statusPending": "Käännetään tiedostoa {filename} kielelle {language}. Tämä voi kestää muutaman minuutin.",
+    "statusReady": "Tiedoston {filename} käännös on valmis ladattavaksi.",
+    "statusFailed": "Tiedoston {filename} kääntäminen epäonnistui.",
+    "failedTitle": "Tiedostoa {filename} ei voitu kääntää",
+    "failedJobNotFound": "Käännöstehtävä ei ole enää saatavilla. Pyydä käännöstä uudelleen.",
+    "failedNoDetail": "Käännöspalvelu ei antanut syytä. Voit pyytää käännöstä uudelleen."
   },
   "terms": {
     "officialLanguages": "Virallinen versio:",
@@ -5179,7 +5252,84 @@
     "filterPlaceholder": "Etsi liitännäisiä",
     "noMatches": "Yhtään liitännäistä ei vastaa hakua “{query}”.",
     "enabledLabel": "Käytössä",
-    "enabledToggle": "Ota {name} käyttöön"
+    "enabledToggle": "Ota {name} käyttöön",
+    "templateSelectLabel": "Liittimen tyyppi",
+    "templateCustomOption": "Mukautettu MCP-palvelin (anna osoite)",
+    "templateSurfaceLabel": "Mitä yhdistetään",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "Yleisesti saatavilla",
+      "preview": "Esikatselu",
+      "beta": "Beta"
+    },
+    "templateFieldRequired": "{field} on pakollinen",
+    "templateFieldInvalid": "Kentän {field} muoto ei ole odotettu",
+    "templateFieldTooLong": "{field} on liian pitkä",
+    "templateRejected": "Näistä arvoista ei voitu muodostaa kelvollista osoitetta. Tarkista ne ja yritä uudelleen.",
+    "templateAddressPreview": "Yhdistää osoitteeseen {url}",
+    "templateScopesHint": "Tämän vaihtoehdon tarvitsemat käyttöoikeusalueet: {scopes}",
+    "templateAcknowledgementRequired": "Vahvista ennen jatkamista valitsemalla ruutu.",
+    "templateFieldHostNotAllowed": "Kentän {field} on päätyttävä johonkin seuraavista: {endings}",
+    "templateFieldReserved": "{field} on kohteen “{surface}” osoite. Valitse se sen sijaan kohdasta “Mitä yhdistetään”.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "Muokkaa: {name}",
+    "disconnectNamed": "Katkaise yhteys: {name}",
+    "tokenReenterNote": "Tallennettu token kuuluu edelliseen osoitteeseen, eikä sitä käytetä tässä. Anna tämän osoitteen token.",
+    "oauthClientIdRequired": "Tämä liitin tarvitsee client ID:n sovelluksesta, joka on rekisteröity palveluntarjoajalle. Anna oma OAuth-sovelluksesi alle tai pyydä ylläpitäjää määrittämään sellainen.",
+    "ownAppRequiredHint": "Tämä palveluntarjoaja ei rekisteröi sovelluksia automaattisesti, joten sisäänkirjautuminen vaatii palveluntarjoajalle rekisteröidyn sovelluksen client ID:n.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "NetSuite-tilin ID",
+        "accountIdHelp": "Sellaisena kuin se näkyy NetSuite-osoitteessasi, esimerkiksi 1234567 tai 1234567-sb1 sandboxille.",
+        "surfaceAll": "Kaikki NetSuite-työkalut",
+        "description": "Hae ja päivitä NetSuite-tietueita.",
+        "setupHint": "Luo NetSuiteen integraatiotietue, jossa OAuth 2.0 on käytössä ja tämän sovelluksen callback-osoite (tämän sivuston osoite, jonka perässä on /mcp-oauth-callback) on redirect URI. NetSuite vaatii tarkan vastaavuuden, loppukeno mukaan lukien. Liitä tietueen client ID ja secret alle. Käyttäjien on kirjauduttava sisään roolilla, joka ei ole Administrator."
+      },
+      "matomo": {
+        "hostLabel": "Matomo-isäntä",
+        "hostHelp": "Matomo-sivustosi isäntänimi ilman https://-etuliitettä.",
+        "surfaceReports": "Analytiikkaraportit",
+        "description": "Hae Matomo-analytiikkaraportteja.",
+        "setupHint": "Ota McpServer-liitännäinen käyttöön Matomossa (sisältyy Matomo Cloudiin, paikallisessa asennuksessa asennetaan käsin). Jokainen käyttäjä liittää oman auth tokeninsa."
+      },
+      "databricks": {
+        "description": "Kysy Genieltä Databricks-tiedoistasi, suorita SQL:ää, hae indeksistä tai kutsu funktiota.",
+        "setupHint": "Ennen kuin kukaan voi kirjautua sisään, Databricks-tilin ylläpitäjän on lisättävä OAuth-sovellusyhteys tilikonsoliin (Settings, App connections). Se tarvitsee tämän sovelluksen callback-osoitteen, joka on tämän sivuston osoite, jonka perässä on /mcp-oauth-callback, sekä alla näkyvät käyttöoikeusalueet sen mukaan, mitä yhdistät. Konsoli ei välttämättä listaa kaikkia käyttöoikeusalueita; yksi niistä, joita se ei listaa, on asetettava yhteydelle Databricks account API:n kautta. Databricks ei rekisteröi sovelluksia automaattisesti, joten sisäänkirjautuminen vaatii kyseisen yhteyden client ID:n. Uuden yhteyden toimiminen voi kestää jopa 30 minuuttia.",
+        "notePermissions": "Jokainen kirjautuu sisään omana itsenään, joten heidän omat Unity Catalog -oikeutensa määräävät, mitä he voivat nähdä ja muuttaa.",
+        "notePreviews": "Preview- tai Beta-merkityt vaihtoehdot toimivat vasta, kun ylläpitäjä on ottanut ne käyttöön Databricksissä.",
+        "dataNotice": "Työtilan palauttamat tulokset lähetetään chat-mallille.",
+        "bearerNote": "Databricksin personal access token on pitkäikäinen: se toimii, kunnes se vanhenee tai perutaan. Sisäänkirjautuminen on turvallisempaa. Jos liität tokenin, anna sille lyhyt voimassaoloaika.",
+        "workspaceHostLabel": "Työtilan isäntä",
+        "workspaceHostHelp": "Työtilasi osoitteen isäntänimi. Voit liittää koko osoitteen: kaikki muu kuin isäntänimi poistetaan. Azure-, AWS- ja Google Cloud -työtilat hyväksytään.",
+        "workspaceIdLabel": "Työtilan ID",
+        "workspaceIdHelp": "Valinnainen. Numero työtilasi osoitteessa kohdan o= jälkeen; Azuressa se on myös numero isäntänimen adb- kohdan jälkeen. Jätä tyhjäksi, jos osoitteessa ei ole o=-osaa.",
+        "genieAgentIdLabel": "Genie-agentin ID",
+        "genieAgentIdHelp": "Avaa Genie-agentti Databricksissä ja kopioi ID sen Settings-välilehdeltä (aiemmin space ID).",
+        "catalogLabel": "Katalogi",
+        "catalogHelp": "Koko nimen ensimmäinen osa, esimerkiksi main nimessä main.tools.lookup_customer.",
+        "schemaLabel": "Skeema",
+        "indexLabel": "Indeksin nimi",
+        "functionLabel": "Funktion nimi",
+        "serverPathLabel": "Palvelinpolku",
+        "serverPathHelp": "Se osa palvelimen osoitteesta, joka tulee workspace-isännän jälkeen, ilman alussa olevaa kauttaviivaa. Unity Gatewayhin rekisteröidyn palvelun kohdalla: ai-gateway/mcp-services/ ja sen jälkeen palvelun kolmiosainen nimi. Geniellä, SQL:llä ja muilla luetelluilla vaihtoehdoilla on oma valintansa kohdassa Mitä yhdistetään.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Esitä kysymyksiä tavallisella kielellä koko workspacen alueella. Käyttäjillä täytyy olla EXECUTE-oikeus kohteeseen system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "Yksi Genie-agentti",
+        "surfaceGenieAgentHelp": "Esitä kysymyksiä yhdelle kuratoidulle Genie-agentille. Se lukee dataa mutta ei muuta sitä. Workspace-ylläpitäjän on otettava Managed MCP Servers käyttöön workspacen Previews-sivulla.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "Suorittaa SQL-lauseita SQL warehouse -ympäristössä. Tilin ylläpitäjän on otettava käyttöön Enhanced Unity Gateway -esiversio account console -hallintakonsolissa.",
+        "surfaceAiSearch": "AI Search -indeksi",
+        "surfaceAiSearchHelp": "Hakee yhdestä AI Search -indeksistä (entinen Vector Search). Workspace-ylläpitäjän on otettava Managed MCP Servers käyttöön workspacen Previews-sivulla.",
+        "surfaceFunction": "Unity Catalog -funktio",
+        "surfaceFunctionHelp": "Kutsuu yhtä Unity Catalogiin rekisteröityä funktiota. Workspace-ylläpitäjän on otettava Managed MCP Servers käyttöön workspacen Previews-sivulla.",
+        "surfaceCustom": "Toinen MCP-palvelin workspacessa",
+        "surfaceCustomHelp": "Oma MCP-palvelimesi workspace-isännän osoitteessa, kuten Unity Gatewayhin rekisteröity palvelu. Kirjautuminen pyytää ai-gateway-laajuutta. Databricks Apps -palveluina isännöidyillä palvelimilla on oma osoitteensa, eikä niitä voi yhdistää täällä.",
+        "sqlWarning": "SQL-lauseet voivat muuttaa tai poistaa dataa, ellei workspace estä kirjoituksia. Ne suoritetaan workspacen SQL warehouse -ympäristössä workspacen kustannuksella. Jokainen lause pyytää hyväksyntäsi ja näytetään ensin kokonaisuudessaan, ellet valitse työkalulle aina hyväksymistä.",
+        "sqlAcknowledgement": "Ymmärrän, että lauseet voivat muuttaa dataa ja että ne käyttävät workspacen SQL warehouse -ympäristöä."
+      }
+    },
+    "ownAppHintRequired": "Rekisteröi OAuth-sovellus {name}-tilillesi alla olevalla callback URL:llä ja liitä sitten sen client ID tähän. Jätä nämä kentät tyhjiksi vain, jos järjestelmänvalvojasi on jo määrittänyt sellaisen kaikille."
   },
   "modelSources": {
     "connectButtonShort": "Yhdistä mallilähde",
@@ -6430,7 +6580,8 @@
       "m365MailDeepScansPerDay": "Sähköpostien syvätarkistukset päivässä",
       "m365DigestRunsPerDay": "Päivittäiset yhteenvetoraportit per päivä",
       "translationPagesPerDay": "Dokumenttikäännöksen sivut per päivä",
-      "ocrPagesPerDay": "OCR-sivuja päivässä"
+      "ocrPagesPerDay": "OCR-sivuja päivässä",
+      "mcpToolCallsPerDay": "Yhdistintyökalujen kutsut päivässä"
     },
     "valueModeLabel": "Rajoituksen tyyppi",
     "valueAmountLabel": "Rajoituksen määrä",
@@ -6514,7 +6665,8 @@
       "m365MailDeepScansPerDay": "Yhdistetyt sähköpostianalyysit (koosteet, syvähaut, sitoumukset) päivässä. Jokainen skannaus vie yhden budjettiyksikön riippumatta sisäisistä luennoista.",
       "m365DigestRunsPerDay": "Microsoft 365 -päivittäiset yhteenvetoraportit per päivä. Yksi ajo sisältää kymmeniä Graph-lukuja ja kaksi analyysimallikutsua; ajanjakson valinta tekee uusinnat helpoiksi, joten oletus on tiukka.",
       "translationPagesPerDay": "PDF-sivut, jotka lähetetty dokumenttikäännökseen päivässä.",
-      "ocrPagesPerDay": "OCR:llä (tekstintunnistuksella) luetut PDF-sivut päivässä skannattuja asiakirjoja varten."
+      "ocrPagesPerDay": "OCR:llä (tekstintunnistuksella) luetut PDF-sivut päivässä skannattuja asiakirjoja varten.",
+      "mcpToolCallsPerDay": "Yhdistintyökalujen kutsut päivässä kaikkien yhdistinten kesken. Kutsu, joka odottaa omaa tulostaan, lasketaan kerran. Kun raja ylittyy, työkalut palauttavat tuloksen “yritä uudelleen huomenna” sen sijaan, että keskustelu epäonnistuisi."
     },
     "scopeFamily": "Perhe",
     "scopeModel": "Malli",

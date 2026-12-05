@@ -877,7 +877,8 @@
       "retryingModel": "Model iriko irakoreshwa cane — turasubira kugerageza inyuma y'isegonda {seconds} (ukugerageza {attempt})…",
       "resumingResponse": "Umuyagankuru wacitse kuri model — turabandanya aho vyahagarariye…",
       "continuingResponse": "Inyishu igeze ku gipimo ntarengwa c'uburebure — turabandanya…",
-      "trimmingContext": "Ikiganiro kirarengeye ubushobozi bwa model — turakuramwo ivyaranze mu ntango tukagerageza gusubira…"
+      "trimmingContext": "Ikiganiro kirarengeye ubushobozi bwa model — turakuramwo ivyaranze mu ntango tukagerageza gusubira…",
+      "waitingForToolResult": "Turindiriye {tool} kuri {service} ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "Ibikoresho {count, plural, one {# cakoreshejwe} other {# vyakoreshejwe}}",
@@ -945,7 +946,13 @@
       "approveAllButton": "Emera vyose",
       "denyAllButton": "Hakana vyose",
       "applySkillTitle": "Kubikora ubushobozi “{skill}”?",
-      "skillConsentNote": "Umuyobozi yashize iki bushobozi gusaba mbere yo kubikora. Ubiwemeye bitanga inyigisho yaco kuri iki gisubizo gusa."
+      "skillConsentNote": "Umuyobozi yashize iki bushobozi gusaba mbere yo kubikora. Ubiwemeye bitanga inyigisho yaco kuri iki gisubizo gusa.",
+      "translateDocumentTitle": "Hindura {file} mu {language}?",
+      "translateDocumentTitleNumbered": "Hindura dosiye yongeweko {number} mu {language}?",
+      "translateDocumentGeneric": "Hindura iyi dosiye?",
+      "translateDocumentNote": "Guhindura PDF canke presentation bikoresha amapaji yo ku rugero rwawe rwa buri musi rwo guhindura. Dosiye yahinduwe iboneka munsi y'inyishu igihe iba yiteguye.",
+      "translateDocumentNoteNoPages": "Dosiye yahinduwe iboneka munsi y'inyishu igihe iba yiteguye.",
+      "fullArgumentLabel": "Inyandiko yose ya {argument}"
     },
     "openImage": "Fungura ishusho",
     "copyMessage": "Gufata ubutumwa",
@@ -1063,7 +1070,8 @@
     "savingToOneDrive": "Kuriko irabikwa kuri OneDrive…",
     "savedToOneDrive": "Vyinjiye {name} biri kuri OneDrive.",
     "saveForbidden": "Nta burenganzira ufise bwo kwandika muri iyo dossier.",
-    "saveToOneDriveFailed": "Ntivyashobotse kubika kuri OneDrive — gerageza gusubira."
+    "saveToOneDriveFailed": "Ntivyashobotse kubika kuri OneDrive — gerageza gusubira.",
+    "speakerLabel": "Uwuvuga {number}"
   },
   "sidebar": {
     "collapseSidebar": "Funza uruhande",
@@ -2068,6 +2076,51 @@
       "name": "GPT-6.1 Sol",
       "description": "Ushasha kuri GPT-6 Sol ku mirimo ikeneye ubushobozi hagati ya code, inyandiko n'udushikirane. Ifise ubushobozi bwa Astra ariko izi token zigabanuka cane.",
       "tagline": "Ubushobozi bwa hafi ya Astra, igiciro gito cane"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "Urwego rworoshe kandi rwihuta rw’igisekuru ca GPT-6 ca OpenAI. Rwiza cane ku bibazo vyihuta n’imirimo yoroshe, ku giciro kingana n’igice c’ica GPT-5.6 Luna.",
+      "tagline": "GPT-6 yoroshe, yihuta"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "Urwego ruringaniye rw’igisekuru ca GPT-6 ca OpenAI. Ni rwiza ku kwandika kwa misi yose, isesengura, no kwandika code ku giciro kingana n’igice c’ica GPT-6.1 Sol.",
+      "tagline": "GPT-6 iringaniye ku misi yose"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "Sol nshasha kuruta izindi, ifise ubumenyi bushasha kuruta GPT-6.1 Sol ku giciro kimwe. Yagenewe imirimo isaba cane mu bijanye na code, inyandiko, n’amaporogarama.",
+      "tagline": "Sol nshasha kuruta izindi, igiciro ni kimwe"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "Model nshasha y’ingenzi ya OpenAI. Yubatswe ku mirimo isaba cane kuva ku ntango gushika ku mpera: ubushakashatsi bwimbitse, isesengura rikomeye, software engineering, n’imirimo miremire y’intambwe nyinshi. Itwara amahera make kuruta GPT-6 Astra.",
+      "tagline": "GPT nshasha y’ingenzi, igiciro kiri hasi"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Opus nshasha ya Anthropic. Ni nziza cane ku nyandiko ndende, ubushakashatsi, coding, n’isesengura ryitondewe, ku giciro kiri hasi kuruta Opus 5. Thinking iguma yaka.",
+      "tagline": "Opus nshasha, igiciro kiri hasi"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "Claude nshasha iringaniye. Ifise ubushobozi bukomeye mu kwandika kwa misi yose, isesengura, na coding, kandi yishura ningoga.",
+      "tagline": "Claude nshasha iringaniye"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "Claude yihuta kuruta izindi, ku giciro c’ica cumi c’ica Haiku 4.5. Ni nziza ku mirimo yihuta aho umuvuduko uhambaye kuruta ubujingere.",
+      "tagline": "Claude yihuta, ifise igiciro gito"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Model ifise ubushobozi bwinshi kuruta izindi ya Anthropic, ku mirimo igoye cane yo gutahura no kwiyumvira, ubushakashatsi, na coding, ku giciro kiri hasi kuruta Fable 5.1. Thinking iguma yaka, rero buri na rimwe kuyikoresha bitwara amahera menshi kuruta Opus.",
+      "tagline": "Model ya Anthropic iri ku rugero rwo hejuru"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Model nini ya Moonshot AI, yagenewe imirimo igoye kuruta iyindi y’abakozi bigenza ubwabo, coding, n’inyandiko ndende. Itwara amahera akubye nk’incuro zibiri n’igice ay’ica Kimi K2.6.",
+      "tagline": "Kimi nini ku mirimo igoye kuruta iyindi"
     }
   },
   "searchMode": {
@@ -2502,7 +2555,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (igerageza)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (inkingi ya kavukire)"
+    "engineAzureSpeechNative": "Azure Speech (inkingi ya kavukire)",
+    "separateSpeakersLabel": "Tandukanya abavuze",
+    "separateSpeakersLanguageHint": "Hitamwo ururimi rw'ivyafashwe amajwi hejuru. Abavuze bashobora gutandukanywa gusa igihe rwamaze gutoranywa.",
+    "speakersNotSeparatedTitle": "Abavuze ntibatandukanijwe",
+    "speakersNotSeparatedWarning": "Abavuze ntibashoboye gutandukanywa, rero ibi vyafashwe amajwi vyanditswe ata birango vy'abavuze.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "Ibi vyafashwe amajwi vyanditswe ata birango vy'abavuze kubera ko ata rurimi rw'ivyafashwe amajwi rwatowe. Kugira uronke ibirango vy'abavuze, hitamwo ururimi hanyuma wongere wohereze ibi vyafashwe amajwi. Kubyohereza kandi bizoharurwa ku rugero rwawe rwo kwandukura ubwa kabiri.",
+      "unsupportedLanguage": "Ibi vyafashwe amajwi vyanditswe ata birango vy'abavuze kubera ko ugutandukanya abavuze kutaboneka kuri urwo rurimi. Kubyohereza kandi ntibizohindura ivyo.",
+      "notConfigured": "Ibi vyafashwe amajwi vyanditswe ata birango vy'abavuze kubera ko ugutandukanya abavuze kutateguwe kuri iyi server. Kubyohereza kandi ntibizohindura ivyo.",
+      "tooLarge": "Ibi vyafashwe amajwi vyanditswe ata birango vy'abavuze kubera ko dosiye irengeye urugero rw'ubunini rwemewe rwo gutandukanya abavuze. Kugira uronke ibirango vy'abavuze, ohereza igice kigufi c'ivyafashwe amajwi. Ivyo bizosubira guharurwa ku rugero rwawe rwo kwandukura.",
+      "tooLong": "Ibi vyafashwe amajwi vyanditswe ata birango vy'abavuze kubera ko ari birebire cane ku gutandukanya abavuze. Kugira uronke ibirango vy'abavuze, ohereza igice kigufi c'ivyafashwe amajwi. Ivyo bizosubira guharurwa ku rugero rwawe rwo kwandukura.",
+      "serviceFailed": "Ibi vyafashwe amajwi vyanditswe ata birango vy'abavuze kubera ko serivisi yo gutandukanya abavuze itashoboye kubitunganya. Kubyohereza kandi mu nyuma bishobora gukora, kandi bizoharurwa ku rugero rwawe rwo kwandukura ubwa kabiri."
+    }
   },
   "documentTranslation": {
     "title": "Guhindura Inyandiko",
@@ -2543,7 +2608,7 @@
     "unofficialLanguageWarning": "Uyu rurimi ntirwashigikiwe ku mugaragaro. Ubwiza bw’inyiguro ntibwigeze bugenzurwa. Turagusavye urondere uwuvuga ururimi neza aze kurusuzuma imbere yo gusangira.",
     "translationSubmitted": "Ihindura riratanguye — PDFs ziriko ziratunganywa mu nyuma.",
     "pendingTitle": "Birahindurwa {filename}…",
-    "pendingHint": "Guhindura PDF bikorwa mu nyuma kandi birashobora gufata iminota mike. Urashobora kubandanya akazi — iyi karata iravugururwa igihe document imaze gutunganirwa, no nyuma yo gusubira kwinjira.",
+    "pendingHint": "Uku guhindura gukorera inyuma kandi gushobora gufata iminota mikeyi. Ushobora kubandanya ukora. Iyi karte iriyunguruza iyo dosiye yiteguye, mbere n'inyuma yo gusubiramwo gufungura.",
     "asyncFailed": "Guhindura document vyaranse: {error}",
     "jobNotFound": "akazi ko guhindura ntikiri kuboneka. Gerageza kandi.",
     "retryPolling": "Subira urabe",
@@ -2559,7 +2624,15 @@
     "saveForbidden": "Nta burenganzira ufise bwo kwandika muri iyo dossier — hitamwo indi ukoresheje “Bika kuri OneDrive”.",
     "saveToOneDriveFailed": "Ntivyashobotse kubika kuri OneDrive — gerageza gusubira.",
     "textVersion": "Version y'inyandiko (DOCX)",
-    "textVersionHint": "Idosiye ya Word ishobora guhindurwa irimwo ibisiguro vyahinduwe, urupapuro kumwe kuri buri rupapuro rw'umwimerere. Iyi dosiye y'ubusiguzi ibika ishusho y'umwimerere."
+    "textVersionHint": "Idosiye ya Word ishobora guhindurwa irimwo ibisiguro vyahinduwe, urupapuro kumwe kuri buri rupapuro rw'umwimerere. Iyi dosiye y'ubusiguzi ibika ishusho y'umwimerere.",
+    "translatingInto": "Biriko birahindurwa mu {language}",
+    "cardLabel": "Ubusobanuro bwa {filename}",
+    "statusPending": "Biriko birahindura {filename} mu {language}. Bishobora gufata iminota mikeyi.",
+    "statusReady": "Ubusobanuro bwa {filename} bwiteguye gukururwa.",
+    "statusFailed": "Ubusobanuro bwa {filename} bwanse.",
+    "failedTitle": "{filename} ntishoboye guhindurwa",
+    "failedJobNotFound": "Igikorwa co guhindura ntikikiboneka. Saba guhindura kandi.",
+    "failedNoDetail": "Serivisi yo guhindura nta mvo yatanze. Ushobora gusaba guhindura kandi."
   },
   "agentsTab": {
     "organizationAgents": {
@@ -5163,7 +5236,84 @@
     "filterPlaceholder": "Rondera connectors",
     "noMatches": "Nta connector bihuye na “{query}”.",
     "enabledLabel": "Irafunguye",
-    "enabledToggle": "Fungura {name}"
+    "enabledToggle": "Fungura {name}",
+    "templateSelectLabel": "Ubwoko bwa connector",
+    "templateCustomOption": "Server ya MCP yihariye (shiramwo aderesi)",
+    "templateSurfaceLabel": "Ico wokwihuza na co",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "Biraboneka muri rusangi",
+      "preview": "Igaragaza ry’imbere",
+      "beta": "Beta"
+    },
+    "templateFieldRequired": "{field} irakenewe",
+    "templateFieldInvalid": "{field} ntiyanditswe mu buryo bwitezwe",
+    "templateFieldTooLong": "{field} ni ndende cane",
+    "templateRejected": "Ibi bipimo ntivyashoboye guhindurwa ngo bibe aderesi yemewe. Bigenzure hanyuma wongere ugerageze.",
+    "templateAddressPreview": "Ihuzwa na {url}",
+    "templateScopesHint": "Urugero rw’uburenganzira uru rutoranywa rukeneye: {scopes}",
+    "templateAcknowledgementRequired": "Shira akamenyetso mu gasandugu kugira wemeze imbere yo kubandanya.",
+    "templateFieldHostNotAllowed": "{field} itegerezwa kurangira kuri kimwe muri ibi: {endings}",
+    "templateFieldReserved": "{field} ni yo aderesi ya “{surface}”. Ahubwo hitamwo ico munsi ya “Ico wokwihuza na co”.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "Hindura {name}",
+    "disconnectNamed": "Tandukanya {name}",
+    "tokenReenterNote": "Token yabitswe ni iy’aderesi ya mbere kandi ntikoreshwa kuri iyi. Injiza token y’iyi aderesi.",
+    "oauthClientIdRequired": "Iyi connector ikeneye client ID iva kuri app yanditswe n’uwo mutanga. Injiza OAuth app yawe hasi aha, canke usabe umuyobozi wawe kuyitegura.",
+    "ownAppRequiredHint": "Uwu mutanga ntiyandika apps mu buryo bwikora, rero kwinjira bisaba client ID y’app yanditswe n’uwo mutanga.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "ID ya konti ya NetSuite",
+        "accountIdHelp": "Nk’uko iboneka muri aderesi yawe ya NetSuite, nk’akarorero 1234567, canke 1234567-sb1 ku sandbox.",
+        "surfaceAll": "Ibikoresho vyose vya NetSuite",
+        "description": "Baza kandi uhindure ivyanditswe vya NetSuite.",
+        "setupHint": "Rema integration record muri NetSuite ifise OAuth 2.0 ikora hamwe na callback address y’iyi app (aderesi y’uru rubuga ikurikiwe na /mcp-oauth-callback) nk’iyo redirect URI yayo. NetSuite isaba ko bihura neza nyene, harimwo na slash ya nyuma. Shira hasi client ID na secret vy’iyo record. Abakoresha bategerezwa kwinjira bakoresheje role itari Administrator."
+      },
+      "matomo": {
+        "hostLabel": "Host ya Matomo",
+        "hostHelp": "Izina rya host ry’urubuga rwawe rwa Matomo, ata https://.",
+        "surfaceReports": "Raporo z’isesengura",
+        "description": "Baza raporo z’isesengura za Matomo.",
+        "setupHint": "Emeza plugin ya McpServer muri Matomo (iza irimwo muri Matomo Cloud, canke igashyirwaho n’intoke ku on-premise). Buri mukoresha ashiramwo auth token yiwe."
+      },
+      "databricks": {
+        "description": "Baza Genie ivyerekeye data zawe za Databricks, koresha SQL, rondera index canke uhamagare function.",
+        "setupHint": "Imbere y’uko umuntu uwo ari we wese ashobora kwinjira, umuyobozi wa konti ya Databricks ategerezwa kwongerako OAuth app connection muri account console (Settings, App connections). Ikeneye callback address y’iyi app, ni ukuvuga aderesi y’uru rubuga ikurikiwe na /mcp-oauth-callback, hamwe na access scopes zerekanywe hasi bivanye n’ico wihuza na co. Console yoshobora kuterekana scope zose; imwe mu zo iterekana itegerezwa gushirwaho kuri connection biciye muri Databricks account API. Databricks ntiyandika apps mu buryo bwikora, rero kwinjira bisaba client ID y’iyo connection. Connection nshasha yoshobora gufata gushika ku minota 30 ngo itangure gukora.",
+        "notePermissions": "Umuntu wese yinjira nk’uwiwe, rero uburenganzira bwiwe bwa Unity Catalog ni bwo bugena ivyo ashobora kubona no guhindura.",
+        "notePreviews": "Amahitamwo yanditseko Preview canke Beta akora gusa iyo umuyobozi amaze kuyugurura muri Databricks.",
+        "dataNotice": "Ibisubizo bisubijwe na workspace birungikwa kuri model y’ikiganiro.",
+        "bearerNote": "Databricks personal access token imara igihe kirekire: iguma ikora gushika irangiye canke ikuweho. Kwinjira ni vyo bifise umutekano kuruta. Nimba ushiramwo token, yihe igihe gito co gukora.",
+        "workspaceHostLabel": "Host ya workspace",
+        "workspaceHostHelp": "Izina rya host riri muri aderesi ya workspace yawe. Ushobora gushiramwo aderesi yose: ikitari izina rya host cose kizokurwaho. Azure, AWS na Google Cloud workspaces ziremewe.",
+        "workspaceIdLabel": "ID ya workspace",
+        "workspaceIdHelp": "Si ngombwa. Ni inomero iza inyuma ya o= muri aderesi ya workspace yawe; kuri Azure ni na yo inomero iza inyuma ya adb- mu izina rya host. Harekera ubusa nimba aderesi ata o= ifise.",
+        "genieAgentIdLabel": "ID ya agent ya Genie",
+        "genieAgentIdHelp": "Gurura agent ya Genie muri Databricks hanyuma ukope ID iri muri tab yayo ya Settings (yahora yitwa space ID).",
+        "catalogLabel": "Catalog",
+        "catalogHelp": "Igice ca mbere c’izina ryuzuye, nk’akarorero main muri main.tools.lookup_customer.",
+        "schemaLabel": "Schema",
+        "indexLabel": "Izina ry'index",
+        "functionLabel": "Izina ry'umukoro",
+        "serverPathLabel": "Inzira ya server",
+        "serverPathHelp": "Igice c'aderesi ya server kiza inyuma ya workspace host, ata slash yo ku ntango. Ku bw'ikorwa canditswe muri Unity Gateway: ai-gateway/mcp-services/ gikurikiwe n'izina ryaco rigizwe n'ibice bitatu. Genie, SQL n'izindi options ziri ku rutonde bifise amahitamwo yavyo munsi ya Ico uhuza.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Baza ibibazo mu mvugo isanzwe mu workspace yose. Abantu bakeneye EXECUTE kuri system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "Agent umwe wa Genie",
+        "surfaceGenieAgentHelp": "Baza agent umwe wa Genie yatoranijwe. Asoma amakuru kandi ntayahindura. Umuyobozi wa workspace ategerezwa gufungura Managed MCP Servers ku rupapuro rwa workspace Previews.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "Ikoresha SQL statements kuri SQL warehouse. Umuyobozi wa konti ategerezwa gufungura Enhanced Unity Gateway preview muri account console.",
+        "surfaceAiSearch": "Index ya AI Search",
+        "surfaceAiSearchHelp": "Irarondera index imwe ya AI Search (yahora yitwa Vector Search). Umuyobozi wa workspace ategerezwa gufungura Managed MCP Servers ku rupapuro rwa workspace Previews.",
+        "surfaceFunction": "Umukoro wa Unity Catalog",
+        "surfaceFunctionHelp": "Ihamagara umukoro umwe wanditswe muri Unity Catalog. Umuyobozi wa workspace ategerezwa gufungura Managed MCP Servers ku rupapuro rwa workspace Previews.",
+        "surfaceCustom": "Iyindi server ya MCP muri workspace",
+        "surfaceCustomHelp": "Server yawe bwite ya MCP iri ku aderesi iri kuri workspace host, nk'ikorwa canditswe muri Unity Gateway. Kwinjira bisaba ai-gateway scope. Ama server acumbikiwe nka Databricks Apps afise aderesi yayo bwite kandi ntashobora guhuzwa hano.",
+        "sqlWarning": "SQL statements zishobora guhindura canke gusiba amakuru kiretse iyo workspace ibuza kwandika. Zikorera kuri SQL warehouse ya workspace, ku giciro ca workspace. Buri statement isaba ukwemeza kwawe kandi ibanza kwerekanywa yose, kiretse iyo uhisemwo kwama wemera tool.",
+        "sqlAcknowledgement": "Ndatahura ko statements zishobora guhindura amakuru kandi ko zikoresha SQL warehouse ya workspace."
+      }
+    },
+    "ownAppHintRequired": "Andikisha porogarama ya OAuth muri konti yawe ya {name} ukoresheje callback URL iri hepfo, hanyuma ushire hano client ID yayo. Siga utu dusandugu ata kirimwo gusa nimba umuyobozi wawe yamaze kuyitegurira bose."
   },
   "modelSources": {
     "connectButtonShort": "Huzako inkomoko ya modere",
@@ -6414,7 +6564,8 @@
       "m365MailDeepScansPerDay": "Deep scan z’amabaruwa ku musi",
       "m365DigestRunsPerDay": "Uburyo bwa digest bwa buri munsi",
       "translationPagesPerDay": "Impapuro z'ibisiguro ku munsi",
-      "ocrPagesPerDay": "Mapapuro ya OCR ku musi"
+      "ocrPagesPerDay": "Mapapuro ya OCR ku musi",
+      "mcpToolCallsPerDay": "Uguhamagara kwa tool za connector ku musi"
     },
     "valueModeLabel": "Ubwoko bw'ipimo",
     "valueAmountLabel": "Ingano y'ipimo",
@@ -6498,7 +6649,8 @@
       "m365MailDeepScansPerDay": "Ivyigwa vyimbitse vya email (digests, deep search, commitments) ku munsi. Igisuzuma cose ni unit 1 n'ubwo haba hari menshi vyasomwa imbere.",
       "m365DigestRunsPerDay": "Digest ya Microsoft 365 yo ku munsi. Urugendo rumwe rugizwe n’isomwa rya Graph nyinshi hamwe n’amashikirizano abiri y’icigwa; kwisanga igihe usubira vyagizwe vyoroshe, naho ivyo defaults birafashe.",
       "translationPagesPerDay": "Impapuro za PDF zashizweko zisabwa ibisiguro ku munsi.",
-      "ocrPagesPerDay": "Mapapuro ya PDF asomwa ukoresheje OCR (kumenya inyandiko ku nyandiko zifotowe) ku musi."
+      "ocrPagesPerDay": "Mapapuro ya PDF asomwa ukoresheje OCR (kumenya inyandiko ku nyandiko zifotowe) ku musi.",
+      "mcpToolCallsPerDay": "Uguhamagara kwa tool za connector ku musi, mu ma connector yose. Uguhamagara kurindira igisubizo cako kubarwa rimwe. Iyo birenze urugero, tools zisubiza ibisubizo vya “gerageza ejo” aho gutuma chat inanirwa."
     },
     "scopeFamily": "Umuryango",
     "scopeModel": "Model",

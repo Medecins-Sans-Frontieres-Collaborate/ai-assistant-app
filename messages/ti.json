@@ -877,7 +877,8 @@
       "retryingModel": "ሞዴል ተስተኻኺ — ኣብ {seconds}s እዚ ደግመን ይፈትን (እተሰርሕ {attempt})…",
       "resumingResponse": "ሓበሬታ ናይ ሞዴል ተሕርነቕ — ከዚ ዝተረፈ’ዩ ደገመ ይቀጥል…",
       "continuingResponse": "እተመልኣኹ መርገጻ ብግዜ ሓደ ደረፍ ሓለፈ — ይቀጥል…",
-      "trimmingContext": "ዝወዝዝ ዓይነት ዝበዝነ ናይ ሞዴል ሓበሬታ — ናይ ቀደም ታሪኽ ይሕርም ደግመን ይፈትን…"
+      "trimmingContext": "ዝወዝዝ ዓይነት ዝበዝነ ናይ ሞዴል ሓበሬታ — ናይ ቀደም ታሪኽ ይሕርም ደግመን ይፈትን…",
+      "waitingForToolResult": "ን{service} ኣብ {tool} ተጸቢዩ ኣሎ ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "{count, plural, one {# መሳርሒ} other {# መሳርሒታት} } ተጠቒሙ",
@@ -945,7 +946,13 @@
       "approveAllButton": "ኩሉ ኣጽደቕ",
       "denyAllButton": "ኩሉ ኣልቦ",
       "applySkillTitle": "ብምግባር ስልኪ “{skill}”?",
-      "skillConsentNote": "ኣድሚን ዝተመደበ ስልኪ ክትግበሩ ትሕቲ በዓል ይሕዝ። ብምፍታው ሓበሻ ምስሓቐ ንእዚ ብሓደ መልስ እዚ ዘይተሓገረ።"
+      "skillConsentNote": "ኣድሚን ዝተመደበ ስልኪ ክትግበሩ ትሕቲ በዓል ይሕዝ። ብምፍታው ሓበሻ ምስሓቐ ንእዚ ብሓደ መልስ እዚ ዘይተሓገረ።",
+      "translateDocumentTitle": "{file} ናብ {language} ትርጉም?",
+      "translateDocumentTitleNumbered": "ተኣሳሲሩ ዘሎ ፋይል {number} ናብ {language} ትርጉም?",
+      "translateDocumentGeneric": "ነዚ ፋይል ትርጉም?",
+      "translateDocumentNote": "PDF ወይ ፕረዘንቴሽን ምትርጓም ካብ መዓልታዊ ፍቓድ ትርጉምካ ገጻት ይጠቀም። እቲ ዝተተርጎመ ፋይል ምስ ተዳለወ ኣብ ትሕቲ መልሲ ይርአ።",
+      "translateDocumentNoteNoPages": "እቲ ዝተተርጎመ ፋይል ምስ ተዳለወ ኣብ ትሕቲ መልሲ ይርአ።",
+      "fullArgumentLabel": "ምሉእ ጽሑፍ ናይ {argument}"
     },
     "openImage": "ስእሊ ክፈት",
     "copyMessage": "መልእኽቲ ቅድሚ",
@@ -1063,7 +1070,8 @@
     "savingToOneDrive": "ኣብ OneDrive የውስኻ…",
     "savedToOneDrive": "{name} ናብ OneDrive ዝተወሰኸ።",
     "saveForbidden": "ንከዚ ፎልደር መዝገብ ምጽናዕ ኣይተፈቀደልኩምን።",
-    "saveToOneDriveFailed": "ናብ OneDrive ምዝገብ ኣይተተኻኸለን — ደጊም።"
+    "saveToOneDriveFailed": "ናብ OneDrive ምዝገብ ኣይተተኻኸለን — ደጊም።",
+    "speakerLabel": "ተዛራባይ {number}"
   },
   "sidebar": {
     "collapseSidebar": "ጎድናዊ ባር ጽብብ",
@@ -2068,6 +2076,51 @@
       "name": "GPT-6.1 Sol",
       "description": "ኣዳራሽ ናብ GPT-6 Sol፡ ንዝዕድሉ ጉዳይ ኣብ ኮድ፣ ደቂ ሓበሬታን፣ ተተግባራትን። ኣብ Astra ክንደይ ብኩነታ ቢድ፡ ዝዕረፍ ቅንዕ token ዋጋ።",
       "tagline": "ኣብ Astra ዝደሓነ ክንደይ፣ ብደቅ ዋጋ"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "ናይ OpenAI GPT-6 ትውልዲ ቀሊልን ቀልጣፋን ደረጃ። ንቕልጡፍ ሕቶታትን ቀለልቲ ዕማማትን ዝበለጸ፣ ብኽፍሊ ካብ GPT-5.6 Luna ወጻኢ ዋጋ ኣለዎ።",
+      "tagline": "ቀሊል፣ ቀልጣፋ GPT-6"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "ናይ OpenAI GPT-6 ትውልዲ ሚዛናዊ ደረጃ። ንመዓልታዊ ጽሕፈት፣ ትንተናን ኮዲንግን ጽቡቕ እዩ፣ ብኽፍሊ ካብ GPT-6.1 Sol ወጻኢ ዋጋ ኣለዎ።",
+      "tagline": "ሚዛናዊ መዓልታዊ GPT-6"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "እቲ ሓድሽ Sol፣ ብተመሳሳሊ ዋጋ ካብ GPT-6.1 Sol ዝያዳ ሓድሽ ፍልጠት ዘለዎ። ንጽኑዕ ስራሕ ኣብ ኮድ፣ ሰነዳትን መተግበሪታትን ዝምችእ።",
+      "tagline": "እቲ ሓድሽ Sol፣ ተመሳሳሊ ዋጋ"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "ናይ OpenAI እቲ ሓድሽ ቀንዲ ሞዴል። ንጽኑዕ ካብ መጀመርታ ክሳብ መወዳእታ ስራሕ ዝተሃንጸ፦ ዓሚቝ ምርምር፣ ዝተሓላለኸ ትንተና፣ software engineering፣ ከምኡውን ነዊሕ ብዙሕ-ደረጃ ዕማማት። ካብ GPT-6 Astra ዝነኣሰ ዋጋ ኣለዎ።",
+      "tagline": "እቲ ሓድሽ GPT ቀንዲ ሞዴል፣ ዝነኣሰ ዋጋ"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "ናይ Anthropic እቲ ሓድሽ Opus። ንነዊሕ ጽሕፈት፣ ምርምር፣ ኮዲንግን ጥንቃቐ ዘለዎ ትንተናን ብሉጽ እዩ፣ ካብ Opus 5 ዝነኣሰ ዋጋ ኣለዎ። Thinking ኩሉ ግዜ ውሉዕ እዩ።",
+      "tagline": "እቲ ሓድሽ Opus፣ ዝነኣሰ ዋጋ"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "እቲ ሓድሽ ሚዛናዊ Claude። ብቕልጡፍ ምላሽ ሓያል መዓልታዊ ጽሕፈት፣ ትንተናን ኮዲንግን ይህብ።",
+      "tagline": "እቲ ሓድሽ ሚዛናዊ Claude"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "እቲ ዝቐልጠፈ Claude፣ ብዓስራይ ክፋል ካብ ዋጋ Haiku 4.5። ንቕልጡፍ ዕማማት ፍጥነት ካብ ዓሚቝነት ኣገዳሲ እንተኾይኑ ጽቡቕ እዩ።",
+      "tagline": "ቀልጣፋ፣ ዝተሓተ ዋጋ Claude"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "ናይ Anthropic ዝበለጸ ዓቕሚ ዘለዎ ሞዴል፣ ንዝኸበደ ምኽንያታዊ ሓሳብ፣ ምርምርን ኮዲንግ ዕማማትን፣ ካብ Fable 5.1 ዝነኣሰ ዋጋ ኣለዎ። Thinking ኩሉ ግዜ ውሉዕ እዩ፣ ስለዚ ነፍሲ ወከፍ ዙር ካብ Opus ዝያዳ ዋጋ ይጠልብ።",
+      "tagline": "ናይ Anthropic መራሒ ሞዴል"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "ናይ Moonshot AI ዝዓበየ ሞዴል፣ ንዝኸበደ agentic ዕማማት፣ ኮዲንግን ነዋሕቲ ሰነዳትን። ካብ Kimi K2.6 ብዛዕባ ክልተን ፈረቓን ዕጽፊ ዝያዳ ዋጋ ኣለዎ።",
+      "tagline": "ንዝኸበደ ስራሕ ዝዓበየ Kimi"
     }
   },
   "searchMode": {
@@ -2502,7 +2555,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (ፈተናዊ)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (ውሽጣዊ ድገፍ)"
+    "engineAzureSpeechNative": "Azure Speech (ውሽጣዊ ድገፍ)",
+    "separateSpeakersLabel": "ተዛረብቲ ፈልይ",
+    "separateSpeakersLanguageHint": "ኣብ ላዕሊ ቋንቋ ቅዳሕ ምረጽ። ቋንቋ ምስ ተወሰነ ጥራይ ተዛረብቲ ክፈላለዩ ይኽእሉ።",
+    "speakersNotSeparatedTitle": "ተዛረብቲ ኣይተፈላለዩን",
+    "speakersNotSeparatedWarning": "ተዛረብቲ ክፈላለዩ ኣይከኣሉን፣ ስለዚ እዚ ቅዳሕ ብዘይ መለለዪ ተዛራባይ ተጽሒፉ።",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "እዚ ቅዳሕ ብዘይ መለለዪ ተዛራባይ ተጽሒፉ ምኽንያቱ ቋንቋ ቅዳሕ ኣይተመርጸን። መለለዪ ተዛራባይ ንምርካብ፣ ቋንቋ ምረጽ እሞ እቲ ቅዳሕ እንደገና ስደዶ። እንደገና ምስዳድ ካብ ፍቓድ ምጽሓፍ ቃልካ ንኻልኣይ ግዜ ይቑጸር።",
+      "unsupportedLanguage": "እዚ ቅዳሕ ብዘይ መለለዪ ተዛራባይ ተጽሒፉ ምኽንያቱ ምፍላይ ተዛረብቲ ንቋንቋኡ የለን። እንደገና ምስዳድ ነዚ ኣይቅይሮን።",
+      "notConfigured": "እዚ ቅዳሕ ብዘይ መለለዪ ተዛራባይ ተጽሒፉ ምኽንያቱ ምፍላይ ተዛረብቲ ኣብዚ ሰርቨር ኣይተዳለወን። እንደገና ምስዳድ ነዚ ኣይቅይሮን።",
+      "tooLarge": "እዚ ቅዳሕ ብዘይ መለለዪ ተዛራባይ ተጽሒፉ ምኽንያቱ እቲ ፋይል ንምፍላይ ተዛረብቲ ካብ ወሰን ዓቐን ንላዕሊ እዩ። መለለዪ ተዛራባይ ንምርካብ፣ ሓጺር ክፋል ናይቲ ቅዳሕ ስደድ። እዚ ካብ ፍቓድ ምጽሓፍ ቃልካ እንደገና ይቑጸር።",
+      "tooLong": "እዚ ቅዳሕ ብዘይ መለለዪ ተዛራባይ ተጽሒፉ ምኽንያቱ ንምፍላይ ተዛረብቲ ኣዝዩ ነዊሕ እዩ። መለለዪ ተዛራባይ ንምርካብ፣ ሓጺር ክፋል ናይቲ ቅዳሕ ስደድ። እዚ ካብ ፍቓድ ምጽሓፍ ቃልካ እንደገና ይቑጸር።",
+      "serviceFailed": "እዚ ቅዳሕ ብዘይ መለለዪ ተዛራባይ ተጽሒፉ ምኽንያቱ ግልጋሎት ምፍላይ ተዛረብቲ ከይሰርሖ ኣይከኣለን። ደሓር እንደገና ምስዳድ ክሰርሕ ይኽእል እዩ፣ እዚ ድማ ካብ ፍቓድ ምጽሓፍ ቃልካ ንኻልኣይ ግዜ ይቑጸር።"
+    }
   },
   "documentTranslation": {
     "title": "ናይ ሰነድ ትርጉም",
@@ -2543,7 +2608,7 @@
     "unofficialLanguageWarning": "እዚ ቋንቋ ብደሓን ኣይተሰርሕን። ጥራይ ትርጉም ኣይተረጋገጸን። ኣብ ምስትተሓቀቱ ቃል ብቋንቋ ዝምልከታ ወይ ብነበሳ የለን ንግሓፉ ኣብርሓ።",
     "translationSubmitted": "ትርጉም መጀመርኡ — PDFታት ኣብ ቅድሚ መስመር ትሰርሕ።",
     "pendingTitle": "{filename} ተተርጎምካ…",
-    "pendingHint": "ትርጉም PDF ዝርከበ ኣብ ቅድሚ መስመር ኣይብርጽኡን። ንገርና ስራሕልካ ቀጺሉ — ብዝተዘለኹም ፋይል ዝተዘዋወሩ ኣብዚ ካርድ ይዘርከብ፡ ንከኣ ኣብ ትሕዝቶ ክትረኽቡ።",
+    "pendingHint": "እዚ ትርጉም ኣብ ጀርባ ይሰርሕ ኣሎ እሞ ገለ ደቓይቕ ክወስድ ይኽእል። ስራሕካ ክትቕጽል ትኽእል ኢኻ። እቲ ፋይል ምስ ተዳለወ እዚ ካርድ ይዘምን፣ ምስ እንደገና ገጽ እንተ ጸዓንካ እውን።",
     "asyncFailed": "ትርጉም መደብ ኣፍኢኡ፡ {error}",
     "jobNotFound": "ትርጉም ስራሕ ኣይተረኸበን። ኣደላይ ፈትኑ።",
     "retryPolling": "ብደጋሚ ፈትኑ",
@@ -2559,7 +2624,15 @@
     "saveForbidden": "ንከዚ ፎልደር ምዝገብ ዝተኣክልኩም ፈቃድ የብልኩምን — ካልእ ብ “ን OneDrive ውሰኹ” ምረፁ።",
     "saveToOneDriveFailed": "ናብ OneDrive ምዝገብ ኣይተተኻኸለን — ደጊም።",
     "textVersion": "ፅሑፍ ዝሓዘ ሓሳብ (DOCX)",
-    "textVersionHint": "ዝተተዛዘለ ናይ Word ፋይል ኣብኡ ዝተተርጐሞ ጽሑፍ፣ ናይ እዋኑ ገጻት ናይ ሓደ ገጽ፡ ብሓላፊ ፋይል ድማ ውድብ ስርዓት ኣዝዩ ይጽዕብ።"
+    "textVersionHint": "ዝተተዛዘለ ናይ Word ፋይል ኣብኡ ዝተተርጐሞ ጽሑፍ፣ ናይ እዋኑ ገጻት ናይ ሓደ ገጽ፡ ብሓላፊ ፋይል ድማ ውድብ ስርዓት ኣዝዩ ይጽዕብ።",
+    "translatingInto": "ናብ {language} ይትርጎም ኣሎ",
+    "cardLabel": "ትርጉም {filename}",
+    "statusPending": "{filename} ናብ {language} ይትርጎም ኣሎ። እዚ ገለ ደቓይቕ ክወስድ ይኽእል።",
+    "statusReady": "ትርጉም {filename} ንምውራድ ተዳልዩ ኣሎ።",
+    "statusFailed": "ትርጉም {filename} ኣይተሳኽዐን።",
+    "failedTitle": "{filename} ክትርጎም ኣይተኻእለን",
+    "failedJobNotFound": "እቲ ስራሕ ትርጉም ደጊም የለን። እንደገና ትርጉም ሕተት።",
+    "failedNoDetail": "እቲ ግልጋሎት ትርጉም ምኽንያት ኣይሃበን። እንደገና ትርጉም ክትሓትት ትኽእል ኢኻ።"
   },
   "agentsTab": {
     "organizationAgents": {
@@ -5163,7 +5236,84 @@
     "filterPlaceholder": "ተዘራቢታት ድለ",
     "noMatches": "ተዘራቢታት ን “{query}” ኣይመሳሰሉን።",
     "enabledLabel": "ተኣገልጦ ኣሎ",
-    "enabledToggle": "{name} ኣእምሮ"
+    "enabledToggle": "{name} ኣእምሮ",
+    "templateSelectLabel": "ዓይነት ኮኔክተር",
+    "templateCustomOption": "Custom MCP server (ኣድራሻ ኣእቱ)",
+    "templateSurfaceLabel": "እንታይ ክትራኸብ",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "ብሓፈሻ ዝርከብ",
+      "preview": "ቅድመ-ርእይቶ",
+      "beta": "ቤታ"
+    },
+    "templateFieldRequired": "{field} የድሊ",
+    "templateFieldInvalid": "{field} ብትጽቢት ዝተደለየ ቅርጺ ኣይኮነን",
+    "templateFieldTooLong": "{field} ኣዝዩ ነዊሕ እዩ",
+    "templateRejected": "እዞም ክብሪታት ናብ ትኽክለኛ ኣድራሻ ክቕየሩ ኣይከኣሉን። መርምሮም እሞ ደጊምካ ፈትን።",
+    "templateAddressPreview": "ናብ {url} ይራኸብ",
+    "templateScopesHint": "እዚ ኣማራጺ ዝደልዮ ዓይነታት ፍቓድ መእተዊ: {scopes}",
+    "templateAcknowledgementRequired": "ቅድሚ ምቕጻልካ ንምርግጋጽ ነቲ ሳጹን ምልክት ግበር።",
+    "templateFieldHostNotAllowed": "{field} ብሓደ ካብዞም ክውድእ ኣለዎ: {endings}",
+    "templateFieldReserved": "{field} ኣድራሻ “{surface}” እዩ። ኣብ “እንታይ ክትራኸብ” እንተኾይኑ ንእኡ ምረጽ።",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "{name} ኣርትዕ",
+    "disconnectNamed": "{name} ኣቋርጽ",
+    "tokenReenterNote": "እቲ ዝተቐመጠ token ናይቲ ቀዳማይ ኣድራሻ እዩ እሞ ንዚኣ ኣይጥቀምን። ናይዚ ኣድራሻ token ኣእቱ።",
+    "oauthClientIdRequired": "እዚ ኮኔክተር ካብ provider ዝተመዝገበ app ዝመጸ client ID ይደሊ። ናይ ገዛእ ርእስኻ OAuth app ኣብ ታሕቲ ኣእቱ፣ ወይ ኣስተዳዳሪኻ ከዳልዎ ሕተት።",
+    "ownAppRequiredHint": "እዚ provider apps ብራሱ ኣይምዝግብን እዩ፣ ስለዚ ምእታው ናይ provider ዝተመዝገበ app ዘለዎ client ID ይደሊ።",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "NetSuite account ID",
+        "accountIdHelp": "ኣብ ኣድራሻ NetSuite ከም ዝርአ እዩ፣ ንምሳሌ 1234567፣ ወይ ን sandbox 1234567-sb1።",
+        "surfaceAll": "ኩሎም ናይ NetSuite tools",
+        "description": "ናይ NetSuite records ሕቶ ኣቕርብን ኣዘምንን።",
+        "setupHint": "ኣብ NetSuite OAuth 2.0 ዝነቕሐ integration record ፍጠር እሞ ናይዚ app callback address (ኣድራሻ ናይዚ site ብ /mcp-oauth-callback ዝስዕብ) ከም redirect URI ግበሮ። NetSuite ልክዕ ዝመሳሰል ክኸውን ይደሊ፣ trailing slash እውን ሓዊሱ። እቲ client ID እና secret ናይቲ record ኣብ ታሕቲ ለጥፍ። ተጠቀምቲ ብ non-Administrator role ክኣትዉ ኣለዎም።"
+      },
+      "matomo": {
+        "hostLabel": "Matomo host",
+        "hostHelp": "ናይ ናትካ Matomo site host name፣ https:// ከይሓወሰ።",
+        "surfaceReports": "ናይ analytics ሪፖርታት",
+        "description": "ናይ Matomo analytics ሪፖርታት ሕቶ ኣቕርብ።",
+        "setupHint": "ኣብ Matomo ነቲ McpServer plugin ኣንቅሕ (ኣብ Matomo Cloud ኣብ ውሽጡ ኣሎ፣ ኣብ on-premise ብኢድካ ይተከል)። ነፍሲ ወከፍ ተጠቃሚ ናይ ገዛእ ርእሱ auth token ይለጥፍ።"
+      },
+      "databricks": {
+        "description": "ብዛዕባ ዳታ Databricks ካብ Genie ሕተት፣ SQL ኣካይድ፣ index ድለ ወይ ተግባር ጸውዕ።",
+        "setupHint": "ሰብ ክኣቱ ቅድሚ ምኽኣሉ፣ ናይ Databricks account admin ኣብ account console (Settings, App connections) OAuth app connection ክውስኽ ኣለዎ። እዚ ናይዚ app callback address ይደሊ፣ እዚ ድማ ኣድራሻ ናይዚ site ብ /mcp-oauth-callback ዝስዕብ እዩ፣ ከምኡውን ነቶም ትራኸብ ኣብ ታሕቲ ዝተርኣዩ ዓይነታት ፍቓድ መእተዊ ይደሊ። እቲ console ኩሉ scope ኣይክዝርዝርን ይኽእል፤ ሓደ ካብ ዘይዝርዝሮ ብ Databricks account API ኣብቲ connection ክቕየር ኣለዎ። Databricks apps ብራሱ ኣይምዝግብን እዩ፣ ስለዚ ምእታው ናይቲ connection client ID ይደሊ። ሓድሽ connection ክሰርሕ ክሳብ 30 ደቒቕ ክወስድ ይኽእል።",
+        "notePermissions": "ነፍሲ ወከፍ ሰብ ብስሙ ይኣቱ፣ ስለዚ ናይ ገዛእ ርእሱ Unity Catalog permissions እንታይ ክርኢን ክቕይርን ከም ዝኽእል ይውስን።",
+        "notePreviews": "Preview ወይ Beta ተባሂሎም ዝተምልከቱ ኣማራጺታት ኣስተዳዳሪ ኣብ Databricks ምስ ኣንቀሖም ጥራይ ይሰርሑ።",
+        "dataNotice": "ካብ workspace ዝተመለሱ ውጽኢታት ናብ chat model ይልኣኹ።",
+        "bearerNote": "Databricks personal access token ነዊሕ-ግዜ ዝነብር እዩ፤ ክሳብ ዝውዳእ ወይ ዝስረዝ ይሰርሕ ይቕጽል። ብምእታው ዝያዳ ውሑስ እዩ። token እንተለጢፍካ፣ ሓጺር ዕድመ ሃቦ።",
+        "workspaceHostLabel": "Workspace host",
+        "workspaceHostHelp": "ኣብ ኣድራሻ workspace ዘሎ host name። ምሉእ ኣድራሻ ክትለጥፍ ትኽእል ኢኻ፤ host name ካብ ወጻኢ ዘሎ ኩሉ ይእለ። Azure, AWS እና Google Cloud workspaces ይቕበሉ እዮም።",
+        "workspaceIdLabel": "Workspace ID",
+        "workspaceIdHelp": "ኣማራጺ። ኣብ ኣድራሻ workspace ድሕሪ o= ዘሎ ቁጽሪ፤ ኣብ Azure እውን ኣብ host name ድሕሪ adb- ዘሎ ቁጽሪ እዩ። እቲ ኣድራሻ o= እንተዘይብሉ ባዶ ሕደጎ።",
+        "genieAgentIdLabel": "Genie agent ID",
+        "genieAgentIdHelp": "ነቲ Genie agent ኣብ Databricks ክፈትሞ ካብ Settings tab እቲ ID ቕዳሕ (ቀደም ናይ space ID ይበሃል ነይሩ)።",
+        "catalogLabel": "Catalog",
+        "catalogHelp": "ናይቲ full name ቀዳማይ ክፍሊ፣ ንምሳሌ main ኣብ main.tools.lookup_customer።",
+        "schemaLabel": "Schema",
+        "indexLabel": "ስም ናይ ኢንዴክስ",
+        "functionLabel": "ስም ናይ ፋንክሽን",
+        "serverPathLabel": "መንገዲ ሰርቨር",
+        "serverPathHelp": "እቲ ክፍሊ ናይ ኣድራሻ ሰርቨር ድሕሪ workspace host ዝመጽእ እዩ፣ ብዘይ ቀዳማይ slash። ኣብ Unity Gateway ዝተመዝገበ ኣገልግሎት እንተኾይኑ፦ ai-gateway/mcp-services/ ከምኡውን ድሕሪኡ እቲ ሰለስተ-ክፍሊ ስሙ። Genie፣ SQL ከምኡውን እቶም ካልኦት ዝተዘርዘሩ ኣማራጺታት ኣብ What to connect ናይ ገዛእ ምርጫ ኣለዎም።",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "ኣብ ምሉእ workspace ብቐሊል ቋንቋ ሕቶታት ሕተቱ። ሰባት ኣብ system.ai.genie_one_mcp EXECUTE ክህልዎም ኣለዎም።",
+        "surfaceGenieAgent": "ሓደ Genie agent",
+        "surfaceGenieAgentHelp": "ሓደ ዝተመረጸ Genie agent ሕተቱ። ዳታ የንብብ እምበር ኣይቅይሮን እዩ። ሓደ workspace admin ኣብ ገጽ workspace Previews Managed MCP Servers ከብርሆ ኣለዎ።",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "ኣብ SQL warehouse SQL statements የካይድ። ሓደ account admin ኣብ account console ነቲ Enhanced Unity Gateway preview ከብርሆ ኣለዎ።",
+        "surfaceAiSearch": "AI Search ኢንዴክስ",
+        "surfaceAiSearchHelp": "ሓደ AI Search ኢንዴክስ (ቅድሚ ሕጂ Vector Search ዝብል ዝነበረ) ይደሊ። ሓደ workspace admin ኣብ ገጽ workspace Previews Managed MCP Servers ከብርሆ ኣለዎ።",
+        "surfaceFunction": "Unity Catalog ፋንክሽን",
+        "surfaceFunctionHelp": "ኣብ Unity Catalog ዝተመዝገበ ሓደ ፋንክሽን ይጽውዕ። ሓደ workspace admin ኣብ ገጽ workspace Previews Managed MCP Servers ከብርሆ ኣለዎ።",
+        "surfaceCustom": "ካልእ MCP server ኣብ workspace",
+        "surfaceCustomHelp": "ናትኩም ገዛእ ርእስኹም MCP server ኣብ ኣድራሻ ናይ workspace host፣ ከም ኣብ Unity Gateway ዝተመዝገበ ኣገልግሎት። ምእታው ን ai-gateway scope ይሓትት። ከም Databricks Apps ዝተኣናገዱ ሰርቨራት ናይ ገዛእ ኣድራሻ ኣለዎም እና ኣብዚ ክራኸቡ ኣይክእሉን።",
+        "sqlWarning": "SQL statements እቲ workspace ጽሑፍ እንተዘይከልከለ ዳታ ክቕይሩ ወይ ክድምስሱ ይኽእሉ እዮም። ኣብ SQL warehouse ናይቲ workspace ይካየዱ፣ ብወጻኢ ናይቲ workspace። ነፍሲ ወከፍ statement ቅድሚ ምክያዱ ብምሉእ ይርአ እሞ ፍቓድኩም ይሓትት፣ እንተዘይኮይኑ ነቲ tool ኩሉ ግዜ ከም ዝጸድቕ እንተመረጽኩም።",
+        "sqlAcknowledgement": "statements ዳታ ክቕይሩ ከም ዝኽእሉን ከምኡውን ነቲ SQL warehouse ናይቲ workspace ከም ዝጥቀሙን ተረዲአ ኣለኹ።"
+      }
+    },
+    "ownAppHintRequired": "ኣብ መለለዪ URL ኣብ ታሕቲ ዘሎ callback URL ብምጥቃም ኣብ ኣካውንት {name} ናይ OAuth app መዝግብ፣ ከዚ ድማ ናቱ client ID ኣብዚ ለጥፍ። እዞም ሳጹናት እንተ ኣስተዳዳሪኻ ንኹሉ ሰብ ቀዲሙ ኣዳልዩሎም እንተ ዘይኮይኑ ጥራይ ባዶ ተዓውቶም።"
   },
   "modelSources": {
     "connectButtonShort": "ሞዴል ምንጪ ምትሕናው",
@@ -6414,7 +6564,8 @@
       "m365MailDeepScansPerDay": "ናይ ሜይል ብዝተስተዋዅነ ፍለጥ ብሕደግ",
       "m365DigestRunsPerDay": "ዕለታዊ ዝተደገመ ማህደር ፍርዲ",
       "translationPagesPerDay": "ገጻት ናይ ደብተር ትርጉም ባህሪ ናይ ኣለዋዋሊ መዓልቲ",
-      "ocrPagesPerDay": "ገፅታት OCR ብ መዓልቲ"
+      "ocrPagesPerDay": "ገፅታት OCR ብ መዓልቲ",
+      "mcpToolCallsPerDay": "ጻውዒታት መሳርሒ connector ንመዓልቲ"
     },
     "valueModeLabel": "ዓይነት መድረ",
     "valueAmountLabel": "መጠን መድረ",
@@ -6498,7 +6649,8 @@
       "m365MailDeepScansPerDay": "ብሓባር ዝተፈጠሩ ምምርኣይ መንጸባር ኢሜል (digest, deep search, commitments) በዓል መዓልቲ። ካብ ናይቲ ዝተረኸበ ዝግበር ውሽጢ አይተለየን።",
       "m365DigestRunsPerDay": "Microsoft 365 ዕለታዊ ዝተደገመ ማህደር ፍርዲ ብናይ ዕለት፡ ኣንድ ፍርዲ ውስተ ዓይነት ዝኣተወ ብብርሀነት ይኸውን፡ እንተማሃበር ፋይን ብዘይ ወጻኢ ይተሓበሩ፣ ፍርዲ ኣብ ሕጂ ከተምርጡን ኣብ ቀዳማይ ምውናስ ቀሊል ክህልዉዎ ይዘይ፣ ዚኣኸውን ዘይምልከት ዘለዎ።",
       "translationPagesPerDay": "PDF ገጻት ትርጉም ናይ ደብተር ምህበስ ኣብ መዓልቲ.",
-      "ocrPagesPerDay": "PDF ገፅታት ብ OCR (ትምኒት ጽሑፍ ን ዝተስናኽተ ድንበት) ብ መዓልቲ።"
+      "ocrPagesPerDay": "PDF ገፅታት ብ OCR (ትምኒት ጽሑፍ ን ዝተስናኽተ ድንበት) ብ መዓልቲ።",
+      "mcpToolCallsPerDay": "ጻውዒታት ናብ መሳርሒታት connector ንመዓልቲ፣ ኣብ ኩሎም connectors ብሓባር። ንገዛእ ውጽኢቱ ዝጽበ ሓደ ጻውዒት ሓንሳብ ጥራይ ይቑጸር። ልዕሊ እቲ ደረት፣ መሳርሒታት ኣብ ክንዲ ንዕላል ከይወድቕ “try again tomorrow” ዝብል ውጽኢት ይመልሱ።"
     },
     "scopeFamily": "ህይወታዊ ቤት",
     "scopeModel": "ሞዴል",

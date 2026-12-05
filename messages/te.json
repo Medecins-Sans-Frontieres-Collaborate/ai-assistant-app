@@ -817,7 +817,8 @@
       "retryingModel": "మోడల్ వ్యस्तంగా ఉంది — {seconds} సెకండ్లలో మళ్ళీ ప్రయత్నిస్తోంది (ప్రయత్నం {attempt})…",
       "resumingResponse": "మోడల్‌కి కనెక్షన్ తెగిపోయింది — ఎక్కడ ఆగిందో అక్కడినుంచి కొనసాగిస్తూ…",
       "continuingResponse": "జవాబు పొడవు పరిమితికి చేరింది — కొనసాగిస్తోంది…",
-      "trimmingContext": "చర్చ చాలా పొడవుగా ఉంది — పాత చరిత్రను తరుగుతోంది, మళ్ళీ ప్రయత్నిస్తోంది…"
+      "trimmingContext": "చర్చ చాలా పొడవుగా ఉంది — పాత చరిత్రను తరుగుతోంది, మళ్ళీ ప్రయత్నిస్తోంది…",
+      "waitingForToolResult": "{service} పై {tool} కోసం వేచి చూస్తోంది ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "{count, plural, one {# టూల్ వాడింది} other {# టూల్స్ వాడింది}}",
@@ -885,7 +886,13 @@
       "approveAllButton": "అన్నింటిని అనుమతించు",
       "denyAllButton": "అన్నింటిని నిరాకరించు",
       "applySkillTitle": "“{skill}” నైపుణ్యాన్ని వర్తించాలా?",
-      "skillConsentNote": "ఈ నైపుణ్యాన్ని వర్తింపజేయేముందు అడగాలనగా ఒక అడ్మిన్ అమర్చారు. అనుమతిస్తే దీని మార్గదర్శనం ఈ సమాధానానికి మాత్రమే లోడౌట్ అవుతుంది."
+      "skillConsentNote": "ఈ నైపుణ్యాన్ని వర్తింపజేయేముందు అడగాలనగా ఒక అడ్మిన్ అమర్చారు. అనుమతిస్తే దీని మార్గదర్శనం ఈ సమాధానానికి మాత్రమే లోడౌట్ అవుతుంది.",
+      "translateDocumentTitle": "{file}ను {language}లోకి అనువదించాలా?",
+      "translateDocumentTitleNumbered": "జతచేసిన ఫైల్ {number}ను {language}లోకి అనువదించాలా?",
+      "translateDocumentGeneric": "ఈ ఫైల్‌ను అనువదించాలా?",
+      "translateDocumentNote": "PDF లేదా ప్రెజెంటేషన్‌ను అనువదించడం వల్ల మీ రోజువారీ అనువాద పరిమితిలోని పేజీలు ఉపయోగించబడతాయి. అనువదించిన ఫైల్ సిద్ధమైనప్పుడు ప్రతిస్పందన క్రింద కనిపిస్తుంది.",
+      "translateDocumentNoteNoPages": "అనువదించిన ఫైల్ సిద్ధమైనప్పుడు ప్రతిస్పందన క్రింద కనిపిస్తుంది.",
+      "fullArgumentLabel": "{argument} యొక్క పూర్తి పాఠ్యం"
     },
     "openImage": "చిత్రాన్ని తెరవు",
     "copyMessage": "సందేశాన్ని కాపీ చేయి",
@@ -1548,7 +1555,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (పరీక్షణలో ఉంది)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (స్థానిక మద్దతుతో)"
+    "engineAzureSpeechNative": "Azure Speech (స్థానిక మద్దతుతో)",
+    "separateSpeakersLabel": "వక్తలను వేరు చేయండి",
+    "separateSpeakersLanguageHint": "పై భాగంలో రికార్డింగ్ భాషను ఎంచుకోండి. అది సెట్ చేసినప్పుడే వక్తలను వేరు చేయవచ్చు.",
+    "speakersNotSeparatedTitle": "వక్తలు వేరు చేయబడలేదు",
+    "speakersNotSeparatedWarning": "వక్తలను వేరు చేయడం సాధ్యపడలేదు, కాబట్టి ఈ రికార్డింగ్ వక్తల లేబుళ్లు లేకుండా లిప్యంతరీకరించబడింది.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "రికార్డింగ్ భాష ఎంచుకోలేదు కాబట్టి ఈ రికార్డింగ్ వక్తల లేబుళ్లు లేకుండా లిప్యంతరీకరించబడింది. వక్తల లేబుళ్లు పొందడానికి, భాషను ఎంచుకుని రికార్డింగ్‌ను మళ్లీ పంపండి. మళ్లీ పంపితే మీ ట్రాన్స్‌క్రిప్షన్ పరిమితిలో రెండోసారి లెక్కించబడుతుంది.",
+      "unsupportedLanguage": "ఈ భాషకు వక్తలను వేరు చేసే సౌకర్యం అందుబాటులో లేకపోవడంతో ఈ రికార్డింగ్ వక్తల లేబుళ్లు లేకుండా లిప్యంతరీకరించబడింది. మళ్లీ పంపినా ఇది మారదు.",
+      "notConfigured": "ఈ సర్వర్‌లో వక్తలను వేరు చేసే ఏర్పాటు లేకపోవడంతో ఈ రికార్డింగ్ వక్తల లేబుళ్లు లేకుండా లిప్యంతరీకరించబడింది. మళ్లీ పంపినా ఇది మారదు.",
+      "tooLarge": "వక్తలను వేరు చేయడానికి అనుమతించిన పరిమాణ పరిమితిని ఈ ఫైల్ మించడంతో ఈ రికార్డింగ్ వక్తల లేబుళ్లు లేకుండా లిప్యంతరీకరించబడింది. వక్తల లేబుళ్లు పొందడానికి, రికార్డింగ్‌లోని చిన్న భాగాన్ని పంపండి. అది మీ ట్రాన్స్‌క్రిప్షన్ పరిమితిలో మళ్లీ లెక్కించబడుతుంది.",
+      "tooLong": "వక్తలను వేరు చేయడానికి ఇది చాలా పొడవుగా ఉండడంతో ఈ రికార్డింగ్ వక్తల లేబుళ్లు లేకుండా లిప్యంతరీకరించబడింది. వక్తల లేబుళ్లు పొందడానికి, రికార్డింగ్‌లోని చిన్న భాగాన్ని పంపండి. అది మీ ట్రాన్స్‌క్రిప్షన్ పరిమితిలో మళ్లీ లెక్కించబడుతుంది.",
+      "serviceFailed": "వక్తలను వేరు చేసే సేవ దీనిని ప్రాసెస్ చేయలేకపోవడంతో ఈ రికార్డింగ్ వక్తల లేబుళ్లు లేకుండా లిప్యంతరీకరించబడింది. తర్వాత మళ్లీ పంపితే పని చేయవచ్చు, మరియు అది మీ ట్రాన్స్‌క్రిప్షన్ పరిమితిలో రెండోసారి లెక్కించబడుతుంది."
+    }
   },
   "importBackupParseError": "బ్యాకప్ ఫైల్‌ను విశ్లేషించడంలో విఫలమైంది. దయచేసి ఇది సరైన JSON కనుక నిర్ధారించండి.",
   "emptyState": {
@@ -2066,6 +2085,51 @@
       "name": "GPT-6.1 Sol",
       "description": "కోడ్, డాక్యుమెంట్లు, అప్లికేషన్‌లలో అత్యంత అవసరమైన పనులకు GPT-6 Solకి అప్‌గ్రేడ్. తక్కువ టోకెన్ ధరలో Astra సామర్థ్యాన్ని అందిస్తుంది.",
       "tagline": "Astra వెంటనే స్థాయికి దగ్గరగా, ఖర్చు తక్కువ"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "OpenAI యొక్క GPT-6 తరం లోని తేలికైన, వేగవంతమైన స్థాయి. త్వరిత ప్రశ్నలు మరియు సులభమైన పనులకు ఉత్తమం, GPT-5.6 Luna ఖర్చులో సుమారు సగం ధరకు.",
+      "tagline": "తేలికైన, వేగవంతమైన GPT-6"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "OpenAI యొక్క GPT-6 తరం లోని సమతుల్య స్థాయి. రోజువారీ రచన, విశ్లేషణ, మరియు కోడింగ్‌కు అనుకూలం, GPT-6.1 Sol ఖర్చులో సగం ధరకు.",
+      "tagline": "సమతుల్య రోజువారీ GPT-6"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "అత్యంత కొత్త Sol, అదే ధరకు GPT-6.1 Sol కంటే మరింత తాజా జ్ఞానంతో. కోడ్, పత్రాలు, మరియు అప్లికేషన్లలో కఠినమైన పనుల కోసం.",
+      "tagline": "అత్యంత కొత్త Sol, అదే ధర"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "OpenAI యొక్క అత్యంత కొత్త ఫ్లాగ్‌షిప్. కఠినమైన end-to-end పనుల కోసం రూపొందించబడింది: లోతైన పరిశోధన, క్లిష్టమైన విశ్లేషణ, software engineering, మరియు దీర్ఘ బహుళ-దశ పనులు. GPT-6 Astra కంటే తక్కువ ఖర్చు.",
+      "tagline": "అత్యంత కొత్త GPT ఫ్లాగ్‌షిప్, తక్కువ ఖర్చు"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Anthropic యొక్క అత్యంత కొత్త Opus. దీర్ఘ రచన, పరిశోధన, కోడింగ్, మరియు జాగ్రత్త విశ్లేషణకు అద్భుతం, Opus 5 కంటే తక్కువ ఖర్చుతో. Thinking ఎప్పుడూ on లో ఉంటుంది.",
+      "tagline": "అత్యంత కొత్త Opus, తక్కువ ఖర్చు"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "అత్యంత కొత్త సమతుల్య Claude. త్వరిత స్పందనలతో బలమైన రోజువారీ రచన, విశ్లేషణ, మరియు కోడింగ్.",
+      "tagline": "అత్యంత కొత్త సమతుల్య Claude"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "అత్యంత వేగవంతమైన Claude, Haiku 4.5 ఖర్చులో పదవ వంతు ధరకు. లోతుకంటే వేగం ముఖ్యమైన త్వరిత పనులకు అనుకూలం.",
+      "tagline": "వేగవంతమైన, తక్కువ-ఖర్చు Claude"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Anthropic యొక్క అత్యంత సామర్థ్యవంతమైన మోడల్, అత్యంత కఠినమైన reasoning, research, మరియు coding పనుల కోసం, Fable 5.1 కంటే తక్కువ ఖర్చుతో. Thinking ఎప్పుడూ on లో ఉంటుంది, కాబట్టి ప్రతి టర్న్ Opus కంటే ఎక్కువ ఖర్చవుతుంది.",
+      "tagline": "Anthropic యొక్క frontier మోడల్"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Moonshot AI యొక్క పెద్ద మోడల్, మరింత కఠినమైన agentic పనులు, coding, మరియు దీర్ఘ పత్రాల కోసం. Kimi K2.6 కంటే సుమారు రెండున్నర రెట్లు ఎక్కువ ఖర్చు.",
+      "tagline": "కఠినమైన పనికి పెద్ద Kimi"
     }
   },
   "searchMode": {
@@ -2335,7 +2399,8 @@
     "savingToOneDrive": "OneDriveలో సేవ్ చేస్తోంది…",
     "savedToOneDrive": "{name}ను OneDriveలో సేవ్ చేసింది.",
     "saveForbidden": "ఆ ఫోల్డర్‌కు రాయడానికి మీకు అనుమతి లేదు.",
-    "saveToOneDriveFailed": "OneDriveలో సేవ్ చేయడం కాలేదు — మరలా ప్రయత్నించండి."
+    "saveToOneDriveFailed": "OneDriveలో సేవ్ చేయడం కాలేదు — మరలా ప్రయత్నించండి.",
+    "speakerLabel": "వక్త {number}"
   },
   "userMessage": {
     "open": "తెరవండి",
@@ -2545,7 +2610,7 @@
     "unofficialLanguageWarning": "ఈ భాష అధికారికంగా మద్దతు ఇవ్వబడలేదు. అనువాద నాణ్యతను నిర్ధారించలేదని గమనించండి. దయచేసి ఫలితాన్ని పూర్ణంగా తెలుసుకున్న లేదా మాతృ భాష మాట్లాడే వ్యక్తి ద్వారా రివ్యూ చేయించుకున్న తరువాత మాత్రమే పంచుకోండి.",
     "translationSubmitted": "అనువాదం ప్రారంభమైంది — PDFలు బ్యాక్‌గ్రౌండ్‌లో ప్రాసెస్ అవుతాయి.",
     "pendingTitle": "{filename} అనువదిస్తున్నారు...",
-    "pendingHint": "PDF అనువాదాలు బ్యాక్‌గ్రౌండ్‌లో జరుగుతాయి మరియు కొన్ని నిమిషాలు పట్టవచ్చు. మీరు పని కొనసాగించొచ్చు — దస్త్రం సిద్ధంగా ఉన్నప్పుడు (రిలోడ్ చేసిన తర్వాత కూడా) ఈ కార్డ్ అప్డేట్ అవుతుంది.",
+    "pendingHint": "ఈ అనువాదం నేపథ్యంగా నడుస్తుంది మరియు కొన్ని నిమిషాలు పట్టవచ్చు. మీరు మీ పని కొనసాగించవచ్చు. ఫైల్ సిద్ధమైనప్పుడు, రీలోడ్ చేసిన తర్వాత కూడా, ఈ కార్డ్ నవీకరించబడుతుంది.",
     "asyncFailed": "డాక్యుమెంట్ అనువాదం విఫలమైంది: {error}",
     "jobNotFound": "అనువాద పని అందుబాటులో లేదు. దయచేసి మళ్లీ ప్రయత్నించండి.",
     "retryPolling": "మళ్లీ పరిశీలించండి",
@@ -2561,7 +2626,15 @@
     "saveForbidden": "ఆ ఫోల్డర్‌కు రాయడానికి మీకు అనుమతి లేదు — “OneDriveలో సేవ్ చేయి”తో మరొకదాన్ని ఎంచుకోండి.",
     "saveToOneDriveFailed": "OneDriveలో సేవ్ కావడం కాలేదు — దయచేసి మరలా ప్రయత్నించండి.",
     "textVersion": "టెక్స్ట్ వెర్షన్ (DOCX)",
-    "textVersionHint": "అనువదించిన వచనంతో కూడిన ఎడిట్ చేయదగిన Word ఫైల్, ప్రతి మూలపేజీకి ఒకటి. అనువాద ఫైల్‌లో అసలు ఫార్మాట్ ఉంటుంది."
+    "textVersionHint": "అనువదించిన వచనంతో కూడిన ఎడిట్ చేయదగిన Word ఫైల్, ప్రతి మూలపేజీకి ఒకటి. అనువాద ఫైల్‌లో అసలు ఫార్మాట్ ఉంటుంది.",
+    "translatingInto": "{language}లోకి అనువదిస్తోంది",
+    "cardLabel": "{filename} యొక్క అనువాదం",
+    "statusPending": "{filename}ను {language}లోకి అనువదిస్తోంది. దీనికి కొన్ని నిమిషాలు పట్టవచ్చు.",
+    "statusReady": "{filename} యొక్క అనువాదం డౌన్‌లోడ్ చేయడానికి సిద్ధంగా ఉంది.",
+    "statusFailed": "{filename} యొక్క అనువాదం విఫలమైంది.",
+    "failedTitle": "{filename}ను అనువదించలేకపోయాం",
+    "failedJobNotFound": "అనువాద పని ఇకపై అందుబాటులో లేదు. మళ్లీ అనువాదం కోసం అడగండి.",
+    "failedNoDetail": "అనువాద సేవ ఎటువంటి కారణం ఇవ్వలేదు. మీరు మళ్లీ అనువాదం కోసం అడగవచ్చు."
   },
   "terms": {
     "officialLanguages": "ప్రత్యామ్నాయ అధికారిక భాష:",
@@ -5179,7 +5252,84 @@
     "filterPlaceholder": "కనెక్టర్లను వెతకండి",
     "noMatches": "“{query}”కి సరిపడిన కనెక్టర్లు లేవు.",
     "enabledLabel": "ఆన్ చేయబడింది",
-    "enabledToggle": "{name}ను ఆన్ చేయండి"
+    "enabledToggle": "{name}ను ఆన్ చేయండి",
+    "templateSelectLabel": "కనెక్టర్ రకం",
+    "templateCustomOption": "అనుకూల MCP సర్వర్ (ఒక చిరునామా నమోదు చేయండి)",
+    "templateSurfaceLabel": "ఏదితో కనెక్ట్ చేయాలి",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "సాధారణంగా అందుబాటులో ఉంది",
+      "preview": "ప్రివ్యూ",
+      "beta": "బీటా"
+    },
+    "templateFieldRequired": "{field} అవసరం",
+    "templateFieldInvalid": "{field} ఆశించిన ఫార్మాట్‌లో లేదు",
+    "templateFieldTooLong": "{field} చాలా పొడవుగా ఉంది",
+    "templateRejected": "ఈ విలువలను చెల్లుబాటు అయ్యే చిరునామాగా మార్చలేకపోయాము. వాటిని తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
+    "templateAddressPreview": "{url} కి కనెక్ట్ అవుతుంది",
+    "templateScopesHint": "ఈ ఎంపికకు అవసరమైన యాక్సెస్ స్కోపులు: {scopes}",
+    "templateAcknowledgementRequired": "కొనసాగించే ముందు నిర్ధారించడానికి పెట్టెను టిక్ చేయండి.",
+    "templateFieldHostNotAllowed": "{field} వీటిలో ఒకదానితో ముగియాలి: {endings}",
+    "templateFieldReserved": "{field} అనేది “{surface}” యొక్క చిరునామా. దాని బదులుగా “ఏదితో కనెక్ట్ చేయాలి” లో అదే ఎంచుకోండి.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "{name} సవరించండి",
+    "disconnectNamed": "{name} ను డిస్కనెక్ట్ చేయండి",
+    "tokenReenterNote": "సేవ్ చేసిన టోకెన్ మునుపటి చిరునామాకు చెందినది మరియు దీనికి ఉపయోగించబడదు. ఈ చిరునామా కోసం టోకెన్ నమోదు చేయండి.",
+    "oauthClientIdRequired": "ఈ కనెక్టర్‌కు ప్రొవైడర్ వద్ద నమోదు చేసిన యాప్ నుండి client ID అవసరం. మీ స్వంత OAuth యాప్‌ను క్రింద నమోదు చేయండి లేదా ఒకటి సెట్ చేయమని మీ నిర్వాహకుడిని అడగండి.",
+    "ownAppRequiredHint": "ఈ ప్రొవైడర్ యాప్‌లను స్వయంచాలకంగా నమోదు చేయదు, కాబట్టి సైన్-ఇన్‌కు ప్రొవైడర్ వద్ద నమోదు చేసిన యాప్ యొక్క client ID అవసరం.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "NetSuite ఖాతా ID",
+        "accountIdHelp": "మీ NetSuite చిరునామాలో కనిపించినట్లుగా, ఉదాహరణకు 1234567, లేదా sandbox కోసం 1234567-sb1.",
+        "surfaceAll": "అన్ని NetSuite టూల్స్",
+        "description": "NetSuite రికార్డులను క్వెరీ చేసి అప్డేట్ చేయండి.",
+        "setupHint": "OAuth 2.0 ఎనేబుల్ చేసి, ఈ యాప్ యొక్క callback చిరునామా (ఈ సైట్ చిరునామా తరువాత /mcp-oauth-callback) ని redirect URI గా ఉంచి NetSuite లో ఒక integration record సృష్టించండి. NetSuite కి trailing slash సహా ఖచ్చితమైన సరిపోలిక అవసరం. ఆ record యొక్క client ID మరియు secret ను క్రింద పేస్ట్ చేయండి. వినియోగదారులు Administrator కాని పాత్రతో సైన్-ఇన్ చేయాలి."
+      },
+      "matomo": {
+        "hostLabel": "Matomo హోస్ట్",
+        "hostHelp": "https:// లేకుండా మీ Matomo సైట్ యొక్క హోస్ట్ పేరు.",
+        "surfaceReports": "అనలిటిక్స్ రిపోర్టులు",
+        "description": "Matomo అనలిటిక్స్ రిపోర్టులను క్వెరీ చేయండి.",
+        "setupHint": "Matomo లో McpServer plugin ను ఎనేబుల్ చేయండి (Matomo Cloud లో bundle గా ఉంటుంది, on-premise లో మాన్యువల్‌గా ఇన్‌స్టాల్ చేయాలి). ప్రతి వినియోగదారు తమ స్వంత auth token ను పేస్ట్ చేస్తారు."
+      },
+      "databricks": {
+        "description": "మీ Databricks డేటా గురించి Genie ను అడగండి, SQL నడపండి, ఒక ఇండెక్స్‌లో వెతకండి లేదా ఒక ఫంక్షన్‌ను కాల్ చేయండి.",
+        "setupHint": "ఎవరైనా సైన్-ఇన్ చేయడానికి ముందు, ఒక Databricks account admin ఖాతా console లో (Settings, App connections) OAuth app connection ను జోడించాలి. దానికి ఈ యాప్ యొక్క callback చిరునామా అవసరం, అంటే ఈ సైట్ చిరునామా తరువాత /mcp-oauth-callback, అలాగే మీరు కనెక్ట్ చేసే దానికి క్రింద చూపిన access scopes అవసరం. Console ప్రతి scope ను చూపకపోవచ్చు; అది చూపని ఒక scope ను Databricks account API ద్వారా connection పై సెట్ చేయాలి. Databricks యాప్‌లను స్వయంచాలకంగా నమోదు చేయదు, కాబట్టి సైన్-ఇన్‌కు ఆ connection యొక్క client ID అవసరం. కొత్త connection పని చేయడానికి 30 నిమిషాల వరకు పట్టవచ్చు.",
+        "notePermissions": "ప్రతి వ్యక్తి తమగానే సైన్-ఇన్ అవుతారు, కాబట్టి వారు ఏమి చూడగలరు, మార్చగలరు అన్నది వారి స్వంత Unity Catalog అనుమతులపై ఆధారపడి ఉంటుంది.",
+        "notePreviews": "Preview లేదా Beta గా గుర్తించిన ఎంపికలు, ఒక నిర్వాహకుడు వాటిని Databricks లో ఆన్ చేసిన తర్వాత మాత్రమే పనిచేస్తాయి.",
+        "dataNotice": "workspace నుండి వచ్చిన ఫలితాలు chat model కు పంపబడతాయి.",
+        "bearerNote": "Databricks personal access token దీర్ఘకాలం చెల్లుతుంది: అది గడువు ముగిసే వరకు లేదా రద్దు చేసే వరకు పనిచేస్తూనే ఉంటుంది. సైన్-ఇన్ చేయడం మరింత సురక్షితం. మీరు టోకెన్ పేస్ట్ చేస్తే, దానికి తక్కువ గడువు ఇవ్వండి.",
+        "workspaceHostLabel": "Workspace హోస్ట్",
+        "workspaceHostHelp": "మీ workspace చిరునామాలోని హోస్ట్ పేరు. మీరు మొత్తం చిరునామాను పేస్ట్ చేయవచ్చు: హోస్ట్ పేరు తప్ప మిగతావన్నీ తొలగించబడతాయి. Azure, AWS మరియు Google Cloud workspaces అంగీకరించబడతాయి.",
+        "workspaceIdLabel": "Workspace ID",
+        "workspaceIdHelp": "ఐచ్చికం. మీ workspace చిరునామాలో o= తరువాత వచ్చే సంఖ్య; Azure లో అది హోస్ట్ పేరులో adb- తరువాత వచ్చే సంఖ్య కూడా అవుతుంది. చిరునామాలో o= లేకపోతే దీన్ని ఖాళీగా వదిలేయండి.",
+        "genieAgentIdLabel": "Genie agent ID",
+        "genieAgentIdHelp": "Databricks లో Genie agent ను తెరిచి, దాని Settings ట్యాబ్ నుండి ID ను కాపీ చేయండి (మునుపటి space ID).",
+        "catalogLabel": "Catalog",
+        "catalogHelp": "పూర్తి పేరులోని మొదటి భాగం, ఉదాహరణకు main.tools.lookup_customer లో main.",
+        "schemaLabel": "Schema",
+        "indexLabel": "ఇండెక్స్ పేరు",
+        "functionLabel": "ఫంక్షన్ పేరు",
+        "serverPathLabel": "సర్వర్ పాత్",
+        "serverPathHelp": "workspace host తర్వాత ఉండే, ప్రారంభ slash లేకుండా సర్వర్ చిరునామాలోని భాగం. Unity Gatewayలో నమోదు చేసిన సేవ కోసం: ai-gateway/mcp-services/ తరువాత దాని మూడు-భాగాల పేరు. Genie, SQL మరియు జాబితాలో ఉన్న ఇతర ఎంపికలకు What to connect కింద వారి స్వంత ఎంపిక ఉంటుంది.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "workspace అంతటా సహజ భాషలో ప్రశ్నలు అడగండి. దీనికి peopleకి system.ai.genie_one_mcp పై EXECUTE అనుమతి అవసరం.",
+        "surfaceGenieAgent": "ఒక Genie agent",
+        "surfaceGenieAgentHelp": "ఒక curated Genie agent‌ను అడగండి. ఇది డేటాను చదువుతుంది కానీ దాన్ని మార్చదు. workspace admin, workspace Previews pageలో Managed MCP Servers‌ను ఆన్ చేయాలి.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "SQL warehouseపై SQL statements‌ను నడుపుతుంది. account admin, account consoleలో Enhanced Unity Gateway previewను ఆన్ చేయాలి.",
+        "surfaceAiSearch": "AI Search ఇండెక్స్",
+        "surfaceAiSearchHelp": "ఒక AI Search ఇండెక్స్‌ను (మునుపటి Vector Search) శోధిస్తుంది. workspace admin, workspace Previews pageలో Managed MCP Servers‌ను ఆన్ చేయాలి.",
+        "surfaceFunction": "Unity Catalog ఫంక్షన్",
+        "surfaceFunctionHelp": "Unity Catalogలో నమోదు చేసిన ఒక ఫంక్షన్‌ను కాల్ చేస్తుంది. workspace admin, workspace Previews pageలో Managed MCP Servers‌ను ఆన్ చేయాలి.",
+        "surfaceCustom": "workspaceలోని మరో MCP server",
+        "surfaceCustomHelp": "Unity Gatewayలో నమోదు చేసిన సేవ వంటి, workspace hostపై ఉన్న చిరునామాలో మీ స్వంత MCP server. Sign-in సమయంలో ai-gateway scope కోసం అడుగుతుంది. Databricks Appsగా హోస్ట్ చేసిన సర్వర్‌లకు వారి స్వంత చిరునామా ఉంటుంది మరియు ఇక్కడ కనెక్ట్ చేయలేరు.",
+        "sqlWarning": "workspace రైట్లను నిరోధించకపోతే SQL statements డేటాను మార్చవచ్చు లేదా తొలగించవచ్చు. అవి workspace యొక్క SQL warehouseపై, workspace ఖర్చుతో నడుస్తాయి. మీరు tool‌ను ఎప్పుడూ approve చేయాలని ఎంచుకోనంతవరకు, ప్రతి statement మీ ఆమోదాన్ని అడుగుతుంది మరియు ముందుగా పూర్తి రూపంలో చూపబడుతుంది.",
+        "sqlAcknowledgement": "statements డేటాను మార్చవచ్చని మరియు అవి workspace యొక్క SQL warehouse‌ను ఉపయోగిస్తాయని నేను అర్థం చేసుకున్నాను."
+      }
+    },
+    "ownAppHintRequired": "క్రింద ఉన్న callback URLతో మీ {name} ఖాతాలో ఒక OAuth app‌ను నమోదు చేసి, తర్వాత దాని client IDని ఇక్కడ పేస్ట్ చేయండి. మీ నిర్వాహకుడు ఇప్పటికే అందరికీ ఒకదాన్ని సెటప్ చేసి ఉంటే మాత్రమే ఈ బాక్సులను ఖాళీగా వదిలేయండి."
   },
   "modelSources": {
     "connectButtonShort": "మోడల్ సోర్స్ కనెక్ట్ చేయండి",
@@ -6430,7 +6580,8 @@
       "m365MailDeepScansPerDay": "ఒక రోజుకు మెయిల్ డీప్ స్కాన్‌లు",
       "m365DigestRunsPerDay": "ప్రతి రోజు రోజువారీ డైజెస్ట్ రన్స్",
       "translationPagesPerDay": "రోజుకు డాక్యుమెంట్ అనువాద పేజీలు",
-      "ocrPagesPerDay": "రోజుకి OCR పేజీలు"
+      "ocrPagesPerDay": "రోజుకి OCR పేజీలు",
+      "mcpToolCallsPerDay": "రోజుకు కనెక్టర్ tool కాల్స్"
     },
     "valueModeLabel": "పరిమితి రకం",
     "valueAmountLabel": "పరిమితి మొత్తం",
@@ -6514,7 +6665,8 @@
       "m365MailDeepScansPerDay": "ప్రతిరోజు జరుగే కంపోజిట్ మెయిల్ విశ్లేషణలు (డైజెస్ట్‌లు, దీపులైన శోధనలు, కమిట్మెంట్లు). ప్రతి స్కాన్‌లో అంతర్గత చదువుల పరిమితి లేకుండా ఒక బడ్జెట్ యూనిట్‌గా పరిగణిస్తారు.",
       "m365DigestRunsPerDay": "Microsoft 365 రోజువారీ డైజెస్ట్ రన్స్. ఒక రన్ అనేది డజన్ల Graph రీడ్స్‌తో పాటు రెండు analysis-model కాల్స్‌ను కలిగి ఉంటుంది; పీరియడ్ పికర్ వలన రీ-రన్స్ రావడానికి తక్కువ ఖర్చవుతుంది, కాబట్టి డిఫాల్్ట్ పరిమితి కట్టుదిట్టంగా ఉంటుంది.",
       "translationPagesPerDay": "రోజుకు డాక్యుమెంట్ అనువాదానికి సమర్పించిన PDF పేజీలు.",
-      "ocrPagesPerDay": "రోజుకు OCR (స్కాన్ చేసిన డాక్యుమెంట్లకు టెక్స్ట్ గుర్తింపు) ద్వారా చదివే PDF పేజీలు."
+      "ocrPagesPerDay": "రోజుకు OCR (స్కాన్ చేసిన డాక్యుమెంట్లకు టెక్స్ట్ గుర్తింపు) ద్వారా చదివే PDF పేజీలు.",
+      "mcpToolCallsPerDay": "అన్ని connectors అంతటా, రోజుకు connector tools‌కు చేసే కాల్స్. తన సొంత ఫలితానికి వేచి ఉండే call ఒకసారి లెక్కించబడుతుంది. పరిమితిని మించితే, chat విఫలమయ్యే బదులుగా tools “రేపు మళ్లీ ప్రయత్నించండి” అనే ఫలితాన్ని ఇస్తాయి."
     },
     "scopeFamily": "కుటుంబం",
     "scopeModel": "మోడల్",

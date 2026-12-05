@@ -819,7 +819,8 @@
       "retryingModel": "Mfumo uko na shughuli nyingi — inajaribu tena ndani ya sekunde {seconds} (jaribio la {attempt})…",
       "resumingResponse": "Uunganisho na mfumo umekatika — inaendelea kutoka mahali ilipoacha…",
       "continuingResponse": "Jibu limefikia kikomo cha urefu — inaendelea…",
-      "trimmingContext": "Mazungumzo ni marefu sana kwa mfumo — inapunguza historia ya zamani na inajaribu tena…"
+      "trimmingContext": "Mazungumzo ni marefu sana kwa mfumo — inapunguza historia ya zamani na inajaribu tena…",
+      "waitingForToolResult": "Inasubiri {tool} kwenye {service} ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "Imetumika {count, plural, one {# zana} other {# zana}}",
@@ -887,7 +888,13 @@
       "approveAllButton": "Idhinisha zote",
       "denyAllButton": "Kataa zote",
       "applySkillTitle": "Tumia ujuzi “{skill}”?",
-      "skillConsentNote": "Msimamizi ameweka ujuzi huu uombe ruhusa kabla ya kutumika. Kuiruhusu kutapakia mwongozo wake kwa jibu hili pekee."
+      "skillConsentNote": "Msimamizi ameweka ujuzi huu uombe ruhusa kabla ya kutumika. Kuiruhusu kutapakia mwongozo wake kwa jibu hili pekee.",
+      "translateDocumentTitle": "Tafsiri {file} kwa {language}?",
+      "translateDocumentTitleNumbered": "Tafsiri faili lililoambatishwa {number} kwa {language}?",
+      "translateDocumentGeneric": "Tafsiri faili hili?",
+      "translateDocumentNote": "Kutafsiri PDF au wasilisho hutumia kurasa kutoka kwenye kiwango chako cha kila siku cha tafsiri. Faili lililotafsiriwa litaonekana chini ya jibu likiwa tayari.",
+      "translateDocumentNoteNoPages": "Faili lililotafsiriwa litaonekana chini ya jibu likiwa tayari.",
+      "fullArgumentLabel": "Maandishi kamili ya {argument}"
     },
     "openImage": "Fungua picha",
     "copyMessage": "Nakili ujumbe",
@@ -1914,6 +1921,51 @@
       "name": "GPT-6.1 Sol",
       "description": "Uboreshaji wa GPT-6 Sol kwa kazi ngumu kwenye msimbo, nyaraka, na programu. Inakaribia uwezo wa Astra kwa bei ndogo sana ya tokeni.",
       "tagline": "Uwezo karibu na Astra, gharama ndogo sana"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "Toleo jepesi na la haraka la kizazi cha GPT-6 cha OpenAI. Linafaa zaidi kwa maswali ya haraka na kazi rahisi, kwa takriban nusu ya gharama ya GPT-5.6 Luna.",
+      "tagline": "GPT-6 nyepesi na ya haraka"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "Toleo lililosawazika la kizazi cha GPT-6 cha OpenAI. Linafaa kwa uandishi wa kila siku, uchambuzi, na coding kwa nusu ya gharama ya GPT-6.1 Sol.",
+      "tagline": "GPT-6 ya kila siku iliyosawazika"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "Sol mpya zaidi, yenye maarifa ya karibuni zaidi kuliko GPT-6.1 Sol kwa bei ileile. Kwa kazi zinazohitaji kiwango cha juu katika code, nyaraka, na applications.",
+      "tagline": "Sol mpya zaidi, bei ileile"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "Mfano mkuu mpya zaidi wa OpenAI. Umejengwa kwa kazi zinazohitaji kiwango cha juu kutoka mwanzo hadi mwisho: utafiti wa kina, uchambuzi changamano, software engineering, na kazi ndefu za hatua nyingi. Gharama yake ni ndogo kuliko GPT-6 Astra.",
+      "tagline": "Mfano mkuu mpya zaidi wa GPT, gharama ndogo"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Opus mpya zaidi ya Anthropic. Inafaa sana kwa uandishi mrefu, utafiti, coding, na uchambuzi wa makini, kwa gharama ya chini kuliko Opus 5. Thinking huwa imewashwa kila wakati.",
+      "tagline": "Opus mpya zaidi, gharama ndogo"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "Claude mpya zaidi iliyosawazika. Ina nguvu kwa uandishi wa kila siku, uchambuzi, na coding pamoja na majibu ya haraka.",
+      "tagline": "Claude mpya zaidi iliyosawazika"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "Claude ya haraka zaidi, kwa sehemu moja ya kumi ya gharama ya Haiku 4.5. Inafaa kwa kazi za haraka ambapo kasi ni muhimu zaidi kuliko kina.",
+      "tagline": "Claude ya haraka na ya gharama ndogo"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Mfano wenye uwezo mkubwa zaidi wa Anthropic, kwa kazi ngumu zaidi za reasoning, utafiti, na coding, kwa gharama ya chini kuliko Fable 5.1. Thinking huwa imewashwa kila wakati, hivyo kila zamu hugharimu zaidi kuliko Opus.",
+      "tagline": "Mfano wa kiwango cha juu wa Anthropic"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Mfano mkubwa zaidi wa Moonshot AI, kwa kazi ngumu zaidi za kiwakala, coding, na nyaraka ndefu. Hugharimu takriban mara mbili na nusu ya Kimi K2.6.",
+      "tagline": "Kimi mkubwa zaidi kwa kazi ngumu zaidi"
     }
   },
   "searchMode": {
@@ -2107,7 +2159,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (ya majaribio)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (usaidizi asili)"
+    "engineAzureSpeechNative": "Azure Speech (usaidizi asili)",
+    "separateSpeakersLabel": "Tenganisha wazungumzaji",
+    "separateSpeakersLanguageHint": "Chagua lugha ya rekodi hapo juu. Wazungumzaji wanaweza kutenganishwa tu ikiwa imewekwa.",
+    "speakersNotSeparatedTitle": "Wazungumzaji hawakutenganishwa",
+    "speakersNotSeparatedWarning": "Wazungumzaji hawakuweza kutenganishwa, kwa hivyo rekodi hii ilinukuliwa bila lebo za wazungumzaji.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "Rekodi hii ilinukuliwa bila lebo za wazungumzaji kwa sababu hakuna lugha ya rekodi iliyochaguliwa. Ili kupata lebo za wazungumzaji, chagua lugha na utume rekodi tena. Kuituma tena kutahesabiwa kwenye kiwango chako cha unukuzi mara ya pili.",
+      "unsupportedLanguage": "Rekodi hii ilinukuliwa bila lebo za wazungumzaji kwa sababu utenganishaji wa wazungumzaji haupatikani kwa lugha yake. Kuituma tena hakutabadilisha hali hii.",
+      "notConfigured": "Rekodi hii ilinukuliwa bila lebo za wazungumzaji kwa sababu utenganishaji wa wazungumzaji haujawekwa kwenye seva hii. Kuituma tena hakutabadilisha hali hii.",
+      "tooLarge": "Rekodi hii ilinukuliwa bila lebo za wazungumzaji kwa sababu faili limezidi kikomo cha ukubwa kwa utenganishaji wa wazungumzaji. Ili kupata lebo za wazungumzaji, tuma sehemu fupi ya rekodi. Hilo litahesabiwa tena kwenye kiwango chako cha unukuzi.",
+      "tooLong": "Rekodi hii ilinukuliwa bila lebo za wazungumzaji kwa sababu ni ndefu sana kwa utenganishaji wa wazungumzaji. Ili kupata lebo za wazungumzaji, tuma sehemu fupi ya rekodi. Hilo litahesabiwa tena kwenye kiwango chako cha unukuzi.",
+      "serviceFailed": "Rekodi hii ilinukuliwa bila lebo za wazungumzaji kwa sababu huduma ya utenganishaji wa wazungumzaji haikuweza kuichakata. Kuituma tena baadaye kunaweza kufanya kazi, na kutahesabiwa kwenye kiwango chako cha unukuzi mara ya pili."
+    }
   },
   "migration": {
     "status": {
@@ -2335,7 +2399,8 @@
     "savingToOneDrive": "Inaokoa kwenye OneDrive…",
     "savedToOneDrive": "Imehifadhi {name} kwenye OneDrive.",
     "saveForbidden": "Huna ruhusa ya kuandika kwenye folda hiyo.",
-    "saveToOneDriveFailed": "Imeshindwa kuhifadhi kwenye OneDrive — tafadhali jaribu tena."
+    "saveToOneDriveFailed": "Imeshindwa kuhifadhi kwenye OneDrive — tafadhali jaribu tena.",
+    "speakerLabel": "Mzungumzaji {number}"
   },
   "userMessage": {
     "open": "Fungua",
@@ -2545,7 +2610,7 @@
     "unofficialLanguageWarning": "Lugha hii haiungwi mkono rasmi. Ubora wa tafsiri haujathibitishwa. Tafadhali hakikisha matokeo yamepitiwa na mtu anayezungumza lugha hii kwa ufasaha au mzawa kabla ya kushiriki.",
     "translationSubmitted": "Tafsiri imeanza — PDF zinachakatwa nyuma ya pazia.",
     "pendingTitle": "Inatafsiri {filename}…",
-    "pendingHint": "Tafsiri za PDF zinafanyika kwenye usuli na zinaweza kuchukua dakika chache. Unaweza kuendelea kufanya kazi — kadi hii itasasishwa nyaraka zitakapokamilika, hata baada ya kuanzisha upya.",
+    "pendingHint": "Tafsiri hii inaendeshwa chinichini na inaweza kuchukua dakika chache. Unaweza kuendelea kufanya kazi. Kadi hii itasasishwa faili likiwa tayari, hata baada ya kupakia upya.",
     "asyncFailed": "Tafsiri ya hati imeshindwa: {error}",
     "jobNotFound": "kazi ya tafsiri haipatikani tena. Tafadhali jaribu tena.",
     "retryPolling": "Angalia tena",
@@ -2561,7 +2626,15 @@
     "saveForbidden": "Huna ruhusa ya kuandika kwenye folda hiyo — chagua nyingine kwa “Hifadhi kwenye OneDrive”.",
     "saveToOneDriveFailed": "Imeshindwa kuhifadhi kwenye OneDrive — tafadhali jaribu tena.",
     "textVersion": "Toleo la maandishi (DOCX)",
-    "textVersionHint": "Faili ya Word inayoweza kuhaririwa yenye maandishi yaliyotafsiriwa, ukurasa mmoja kwa kila chanzo. Faili yenyewe iliyotafsiriwa inabaki na mpangilio asilia."
+    "textVersionHint": "Faili ya Word inayoweza kuhaririwa yenye maandishi yaliyotafsiriwa, ukurasa mmoja kwa kila chanzo. Faili yenyewe iliyotafsiriwa inabaki na mpangilio asilia.",
+    "translatingInto": "Inatafsiriwa kwa {language}",
+    "cardLabel": "Tafsiri ya {filename}",
+    "statusPending": "Inatafsiri {filename} kwa {language}. Hii inaweza kuchukua dakika chache.",
+    "statusReady": "Tafsiri ya {filename} iko tayari kupakuliwa.",
+    "statusFailed": "Tafsiri ya {filename} imeshindikana.",
+    "failedTitle": "{filename} haikuweza kutafsiriwa",
+    "failedJobNotFound": "Kazi ya tafsiri haipatikani tena. Omba tafsiri tena.",
+    "failedNoDetail": "Huduma ya tafsiri haikutoa sababu. Unaweza kuomba tafsiri tena."
   },
   "terms": {
     "officialLanguages": "Toleo rasmi:",
@@ -5179,7 +5252,84 @@
     "filterPlaceholder": "Tafuta viunganishi",
     "noMatches": "Hamna kiunganishi kinacholingana na “{query}”.",
     "enabledLabel": "Imewezeshwa",
-    "enabledToggle": "Washa {name}"
+    "enabledToggle": "Washa {name}",
+    "templateSelectLabel": "Aina ya connector",
+    "templateCustomOption": "Seva maalum ya MCP (weka anwani)",
+    "templateSurfaceLabel": "Cha kuunganisha",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "Inapatikana kwa ujumla",
+      "preview": "Hakikisho",
+      "beta": "Beta"
+    },
+    "templateFieldRequired": "{field} inahitajika",
+    "templateFieldInvalid": "{field} haiko katika muundo unaotarajiwa",
+    "templateFieldTooLong": "{field} ni ndefu sana",
+    "templateRejected": "Thamani hizi hazikuweza kubadilishwa kuwa anwani halali. Zikague na ujaribu tena.",
+    "templateAddressPreview": "Inaunganisha na {url}",
+    "templateScopesHint": "Viwango vya ufikiaji vinavyohitajika na chaguo hili: {scopes}",
+    "templateAcknowledgementRequired": "Weka tiki kwenye kisanduku ili kuthibitisha kabla ya kuendelea.",
+    "templateFieldHostNotAllowed": "{field} lazima iishie na mojawapo ya: {endings}",
+    "templateFieldReserved": "{field} ni anwani ya “{surface}”. Chagua hiyo chini ya “Cha kuunganisha” badala yake.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "Hariri {name}",
+    "disconnectNamed": "Tenganisha {name}",
+    "tokenReenterNote": "Token iliyohifadhiwa ni ya anwani ya awali na haitumiki kwa hii. Weka token ya anwani hii.",
+    "oauthClientIdRequired": "Connector hii inahitaji client ID kutoka kwa app iliyosajiliwa na mtoa huduma. Weka OAuth app yako mwenyewe hapa chini, au mwombe msimamizi wako aisanidi.",
+    "ownAppRequiredHint": "Mtoa huduma huyu hasajili apps kiotomatiki, kwa hivyo kuingia kunahitaji client ID ya app iliyosajiliwa na mtoa huduma.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "NetSuite account ID",
+        "accountIdHelp": "Kama inavyoonekana kwenye anwani yako ya NetSuite, kwa mfano 1234567, au 1234567-sb1 kwa sandbox.",
+        "surfaceAll": "Zana zote za NetSuite",
+        "description": "Uliza na usasishe rekodi za NetSuite.",
+        "setupHint": "Unda integration record katika NetSuite ukiwa umewezesha OAuth 2.0 na anwani ya callback ya app hii (anwani ya tovuti hii ikifuatiwa na /mcp-oauth-callback) kama redirect URI yake. NetSuite inahitaji ulinganifu kamili, ikijumuisha trailing slash. Bandika client ID na secret ya record hapa chini. Watumiaji lazima waingie kwa role isiyo ya Administrator."
+      },
+      "matomo": {
+        "hostLabel": "Host ya Matomo",
+        "hostHelp": "Jina la host la tovuti yako ya Matomo, bila https://.",
+        "surfaceReports": "Ripoti za analytics",
+        "description": "Uliza ripoti za analytics za Matomo.",
+        "setupHint": "Wezesha plugin ya McpServer katika Matomo (imejumuishwa kwenye Matomo Cloud, husakinishwa mwenyewe on-premise). Kila mtumiaji hubandika auth token yake mwenyewe."
+      },
+      "databricks": {
+        "description": "Muulize Genie kuhusu data yako ya Databricks, endesha SQL, tafuta index au ita function.",
+        "setupHint": "Kabla mtu yeyote hajaweza kuingia, admin wa akaunti ya Databricks lazima aongeze muunganisho wa OAuth app katika account console (Settings, App connections). Unahitaji anwani ya callback ya app hii, ambayo ni anwani ya tovuti hii ikifuatiwa na /mcp-oauth-callback, na access scopes zilizoonyeshwa hapa chini kwa unachounganisha. Console inaweza isiorodheshe kila scope; ile isiyoorodheshwa lazima iwekwe kwenye muunganisho kupitia Databricks account API. Databricks haisajili apps kiotomatiki, kwa hivyo kuingia kunahitaji client ID ya muunganisho huo. Muunganisho mpya unaweza kuchukua hadi dakika 30 kuanza kufanya kazi.",
+        "notePermissions": "Kila mtu huingia kama yeye mwenyewe, kwa hivyo ruhusa zake za Unity Catalog ndizo huamua anachoweza kuona na kubadilisha.",
+        "notePreviews": "Chaguo zilizo na alama ya Preview au Beta hufanya kazi tu baada ya admin kuziwezesha katika Databricks.",
+        "dataNotice": "Matokeo yanayorudishwa na workspace hutumwa kwa modeli ya chat.",
+        "bearerNote": "Databricks personal access token hudumu kwa muda mrefu: itaendelea kufanya kazi hadi iishe muda au ifutwe. Kuingia ni salama zaidi. Ukiweka token, ipe muda mfupi wa matumizi.",
+        "workspaceHostLabel": "Host ya workspace",
+        "workspaceHostHelp": "Jina la host katika anwani ya workspace yako. Unaweza kubandika anwani nzima: kila kitu isipokuwa jina la host kitaondolewa. Workspace za Azure, AWS na Google Cloud zinakubaliwa.",
+        "workspaceIdLabel": "Workspace ID",
+        "workspaceIdHelp": "Hiari. Nambari baada ya o= katika anwani ya workspace yako; kwenye Azure pia ni nambari baada ya adb- katika jina la host. Acha wazi ikiwa anwani haina o=.",
+        "genieAgentIdLabel": "Genie agent ID",
+        "genieAgentIdHelp": "Fungua Genie agent katika Databricks na unakili ID kutoka kwenye tab yake ya Settings (zamani ilikuwa space ID).",
+        "catalogLabel": "Catalog",
+        "catalogHelp": "Sehemu ya kwanza ya jina kamili, kwa mfano main katika main.tools.lookup_customer.",
+        "schemaLabel": "Schema",
+        "indexLabel": "Jina la faharasa",
+        "functionLabel": "Jina la function",
+        "serverPathLabel": "Njia ya seva",
+        "serverPathHelp": "Sehemu ya anwani ya seva baada ya host ya workspace, bila slash ya mwanzo. Kwa huduma iliyosajiliwa katika Unity Gateway: ai-gateway/mcp-services/ ikifuatiwa na jina lake la sehemu tatu. Genie, SQL na chaguo zingine zilizoorodheshwa zina chaguo lao chini ya What to connect.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Uliza maswali kwa lugha ya kawaida katika workspace nzima. Watu wanahitaji EXECUTE kwenye system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "Agent mmoja wa Genie",
+        "surfaceGenieAgentHelp": "Uliza agent mmoja wa Genie aliyeteuliwa. Husoma data na haiibadilishi. Msimamizi wa workspace lazima awashe Managed MCP Servers kwenye ukurasa wa Previews wa workspace.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "Huendesha kauli za SQL kwenye SQL warehouse. Msimamizi wa akaunti lazima awashe onyesho la awali la Enhanced Unity Gateway katika account console.",
+        "surfaceAiSearch": "Faharasa ya AI Search",
+        "surfaceAiSearchHelp": "Hutafuta faharasa moja ya AI Search (zamani Vector Search). Msimamizi wa workspace lazima awashe Managed MCP Servers kwenye ukurasa wa Previews wa workspace.",
+        "surfaceFunction": "Function ya Unity Catalog",
+        "surfaceFunctionHelp": "Huita function moja iliyosajiliwa katika Unity Catalog. Msimamizi wa workspace lazima awashe Managed MCP Servers kwenye ukurasa wa Previews wa workspace.",
+        "surfaceCustom": "Seva nyingine ya MCP kwenye workspace",
+        "surfaceCustomHelp": "MCP server yako mwenyewe katika anwani kwenye host ya workspace, kama vile huduma iliyosajiliwa katika Unity Gateway. Kuingia kunahitaji scope ya ai-gateway. Seva zinazohostiwa kama Databricks Apps zina anwani yao wenyewe na haziwezi kuunganishwa hapa.",
+        "sqlWarning": "Kauli za SQL zinaweza kubadilisha au kufuta data isipokuwa workspace izuie uandishi. Hufanyika kwenye SQL warehouse ya workspace, kwa gharama ya workspace. Kila kauli huomba idhini yako na huonyeshwa kwa ukamilifu kwanza, isipokuwa uchague kuidhinisha zana kila wakati.",
+        "sqlAcknowledgement": "Ninaelewa kwamba kauli zinaweza kubadilisha data na kwamba zinatumia SQL warehouse ya workspace."
+      }
+    },
+    "ownAppHintRequired": "Sajili programu ya OAuth katika akaunti yako ya {name} kwa kutumia URL ya callback iliyo hapa chini, kisha bandika client ID yake hapa. Acha visanduku hivi wazi tu ikiwa msimamizi wako tayari ameweka moja kwa kila mtu."
   },
   "modelSources": {
     "connectButtonShort": "Unganisha chanzo cha modeli",
@@ -6430,7 +6580,8 @@
       "m365MailDeepScansPerDay": "Uchambuzi wa kina wa barua kwa siku",
       "m365DigestRunsPerDay": "Digest za kila siku kwa siku",
       "translationPagesPerDay": "Kurasa za kutafsiriwarusha kwa siku",
-      "ocrPagesPerDay": "Kurasa za OCR kwa siku"
+      "ocrPagesPerDay": "Kurasa za OCR kwa siku",
+      "mcpToolCallsPerDay": "Wito wa zana za kiunganishi kwa siku"
     },
     "valueModeLabel": "Aina ya kikomo",
     "valueAmountLabel": "Kiwango cha kikomo",
@@ -6514,7 +6665,8 @@
       "m365MailDeepScansPerDay": "Uchanganuzi wa barua pepe uliounganishwa (mwhtasari, utafutaji wa kina, ahadi) kwa siku. Kila uchunguzi huhesabiwa kama kitengo kimoja, bila kujali idadi ya usomaji wake wa ndani.",
       "m365DigestRunsPerDay": "Digest za Microsoft 365 za kila siku kwa siku. Digest moja inajumuisha kusoma kwa Graph mara nyingi pamoja na miito miwili ya modeli ya uchambuzi; chaguo la kipindi hufanya kurudia kuwa rahisi kuomba, hivyo kizingiti cha kawaida ni kidogo.",
       "translationPagesPerDay": "Kurasa za PDF zilizowasilishwa kwa ajili ya kutafsiriwa kwa siku.",
-      "ocrPagesPerDay": "Kurasa za PDF zilizosomewa kwa OCR (utambuzi wa maandishi kwa hati zilizochanganuliwa) kwa siku."
+      "ocrPagesPerDay": "Kurasa za PDF zilizosomewa kwa OCR (utambuzi wa maandishi kwa hati zilizochanganuliwa) kwa siku.",
+      "mcpToolCallsPerDay": "Wito kwa zana za kiunganishi kwa siku, katika viunganishi vyote. Wito unaosubiri matokeo yake wenyewe huhesabiwa mara moja. Ukizidi kikomo, zana hurudisha matokeo ya “jaribu tena kesho” badala ya kufanya chat ishindwe."
     },
     "scopeFamily": "Familia",
     "scopeModel": "Mfano",

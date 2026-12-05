@@ -877,7 +877,8 @@
       "retryingModel": "Samfurin yana aiki — ana ƙoƙarin sake gwadawa a cikin {seconds}s (ƙoƙari na {attempt})…",
       "resumingResponse": "An yanke haɗin zuwa samfurin — ana cigaba daga inda aka tsaya…",
       "continuingResponse": "Amsa ta kai iyakar tsawo — ana cigaba…",
-      "trimmingContext": "Hira ta yi tsawo fiye da abin da samfurin ke iya ɗauka — ana kange tsohuwar tarihi da ƙoƙarin sake gwadawa…"
+      "trimmingContext": "Hira ta yi tsawo fiye da abin da samfurin ke iya ɗauka — ana kange tsohuwar tarihi da ƙoƙarin sake gwadawa…",
+      "waitingForToolResult": "Ana jiran {tool} a kan {service} ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "An yi amfani da {count, plural, one {# kayan aiki} other {# kayan aiki}}",
@@ -945,7 +946,13 @@
       "approveAllButton": "Amince duka",
       "denyAllButton": "Ƙi duka",
       "applySkillTitle": "Aiwatar da fasaha “{skill}”?",
-      "skillConsentNote": "Admin ya sa wannan fasaha ta nemi izini kafin a aiwatar da ita. Idan ka amince, za a kawo shawararta don wannan amsa kawai."
+      "skillConsentNote": "Admin ya sa wannan fasaha ta nemi izini kafin a aiwatar da ita. Idan ka amince, za a kawo shawararta don wannan amsa kawai.",
+      "translateDocumentTitle": "A fassara {file} zuwa {language}?",
+      "translateDocumentTitleNumbered": "A fassara fayil ɗin da aka haɗa {number} zuwa {language}?",
+      "translateDocumentGeneric": "A fassara wannan fayil?",
+      "translateDocumentNote": "Fassara PDF ko gabatarwa yana amfani da shafuka daga adadin fassara na yau da kullum. Fayil ɗin da aka fassara zai bayyana a ƙarƙashin amsa idan ya shirya.",
+      "translateDocumentNoteNoPages": "Fayil ɗin da aka fassara zai bayyana a ƙarƙashin amsa idan ya shirya.",
+      "fullArgumentLabel": "Cikakken rubutun {argument}"
     },
     "openImage": "Buɗe hoto",
     "copyMessage": "Kwafi saƙo",
@@ -1063,7 +1070,8 @@
     "savingToOneDrive": "Ana ajiyewa zuwa OneDrive…",
     "savedToOneDrive": "An ajiye {name} zuwa OneDrive.",
     "saveForbidden": "Ba ka da izini ka rubuta a wannan fayil.",
-    "saveToOneDriveFailed": "Ba a iya ajiye zuwa OneDrive ba — da fatan za a sake gwadawa."
+    "saveToOneDriveFailed": "Ba a iya ajiye zuwa OneDrive ba — da fatan za a sake gwadawa.",
+    "speakerLabel": "Mai magana {number}"
   },
   "sidebar": {
     "collapseSidebar": "Lanƙwasa gefe",
@@ -2068,6 +2076,51 @@
       "name": "GPT-6.1 Sol",
       "description": "Sabuntawa zuwa GPT-6 Sol don ayyuka masu tsauri a lambar kwamfuta, takardu, da aikace-aikace. Kusanci da ƙwarewar Astra amma farashi ƙanƙani sosai bisa adadin token.",
       "tagline": "Kusan ƙwarewar Astra, farashi ƙasa sosai"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "Matakin GPT-6 na OpenAI mai sauƙi da sauri. Ya fi dacewa da tambayoyi na gaggawa da ayyuka masu sauƙi, a kusan rabin farashin GPT-5.6 Luna.",
+      "tagline": "GPT-6 mai sauƙi da sauri"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "Matakin GPT-6 na OpenAI mai daidaito. Ya dace da rubuce-rubuce na yau da kullum, nazari, da coding a rabin farashin GPT-6.1 Sol.",
+      "tagline": "GPT-6 mai daidaito don yau da kullum"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "Sabon Sol mafi inganci, tare da ilimi mafi sabo fiye da GPT-6.1 Sol a farashi iri ɗaya. Don ayyuka masu buƙata a fannonin code, takardu, da aikace-aikace.",
+      "tagline": "Sabon Sol, farashi iri ɗaya"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "Sabon babban samfurin OpenAI. An gina shi don ayyuka masu buƙata daga farko zuwa ƙarshe: zurfin bincike, nazari mai rikitarwa, software engineering, da dogayen ayyuka masu matakai da yawa. Ya fi GPT-6 Astra araha.",
+      "tagline": "Sabon babban samfurin GPT, farashi mafi ƙasa"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Sabon Opus na Anthropic. Ya yi fice wajen dogon rubutu, bincike, coding, da nazari a hankali, a farashi ƙasa da Opus 5. Ana kunna tunani koyaushe.",
+      "tagline": "Sabon Opus, farashi mafi ƙasa"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "Sabon Claude mai daidaito. Yana da ƙarfi wajen rubuce-rubuce na yau da kullum, nazari, da coding tare da amsoshi masu sauri.",
+      "tagline": "Sabon Claude mai daidaito"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "Claude mafi sauri, a kashi ɗaya cikin goma na farashin Haiku 4.5. Ya dace da ayyuka na gaggawa inda sauri ya fi zurfi muhimmanci.",
+      "tagline": "Claude mai sauri, mai rahusar farashi"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Samfurin Anthropic mafi ƙarfi, don ayyukan tunani mai zurfi, bincike, da coding mafi wahala, a farashi ƙasa da Fable 5.1. Ana kunna tunani koyaushe, don haka kowane zagaye ya fi Opus tsada.",
+      "tagline": "Samfurin gaban gaba na Anthropic"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Babban samfurin Moonshot AI, don ayyuka masu wahala na agentic, coding, da dogayen takardu. Farashinsa ya kai kusan ninki biyu da rabi na Kimi K2.6.",
+      "tagline": "Kimi mafi girma don aiki mafi wahala"
     }
   },
   "searchMode": {
@@ -2502,7 +2555,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (gwaji)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (goiyon baya kai tsaye)"
+    "engineAzureSpeechNative": "Azure Speech (goiyon baya kai tsaye)",
+    "separateSpeakersLabel": "Raba masu magana",
+    "separateSpeakersLanguageHint": "Zaɓi yaren rikodin a sama. Ana iya raba masu magana ne kawai idan an saita shi.",
+    "speakersNotSeparatedTitle": "Ba a raba masu magana ba",
+    "speakersNotSeparatedWarning": "Ba a iya raba masu magana ba, don haka an rubuta wannan rikodi ba tare da alamomin mai magana ba.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "An rubuta wannan rikodi ba tare da alamomin mai magana ba saboda ba a zaɓi yaren rikodi ba. Don samun alamomin mai magana, zaɓi yaren kuma a sake tura rikodin. Sake turawa zai sake rage adadin rubutun murya naka karo na biyu.",
+      "unsupportedLanguage": "An rubuta wannan rikodi ba tare da alamomin mai magana ba saboda ba a samar da rabon masu magana don yarensa ba. Sake turawa ba zai canza wannan ba.",
+      "notConfigured": "An rubuta wannan rikodi ba tare da alamomin mai magana ba saboda ba a saita rabon masu magana a wannan uwar garken ba. Sake turawa ba zai canza wannan ba.",
+      "tooLarge": "An rubuta wannan rikodi ba tare da alamomin mai magana ba saboda fayil ɗin ya wuce iyakar girman da aka kayyade don rabon masu magana. Don samun alamomin mai magana, tura guntun rikodin da ya fi gajarta. Hakan zai sake rage adadin rubutun murya naka.",
+      "tooLong": "An rubuta wannan rikodi ba tare da alamomin mai magana ba saboda ya yi tsawo sosai don rabon masu magana. Don samun alamomin mai magana, tura guntun rikodin da ya fi gajarta. Hakan zai sake rage adadin rubutun murya naka.",
+      "serviceFailed": "An rubuta wannan rikodi ba tare da alamomin mai magana ba saboda sabis ɗin rabon masu magana bai iya sarrafa shi ba. Sake turawa daga baya na iya aiki, kuma zai sake rage adadin rubutun murya naka karo na biyu."
+    }
   },
   "documentTranslation": {
     "title": "Fassarar Takardu",
@@ -2543,7 +2608,7 @@
     "unofficialLanguageWarning": "Wannan harshe ba ya cikin jerin wadanda ake goyon baya a hukumance. Ba a tabbatar da ingancin fassarar ba. Da fatan za a bari masana ko wadanda suka iya wannan harshe su duba sakon kafin a yada.",
     "translationSubmitted": "An fara fassara — ana sarrafa PDFs a bango.",
     "pendingTitle": "Ana fassara {filename}…",
-    "pendingHint": "Fassarar PDF na tafiya a bango kuma za ta iya ɗaukar mintuna kaɗan. Za ka iya ci gaba da aiki — wannan katin zai sabunta idan takaddar ta shirya, ko bayan an sake lodi.",
+    "pendingHint": "Wannan fassarar tana gudana a bango kuma na iya ɗaukar 'yan mintuna. Za ka iya ci gaba da aiki. Wannan kati zai sabunta idan fayil ɗin ya shirya, ko da bayan an sake loda shafin.",
     "asyncFailed": "Fassarar takarda ta gaza: {error}",
     "jobNotFound": "aikin fassara bai samu ba. Da fatan za a sake gwadawa.",
     "retryPolling": "Duba sake",
@@ -2559,7 +2624,15 @@
     "saveForbidden": "Ba ka da izini ka rubuta wannan fayil — zaɓi wani tare da “Ajiye zuwa OneDrive”.",
     "saveToOneDriveFailed": "Ba a iya ajiye zuwa OneDrive ba — da fatan za a sake gwadawa.",
     "textVersion": "Sigar rubutu (DOCX)",
-    "textVersionHint": "Fayil din Word mai sauƙi da rubutun da aka fassara, shafi daya kowanne asali. Fayil din da aka fassara yana riƙe da tsarin asali."
+    "textVersionHint": "Fayil din Word mai sauƙi da rubutun da aka fassara, shafi daya kowanne asali. Fayil din da aka fassara yana riƙe da tsarin asali.",
+    "translatingInto": "Ana fassarawa zuwa {language}",
+    "cardLabel": "Fassarar {filename}",
+    "statusPending": "Ana fassara {filename} zuwa {language}. Wannan na iya ɗaukar 'yan mintuna.",
+    "statusReady": "Fassarar {filename} a shirye take don saukewa.",
+    "statusFailed": "Fassarar {filename} ta gaza.",
+    "failedTitle": "Ba a iya fassara {filename} ba",
+    "failedJobNotFound": "Aikin fassarar ba ya samuwa kuma. Nemi a sake yin fassarar.",
+    "failedNoDetail": "Sabis ɗin fassarar bai bayar da wani dalili ba. Za ka iya sake neman fassarar."
   },
   "agentsTab": {
     "organizationAgents": {
@@ -5163,7 +5236,84 @@
     "filterPlaceholder": "Bincika haɗayen",
     "noMatches": "Babu haɗa da ya dace da “{query}”.",
     "enabledLabel": "A kunna",
-    "enabledToggle": "Kunna {name}"
+    "enabledToggle": "Kunna {name}",
+    "templateSelectLabel": "Nau'in connector",
+    "templateCustomOption": "Custom MCP server (shigar da adireshi)",
+    "templateSurfaceLabel": "Abin da za a haɗa",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "Ana samunsa gabaɗaya",
+      "preview": "Samfurin gwaji",
+      "beta": "Beta"
+    },
+    "templateFieldRequired": "Ana buƙatar {field}",
+    "templateFieldInvalid": "{field} ba ya cikin tsarin da ake tsammani",
+    "templateFieldTooLong": "{field} ya yi tsawo sosai",
+    "templateRejected": "Ba a iya mayar da waɗannan ƙimomin zuwa ingantaccen adireshi ba. Duba su sannan a sake gwadawa.",
+    "templateAddressPreview": "Yana haɗuwa da {url}",
+    "templateScopesHint": "Matsayin izinin shiga da wannan zaɓin yake buƙata: {scopes}",
+    "templateAcknowledgementRequired": "Sanya alama a akwatin don tabbatarwa kafin ka ci gaba.",
+    "templateFieldHostNotAllowed": "Dole ne {field} ya ƙare da ɗaya daga cikin: {endings}",
+    "templateFieldReserved": "{field} adireshin “{surface}” ne. Maimakon haka, zaɓe shi a ƙarƙashin “Abin da za a haɗa”.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "Gyara {name}",
+    "disconnectNamed": "Cire haɗin {name}",
+    "tokenReenterNote": "Token ɗin da aka adana na adireshin da ya gabata ne kuma ba a amfani da shi don wannan ba. Shigar da token na wannan adireshin.",
+    "oauthClientIdRequired": "Wannan connector yana buƙatar client ID daga app da aka yi rajista da provider. Shigar da naka OAuth app a ƙasa, ko kuma ka nemi mai gudanarwarka ya saita ɗaya.",
+    "ownAppRequiredHint": "Wannan provider ba ya yin rajistar apps kai tsaye, don haka shiga yana buƙatar client ID na app da aka yi rajista da provider.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "NetSuite account ID",
+        "accountIdHelp": "Kamar yadda yake bayyana a adireshin NetSuite ɗinka, misali 1234567, ko 1234567-sb1 don sandbox.",
+        "surfaceAll": "Dukkan kayan aikin NetSuite",
+        "description": "Nemo da sabunta bayanan NetSuite.",
+        "setupHint": "Ƙirƙiri integration record a NetSuite tare da OAuth 2.0 a kunne da callback address na wannan app (adireshin wannan shafin sannan /mcp-oauth-callback) a matsayin redirect URI ɗinsa. NetSuite yana buƙatar cikakken daidaito, har da trailing slash. Manna client ID da secret na record ɗin a ƙasa. Dole ne masu amfani su shiga da rawar da ba Administrator ba."
+      },
+      "matomo": {
+        "hostLabel": "Matomo host",
+        "hostHelp": "Sunan host na shafin Matomo ɗinka, ba tare da https:// ba.",
+        "surfaceReports": "Rahotannin nazari",
+        "description": "Nemo rahotannin nazarin Matomo.",
+        "setupHint": "Kunna plugin na McpServer a Matomo (yana tare da Matomo Cloud, ana shigar da shi da hannu a on-premise). Kowane mai amfani zai manna nasa auth token."
+      },
+      "databricks": {
+        "description": "Tambayi Genie game da bayananka na Databricks, gudanar da SQL, bincika index ko kira wani function.",
+        "setupHint": "Kafin kowa ya iya shiga, dole ne admin na asusun Databricks ya ƙara OAuth app connection a account console (Settings, App connections). Yana buƙatar callback address na wannan app, wato adireshin wannan shafin sannan /mcp-oauth-callback, da access scopes da aka nuna a ƙasa bisa ga abin da kake haɗawa. Console ɗin na iya kasa nuna kowane scope; ɗaya da bai nuna ba dole ne a saita shi a connection ta hanyar Databricks account API. Databricks ba ya yin rajistar apps kai tsaye, don haka shiga yana buƙatar client ID na wannan connection. Sabon connection na iya ɗaukar har zuwa minti 30 kafin ya yi aiki.",
+        "notePermissions": "Kowane mutum yana shiga da kansa, don haka izinin Unity Catalog nasu ne yake yanke abin da za su iya gani da canzawa.",
+        "notePreviews": "Zaɓuɓɓukan da aka yi wa alama Preview ko Beta suna aiki ne kawai idan admin ya kunna su a Databricks.",
+        "dataNotice": "Sakamakon da workspace ya dawo da shi ana aikawa zuwa samfurin chat.",
+        "bearerNote": "Databricks personal access token yana da tsawon lokaci: yana ci gaba da aiki har sai ya ƙare ko an soke shi. Shiga ya fi aminci. Idan ka manna token, ba shi ɗan gajeren wa'adi.",
+        "workspaceHostLabel": "Workspace host",
+        "workspaceHostHelp": "Sunan host a adireshin workspace ɗinka. Za ka iya manna cikakken adireshin: duk abin da ba sunan host ba za a cire shi. Ana karɓar Azure, AWS da Google Cloud workspaces.",
+        "workspaceIdLabel": "Workspace ID",
+        "workspaceIdHelp": "Na zaɓi. Lambar da ke bayan o= a adireshin workspace ɗinka; a Azure kuma ita ce lambar da ke bayan adb- a sunan host. Bar shi fanko idan adireshin ba shi da o=.",
+        "genieAgentIdLabel": "Genie agent ID",
+        "genieAgentIdHelp": "Buɗe Genie agent a Databricks ka kwafi ID daga shafin Settings ɗinsa (a da space ID).",
+        "catalogLabel": "Catalog",
+        "catalogHelp": "Sashe na farko na cikakken suna, misali main a cikin main.tools.lookup_customer.",
+        "schemaLabel": "Schema",
+        "indexLabel": "Sunan index",
+        "functionLabel": "Sunan function",
+        "serverPathLabel": "Hanyar uwar garke",
+        "serverPathHelp": "Bangaren adireshin uwar garken da ke bayan workspace host, ba tare da slash a gaba ba. Ga sabis da aka yi rajista a Unity Gateway: ai-gateway/mcp-services/ sannan a bi da sunansa mai sassa uku. Genie, SQL da sauran zaɓuɓɓukan da aka lissafo suna da nasu zaɓi a ƙarƙashin Abin da za a haɗa.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Yi tambayoyi cikin yaren yau da kullum a duk faɗin workspace. Ana buƙatar mutane su sami EXECUTE a kan system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "Wakilin Genie ɗaya",
+        "surfaceGenieAgentHelp": "Yi tambaya ga wakilin Genie guda ɗaya da aka tsara. Yana karanta bayanai kuma ba ya canza su. Dole ne admin na workspace ya kunna Managed MCP Servers a shafin Previews na workspace.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "Yana gudanar da umarnin SQL a kan SQL warehouse. Dole ne admin na asusu ya kunna preview na Enhanced Unity Gateway a cikin account console.",
+        "surfaceAiSearch": "Index na AI Search",
+        "surfaceAiSearchHelp": "Yana bincika index ɗaya na AI Search (wanda a baya ake kira Vector Search). Dole ne admin na workspace ya kunna Managed MCP Servers a shafin Previews na workspace.",
+        "surfaceFunction": "Function na Unity Catalog",
+        "surfaceFunctionHelp": "Yana kiran function guda ɗaya da aka yi rajista a Unity Catalog. Dole ne admin na workspace ya kunna Managed MCP Servers a shafin Previews na workspace.",
+        "surfaceCustom": "Wani MCP server daban a kan workspace",
+        "surfaceCustomHelp": "MCP server naka a wani adireshi a kan workspace host, kamar sabis da aka yi rajista a Unity Gateway. Shiga yana buƙatar ai-gateway scope. Servers da ake masaukinsu a matsayin Databricks Apps suna da nasu adireshi kuma ba za a iya haɗa su a nan ba.",
+        "sqlWarning": "Umarnin SQL na iya canzawa ko goge bayanai sai dai idan workspace ya hana rubutawa. Ana gudanar da su a kan SQL warehouse na workspace, kuma da kuɗin workspace. Kowane umarni yana neman amincewarka kuma ana nuna shi cikakke da farko, sai dai idan ka zaɓi ka riƙa amincewa da tool koyaushe.",
+        "sqlAcknowledgement": "Na fahimci cewa umarni na iya canza bayanai kuma suna amfani da SQL warehouse na workspace."
+      }
+    },
+    "ownAppHintRequired": "Yi rajistar manhajar OAuth a asusun {name} ɗinka tare da callback URL da ke ƙasa, sannan ka liƙa client ID ɗinta a nan. Ka bar waɗannan akwatuna babu komai ne kawai idan mai gudanarwarka ya riga ya saita ɗaya ga kowa."
   },
   "modelSources": {
     "connectButtonShort": "Haɗa tushe na samfurin",
@@ -6414,7 +6564,8 @@
       "m365MailDeepScansPerDay": "Cikakken duba imel a rana",
       "m365DigestRunsPerDay": "Gudun takaitaccen rahoto na kullum a rana",
       "translationPagesPerDay": "Shafukan fassarar takardu a rana",
-      "ocrPagesPerDay": "Shafukan OCR a kowace rana"
+      "ocrPagesPerDay": "Shafukan OCR a kowace rana",
+      "mcpToolCallsPerDay": "Kiran tool na connector a rana"
     },
     "valueModeLabel": "Irin iyaka",
     "valueAmountLabel": "Adadin iyaka",
@@ -6498,7 +6649,8 @@
       "m365MailDeepScansPerDay": "Cikakkun nazarin imel (taƙaitawa, bincike mai zurfi, alƙawari) a rana. Kowanne bincike guda yana ɗauke da tamkar ɗaya daga cikin kasafin, ko da yawan karatunsu a ciki.",
       "m365DigestRunsPerDay": "Gudun takaitaccen rahoto na Microsoft 365 a rana. Gudun guda yana kunshe da karanta Graph da dama tare da kira na analysis-model guda biyu; zaɓin lokacin yana sauƙaƙa maidowa, saboda haka an sa iyaka a bisa tsoho.",
       "translationPagesPerDay": "Shafukan PDF da aka tura don fassarar takardu a rana.",
-      "ocrPagesPerDay": "Shafukan PDF da aka karanta da OCR (gane rubutu don takardun da aka scana) a kowace rana."
+      "ocrPagesPerDay": "Shafukan PDF da aka karanta da OCR (gane rubutu don takardun da aka scana) a kowace rana.",
+      "mcpToolCallsPerDay": "Kiran zuwa tools na connector a rana, a duk connectors. Kira da ke jiran sakamakonsa yana ƙirguwa sau ɗaya. Idan an wuce iyaka, tools za su dawo da sakamakon “a sake gwadawa gobe” maimakon chat ya gaza."
     },
     "scopeFamily": "Dangi",
     "scopeModel": "Samfuri",

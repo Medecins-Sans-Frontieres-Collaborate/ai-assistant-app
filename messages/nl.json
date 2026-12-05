@@ -785,7 +785,8 @@
       "retryingModel": "Model bezig — probeer opnieuw over {seconds}s (poging {attempt})…",
       "resumingResponse": "Verbinding met het model verbroken — hervatten waar het was gestopt…",
       "continuingResponse": "Antwoord bereikte de limiet — gaat verder…",
-      "trimmingContext": "Gesprek te lang voor het model — oudere geschiedenis wordt verwijderd en opnieuw geprobeerd…"
+      "trimmingContext": "Gesprek te lang voor het model — oudere geschiedenis wordt verwijderd en opnieuw geprobeerd…",
+      "waitingForToolResult": "Wachten op {tool} op {service} ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "{count, plural, one {# tool gebruikt} other {# tools gebruikt}}",
@@ -853,7 +854,13 @@
       "approveAllButton": "Alles goedkeuren",
       "denyAllButton": "Alles weigeren",
       "applySkillTitle": "De vaardigheid “{skill}” toepassen?",
-      "skillConsentNote": "Een beheerder heeft ingesteld dat voor deze vaardigheid toestemming gevraagd moet worden voordat deze wordt toegepast. Goedkeuren laadt de richtlijnen alleen voor dit antwoord."
+      "skillConsentNote": "Een beheerder heeft ingesteld dat voor deze vaardigheid toestemming gevraagd moet worden voordat deze wordt toegepast. Goedkeuren laadt de richtlijnen alleen voor dit antwoord.",
+      "translateDocumentTitle": "{file} vertalen naar het {language}?",
+      "translateDocumentTitleNumbered": "Bijgevoegd bestand {number} vertalen naar het {language}?",
+      "translateDocumentGeneric": "Dit bestand vertalen?",
+      "translateDocumentNote": "Het vertalen van een PDF of presentatie gebruikt pagina's van je dagelijkse vertaaltegoed. Het vertaalde bestand verschijnt onder het antwoord wanneer het klaar is.",
+      "translateDocumentNoteNoPages": "Het vertaalde bestand verschijnt onder het antwoord wanneer het klaar is.",
+      "fullArgumentLabel": "Volledige tekst van {argument}"
     },
     "openImage": "Afbeelding openen",
     "copyMessage": "Bericht kopiëren",
@@ -1955,6 +1962,51 @@
       "name": "GPT-6.1 Sol",
       "description": "Een upgrade van GPT-6 Sol voor veeleisend werk met code, documenten en applicaties. Benadert de mogelijkheden van Astra voor een fractie van de tokenprijs.",
       "tagline": "Bijna Astra-capaciteit, veel lagere kosten"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "De lichte, snelle variant van OpenAI's GPT-6-generatie. Het meest geschikt voor snelle vragen en eenvoudige taken, voor ongeveer de helft van de kosten van GPT-5.6 Luna.",
+      "tagline": "Lichte, snelle GPT-6"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "De gebalanceerde variant van OpenAI's GPT-6-generatie. Goed voor dagelijks schrijven, analyse en coderen, voor de helft van de kosten van GPT-6.1 Sol.",
+      "tagline": "Gebalanceerde GPT-6 voor elke dag"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "De nieuwste Sol, met actuelere kennis dan GPT-6.1 Sol voor dezelfde prijs. Voor veeleisend werk in code, documenten en applicaties.",
+      "tagline": "Nieuwste Sol, dezelfde prijs"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "OpenAI's nieuwste vlaggenschip. Ontworpen voor veeleisend end-to-endwerk: diepgaand onderzoek, complexe analyse, software-engineering en lange meerstapstaken. Kost minder dan GPT-6 Astra.",
+      "tagline": "Nieuwste GPT-vlaggenschip, lagere kosten"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Anthropic's nieuwste Opus. Uitstekend voor lang schrijven, onderzoek, coderen en zorgvuldige analyse, tegen lagere kosten dan Opus 5. Denken staat altijd aan.",
+      "tagline": "Nieuwste Opus, lagere kosten"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "De nieuwste gebalanceerde Claude. Sterk in dagelijks schrijven, analyse en coderen met snelle reacties.",
+      "tagline": "Nieuwste gebalanceerde Claude"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "De snelste Claude, voor een tiende van de kosten van Haiku 4.5. Goed voor snelle taken waarbij snelheid belangrijker is dan diepgang.",
+      "tagline": "Snelle, voordelige Claude"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Anthropic's krachtigste model, voor de moeilijkste redeneer-, onderzoeks- en codeertaken, tegen lagere kosten dan Fable 5.1. Denken staat altijd aan, dus elke beurt kost meer dan Opus.",
+      "tagline": "Anthropic's frontier-model"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Het grotere model van Moonshot AI, voor moeilijkere agentische taken, coderen en lange documenten. Kost ongeveer tweeënhalf keer zoveel als Kimi K2.6.",
+      "tagline": "Grotere Kimi voor moeilijker werk"
     }
   },
   "transcription": {
@@ -2107,7 +2159,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (experimenteel)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (native ondersteuning)"
+    "engineAzureSpeechNative": "Azure Speech (native ondersteuning)",
+    "separateSpeakersLabel": "Sprekers scheiden",
+    "separateSpeakersLanguageHint": "Kies hierboven de taal van de opname. Sprekers kunnen alleen worden gescheiden als die is ingesteld.",
+    "speakersNotSeparatedTitle": "Sprekers niet gescheiden",
+    "speakersNotSeparatedWarning": "Sprekers konden niet worden gescheiden, dus deze opname is getranscribeerd zonder sprekerlabels.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "Deze opname is getranscribeerd zonder sprekerlabels omdat er geen opnametaal is gekozen. Om sprekerlabels te krijgen, kies je de taal en verstuur je de opname opnieuw. Opnieuw versturen telt een tweede keer mee voor je transcriptietegoed.",
+      "unsupportedLanguage": "Deze opname is getranscribeerd zonder sprekerlabels omdat spreker-scheiding niet beschikbaar is voor deze taal. Opnieuw versturen verandert dit niet.",
+      "notConfigured": "Deze opname is getranscribeerd zonder sprekerlabels omdat spreker-scheiding niet is ingesteld op deze server. Opnieuw versturen verandert dit niet.",
+      "tooLarge": "Deze opname is getranscribeerd zonder sprekerlabels omdat het bestand groter is dan de groottelimiet voor spreker-scheiding. Om sprekerlabels te krijgen, stuur je een korter deel van de opname. Dat telt opnieuw mee voor je transcriptietegoed.",
+      "tooLong": "Deze opname is getranscribeerd zonder sprekerlabels omdat die te lang is voor spreker-scheiding. Om sprekerlabels te krijgen, stuur je een korter deel van de opname. Dat telt opnieuw mee voor je transcriptietegoed.",
+      "serviceFailed": "Deze opname is getranscribeerd zonder sprekerlabels omdat de dienst voor spreker-scheiding deze niet kon verwerken. Later opnieuw versturen kan werken en telt een tweede keer mee voor je transcriptietegoed."
+    }
   },
   "migration": {
     "status": {
@@ -2335,7 +2399,8 @@
     "savingToOneDrive": "Bezig met opslaan in OneDrive…",
     "savedToOneDrive": "{name} opgeslagen in OneDrive.",
     "saveForbidden": "U heeft geen toestemming om naar die map te schrijven.",
-    "saveToOneDriveFailed": "Kan niet opslaan in OneDrive — probeer het opnieuw."
+    "saveToOneDriveFailed": "Kan niet opslaan in OneDrive — probeer het opnieuw.",
+    "speakerLabel": "Spreker {number}"
   },
   "userMessage": {
     "open": "Openen",
@@ -2545,7 +2610,7 @@
     "unofficialLanguageWarning": "Deze taal wordt niet officieel ondersteund. De vertaalkwaliteit is niet gecontroleerd. Laat het resultaat controleren door een vloeiende of moedertaalspreker voordat u het deelt.",
     "translationSubmitted": "Vertaling gestart — PDF's worden op de achtergrond verwerkt.",
     "pendingTitle": "{filename} wordt vertaald…",
-    "pendingHint": "PDF-vertalingen verlopen op de achtergrond en kunnen enkele minuten duren. U kunt doorwerken — deze kaart wordt bijgewerkt zodra het document klaar is, ook na het herladen.",
+    "pendingHint": "Deze vertaling wordt op de achtergrond uitgevoerd en kan enkele minuten duren. Je kunt gewoon verder werken. Deze kaart wordt bijgewerkt wanneer het bestand klaar is, ook na opnieuw laden.",
     "asyncFailed": "Documentvertaling mislukt: {error}",
     "jobNotFound": "de vertaaltaak is niet meer beschikbaar. Probeer het opnieuw.",
     "retryPolling": "Opnieuw controleren",
@@ -2561,7 +2626,15 @@
     "saveForbidden": "U heeft geen toestemming om naar die map te schrijven — kies een andere met “Opslaan in OneDrive”.",
     "saveToOneDriveFailed": "Kan niet opslaan in OneDrive — probeer het opnieuw.",
     "textVersion": "Tekstversie (DOCX)",
-    "textVersionHint": "Een bewerkbaar Word-bestand met de vertaalde tekst, één pagina per bronpagina. Het vertaalde bestand behoudt zelf de oorspronkelijke opmaak."
+    "textVersionHint": "Een bewerkbaar Word-bestand met de vertaalde tekst, één pagina per bronpagina. Het vertaalde bestand behoudt zelf de oorspronkelijke opmaak.",
+    "translatingInto": "Vertalen naar het {language}",
+    "cardLabel": "Vertaling van {filename}",
+    "statusPending": "{filename} wordt vertaald naar het {language}. Dit kan enkele minuten duren.",
+    "statusReady": "De vertaling van {filename} is klaar om te downloaden.",
+    "statusFailed": "De vertaling van {filename} is mislukt.",
+    "failedTitle": "{filename} kon niet worden vertaald",
+    "failedJobNotFound": "De vertaaltaak is niet langer beschikbaar. Vraag de vertaling opnieuw aan.",
+    "failedNoDetail": "De vertaaldienst gaf geen reden. Je kunt de vertaling opnieuw aanvragen."
   },
   "terms": {
     "officialLanguages": "Officiële versie:",
@@ -5179,7 +5252,84 @@
     "filterPlaceholder": "Connectoren zoeken",
     "noMatches": "Geen connectoren gevonden voor “{query}”.",
     "enabledLabel": "Ingeschakeld",
-    "enabledToggle": "Schakel {name} in"
+    "enabledToggle": "Schakel {name} in",
+    "templateSelectLabel": "Type connector",
+    "templateCustomOption": "Aangepaste MCP-server (voer een adres in)",
+    "templateSurfaceLabel": "Wat verbinden",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "Algemeen beschikbaar",
+      "preview": "Preview",
+      "beta": "Beta"
+    },
+    "templateFieldRequired": "{field} is verplicht",
+    "templateFieldInvalid": "{field} heeft niet de verwachte indeling",
+    "templateFieldTooLong": "{field} is te lang",
+    "templateRejected": "Van deze waarden kon geen geldig adres worden gemaakt. Controleer ze en probeer het opnieuw.",
+    "templateAddressPreview": "Verbindt met {url}",
+    "templateScopesHint": "Toegangsscopes die deze optie nodig heeft: {scopes}",
+    "templateAcknowledgementRequired": "Vink het vakje aan om te bevestigen voordat u doorgaat.",
+    "templateFieldHostNotAllowed": "{field} moet eindigen op een van: {endings}",
+    "templateFieldReserved": "{field} is het adres van “{surface}”. Kies dat in plaats daarvan onder “Wat verbinden”.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "{name} bewerken",
+    "disconnectNamed": "{name} loskoppelen",
+    "tokenReenterNote": "Het opgeslagen token hoort bij het vorige adres en wordt niet voor dit adres gebruikt. Voer het token voor dit adres in.",
+    "oauthClientIdRequired": "Deze connector heeft een client-ID nodig van een app die bij de provider is geregistreerd. Voer hieronder uw eigen OAuth-app in, of vraag uw beheerder er een in te stellen.",
+    "ownAppRequiredHint": "Deze provider registreert apps niet automatisch, dus voor aanmelden is de client-ID nodig van een app die bij de provider is geregistreerd.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "NetSuite-account-ID",
+        "accountIdHelp": "Zoals die in uw NetSuite-adres staat, bijvoorbeeld 1234567, of 1234567-sb1 voor een sandbox.",
+        "surfaceAll": "Alle NetSuite-tools",
+        "description": "NetSuite-records opvragen en bijwerken.",
+        "setupHint": "Maak in NetSuite een integration record met OAuth 2.0 ingeschakeld en het callback-adres van deze app (het adres van deze site gevolgd door /mcp-oauth-callback) als redirect URI. NetSuite vereist een exacte overeenkomst, inclusief afsluitende slash. Plak hieronder de client-ID en secret van het record. Gebruikers moeten zich aanmelden met een niet-beheerderrol."
+      },
+      "matomo": {
+        "hostLabel": "Matomo-host",
+        "hostHelp": "De hostnaam van uw Matomo-site, zonder https://.",
+        "surfaceReports": "Analyserapporten",
+        "description": "Matomo-analyserapporten opvragen.",
+        "setupHint": "Schakel de McpServer-plugin in Matomo in (meegeleverd bij Matomo Cloud, handmatig geïnstalleerd on-premise). Elke gebruiker plakt zijn of haar eigen auth-token."
+      },
+      "databricks": {
+        "description": "Vraag Genie naar uw Databricks-gegevens, voer SQL uit, doorzoek een index of roep een functie aan.",
+        "setupHint": "Voordat iemand zich kan aanmelden, moet een Databricks-accountbeheerder een OAuth-appverbinding toevoegen in de accountconsole (Settings, App connections). Die heeft het callback-adres van deze app nodig, dat is het adres van deze site gevolgd door /mcp-oauth-callback, en de hieronder getoonde toegangsscopes voor wat u verbindt. De console toont mogelijk niet elke scope; een scope die niet wordt getoond, moet op de verbinding worden ingesteld via de Databricks account API. Databricks registreert apps niet automatisch, dus voor aanmelden is de client-ID van die verbinding nodig. Het kan tot 30 minuten duren voordat een nieuwe verbinding werkt.",
+        "notePermissions": "Iedereen meldt zich aan als zichzelf, dus hun eigen Unity Catalog-machtigingen bepalen wat ze kunnen zien en wijzigen.",
+        "notePreviews": "Opties met de markering Preview of Beta werken pas nadat een beheerder ze in Databricks heeft ingeschakeld.",
+        "dataNotice": "Resultaten die door de workspace worden teruggegeven, worden naar het chatmodel gestuurd.",
+        "bearerNote": "Een Databricks personal access token is lang geldig: het blijft werken tot het verloopt of wordt ingetrokken. Aanmelden is veiliger. Als u een token plakt, geef het dan een korte geldigheidsduur.",
+        "workspaceHostLabel": "Workspace-host",
+        "workspaceHostHelp": "De hostnaam in het adres van uw workspace. U kunt het volledige adres plakken: alles behalve de hostnaam wordt verwijderd. Azure-, AWS- en Google Cloud-workspaces worden geaccepteerd.",
+        "workspaceIdLabel": "Workspace-ID",
+        "workspaceIdHelp": "Optioneel. Het getal na o= in het adres van uw workspace; in Azure is dit ook het getal na adb- in de hostnaam. Laat dit leeg als het adres geen o= bevat.",
+        "genieAgentIdLabel": "Genie-agent-ID",
+        "genieAgentIdHelp": "Open de Genie-agent in Databricks en kopieer de ID van het tabblad Settings (voorheen de space-ID).",
+        "catalogLabel": "Catalogus",
+        "catalogHelp": "Het eerste deel van de volledige naam, bijvoorbeeld main in main.tools.lookup_customer.",
+        "schemaLabel": "Schema",
+        "indexLabel": "Indexnaam",
+        "functionLabel": "Functienaam",
+        "serverPathLabel": "Serverpad",
+        "serverPathHelp": "Het deel van het serveradres na de workspace-host, zonder voorafgaande slash. Voor een service die is geregistreerd in Unity Gateway: ai-gateway/mcp-services/ gevolgd door de driedelige naam. Genie, SQL en de andere vermelde opties hebben hun eigen keuze onder Waarmee verbinden.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Stel vragen in gewone taal binnen de hele workspace. Gebruikers hebben EXECUTE nodig op system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "Eén Genie-agent",
+        "surfaceGenieAgentHelp": "Stel vragen aan één samengestelde Genie-agent. Deze leest gegevens en wijzigt ze niet. Een workspace-beheerder moet Managed MCP Servers inschakelen op de pagina Previews van de workspace.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "Voert SQL-statements uit op een SQL-warehouse. Een accountbeheerder moet de preview Enhanced Unity Gateway inschakelen in de accountconsole.",
+        "surfaceAiSearch": "AI Search-index",
+        "surfaceAiSearchHelp": "Doorzoekt één AI Search-index (voorheen Vector Search). Een workspace-beheerder moet Managed MCP Servers inschakelen op de pagina Previews van de workspace.",
+        "surfaceFunction": "Unity Catalog-functie",
+        "surfaceFunctionHelp": "Roept één functie aan die is geregistreerd in Unity Catalog. Een workspace-beheerder moet Managed MCP Servers inschakelen op de pagina Previews van de workspace.",
+        "surfaceCustom": "Een andere MCP-server op de workspace",
+        "surfaceCustomHelp": "Uw eigen MCP-server op een adres van de workspace-host, zoals een service die is geregistreerd in Unity Gateway. Bij aanmelden wordt om de scope ai-gateway gevraagd. Servers die worden gehost als Databricks Apps hebben hun eigen adres en kunnen hier niet worden verbonden.",
+        "sqlWarning": "SQL-statements kunnen gegevens wijzigen of verwijderen, tenzij de workspace schrijfacties blokkeert. Ze worden uitgevoerd op het SQL-warehouse van de workspace, op kosten van de workspace. Voor elk statement wordt om uw goedkeuring gevraagd en het wordt eerst volledig getoond, tenzij u ervoor kiest de tool altijd goed te keuren.",
+        "sqlAcknowledgement": "Ik begrijp dat statements gegevens kunnen wijzigen en dat ze het SQL-warehouse van de workspace gebruiken."
+      }
+    },
+    "ownAppHintRequired": "Registreer een OAuth-app in uw {name}-account met de callback-URL hieronder en plak hier vervolgens de client-ID. Laat deze velden alleen leeg als uw beheerder er al een voor iedereen heeft ingesteld."
   },
   "modelSources": {
     "connectButtonShort": "Verbind een modelbron",
@@ -6430,7 +6580,8 @@
       "m365MailDeepScansPerDay": "Diepgaande e-mailscans per dag",
       "m365DigestRunsPerDay": "Dagelijkse samenvattingen per dag",
       "translationPagesPerDay": "Vertaalde pagina’s per dag",
-      "ocrPagesPerDay": "OCR-pagina's per dag"
+      "ocrPagesPerDay": "OCR-pagina's per dag",
+      "mcpToolCallsPerDay": "Aanroepen van connectortools per dag"
     },
     "valueModeLabel": "Limiettype",
     "valueAmountLabel": "Limietbedrag",
@@ -6514,7 +6665,8 @@
       "m365MailDeepScansPerDay": "Samengestelde mailanalyses (overzichten, diepzoeken, toezeggingen) per dag. Elke scan telt als één eenheid, ongeacht het aantal interne leesacties.",
       "m365DigestRunsPerDay": "Microsoft 365 dagelijkse samenvattingen per dag. Eén uitvoering bevat tientallen Graph-lezingen plus twee analysemodel-aanroepen; de periodekiezer maakt het eenvoudig om opnieuw uit te voeren, dus de standaardlimiet is streng.",
       "translationPagesPerDay": "PDF-pagina’s die per dag voor documentvertaling zijn ingediend.",
-      "ocrPagesPerDay": "PDF-pagina's die per dag met OCR (tekstherkenning voor gescande documenten) zijn gelezen."
+      "ocrPagesPerDay": "PDF-pagina's die per dag met OCR (tekstherkenning voor gescande documenten) zijn gelezen.",
+      "mcpToolCallsPerDay": "Aanroepen van connectortools per dag, over alle connectors heen. Een aanroep die op een eigen resultaat wacht, telt één keer mee. Boven de limiet geven tools een resultaat \"probeer het morgen opnieuw\" terug in plaats van de chat te laten mislukken."
     },
     "scopeFamily": "Familie",
     "scopeModel": "Model",

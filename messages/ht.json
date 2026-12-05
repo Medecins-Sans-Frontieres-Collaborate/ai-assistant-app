@@ -877,7 +877,8 @@
       "retryingModel": "Modèl okipe — n ap eseye ankò nan {seconds}s (tantativ {attempt})…",
       "resumingResponse": "Koneksyon ak modèl la pèdi — n ap rekòmanse kote li te rete a…",
       "continuingResponse": "Repons lan rive limit longè — n ap kontinye…",
-      "trimmingContext": "Konvèsasyon an twò long pou modèl la — n ap retire pi ansyen istwa epi eseye ankò…"
+      "trimmingContext": "Konvèsasyon an twò long pou modèl la — n ap retire pi ansyen istwa epi eseye ankò…",
+      "waitingForToolResult": "Ap tann {tool} sou {service} ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "{count, plural, one {# zouti itilize} other {# zouti yo itilize}}",
@@ -945,7 +946,13 @@
       "approveAllButton": "Apwouve tout",
       "denyAllButton": "Refize tout",
       "applySkillTitle": "Aplike konpetans “{skill}”?",
-      "skillConsentNote": "Yon admin mete konpetans sa pou mande pèmisyon avan li aplike. Si ou dakò, l ap chaje gid la sèlman pou repons sa a."
+      "skillConsentNote": "Yon admin mete konpetans sa pou mande pèmisyon avan li aplike. Si ou dakò, l ap chaje gid la sèlman pou repons sa a.",
+      "translateDocumentTitle": "Tradui {file} an {language}?",
+      "translateDocumentTitleNumbered": "Tradui fichye tache {number} an {language}?",
+      "translateDocumentGeneric": "Tradui fichye sa a?",
+      "translateDocumentNote": "Lè w ap tradui yon PDF oswa yon prezantasyon, sa itilize paj nan alokasyon tradiksyon ou pou jounen an. Fichye tradui a ap parèt anba repons lan lè li pare.",
+      "translateDocumentNoteNoPages": "Fichye tradui a ap parèt anba repons lan lè li pare.",
+      "fullArgumentLabel": "Tèks konplè pou {argument}"
     },
     "openImage": "Louvri imaj",
     "copyMessage": "Kopi mesaj",
@@ -1063,7 +1070,8 @@
     "savingToOneDrive": "Ap sove nan OneDrive…",
     "savedToOneDrive": "Sove {name} nan OneDrive.",
     "saveForbidden": "Ou pa gen otorizasyon pou ekri nan folder sa.",
-    "saveToOneDriveFailed": "Pa t kapab sove nan OneDrive — tanpri eseye ankò."
+    "saveToOneDriveFailed": "Pa t kapab sove nan OneDrive — tanpri eseye ankò.",
+    "speakerLabel": "Entèvenan {number}"
   },
   "sidebar": {
     "collapseSidebar": "Fèmen ba lateral",
@@ -2068,6 +2076,51 @@
       "name": "GPT-6.1 Sol",
       "description": "Yon amelyorasyon GPT-6 Sol pou travay ki mande anpil sou kòd, dokiman, ak aplikasyon. Li prèske egal kapasite Astra a ak yon pri siyifikativman pi ba pou chak token.",
       "tagline": "Prèske menm kapasite ak Astra, pri pi ba anpil"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "Nivo lejè ak rapid nan jenerasyon GPT-6 OpenAI a. Pi bon pou kesyon rapid ak travay senp, pou apeprè mwatye pri GPT-5.6 Luna.",
+      "tagline": "GPT-6 lejè ak rapid"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "Nivo ekilibre nan jenerasyon GPT-6 OpenAI a. Bon pou ekriti chak jou, analiz, ak kodaj, pou mwatye pri GPT-6.1 Sol.",
+      "tagline": "GPT-6 ekilibre pou chak jou"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "Sol ki pi resan an, ak konesans ki pi ajou pase GPT-6.1 Sol nan menm pri a. Pou travay ki mande anpil nan kòd, dokiman, ak aplikasyon.",
+      "tagline": "Sol ki pi resan, menm pri"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "Dènye modèl vedèt OpenAI a. Li fèt pou travay konplè ki mande anpil: rechèch apwofondi, analiz konplèks, jeni lojisyèl, ak travay long ak plizyè etap. Li koute mwens pase GPT-6 Astra.",
+      "tagline": "Dènye modèl vedèt GPT, pi ba pri"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Dènye Opus Anthropic la. Ekselan pou ekriti long, rechèch, kodaj, ak analiz byen fèt, ak yon pri ki pi ba pase Opus 5. Panse toujou aktive.",
+      "tagline": "Dènye Opus, pi ba pri"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "Dènye Claude ekilibre a. Bon kapasite pou ekriti chak jou, analiz, ak kodaj ak repons rapid.",
+      "tagline": "Dènye Claude ekilibre"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "Claude ki pi rapid la, pou yon dizyèm nan pri Haiku 4.5. Bon pou travay rapid kote vitès pi enpòtan pase pwofondè.",
+      "tagline": "Claude rapid, pri ba"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Modèl ki pi pwisan Anthropic la, pou travay rezònman, rechèch, ak kodaj ki pi difisil yo, ak yon pri ki pi ba pase Fable 5.1. Panse toujou aktive, kidonk chak entèraksyon koute plis pase Opus.",
+      "tagline": "Modèl fwontyè Anthropic la"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Pi gwo modèl Moonshot AI a, pou travay ajan ki pi difisil, kodaj, ak dokiman long. Li koute apeprè de fwa edmi plis pase Kimi K2.6.",
+      "tagline": "Pi gwo Kimi pou travay pi difisil"
     }
   },
   "searchMode": {
@@ -2502,7 +2555,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (eksperimantal)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (sipò natif-natal)"
+    "engineAzureSpeechNative": "Azure Speech (sipò natif-natal)",
+    "separateSpeakersLabel": "Separe entèvenan yo",
+    "separateSpeakersLanguageHint": "Chwazi lang anrejistreman an anlè a. Entèvenan yo ka separe sèlman lè sa defini.",
+    "speakersNotSeparatedTitle": "Entèvenan yo pa separe",
+    "speakersNotSeparatedWarning": "Yo pa t kapab separe entèvenan yo, kidonk anrejistreman sa a te transkri san etikèt entèvenan.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "Anrejistreman sa a te transkri san etikèt entèvenan paske yo pa t chwazi okenn lang pou anrejistreman an. Pou jwenn etikèt entèvenan yo, chwazi lang lan epi voye anrejistreman an ankò. Si w voye l ankò, sa konte sou alokasyon transkripsyon ou yon dezyèm fwa.",
+      "unsupportedLanguage": "Anrejistreman sa a te transkri san etikèt entèvenan paske separasyon entèvenan pa disponib pou lang li a. Si w voye l ankò, sa pap chanje anyen.",
+      "notConfigured": "Anrejistreman sa a te transkri san etikèt entèvenan paske separasyon entèvenan pa konfigire sou sèvè sa a. Si w voye l ankò, sa pap chanje anyen.",
+      "tooLarge": "Anrejistreman sa a te transkri san etikèt entèvenan paske fichye a depase limit gwosè pou separasyon entèvenan. Pou jwenn etikèt entèvenan yo, voye yon pati ki pi kout nan anrejistreman an. Sa ap konte sou alokasyon transkripsyon ou ankò.",
+      "tooLong": "Anrejistreman sa a te transkri san etikèt entèvenan paske li twò long pou separasyon entèvenan. Pou jwenn etikèt entèvenan yo, voye yon pati ki pi kout nan anrejistreman an. Sa ap konte sou alokasyon transkripsyon ou ankò.",
+      "serviceFailed": "Anrejistreman sa a te transkri san etikèt entèvenan paske sèvis separasyon entèvenan an pa t kapab trete li. Si w voye l ankò pita, sa ka mache, epi sa konte sou alokasyon transkripsyon ou yon dezyèm fwa."
+    }
   },
   "documentTranslation": {
     "title": "Tradiksyon Dokiman",
@@ -2543,7 +2608,7 @@
     "unofficialLanguageWarning": "Lang sa a pa sipòte ofisyèlman. Kalite tradiksyon an pa verifye. Tanpri fè yon moun ki pale lang lan byen oswa natif verifye rezilta a anvan ou pataje li.",
     "translationSubmitted": "Tradiksyon lanse — analiz PDF fèt an bakgrawnd.",
     "pendingTitle": "Tradiksyon {filename}…",
-    "pendingHint": "Tradiksyon PDF ap fèt an bakgrawnd e li ka pran kèk minit. Ou ka kontinye travay — kat sa a ap ajou menm apre ou rcharje paj la.",
+    "pendingHint": "Tradiksyon sa a ap fèt an aryèplan epi sa ka pran kèk minit. Ou ka kontinye travay. Kat sa a ap mete ajou lè fichye a pare, menm apre ou rechaje paj la.",
     "asyncFailed": "Tradiksyon dokiman an echwe: {error}",
     "jobNotFound": "travay tradiksyon an pa disponib ankò. Tanpri eseye ankò.",
     "retryPolling": "Re-tcheke",
@@ -2559,7 +2624,15 @@
     "saveForbidden": "Ou pa gen otorizasyon pou ekri nan folder sa — chwazi yon lòt ak “Sove nan OneDrive”.",
     "saveToOneDriveFailed": "Pa t kapab sove nan OneDrive — tanpri eseye ankò.",
     "textVersion": "Vèsyon tèks (DOCX)",
-    "textVersionHint": "Yon dokiman Word ou ka modifye ak tèks tradui a, yon paj pou chak paj orijinal. Fichye tradui a kenbe dispozisyon orijinal la."
+    "textVersionHint": "Yon dokiman Word ou ka modifye ak tèks tradui a, yon paj pou chak paj orijinal. Fichye tradui a kenbe dispozisyon orijinal la.",
+    "translatingInto": "Ap tradui an {language}",
+    "cardLabel": "Tradiksyon {filename}",
+    "statusPending": "Ap tradui {filename} an {language}. Sa ka pran kèk minit.",
+    "statusReady": "Tradiksyon {filename} pare pou telechaje.",
+    "statusFailed": "Tradiksyon {filename} echwe.",
+    "failedTitle": "Yo pa t kapab tradui {filename}",
+    "failedJobNotFound": "Travay tradiksyon an pa disponib ankò. Mande tradiksyon an ankò.",
+    "failedNoDetail": "Sèvis tradiksyon an pa bay okenn rezon. Ou ka mande tradiksyon an ankò."
   },
   "agentsTab": {
     "organizationAgents": {
@@ -5163,7 +5236,84 @@
     "filterPlaceholder": "Chèche konektè",
     "noMatches": "Pa gen konektè ki koresponn ak “{query}”.",
     "enabledLabel": "Aktive",
-    "enabledToggle": "Aktive {name}"
+    "enabledToggle": "Aktive {name}",
+    "templateSelectLabel": "Kalite konektè",
+    "templateCustomOption": "Sèvè MCP pèsonalize (antre yon adrès)",
+    "templateSurfaceLabel": "Sa pou konekte",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "Disponib jeneralman",
+      "preview": "Apèsi",
+      "beta": "Beta"
+    },
+    "templateFieldRequired": "{field} obligatwa",
+    "templateFieldInvalid": "{field} pa nan fòma yo espere a",
+    "templateFieldTooLong": "{field} twò long",
+    "templateRejected": "Valè sa yo pa t ka tounen yon adrès ki valab. Verifye yo epi eseye ankò.",
+    "templateAddressPreview": "Konekte ak {url}",
+    "templateScopesHint": "Dimansyon aksè opsyon sa a bezwen: {scopes}",
+    "templateAcknowledgementRequired": "Tcheke bwat la pou konfime anvan ou kontinye.",
+    "templateFieldHostNotAllowed": "{field} dwe fini ak youn nan sa yo: {endings}",
+    "templateFieldReserved": "{field} se adrès “{surface}” la. Chwazi sa anba “Sa pou konekte” pito.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "Modifye {name}",
+    "disconnectNamed": "Dekonekte {name}",
+    "tokenReenterNote": "Token ki anrejistre a se pou ansyen adrès la epi li pa itilize pou sa a. Antre token pou adrès sa a.",
+    "oauthClientIdRequired": "Konektè sa a bezwen yon client ID ki soti nan yon app ki anrejistre lakay founisè a. Antre pwòp app OAuth pa ou anba a, oswa mande administratè ou pou mete youn an plas.",
+    "ownAppRequiredHint": "Founisè sa a pa anrejistre app otomatikman, kidonk koneksyon an bezwen client ID yon app ki anrejistre lakay founisè a.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "ID kont NetSuite",
+        "accountIdHelp": "Jan li parèt nan adrès NetSuite ou a, pa egzanp 1234567, oswa 1234567-sb1 pou yon sandbox.",
+        "surfaceAll": "Tout zouti NetSuite yo",
+        "description": "Fè rechèch epi mete ajou dosye NetSuite yo.",
+        "setupHint": "Kreye yon dosye entegrasyon nan NetSuite ak OAuth 2.0 aktive epi ak adrès callback app sa a (adrès sit sa a ki swiv ak /mcp-oauth-callback) kòm redirect URI li. NetSuite mande yon korespondans egzak, enkli trailing slash la. Kole client ID ak secret dosye a anba a. Itilizatè yo dwe konekte ak yon wòl ki pa Administrator."
+      },
+      "matomo": {
+        "hostLabel": "Host Matomo",
+        "hostHelp": "Non host sit Matomo ou a, san https://.",
+        "surfaceReports": "Rapò analiz",
+        "description": "Fè rechèch nan rapò analiz Matomo yo.",
+        "setupHint": "Aktive plugin McpServer la nan Matomo (li vini ladan l sou Matomo Cloud, oswa enstale manyèlman sou on-premise). Chak itilizatè kole pwòp auth token pa yo."
+      },
+      "databricks": {
+        "description": "Poze Genie kesyon sou done Databricks ou yo, kouri SQL, chèche nan yon endèks oswa rele yon fonksyon.",
+        "setupHint": "Anvan nenpòt moun ka konekte, yon admin kont Databricks dwe ajoute yon koneksyon app OAuth nan console kont lan (Settings, App connections). Li bezwen adrès callback app sa a, ki se adrès sit sa a ki swiv ak /mcp-oauth-callback, ansanm ak dimansyon aksè ki parèt anba a pou sa w ap konekte a. Console la ka pa montre chak dimansyon; youn li pa montre dwe mete sou koneksyon an atravè Databricks account API. Databricks pa anrejistre app otomatikman, kidonk koneksyon an bezwen client ID koneksyon sa a. Yon nouvo koneksyon ka pran jiska 30 minit anvan li mache.",
+        "notePermissions": "Chak moun konekte kòm tèt pa yo, kidonk se pwòp otorizasyon Unity Catalog pa yo ki detèmine sa yo ka wè ak chanje.",
+        "notePreviews": "Opsyon ki make Apèsi oswa Beta yo mache sèlman lè yon admin aktive yo nan Databricks.",
+        "dataNotice": "Rezilta workspace la retounen yo voye bay modèl chat la.",
+        "bearerNote": "Yon personal access token Databricks dire lontan: li kontinye mache jiskaske li ekspire oswa yo revoke li. Konekte pi an sekirite. Si ou kole yon token, ba li yon dire kout.",
+        "workspaceHostLabel": "Host workspace",
+        "workspaceHostHelp": "Non host ki nan adrès workspace ou a. Ou ka kole tout adrès la: tout sa ki pa non host la ap retire. Azure, AWS ak Google Cloud workspaces aksepte.",
+        "workspaceIdLabel": "ID workspace",
+        "workspaceIdHelp": "Opsyonèl. Nimewo ki vini apre o= nan adrès workspace ou a; sou Azure li se tou nimewo ki vini apre adb- nan non host la. Kite l vid si adrès la pa gen o=.",
+        "genieAgentIdLabel": "ID ajan Genie",
+        "genieAgentIdHelp": "Louvri ajan Genie a nan Databricks epi kopye ID a nan onglet Settings li a (ansyen non li se space ID).",
+        "catalogLabel": "Katalòg",
+        "catalogHelp": "Premye pati non konplè a, pa egzanp main nan main.tools.lookup_customer.",
+        "schemaLabel": "Schema",
+        "indexLabel": "Non endèks la",
+        "functionLabel": "Non fonksyon an",
+        "serverPathLabel": "Chemen sèvè a",
+        "serverPathHelp": "Pati nan adrès sèvè a ki vini apre workspace host la, san yon slash nan kòmansman. Pou yon sèvis ki anrejistre nan Unity Gateway: ai-gateway/mcp-services/ apre sa non li ki gen twa pati. Genie, SQL ak lòt opsyon ki nan lis yo gen pwòp chwa pa yo anba What to connect.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Poze kesyon nan lang natirèl atravè workspace la. Moun yo bezwen pèmisyon EXECUTE sou system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "Yon ajan Genie",
+        "surfaceGenieAgentHelp": "Poze kesyon a yon sèl ajan Genie ki prepare davans. Li li done yo epi li pa chanje yo. Yon admin workspace dwe aktive Managed MCP Servers sou paj Previews workspace la.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "Egzekite deklarasyon SQL sou yon SQL warehouse. Yon admin kont dwe aktive preview Enhanced Unity Gateway la nan console kont lan.",
+        "surfaceAiSearch": "Endèks AI Search",
+        "surfaceAiSearchHelp": "Fè rechèch nan yon sèl endèks AI Search (anvan sa li te rele Vector Search). Yon admin workspace dwe aktive Managed MCP Servers sou paj Previews workspace la.",
+        "surfaceFunction": "Fonksyon Unity Catalog",
+        "surfaceFunctionHelp": "Rele yon fonksyon ki anrejistre nan Unity Catalog. Yon admin workspace dwe aktive Managed MCP Servers sou paj Previews workspace la.",
+        "surfaceCustom": "Yon lòt sèvè MCP sou workspace la",
+        "surfaceCustomHelp": "Pwòp sèvè MCP ou sou yon adrès nan workspace host la, pa egzanp yon sèvis ki anrejistre nan Unity Gateway. Koneksyon mande scope ai-gateway la. Sèvè ki hosted kòm Databricks Apps gen pwòp adrès pa yo epi yo pa ka konekte isit la.",
+        "sqlWarning": "Deklarasyon SQL yo ka chanje oswa efase done sof si workspace la bloke ekriti. Yo egzekite sou SQL warehouse workspace la, sou depans workspace la. Chak deklarasyon mande apwobasyon ou epi li montre nèt anvan, sof si ou chwazi toujou apwouve zouti a.",
+        "sqlAcknowledgement": "Mwen konprann deklarasyon yo ka chanje done epi yo itilize SQL warehouse workspace la."
+      }
+    },
+    "ownAppHintRequired": "Anrejistre yon aplikasyon OAuth nan kont {name} ou ak URL callback ki anba a, apre sa kole ID kliyan li la a. Kite bwat sa yo vid sèlman si administratè w la deja mete youn an plas pou tout moun."
   },
   "modelSources": {
     "connectButtonShort": "Konekte yon sous modèl",
@@ -6414,7 +6564,8 @@
       "m365MailDeepScansPerDay": "Skan fon imel pa jou",
       "m365DigestRunsPerDay": "Rapò chak jou pa jou",
       "translationPagesPerDay": "Paj dokiman tradiksyon pa jou",
-      "ocrPagesPerDay": "Paj OCR pa jou"
+      "ocrPagesPerDay": "Paj OCR pa jou",
+      "mcpToolCallsPerDay": "Apèl zouti connector pa jou"
     },
     "valueModeLabel": "Kalite limit",
     "valueAmountLabel": "Montan limit",
@@ -6498,7 +6649,8 @@
       "m365MailDeepScansPerDay": "Analiz imel konpoze (rezime, rechèch pwofon, angajman) pa jou. Chak analiz konte kòm yon inite bidjè kèlkeswa kantite lekti andedan l.",
       "m365DigestRunsPerDay": "Microsoft 365 rapò chak jou pa jou. Chak egzekisyon vle di plizyè lekti Graph plis de apèl modèl analiz; chwa peryòd la fè fasil repase, se poutèt sa limit la sere pa default.",
       "translationPagesPerDay": "Paj PDF soumèt pou tradiksyon dokiman pa jou.",
-      "ocrPagesPerDay": "Paj PDF li ak OCR (rekonesans tèks pou dokiman eskane) pa jou."
+      "ocrPagesPerDay": "Paj PDF li ak OCR (rekonesans tèks pou dokiman eskane) pa jou.",
+      "mcpToolCallsPerDay": "Apèl pou zouti connector yo pa jou, atravè tout connector yo. Yon apèl ki tann pwòp rezilta li konte yon sèl fwa. Lè limit la depase, zouti yo retounen yon rezilta “eseye ankò demen” olye yo fè chat la echwe."
     },
     "scopeFamily": "Fanmi",
     "scopeModel": "Modèl",

@@ -795,7 +795,8 @@
       "retryingModel": "Model ocupat — tornant a intentar-ho en {seconds}s (intent {attempt})…",
       "resumingResponse": "S'ha perdut la connexió amb el model — reprenent des d'on s'havia quedat…",
       "continuingResponse": "La resposta ha assolit el límit de longitud — continuant…",
-      "trimmingContext": "Conversa massa llarga per al model — es retalla l'historial antic i es torna a intentar…"
+      "trimmingContext": "Conversa massa llarga per al model — es retalla l'historial antic i es torna a intentar…",
+      "waitingForToolResult": "S'està esperant {tool} a {service} ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "{count, plural, one {# eina utilitzada} other {# eines utilitzades}}",
@@ -863,7 +864,13 @@
       "approveAllButton": "Aprova-ho tot",
       "denyAllButton": "Denega-ho tot",
       "applySkillTitle": "Voleu aplicar l’habilitat «{skill}»?",
-      "skillConsentNote": "Un administrador ha configurat aquesta habilitat perquè es demani abans d’aplicar-la. L’aprovació carrega les seves indicacions només per a aquesta resposta."
+      "skillConsentNote": "Un administrador ha configurat aquesta habilitat perquè es demani abans d’aplicar-la. L’aprovació carrega les seves indicacions només per a aquesta resposta.",
+      "translateDocumentTitle": "Traduir {file} al {language}?",
+      "translateDocumentTitleNumbered": "Traduir el fitxer adjunt {number} al {language}?",
+      "translateDocumentGeneric": "Traduir aquest fitxer?",
+      "translateDocumentNote": "Traduir un PDF o una presentació consumeix pàgines de la vostra quota diària de traducció. El fitxer traduït apareixerà sota la resposta quan estigui a punt.",
+      "translateDocumentNoteNoPages": "El fitxer traduït apareixerà sota la resposta quan estigui a punt.",
+      "fullArgumentLabel": "Text complet de {argument}"
     },
     "openImage": "Obre la imatge",
     "copyMessage": "Copia el missatge",
@@ -1544,7 +1551,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (experimental)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (compatibilitat nativa)"
+    "engineAzureSpeechNative": "Azure Speech (compatibilitat nativa)",
+    "separateSpeakersLabel": "Separar els oradors",
+    "separateSpeakersLanguageHint": "Trieu l’idioma de l’enregistrament més amunt. Els oradors només es poden separar quan està definit.",
+    "speakersNotSeparatedTitle": "Oradors no separats",
+    "speakersNotSeparatedWarning": "No s’han pogut separar els oradors, així que aquest enregistrament s’ha transcrit sense etiquetes d’orador.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "Aquest enregistrament s’ha transcrit sense etiquetes d’orador perquè no s’ha triat cap idioma de l’enregistrament. Per obtenir etiquetes d’orador, trieu l’idioma i torneu a enviar l’enregistrament. Tornar-lo a enviar tornarà a comptar dins de la vostra quota de transcripció.",
+      "unsupportedLanguage": "Aquest enregistrament s’ha transcrit sense etiquetes d’orador perquè la separació d’oradors no està disponible per al seu idioma. Tornar-lo a enviar no canviarà això.",
+      "notConfigured": "Aquest enregistrament s’ha transcrit sense etiquetes d’orador perquè la separació d’oradors no està configurada en aquest servidor. Tornar-lo a enviar no canviarà això.",
+      "tooLarge": "Aquest enregistrament s’ha transcrit sense etiquetes d’orador perquè el fitxer supera el límit de mida per a la separació d’oradors. Per obtenir etiquetes d’orador, envieu una part més curta de l’enregistrament. Això tornarà a comptar dins de la vostra quota de transcripció.",
+      "tooLong": "Aquest enregistrament s’ha transcrit sense etiquetes d’orador perquè és massa llarg per a la separació d’oradors. Per obtenir etiquetes d’orador, envieu una part més curta de l’enregistrament. Això tornarà a comptar dins de la vostra quota de transcripció.",
+      "serviceFailed": "Aquest enregistrament s’ha transcrit sense etiquetes d’orador perquè el servei de separació d’oradors no l’ha pogut processar. Tornar-lo a enviar més tard pot funcionar, i tornarà a comptar dins de la vostra quota de transcripció."
+    }
   },
   "transcriptionComplete": "Transcripció completa! Text afegit a l'entrada del xat.",
   "No prompts found": "No s'ha trobat cap prompt",
@@ -2066,6 +2085,51 @@
       "name": "GPT-6.1 Sol",
       "description": "Una millora de GPT-6 Sol per treballs exigents en codi, documents i aplicacions. S'acosta a la capacitat d'Astra, a una fracció del preu per token.",
       "tagline": "Quasi la capacitat Astra, molt menor cost"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "La versió lleugera i ràpida de la generació GPT-6 d'OpenAI. Ideal per a preguntes ràpides i tasques senzilles, a aproximadament la meitat del cost de GPT-5.6 Luna.",
+      "tagline": "GPT-6 lleuger i ràpid"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "La versió equilibrada de la generació GPT-6 d'OpenAI. Bona per a escriptura, anàlisi i programació del dia a dia, a la meitat del cost de GPT-6.1 Sol.",
+      "tagline": "GPT-6 equilibrat per al dia a dia"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "El Sol més nou, amb coneixements més recents que GPT-6.1 Sol al mateix preu. Per a treball exigent en codi, documents i aplicacions.",
+      "tagline": "El Sol més nou, mateix preu"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "El nou model insígnia d'OpenAI. Creat per a treball exigent de cap a cap: recerca profunda, anàlisi complexa, enginyeria de software i tasques llargues de diversos passos. Costa menys que GPT-6 Astra.",
+      "tagline": "Nou model insígnia GPT, cost més baix"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "L'Opus més nou d'Anthropic. Excel·lent per a escriptura llarga, recerca, programació i anàlisi acurada, amb un cost inferior al d'Opus 5. El pensament sempre està activat.",
+      "tagline": "L'Opus més nou, cost més baix"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "El Claude equilibrat més nou. Molt bo per a escriptura, anàlisi i programació del dia a dia amb respostes ràpides.",
+      "tagline": "El Claude equilibrat més nou"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "El Claude més ràpid, a una desena part del cost de Haiku 4.5. Bo per a tasques ràpides en què la velocitat importa més que la profunditat.",
+      "tagline": "Claude ràpid i de baix cost"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "El model més capaç d'Anthropic, per a les tasques més difícils de raonament, recerca i programació, amb un cost inferior al de Fable 5.1. El pensament sempre està activat, de manera que cada interacció costa més que Opus.",
+      "tagline": "El model de frontera d'Anthropic"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "El model més gran de Moonshot AI, per a tasques agentives més difícils, programació i documents llargs. Costa aproximadament dues vegades i mitja més que Kimi K2.6.",
+      "tagline": "Kimi més gran per a feina més difícil"
     }
   },
   "searchMode": {
@@ -2335,7 +2399,8 @@
     "savingToOneDrive": "Desant a OneDrive…",
     "savedToOneDrive": "S'ha desat {name} a OneDrive.",
     "saveForbidden": "No tens permís per escriure en aquesta carpeta.",
-    "saveToOneDriveFailed": "No s'ha pogut desar a OneDrive — torna-ho a intentar."
+    "saveToOneDriveFailed": "No s'ha pogut desar a OneDrive — torna-ho a intentar.",
+    "speakerLabel": "Orador {number}"
   },
   "userMessage": {
     "open": "Obre",
@@ -2545,7 +2610,7 @@
     "unofficialLanguageWarning": "Aquesta llengua no està oficialment suportada. La qualitat de la traducció no ha estat verificada. Si us plau, feu revisar el resultat per una persona nadiua o amb un nivell alt abans de compartir-lo.",
     "translationSubmitted": "S’ha iniciat la traducció: els PDF es processen en segon pla.",
     "pendingTitle": "Traducció de {filename}…",
-    "pendingHint": "Les traduccions de PDF s’executen en segon pla i poden trigar uns minuts. Pots continuar treballant — aquesta targeta s’actualitza quan el document estigui llest, fins i tot després d’una recàrrega.",
+    "pendingHint": "Aquesta traducció s’executa en segon pla i pot trigar uns minuts. Podeu continuar treballant. Aquesta targeta s’actualitzarà quan el fitxer estigui a punt, fins i tot després de tornar a carregar.",
     "asyncFailed": "La traducció del document ha fallat: {error}",
     "jobNotFound": "la tasca de traducció ja no està disponible. Torna-ho a intentar.",
     "retryPolling": "Torna a comprovar",
@@ -2561,7 +2626,15 @@
     "saveForbidden": "No tens permís per escriure en aquesta carpeta — tria'n una altra amb “Desa a OneDrive”.",
     "saveToOneDriveFailed": "No s'ha pogut desar a OneDrive — torna-ho a intentar.",
     "textVersion": "Versió de text (DOCX)",
-    "textVersionHint": "Un fitxer Word editable amb el text traduït, una pàgina per cada pàgina d’origen. El fitxer traduït manté la disposició original."
+    "textVersionHint": "Un fitxer Word editable amb el text traduït, una pàgina per cada pàgina d’origen. El fitxer traduït manté la disposició original.",
+    "translatingInto": "S’està traduint al {language}",
+    "cardLabel": "Traducció de {filename}",
+    "statusPending": "S’està traduint {filename} al {language}. Això pot trigar uns minuts.",
+    "statusReady": "La traducció de {filename} està a punt per descarregar.",
+    "statusFailed": "La traducció de {filename} ha fallat.",
+    "failedTitle": "No s’ha pogut traduir {filename}",
+    "failedJobNotFound": "La tasca de traducció ja no està disponible. Torneu a demanar la traducció.",
+    "failedNoDetail": "El servei de traducció no n’ha donat cap motiu. Podeu tornar a demanar la traducció."
   },
   "terms": {
     "officialLanguages": "Versió oficial:",
@@ -5179,7 +5252,84 @@
     "filterPlaceholder": "Cerca connectors",
     "noMatches": "Cap connector coincideix amb “{query}”.",
     "enabledLabel": "Actiu",
-    "enabledToggle": "Activa {name}"
+    "enabledToggle": "Activa {name}",
+    "templateSelectLabel": "Tipus de connector",
+    "templateCustomOption": "Servidor MCP personalitzat (introduïu una adreça)",
+    "templateSurfaceLabel": "Què cal connectar",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "Disponibilitat general",
+      "preview": "Versió preliminar",
+      "beta": "Beta"
+    },
+    "templateFieldRequired": "Cal indicar {field}",
+    "templateFieldInvalid": "{field} no té el format esperat",
+    "templateFieldTooLong": "{field} és massa llarg",
+    "templateRejected": "No s'ha pogut convertir aquests valors en una adreça vàlida. Reviseu-los i torneu-ho a provar.",
+    "templateAddressPreview": "Es connecta a {url}",
+    "templateScopesHint": "Àmbits d'accés que necessita aquesta opció: {scopes}",
+    "templateAcknowledgementRequired": "Marqueu la casella per confirmar abans de continuar.",
+    "templateFieldHostNotAllowed": "{field} ha d'acabar en un dels següents: {endings}",
+    "templateFieldReserved": "{field} és l'adreça de “{surface}”. Trieu-la a “Què cal connectar”.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "Edita {name}",
+    "disconnectNamed": "Desconnecta {name}",
+    "tokenReenterNote": "El token desat pertany a l'adreça anterior i no s'utilitza per a aquesta. Introduïu el token d'aquesta adreça.",
+    "oauthClientIdRequired": "Aquest connector necessita un ID de client d'una aplicació registrada amb el proveïdor. Introduïu la vostra pròpia aplicació OAuth a continuació o demaneu al vostre administrador que en configuri una.",
+    "ownAppRequiredHint": "Aquest proveïdor no registra aplicacions automàticament, de manera que l'inici de sessió necessita l'ID de client d'una aplicació registrada amb el proveïdor.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "ID del compte de NetSuite",
+        "accountIdHelp": "Tal com apareix a la vostra adreça de NetSuite, per exemple 1234567, o 1234567-sb1 per a un sandbox.",
+        "surfaceAll": "Totes les eines de NetSuite",
+        "description": "Consulta i actualitza registres de NetSuite.",
+        "setupHint": "Creeu un registre d'integració a NetSuite amb OAuth 2.0 activat i l'adreça de retorn d'aquesta aplicació (l'adreça d'aquest lloc seguida de /mcp-oauth-callback) com a URI de redirecció. NetSuite requereix una coincidència exacta, inclosa la barra final. Enganxeu a continuació l'ID de client i el secret del registre. Els usuaris han d'iniciar sessió amb un rol que no sigui d'administrador."
+      },
+      "matomo": {
+        "hostLabel": "Host de Matomo",
+        "hostHelp": "El nom d'host del vostre lloc de Matomo, sense https://.",
+        "surfaceReports": "Informes d'analítica",
+        "description": "Consulta informes d'analítica de Matomo.",
+        "setupHint": "Activeu el connector McpServer a Matomo (inclòs a Matomo Cloud, instal·lat manualment on-premise). Cada usuari enganxa el seu propi token d'autenticació."
+      },
+      "databricks": {
+        "description": "Pregunteu a Genie sobre les vostres dades de Databricks, executeu SQL, cerqueu un índex o crideu una funció.",
+        "setupHint": "Abans que ningú pugui iniciar sessió, un administrador del compte de Databricks ha d'afegir una connexió d'aplicació OAuth a la consola del compte (Settings, App connections). Necessita l'adreça de retorn d'aquesta aplicació, que és l'adreça d'aquest lloc seguida de /mcp-oauth-callback, i els àmbits d'accés que es mostren a continuació per al que connecteu. És possible que la consola no mostri tots els àmbits; n'hi ha un que no apareix a la llista i que s'ha de configurar a la connexió mitjançant l'API del compte de Databricks. Databricks no registra aplicacions automàticament, de manera que l'inici de sessió necessita l'ID de client d'aquesta connexió. Una connexió nova pot trigar fins a 30 minuts a funcionar.",
+        "notePermissions": "Cada persona inicia sessió com a si mateixa, de manera que els seus propis permisos d'Unity Catalog determinen què pot veure i canviar.",
+        "notePreviews": "Les opcions marcades com a Versió preliminar o Beta només funcionen quan un administrador les ha activat a Databricks.",
+        "dataNotice": "Els resultats retornats per l'espai de treball s'envien al model de xat.",
+        "bearerNote": "Un token d'accés personal de Databricks és de llarga durada: continua funcionant fins que caduca o es revoca. Iniciar sessió és més segur. Si enganxeu un token, doneu-li una vida útil curta.",
+        "workspaceHostLabel": "Host de l'espai de treball",
+        "workspaceHostHelp": "El nom d'host a l'adreça del vostre espai de treball. Podeu enganxar l'adreça sencera: s'eliminarà tot excepte el nom d'host. S'accepten espais de treball d'Azure, AWS i Google Cloud.",
+        "workspaceIdLabel": "ID de l'espai de treball",
+        "workspaceIdHelp": "Opcional. El número després de o= a l'adreça del vostre espai de treball; a Azure també és el número després de adb- al nom d'host. Deixeu-ho en blanc si l'adreça no té o=.",
+        "genieAgentIdLabel": "ID de l'agent de Genie",
+        "genieAgentIdHelp": "Obriu l'agent de Genie a Databricks i copieu-ne l'ID de la pestanya Settings (anteriorment, l'ID de l'espai).",
+        "catalogLabel": "Catàleg",
+        "catalogHelp": "La primera part del nom complet, per exemple main a main.tools.lookup_customer.",
+        "schemaLabel": "Esquema",
+        "indexLabel": "Nom de l'índex",
+        "functionLabel": "Nom de la funció",
+        "serverPathLabel": "Camí del servidor",
+        "serverPathHelp": "La part de l'adreça del servidor després de l'amfitrió del workspace, sense una barra inclinada inicial. Per a un servei registrat a Unity Gateway: ai-gateway/mcp-services/ seguit del seu nom de tres parts. Genie, SQL i les altres opcions indicades tenen la seva pròpia opció a Què connectar.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Feu preguntes en llenguatge natural a tot el workspace. Les persones necessiten EXECUTE a system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "Un agent Genie",
+        "surfaceGenieAgentHelp": "Feu preguntes a un agent Genie seleccionat. Llegeix dades i no les modifica. Un administrador del workspace ha d'activar Managed MCP Servers a la pàgina Previews del workspace.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "Executa sentències SQL en un SQL warehouse. Un administrador del compte ha d'activar la versió prèvia Enhanced Unity Gateway a la consola del compte.",
+        "surfaceAiSearch": "Índex d'AI Search",
+        "surfaceAiSearchHelp": "Cerca en un índex d'AI Search (anteriorment Vector Search). Un administrador del workspace ha d'activar Managed MCP Servers a la pàgina Previews del workspace.",
+        "surfaceFunction": "Funció d'Unity Catalog",
+        "surfaceFunctionHelp": "Crida una funció registrada a Unity Catalog. Un administrador del workspace ha d'activar Managed MCP Servers a la pàgina Previews del workspace.",
+        "surfaceCustom": "Un altre servidor MCP al workspace",
+        "surfaceCustomHelp": "El vostre propi servidor MCP en una adreça de l'amfitrió del workspace, com ara un servei registrat a Unity Gateway. L'inici de sessió demana l'abast ai-gateway. Els servidors allotjats com a Databricks Apps tenen la seva pròpia adreça i no es poden connectar aquí.",
+        "sqlWarning": "Les sentències SQL poden canviar o suprimir dades, tret que el workspace bloquegi les escriptures. S'executen al SQL warehouse del workspace, amb cost per al workspace. Cada sentència demana la vostra aprovació i es mostra primer completa, tret que trieu aprovar sempre l'eina.",
+        "sqlAcknowledgement": "Entenc que les sentències poden canviar dades i que utilitzen el SQL warehouse del workspace."
+      }
+    },
+    "ownAppHintRequired": "Registreu una aplicació OAuth al vostre compte de {name} amb l’URL de retorn de trucada següent i, després, enganxeu-ne aquí l’ID de client. Deixeu aquestes caselles buides només si el vostre administrador ja n’ha configurat una per a tothom."
   },
   "modelSources": {
     "connectButtonShort": "Connecta un origen de model",
@@ -6430,7 +6580,8 @@
       "m365MailDeepScansPerDay": "Anàlisis profundes de correus per dia",
       "m365DigestRunsPerDay": "Execucions diàries del resum per dia",
       "translationPagesPerDay": "Pàgines de traducció de documents per dia",
-      "ocrPagesPerDay": "Pàgines OCR al dia"
+      "ocrPagesPerDay": "Pàgines OCR al dia",
+      "mcpToolCallsPerDay": "Crides d'eines del connector per dia"
     },
     "valueModeLabel": "Tipus de límit",
     "valueAmountLabel": "Quantitat límit",
@@ -6514,7 +6665,8 @@
       "m365MailDeepScansPerDay": "Anàlisis de correu compostes (resums, cerques profundes, compromisos) al dia. Cada anàlisi compta com una unitat del pressupost, independentment de les lectures internes.",
       "m365DigestRunsPerDay": "Execucions del resum diari de Microsoft 365 per dia. Cada execució implica desenes de lectures Graph i dues trucades als models d'anàlisi; l’eina de selecció de període fa que repetir execucions sigui fàcil, per això el valor predeterminat és restrictiu.",
       "translationPagesPerDay": "Pàgines PDF enviades per a la traducció de documents cada dia.",
-      "ocrPagesPerDay": "Pàgines PDF llegides amb OCR (reconeixement de text per a documents escanejats) per dia."
+      "ocrPagesPerDay": "Pàgines PDF llegides amb OCR (reconeixement de text per a documents escanejats) per dia.",
+      "mcpToolCallsPerDay": "Crides a eines de connector per dia, en tots els connectors. Una crida que espera el seu propi resultat compta una vegada. Si se supera el límit, les eines retornen un resultat de “torneu-ho a provar demà” en lloc de fer fallar el xat."
     },
     "scopeFamily": "Família",
     "scopeModel": "Model",

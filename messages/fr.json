@@ -765,7 +765,8 @@
       "retryingModel": "Modèle occupé — nouvelle tentative dans {seconds}s (essai {attempt})…",
       "resumingResponse": "La connexion au modèle a été interrompue — reprise à l'endroit où elle s'est arrêtée…",
       "continuingResponse": "La réponse a atteint la limite de longueur — poursuite en cours…",
-      "trimmingContext": "Conversation trop longue pour le modèle — suppression de l'historique le plus ancien et nouvelle tentative…"
+      "trimmingContext": "Conversation trop longue pour le modèle — suppression de l'historique le plus ancien et nouvelle tentative…",
+      "waitingForToolResult": "En attente de {tool} sur {service} ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "{count, plural, one {# outil utilisé} other {# outils utilisés}}",
@@ -833,7 +834,13 @@
       "approveAllButton": "Tout approuver",
       "denyAllButton": "Tout refuser",
       "applySkillTitle": "Appliquer la compétence « {skill} » ?",
-      "skillConsentNote": "Un administrateur a configuré cette compétence pour demander une validation avant d’être appliquée. L’approbation charge sa guidance uniquement pour cette réponse."
+      "skillConsentNote": "Un administrateur a configuré cette compétence pour demander une validation avant d’être appliquée. L’approbation charge sa guidance uniquement pour cette réponse.",
+      "translateDocumentTitle": "Traduire {file} en {language} ?",
+      "translateDocumentTitleNumbered": "Traduire le fichier joint {number} en {language} ?",
+      "translateDocumentGeneric": "Traduire ce fichier ?",
+      "translateDocumentNote": "La traduction d’un PDF ou d’une présentation utilise des pages de votre quota de traduction quotidien. Le fichier traduit apparaît sous la réponse lorsqu’il est prêt.",
+      "translateDocumentNoteNoPages": "Le fichier traduit apparaît sous la réponse lorsqu’il est prêt.",
+      "fullArgumentLabel": "Texte complet de {argument}"
     },
     "openImage": "Ouvrir l’image",
     "copyMessage": "Copier le message",
@@ -1914,6 +1921,51 @@
       "name": "GPT-6.1 Sol",
       "description": "Une amélioration de GPT-6 Sol pour les tâches exigeantes sur le code, les documents et les applications. Approche la capacité d’Astra à une fraction du coût en tokens.",
       "tagline": "Capacité proche d’Astra, coût bien inférieur"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "Le niveau léger et rapide de la génération GPT-6 d’OpenAI. Idéal pour les questions rapides et les tâches simples, à environ la moitié du coût de GPT-5.6 Luna.",
+      "tagline": "GPT-6 léger et rapide"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "Le niveau équilibré de la génération GPT-6 d’OpenAI. Convient bien à la rédaction quotidienne, à l’analyse et au code, à la moitié du coût de GPT-6.1 Sol.",
+      "tagline": "GPT-6 équilibré pour le quotidien"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "Le plus récent Sol, avec des connaissances plus à jour que GPT-6.1 Sol au même prix. Pour les travaux exigeants en code, documents et applications.",
+      "tagline": "Sol le plus récent, même prix"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "Le nouveau modèle phare d’OpenAI. Conçu pour les travaux exigeants de bout en bout : recherche approfondie, analyse complexe, ingénierie logicielle et longues tâches en plusieurs étapes. Coûte moins que GPT-6 Astra.",
+      "tagline": "Nouveau modèle phare GPT, coût réduit"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Le plus récent Opus d’Anthropic. Excellent pour la rédaction longue, la recherche, le code et l’analyse rigoureuse, à un coût inférieur à celui d’Opus 5. Thinking est toujours activé.",
+      "tagline": "Opus le plus récent, coût réduit"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "Le Claude équilibré le plus récent. Excellentes performances pour la rédaction quotidienne, l’analyse et le code, avec des réponses rapides.",
+      "tagline": "Claude équilibré le plus récent"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "Le Claude le plus rapide, à un dixième du coût de Haiku 4.5. Convient bien aux tâches rapides où la vitesse compte plus que la profondeur.",
+      "tagline": "Claude rapide et économique"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Le modèle le plus performant d’Anthropic, pour les tâches les plus difficiles de raisonnement, de recherche et de code, à un coût inférieur à celui de Fable 5.1. Thinking est toujours activé, donc chaque tour coûte plus cher qu’Opus.",
+      "tagline": "Le modèle de pointe d’Anthropic"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Le plus grand modèle de Moonshot AI, pour les tâches agentiques plus difficiles, le code et les documents longs. Coûte environ deux fois et demie plus que Kimi K2.6.",
+      "tagline": "Kimi plus grand pour les tâches difficiles"
     }
   },
   "searchMode": {
@@ -2183,7 +2235,8 @@
     "savingToOneDrive": "Enregistrement sur OneDrive…",
     "savedToOneDrive": "{name} enregistré sur OneDrive.",
     "saveForbidden": "Vous n’avez pas l’autorisation d’écrire dans ce dossier.",
-    "saveToOneDriveFailed": "Échec de l’enregistrement sur OneDrive — veuillez réessayer."
+    "saveToOneDriveFailed": "Échec de l’enregistrement sur OneDrive — veuillez réessayer.",
+    "speakerLabel": "Intervenant {number}"
   },
   "userMessage": {
     "open": "Ouvrir",
@@ -2428,7 +2481,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (expérimental)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (prise en charge native)"
+    "engineAzureSpeechNative": "Azure Speech (prise en charge native)",
+    "separateSpeakersLabel": "Séparer les intervenants",
+    "separateSpeakersLanguageHint": "Choisissez la langue de l’enregistrement ci-dessus. Les intervenants ne peuvent être séparés que lorsqu’elle est définie.",
+    "speakersNotSeparatedTitle": "Intervenants non séparés",
+    "speakersNotSeparatedWarning": "Les intervenants n’ont pas pu être séparés, cet enregistrement a donc été transcrit sans étiquettes d’intervenant.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "Cet enregistrement a été transcrit sans étiquettes d’intervenant car aucune langue d’enregistrement n’a été choisie. Pour obtenir les étiquettes d’intervenant, choisissez la langue et renvoyez l’enregistrement. Le renvoyer sera décompté une deuxième fois de votre quota de transcription.",
+      "unsupportedLanguage": "Cet enregistrement a été transcrit sans étiquettes d’intervenant car la séparation des intervenants n’est pas disponible pour sa langue. Le renvoyer ne changera rien.",
+      "notConfigured": "Cet enregistrement a été transcrit sans étiquettes d’intervenant car la séparation des intervenants n’est pas configurée sur ce serveur. Le renvoyer ne changera rien.",
+      "tooLarge": "Cet enregistrement a été transcrit sans étiquettes d’intervenant car le fichier dépasse la limite de taille pour la séparation des intervenants. Pour obtenir les étiquettes d’intervenant, envoyez une partie plus courte de l’enregistrement. Cela sera de nouveau décompté de votre quota de transcription.",
+      "tooLong": "Cet enregistrement a été transcrit sans étiquettes d’intervenant car il est trop long pour la séparation des intervenants. Pour obtenir les étiquettes d’intervenant, envoyez une partie plus courte de l’enregistrement. Cela sera de nouveau décompté de votre quota de transcription.",
+      "serviceFailed": "Cet enregistrement a été transcrit sans étiquettes d’intervenant car le service de séparation des intervenants n’a pas pu le traiter. Le renvoyer plus tard peut fonctionner, et sera décompté une deuxième fois de votre quota de transcription."
+    }
   },
   "Add your personal instructions to customize how the AI responds_ These are combined with core behavior guidelines that ensure helpful, accurate, and safe responses_": "Ajoutez vos instructions personnelles pour personnaliser les réponses de l'IA. Celles-ci sont combinées avec les directives principales afin de garantir des réponses utiles, précises et sûres.",
   "Tip: Type \"/\" to select from saved prompt templates_": "Astuce : tapez « / » pour sélectionner un modèle d'invite enregistré.",
@@ -2545,7 +2610,7 @@
     "unofficialLanguageWarning": "Cette langue n'est pas officiellement prise en charge. La qualité de la traduction n'a pas été vérifiée. Veuillez faire relire le résultat par une personne compétente ou native avant de le partager.",
     "translationSubmitted": "Traduction lancée — les PDF sont traités en arrière-plan.",
     "pendingTitle": "Traduction de {filename}…",
-    "pendingHint": "Les traductions de PDF s’effectuent en arrière-plan et peuvent prendre quelques minutes. Vous pouvez continuer à travailler — cette carte sera mise à jour quand le document sera prêt, même après un rechargement.",
+    "pendingHint": "Cette traduction s’exécute en arrière-plan et peut prendre quelques minutes. Vous pouvez continuer à travailler. Cette carte se met à jour lorsque le fichier est prêt, même après un rechargement.",
     "asyncFailed": "Échec de la traduction du document : {error}",
     "jobNotFound": "la tâche de traduction n’est plus disponible. Veuillez réessayer.",
     "retryPolling": "Vérifier à nouveau",
@@ -2561,7 +2626,15 @@
     "saveForbidden": "Vous n’avez pas l’autorisation d’écrire dans ce dossier — choisissez-en un autre avec « Enregistrer sur OneDrive ».",
     "saveToOneDriveFailed": "Impossible d’enregistrer sur OneDrive — veuillez réessayer.",
     "textVersion": "Version texte (DOCX)",
-    "textVersionHint": "Un fichier Word modifiable avec le texte traduit, une page par page source. Le fichier traduit conserve la mise en page d'origine."
+    "textVersionHint": "Un fichier Word modifiable avec le texte traduit, une page par page source. Le fichier traduit conserve la mise en page d'origine.",
+    "translatingInto": "Traduction en {language}",
+    "cardLabel": "Traduction de {filename}",
+    "statusPending": "Traduction de {filename} en {language}. Cela peut prendre quelques minutes.",
+    "statusReady": "La traduction de {filename} est prête à être téléchargée.",
+    "statusFailed": "La traduction de {filename} a échoué.",
+    "failedTitle": "{filename} n’a pas pu être traduit",
+    "failedJobNotFound": "La tâche de traduction n’est plus disponible. Demandez à nouveau la traduction.",
+    "failedNoDetail": "Le service de traduction n’a donné aucune raison. Vous pouvez redemander la traduction."
   },
   "terms": {
     "officialLanguages": "Version officielle :",
@@ -5179,7 +5252,84 @@
     "filterPlaceholder": "Rechercher des connecteurs",
     "noMatches": "Aucun connecteur ne correspond à « {query} ».",
     "enabledLabel": "Activé",
-    "enabledToggle": "Activer {name}"
+    "enabledToggle": "Activer {name}",
+    "templateSelectLabel": "Type de connecteur",
+    "templateCustomOption": "Serveur MCP personnalisé (saisir une adresse)",
+    "templateSurfaceLabel": "Élément à connecter",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "Disponible de manière générale",
+      "preview": "Aperçu",
+      "beta": "Bêta"
+    },
+    "templateFieldRequired": "{field} est requis",
+    "templateFieldInvalid": "{field} n’est pas dans le format attendu",
+    "templateFieldTooLong": "{field} est trop long",
+    "templateRejected": "Ces valeurs n’ont pas pu être transformées en adresse valide. Vérifiez-les et réessayez.",
+    "templateAddressPreview": "Se connecte à {url}",
+    "templateScopesHint": "Portées d’accès nécessaires pour cette option : {scopes}",
+    "templateAcknowledgementRequired": "Cochez la case pour confirmer avant de continuer.",
+    "templateFieldHostNotAllowed": "{field} doit se terminer par l’un des éléments suivants : {endings}",
+    "templateFieldReserved": "{field} est l’adresse de “{surface}”. Choisissez-la plutôt sous “Élément à connecter”.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template} : {surface}",
+    "editServerNamed": "Modifier {name}",
+    "disconnectNamed": "Déconnecter {name}",
+    "tokenReenterNote": "Le jeton enregistré appartient à l’adresse précédente et n’est pas utilisé pour celle-ci. Saisissez le jeton pour cette adresse.",
+    "oauthClientIdRequired": "Ce connecteur nécessite un client ID provenant d’une application enregistrée auprès du fournisseur. Saisissez votre propre application OAuth ci-dessous, ou demandez à votre administrateur d’en configurer une.",
+    "ownAppRequiredHint": "Ce fournisseur n’enregistre pas automatiquement les applications, donc la connexion nécessite le client ID d’une application enregistrée auprès du fournisseur.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "ID de compte NetSuite",
+        "accountIdHelp": "Tel qu’il apparaît dans votre adresse NetSuite, par exemple 1234567, ou 1234567-sb1 pour un sandbox.",
+        "surfaceAll": "Tous les outils NetSuite",
+        "description": "Interroger et mettre à jour des enregistrements NetSuite.",
+        "setupHint": "Créez un enregistrement d’intégration dans NetSuite avec OAuth 2.0 activé et l’adresse de rappel de cette application (l’adresse de ce site suivie de /mcp-oauth-callback) comme URI de redirection. NetSuite exige une correspondance exacte, barre oblique finale comprise. Collez ci-dessous le client ID et le secret de l’enregistrement. Les utilisateurs doivent se connecter avec un rôle autre qu’Administrator."
+      },
+      "matomo": {
+        "hostLabel": "Hôte Matomo",
+        "hostHelp": "Le nom d’hôte de votre site Matomo, sans https://.",
+        "surfaceReports": "Rapports d’analyse",
+        "description": "Interroger les rapports d’analyse Matomo.",
+        "setupHint": "Activez le plugin McpServer dans Matomo (inclus avec Matomo Cloud, installé manuellement en local). Chaque utilisateur colle son propre jeton d’authentification."
+      },
+      "databricks": {
+        "description": "Interrogez Genie sur vos données Databricks, exécutez du SQL, recherchez dans un index ou appelez une fonction.",
+        "setupHint": "Avant que quiconque puisse se connecter, un administrateur de compte Databricks doit ajouter une connexion d’application OAuth dans la console du compte (Settings, App connections). Elle doit inclure l’adresse de rappel de cette application, c’est-à-dire l’adresse de ce site suivie de /mcp-oauth-callback, ainsi que les portées d’accès affichées ci-dessous selon ce que vous connectez. La console peut ne pas lister toutes les portées ; l’une de celles qu’elle ne liste pas doit être définie sur la connexion via l’API de compte Databricks. Databricks n’enregistre pas automatiquement les applications, donc la connexion nécessite le client ID de cette connexion. Une nouvelle connexion peut prendre jusqu’à 30 minutes avant de fonctionner.",
+        "notePermissions": "Chaque personne se connecte avec son propre compte ; ce sont donc ses propres autorisations Unity Catalog qui déterminent ce qu’elle peut voir et modifier.",
+        "notePreviews": "Les options marquées Aperçu ou Bêta ne fonctionnent qu’une fois qu’un administrateur les a activées dans Databricks.",
+        "dataNotice": "Les résultats renvoyés par l’espace de travail sont envoyés au modèle de chat.",
+        "bearerNote": "Un personal access token Databricks a une longue durée de vie : il continue de fonctionner jusqu’à son expiration ou sa révocation. Se connecter est plus sûr. Si vous collez un jeton, donnez-lui une courte durée de vie.",
+        "workspaceHostLabel": "Hôte de l’espace de travail",
+        "workspaceHostHelp": "Le nom d’hôte dans l’adresse de votre espace de travail. Vous pouvez coller l’adresse complète : tout ce qui ne fait pas partie du nom d’hôte sera supprimé. Les espaces de travail Azure, AWS et Google Cloud sont acceptés.",
+        "workspaceIdLabel": "ID de l’espace de travail",
+        "workspaceIdHelp": "Optionnel. Le nombre après o= dans l’adresse de votre espace de travail ; sur Azure, c’est aussi le nombre après adb- dans le nom d’hôte. Laissez vide si l’adresse ne contient pas o=.",
+        "genieAgentIdLabel": "ID de l’agent Genie",
+        "genieAgentIdHelp": "Ouvrez l’agent Genie dans Databricks et copiez l’ID depuis son onglet Settings (anciennement l’ID de l’espace).",
+        "catalogLabel": "Catalogue",
+        "catalogHelp": "La première partie du nom complet, par exemple main dans main.tools.lookup_customer.",
+        "schemaLabel": "Schéma",
+        "indexLabel": "Nom de l’index",
+        "functionLabel": "Nom de la fonction",
+        "serverPathLabel": "Chemin du serveur",
+        "serverPathHelp": "La partie de l’adresse du serveur après l’hôte de l’espace de travail, sans slash initial. Pour un service enregistré dans Unity Gateway : ai-gateway/mcp-services/ suivi de son nom en trois parties. Genie, SQL et les autres options listées ont leur propre choix sous Que connecter.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Posez des questions en langage courant dans tout l’espace de travail. Les utilisateurs doivent disposer de l’autorisation EXECUTE sur system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "Un agent Genie",
+        "surfaceGenieAgentHelp": "Interrogez un agent Genie sélectionné. Il lit les données et ne les modifie pas. Un administrateur de l’espace de travail doit activer Managed MCP Servers sur la page Previews de l’espace de travail.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "Exécute des instructions SQL sur un entrepôt SQL. Un administrateur du compte doit activer la préversion Enhanced Unity Gateway dans la console du compte.",
+        "surfaceAiSearch": "Index AI Search",
+        "surfaceAiSearchHelp": "Recherche dans un index AI Search (anciennement Vector Search). Un administrateur de l’espace de travail doit activer Managed MCP Servers sur la page Previews de l’espace de travail.",
+        "surfaceFunction": "Fonction Unity Catalog",
+        "surfaceFunctionHelp": "Appelle une fonction enregistrée dans Unity Catalog. Un administrateur de l’espace de travail doit activer Managed MCP Servers sur la page Previews de l’espace de travail.",
+        "surfaceCustom": "Un autre serveur MCP dans l’espace de travail",
+        "surfaceCustomHelp": "Votre propre serveur MCP à une adresse sur l’hôte de l’espace de travail, comme un service enregistré dans Unity Gateway. La connexion demande la portée ai-gateway. Les serveurs hébergés en tant que Databricks Apps ont leur propre adresse et ne peuvent pas être connectés ici.",
+        "sqlWarning": "Les instructions SQL peuvent modifier ou supprimer des données, sauf si l’espace de travail bloque les écritures. Elles s’exécutent sur l’entrepôt SQL de l’espace de travail, aux frais de celui-ci. Chaque instruction demande votre approbation et s’affiche d’abord en entier, sauf si vous choisissez de toujours approuver l’outil.",
+        "sqlAcknowledgement": "Je comprends que les instructions peuvent modifier les données et qu’elles utilisent l’entrepôt SQL de l’espace de travail."
+      }
+    },
+    "ownAppHintRequired": "Enregistrez une application OAuth dans votre compte {name} avec l’URL de rappel ci-dessous, puis collez ici son ID client. Laissez ces champs vides uniquement si votre administrateur en a déjà configuré une pour tout le monde."
   },
   "modelSources": {
     "connectButtonShort": "Connecter une source de modèle",
@@ -6430,7 +6580,8 @@
       "m365MailDeepScansPerDay": "Analyses approfondies de courriels par jour",
       "m365DigestRunsPerDay": "Exécutions du digest quotidien par jour",
       "translationPagesPerDay": "Pages de traduction de documents par jour",
-      "ocrPagesPerDay": "Pages OCR par jour"
+      "ocrPagesPerDay": "Pages OCR par jour",
+      "mcpToolCallsPerDay": "Appels d’outils de connecteur par jour"
     },
     "valueModeLabel": "Type de limite",
     "valueAmountLabel": "Quantité limite",
@@ -6514,7 +6665,8 @@
       "m365MailDeepScansPerDay": "Analyses composites de mails (synthèses, recherche avancée, engagements) par jour. Chaque analyse compte pour une unité, quel que soit le nombre de lectures internes.",
       "m365DigestRunsPerDay": "Exécutions du digest quotidien Microsoft 365 par jour. Une exécution correspond à plusieurs lectures Graph plus deux appels au modèle d’analyse ; le sélecteur de période permet d'effectuer facilement des relances, donc la limite par défaut est stricte.",
       "translationPagesPerDay": "Pages PDF soumises pour la traduction de documents par jour.",
-      "ocrPagesPerDay": "Pages PDF lues avec OCR (reconnaissance de texte pour documents scannés) par jour."
+      "ocrPagesPerDay": "Pages PDF lues avec OCR (reconnaissance de texte pour documents scannés) par jour.",
+      "mcpToolCallsPerDay": "Appels aux outils de connecteur par jour, tous connecteurs confondus. Un appel qui attend son propre résultat compte une seule fois. Au-delà de la limite, les outils renvoient un résultat « réessayez demain » au lieu de faire échouer le chat."
     },
     "scopeFamily": "Famille",
     "scopeModel": "Modèle",

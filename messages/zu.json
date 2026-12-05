@@ -877,7 +877,8 @@
       "retryingModel": "Imodeli imatasa — kuzophindwa ngemizuzwana engu-{seconds}s (uzama okwesithathu {attempt})...",
       "resumingResponse": "Uxhumano nemodeli luphele — kuliqhubeka lapho kugcine khona...",
       "continuingResponse": "Impendulo ifinyelele umkhawulo wobude — kuyaqhubeka...",
-      "trimmingContext": "Ingxoxo ende kakhulu yemodeli — kusikwa umlando wakudala bese kuqalwa futhi..."
+      "trimmingContext": "Ingxoxo ende kakhulu yemodeli — kusikwa umlando wakudala bese kuqalwa futhi...",
+      "waitingForToolResult": "Kulindwe {tool} ku-{service} ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "Kusetshenzisiwe {count, plural, one {# ithuluzi} other {# amathuluzi}}",
@@ -945,7 +946,13 @@
       "approveAllButton": "Vuma zonke",
       "denyAllButton": "Enqaba zonke",
       "applySkillTitle": "Faka ikhono elithi “{skill}”?",
-      "skillConsentNote": "Umphathi usethe leli khono ukuthi licela imvume ngaphambi kokufakwa. Ukuvuma kuyalilayisha iziqondiso zalo kule mpendulo kuphela."
+      "skillConsentNote": "Umphathi usethe leli khono ukuthi licela imvume ngaphambi kokufakwa. Ukuvuma kuyalilayisha iziqondiso zalo kule mpendulo kuphela.",
+      "translateDocumentTitle": "Humusha {file} ibe ku-{language}?",
+      "translateDocumentTitleNumbered": "Humusha ifayela elinamathiselwe {number} libe ku-{language}?",
+      "translateDocumentGeneric": "Humusha leli fayela?",
+      "translateDocumentNote": "Ukuhumusha i-PDF noma iphrezentheshini kusebenzisa amakhasi ekwabelweni kwakho kwansuku zonke kokuhumusha. Ifayela elihunyushiwe livela ngaphansi kwempendulo uma selilungile.",
+      "translateDocumentNoteNoPages": "Ifayela elihunyushiwe livela ngaphansi kwempendulo uma selilungile.",
+      "fullArgumentLabel": "Umbhalo ogcwele we-{argument}"
     },
     "openImage": "Vula isithombe",
     "copyMessage": "Kopisha umlayezo",
@@ -1063,7 +1070,8 @@
     "savingToOneDrive": "Kuyagcinwa ku-OneDrive…",
     "savedToOneDrive": "Kugcinwe {name} ku-OneDrive.",
     "saveForbidden": "Awuvunyelwe ukubhala kule folda.",
-    "saveToOneDriveFailed": "Ayikwazanga ukulondoloza ku-OneDrive — zama futhi."
+    "saveToOneDriveFailed": "Ayikwazanga ukulondoloza ku-OneDrive — zama futhi.",
+    "speakerLabel": "Isikhulumi {number}"
   },
   "sidebar": {
     "collapseSidebar": "Goqa ibha eceleni",
@@ -2068,6 +2076,51 @@
       "name": "GPT-6.1 Sol",
       "description": "Ukuvuselelwa kwe-GPT-6 Sol emsebenzini onzima kuma-code, amadokhumenti, nezinhlelo zokusebenza. Ifinyelela amandla ka-Astra ngentengo yezimpawu ephansi kakhulu.",
       "tagline": "Amandla asondele ku-Astra, izindleko eziphansi kakhulu"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "Izinga elikhanyayo nelishesha lesizukulwane se-GPT-6 se-OpenAI. Lilungele imibuzo esheshayo nemisebenzi elula, cishe ngengxenye yezindleko ze-GPT-5.6 Luna.",
+      "tagline": "I-GPT-6 elula nesheshayo"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "Izinga elilinganiselayo lesizukulwane se-GPT-6 se-OpenAI. Lilungele ukubhala kwansuku zonke, ukuhlaziya, nokubhala ikhodi ngengxenye yezindleko ze-GPT-6.1 Sol.",
+      "tagline": "I-GPT-6 elinganiselayo yansuku zonke"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "I-Sol entsha kakhulu, enolwazi olusha kakhulu kune-GPT-6.1 Sol ngentengo efanayo. Eyomsebenzi onzima kuwo wonke amakhodi, amadokhumenti, nezinhlelo zokusebenza.",
+      "tagline": "I-Sol entsha kakhulu, intengo efanayo"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "Imodeli ehamba phambili yakamuva ye-OpenAI. Yakhelwe umsebenzi onzima kusukela ekuqaleni kuze kube sekugcineni: ucwaningo olujulile, ukuhlaziya okuyinkimbinkimbi, ubunjiniyela besoftware, nemisebenzi emide enezinyathelo eziningi. Inezindleko eziphansi kune-GPT-6 Astra.",
+      "tagline": "Imodeli ehamba phambili entsha ye-GPT, izindleko eziphansi"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "I-Opus entsha kakhulu ye-Anthropic. Ilungele kakhulu ukubhala okude, ucwaningo, ukubhala ikhodi, nokuhlaziya ngokucophelela, ngezindleko eziphansi kune-Opus 5. Thinking ihlala ivuliwe.",
+      "tagline": "I-Opus entsha kakhulu, izindleko eziphansi"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "I-Claude entsha kakhulu elinganiselayo. Inamandla ekubhaleni kwansuku zonke, ekuhlaziyeni, nasekubhaleni ikhodi ngezimpendulo ezisheshayo.",
+      "tagline": "I-Claude entsha elinganiselayo"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "I-Claude eshesha kakhulu, ngengxenye eyodwa kweyishumi yezindleko ze-Haiku 4.5. Ilungele imisebenzi esheshayo lapho isivinini sibaluleke kakhulu kunokujula.",
+      "tagline": "I-Claude esheshayo, enezindleko eziphansi"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Imodeli enamandla kakhulu ye-Anthropic, eyemisebenzi enzima kakhulu yokucabanga, ucwaningo, nokubhala ikhodi, ngezindleko eziphansi kune-Fable 5.1. Thinking ihlala ivuliwe, ngakho umzuliswano ngamunye ubiza kakhulu kune-Opus.",
+      "tagline": "Imodeli ephambili ye-Anthropic"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Imodeli enkulu ye-Moonshot AI, eyemisebenzi ye-agentic enzima kakhulu, ukubhala ikhodi, namadokhumenti amade. Inezindleko ezicishe zibe yizikhathi ezimbili nengxenye kune-Kimi K2.6.",
+      "tagline": "I-Kimi enkulu yomsebenzi onzima kakhulu"
     }
   },
   "searchMode": {
@@ -2502,7 +2555,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (okuzamayo)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (ukuxhasa kwasekuqaleni)"
+    "engineAzureSpeechNative": "Azure Speech (ukuxhasa kwasekuqaleni)",
+    "separateSpeakersLabel": "Hlukanisa izikhulumi",
+    "separateSpeakersLanguageHint": "Khetha ulimi lokuqopha ngenhla. Izikhulumi zingahlukaniswa kuphela uma selumisiwe.",
+    "speakersNotSeparatedTitle": "Izikhulumi azihlukaniswanga",
+    "speakersNotSeparatedWarning": "Izikhulumi azikwazanga ukuhlukaniswa, ngakho lokhu okuqoshiwe kubhalwe ngaphandle kwamalebula ezikhulumi.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "Lokhu okuqoshiwe kubhalwe ngaphandle kwamalebula ezikhulumi ngoba alukho ulimi lokuqopha olukhethiwe. Ukuze uthole amalebula ezikhulumi, khetha ulimi bese uthumela okuqoshiwe futhi. Ukukuthumela futhi kuzobalwa futhi ekwabelweni kwakho kokubhala phansi.",
+      "unsupportedLanguage": "Lokhu okuqoshiwe kubhalwe ngaphandle kwamalebula ezikhulumi ngoba ukuhlukanisa izikhulumi akutholakali ngolimi lwayo. Ukukuthumela futhi ngeke kushintshe lokhu.",
+      "notConfigured": "Lokhu okuqoshiwe kubhalwe ngaphandle kwamalebula ezikhulumi ngoba ukuhlukanisa izikhulumi akukasethwa kule seva. Ukukuthumela futhi ngeke kushintshe lokhu.",
+      "tooLarge": "Lokhu okuqoshiwe kubhalwe ngaphandle kwamalebula ezikhulumi ngoba ifayela lidlula umkhawulo kasayizi wokuhlukanisa izikhulumi. Ukuze uthole amalebula ezikhulumi, thumela ingxenye emfushane yokuqoshwa. Lokho kuzobalwa futhi ekwabelweni kwakho kokubhala phansi.",
+      "tooLong": "Lokhu okuqoshiwe kubhalwe ngaphandle kwamalebula ezikhulumi ngoba kude kakhulu ukuze kuhlukaniswe izikhulumi. Ukuze uthole amalebula ezikhulumi, thumela ingxenye emfushane yokuqoshwa. Lokho kuzobalwa futhi ekwabelweni kwakho kokubhala phansi.",
+      "serviceFailed": "Lokhu okuqoshiwe kubhalwe ngaphandle kwamalebula ezikhulumi ngoba isevisi yokuhlukanisa izikhulumi ayikwazanga ukukucubungula. Ukukuthumela futhi kamuva kungase kusebenze, futhi kuzobalwa okwesibili ekwabelweni kwakho kokubhala phansi."
+    }
   },
   "documentTranslation": {
     "title": "Ukuhumusha Idokhumenti",
@@ -2543,7 +2608,7 @@
     "unofficialLanguageWarning": "Lolu limi alusekelwa ngokusemthethweni. Ikhwalithi yokuhumusha ayikaze iqinisekiswe. Sicela umphumela uhlolwe umuntu okhuluma kahle noma ongumthonyama ngaphambi kokuwabelana.",
     "translationSubmitted": "Ukuhumusha kuqale — amaPDF aqhutshelwa ngemuva.",
     "pendingTitle": "Kuhumushwa {filename}…",
-    "pendingHint": "Ukuhumusha kwamaPDF kwenziwa ngemuva futhi kungathatha imizuzu embalwa. Qhubeka nomsebenzi — le khadi izovuselelwa uma umqulu usulungile, nakuba ungavuselela ikhasi.",
+    "pendingHint": "Lokhu kuhumusha kuqhubeka ngemuva futhi kungathatha imizuzu embalwa. Ungaqhubeka nokusebenza. Leli khadi lizobuyekezwa uma ifayela selilungile, ngisho nangemva kokulayisha kabusha.",
     "asyncFailed": "Ukuhumusha kombhalo kwehlulekile: {error}",
     "jobNotFound": "umsebenzi wokuhumusha awusatholakali. Sicela uzame futhi.",
     "retryPolling": "Hlola futhi",
@@ -2559,7 +2624,15 @@
     "saveForbidden": "Awuvunyelwe ukubhala kule folda — khetha enye nge-“Londoloza ku-OneDrive”.",
     "saveToOneDriveFailed": "Ayikwazanga ukulondoloza ku-OneDrive — zama futhi.",
     "textVersion": "Uhlobo lombhalo (DOCX)",
-    "textVersionHint": "Ifayela le-Word elilungiseka eliqukethe umbhalo ohunyushiwe, ikhasi elilodwa likhasi langempela. Ifayela elihunyushiwe ligcina isakhiwo sangempela."
+    "textVersionHint": "Ifayela le-Word elilungiseka eliqukethe umbhalo ohunyushiwe, ikhasi elilodwa likhasi langempela. Ifayela elihunyushiwe ligcina isakhiwo sangempela.",
+    "translatingInto": "Kuhunyushelwa ku-{language}",
+    "cardLabel": "Ukuhumusha kwe-{filename}",
+    "statusPending": "Kuhunyushwa i-{filename} ibe ku-{language}. Lokhu kungathatha imizuzu embalwa.",
+    "statusReady": "Ukuhumusha kwe-{filename} sekulungele ukulandwa.",
+    "statusFailed": "Ukuhumusha kwe-{filename} kuhlulekile.",
+    "failedTitle": "{filename} ayikwazanga ukuhunyushwa",
+    "failedJobNotFound": "Umsebenzi wokuhumusha awusatholakali. Cela ukuhumusha futhi.",
+    "failedNoDetail": "Isevisi yokuhumusha ayinikezanga sizathu. Ungacela ukuhumusha futhi."
   },
   "agentsTab": {
     "organizationAgents": {
@@ -5163,7 +5236,84 @@
     "filterPlaceholder": "Sesha izixhumi",
     "noMatches": "Awekho izixhumi ezihambisana no-“{query}”.",
     "enabledLabel": "Kuvuliwe",
-    "enabledToggle": "Vula u-{name}"
+    "enabledToggle": "Vula u-{name}",
+    "templateSelectLabel": "Uhlobo lwe-connector",
+    "templateCustomOption": "Iseva ye-MCP yangokwezifiso (faka ikheli)",
+    "templateSurfaceLabel": "Okufanele kuxhunywe",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "Iyatholakala ngokujwayelekile",
+      "preview": "Ukubuka kuqala",
+      "beta": "I-Beta"
+    },
+    "templateFieldRequired": "I-{field} iyadingeka",
+    "templateFieldInvalid": "I-{field} ayikho kwifomethi elindelekile",
+    "templateFieldTooLong": "I-{field} yinde kakhulu",
+    "templateRejected": "La manani awakwazanga ukuguqulwa abe ikheli elivumelekile. Wabheke bese uzama futhi.",
+    "templateAddressPreview": "Ixhuma ku-{url}",
+    "templateScopesHint": "Ama-scope okufinyelela adingwa yile nketho: {scopes}",
+    "templateAcknowledgementRequired": "Faka uphawu ebhokisini ukuze uqinisekise ngaphambi kokuba uqhubeke.",
+    "templateFieldHostNotAllowed": "I-{field} kufanele iphele ngelinye lalokhu: {endings}",
+    "templateFieldReserved": "I-{field} iyikheli le-\"{surface}\". Kunalokho khetha lokho ngaphansi kokuthi \"Okufanele kuxhunywe\".",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "Hlela i-{name}",
+    "disconnectNamed": "Nqamula i-{name}",
+    "tokenReenterNote": "I-token elondoloziwe ingeyekheli langaphambilini futhi ayisetshenziselwa leli. Faka i-token yaleli kheli.",
+    "oauthClientIdRequired": "Le connector idinga i-client ID evela ku-app ebhaliswe nomhlinzeki. Faka i-OAuth app yakho ngezansi, noma ucele umlawuli wakho ukuthi ayilungiselele.",
+    "ownAppRequiredHint": "Lo mhlinzeki akawabhalisi ama-app ngokuzenzakalela, ngakho ukungena kudinga i-client ID ye-app ebhaliswe nomhlinzeki.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "I-ID ye-akhawunti ye-NetSuite",
+        "accountIdHelp": "Njengoba ivela ekhelini lakho le-NetSuite, isibonelo 1234567, noma 1234567-sb1 ku-sandbox.",
+        "surfaceAll": "Wonke amathuluzi e-NetSuite",
+        "description": "Buza futhi ubuyekeze amarekhodi e-NetSuite.",
+        "setupHint": "Dala i-integration record ku-NetSuite ene-OAuth 2.0 evuliwe kanye nekheli lokubuyela lale app (ikheli lale sayithi elilandelwa u-/mcp-oauth-callback) njenge-redirect URI yayo. I-NetSuite idinga ukufana ncamashi, kufaka phakathi i-trailing slash. Namathisela i-client ID ne-secret yerekhodi ngezansi. Abasebenzisi kufanele bangene ngemvume engeyona eye-Administrator."
+      },
+      "matomo": {
+        "hostLabel": "I-host ye-Matomo",
+        "hostHelp": "Igama le-host lesayithi lakho le-Matomo, ngaphandle kwe-https://.",
+        "surfaceReports": "Imibiko ye-analytics",
+        "description": "Buza imibiko ye-analytics ye-Matomo.",
+        "setupHint": "Vumela i-plugin ye-McpServer ku-Matomo (ihlanganisiwe ku-Matomo Cloud, ifakwa mathupha ku-on-premise). Umsebenzisi ngamunye unamathisela i-auth token yakhe."
+      },
+      "databricks": {
+        "description": "Buza i-Genie ngedatha yakho ye-Databricks, sebenzisa i-SQL, sesha i-index noma ushaye umsebenzi.",
+        "setupHint": "Ngaphambi kokuthi noma ubani akwazi ukungena, umlawuli we-akhawunti ye-Databricks kufanele engeze uxhumano lwe-OAuth app ku-account console (Settings, App connections). Ludinga ikheli lokubuyela lale app, okuyikheli lale sayithi elilandelwa u-/mcp-oauth-callback, kanye nama-scope okufinyelela aboniswe ngezansi ngokuya ngalokho okuxhunywayo. I-console ingase ingawakhombisi wonke ama-scope; elingalikhombisi kufanele lisethwe kulolo xhumano nge-Databricks account API. I-Databricks ayiwabhalisi ama-app ngokuzenzakalela, ngakho ukungena kudinga i-client ID yalolo xhumano. Kungathatha kufika emizuzwini engu-30 ukuthi uxhumano olusha luqale ukusebenza.",
+        "notePermissions": "Umuntu ngamunye ungena njengaye, ngakho izimvume zakhe ze-Unity Catalog zinquma ukuthi angabona futhi ashintshe ini.",
+        "notePreviews": "Izinketho ezimakwe ngokuthi Ukubuka kuqala noma i-Beta zisebenza kuphela uma umlawuli esezivulile ku-Databricks.",
+        "dataNotice": "Imiphumela ebuyiswe i-workspace ithunyelwa kumodeli yengxoxo.",
+        "bearerNote": "I-Databricks personal access token ihlala isikhathi eside: iyaqhubeka nokusebenza kuze kuphele isikhathi sayo noma ihoxiswe. Ukungena ngemvume kuphephile kakhulu. Uma unamathisela i-token, yinike isikhathi esifushane sokuphila.",
+        "workspaceHostLabel": "I-host ye-workspace",
+        "workspaceHostHelp": "Igama le-host ekhelini le-workspace yakho. Unganamathisela lonke ikheli: konke ngaphandle kwegama le-host kuyasuswa. Ama-workspace e-Azure, AWS ne-Google Cloud ayamukelwa.",
+        "workspaceIdLabel": "I-ID ye-workspace",
+        "workspaceIdHelp": "Ongakukhetha. Inombolo elandela u-o= ekhelini le-workspace yakho; ku-Azure iphinde ibe inombolo elandela u-adb- egameni le-host. Yishiye ingenalutho uma ikheli lingenayo i-o=.",
+        "genieAgentIdLabel": "I-ID ye-Genie agent",
+        "genieAgentIdHelp": "Vula i-Genie agent ku-Databricks bese ukopisha i-ID kuthebhu yayo ethi Settings (eyayibizwa ngaphambilini nge-space ID).",
+        "catalogLabel": "Ikhathalogi",
+        "catalogHelp": "Ingxenye yokuqala yegama eligcwele, isibonelo main ku-main.tools.lookup_customer.",
+        "schemaLabel": "I-schema",
+        "indexLabel": "Igama le-index",
+        "functionLabel": "Igama lomsebenzi",
+        "serverPathLabel": "Indlela yeseva",
+        "serverPathHelp": "Ingxenye yekheli leseva ngemuva kwe-workspace host, ngaphandle kwe-slash yokuqala. Ngesevisi ebhaliswe ku-Unity Gateway: ai-gateway/mcp-services/ ilandelwe igama layo elinezingxenye ezintathu. I-Genie, i-SQL nezinye izinketho ezisohlwini kunezinketho zazo ngaphansi kokuthi Yini okufanele ixhunywe.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Buza imibuzo ngolimi olujwayelekile kuyo yonke i-workspace. Abantu badinga i-EXECUTE ku-system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "I-agent eyodwa ye-Genie",
+        "surfaceGenieAgentHelp": "Buza i-agent eyodwa ye-Genie ehlelwe kusengaphambili. Ifunda idatha futhi ayiyiguquli. Umphathi we-workspace kufanele avule i-Managed MCP Servers ekhasini le-Previews le-workspace.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "Isebenzisa izitatimende ze-SQL ku-SQL warehouse. Umphathi we-akhawunti kufanele avule i-Enhanced Unity Gateway preview ku-account console.",
+        "surfaceAiSearch": "I-index ye-AI Search",
+        "surfaceAiSearchHelp": "Icinga i-index eyodwa ye-AI Search (eyayaziwa ngaphambilini njenge-Vector Search). Umphathi we-workspace kufanele avule i-Managed MCP Servers ekhasini le-Previews le-workspace.",
+        "surfaceFunction": "Umsebenzi we-Unity Catalog",
+        "surfaceFunctionHelp": "Ibiza umsebenzi owodwa obhaliswe ku-Unity Catalog. Umphathi we-workspace kufanele avule i-Managed MCP Servers ekhasini le-Previews le-workspace.",
+        "surfaceCustom": "Enye iseva ye-MCP ku-workspace",
+        "surfaceCustomHelp": "Iseva yakho ye-MCP ekhelini eliku-workspace host, njengesevisi ebhaliswe ku-Unity Gateway. Ukungena kudinga i-scope ye-ai-gateway. Amaseva asingathwe njenge-Databricks Apps anekheli lawo futhi awakwazi ukuxhunywa lapha.",
+        "sqlWarning": "Izitatimende ze-SQL zingaguqula noma zisuse idatha ngaphandle uma i-workspace ivimba ukubhala. Zisebenza ku-SQL warehouse ye-workspace, ngezindleko ze-workspace. Isitatimende ngasinye sicela imvume yakho futhi sikhonjiswa siphelele kuqala, ngaphandle uma ukhetha ukuhlala uvuma ithuluzi.",
+        "sqlAcknowledgement": "Ngiyaqonda ukuthi izitatimende zingaguqula idatha nokuthi zisebenzisa i-SQL warehouse ye-workspace."
+      }
+    },
+    "ownAppHintRequired": "Bhalisa i-OAuth app ku-akhawunti yakho ye-{name} nge-callback URL engezansi, bese unamathisela i-client ID yayo lapha. Shiya la mabhokisi engenalutho kuphela uma umphathi wakho eseyimisele wonke umuntu."
   },
   "modelSources": {
     "connectButtonShort": "Xhuma umthombo wemodeli",
@@ -6414,7 +6564,8 @@
       "m365MailDeepScansPerDay": "Ukuhlolwa okujulile kwe-imeyili ngosuku",
       "m365DigestRunsPerDay": "Izikhathi zokwenza i-daily digest ngosuku",
       "translationPagesPerDay": "Amakhasi okuhunyushwa kwezincwadi ngosuku",
-      "ocrPagesPerDay": "Amakhasi e-OCR ngosuku"
+      "ocrPagesPerDay": "Amakhasi e-OCR ngosuku",
+      "mcpToolCallsPerDay": "Ukubizwa kwamathuluzi ezixhumi ngosuku"
     },
     "valueModeLabel": "Uhlobo lomkhawulo",
     "valueAmountLabel": "Inani lomkhawulo",
@@ -6498,7 +6649,8 @@
       "m365MailDeepScansPerDay": "Ukuhlaziywa kwe-imeyili okuhlanganisiwe (ama-digest, usesho olunzulu, izifungo) ngosuku. Ukusesha ngakunye kubalwa kanye noma ngabe kunokufunda okuthize ngaphakathi.",
       "m365DigestRunsPerDay": "I-Microsoft 365 daily digest yenziwa ngosuku. Ukuqhuba okukodwa kufaka ukufunda okuningi ku-Graph kanye nezicelomodel ezibili zokuhlaziya; ukukhetha isikhathi kwenza kube lula ukuphinda, ngakho-ke okuzenzakalelayo kuqinile.",
       "translationPagesPerDay": "Amakhasi e-PDF athunyelwe ukuze ahunyushwe ngosuku.",
-      "ocrPagesPerDay": "Amakhasi e-PDF afundwa nge-OCR (ukuhlonza umbhalo kumadokhumenti aqoshiwe) ngosuku."
+      "ocrPagesPerDay": "Amakhasi e-PDF afundwa nge-OCR (ukuhlonza umbhalo kumadokhumenti aqoshiwe) ngosuku.",
+      "mcpToolCallsPerDay": "Ukubizwa kwamathuluzi ezixhumi ngosuku, kuzo zonke izixhumi. Ukubizwa okulinda umphumela wako kubalwa kanye. Uma umkhawulo wedluliwe, amathuluzi abuyisa umphumela othi “zama futhi kusasa” esikhundleni sokwehluleka kwengxoxo."
     },
     "scopeFamily": "Umndeni",
     "scopeModel": "Imodeli",

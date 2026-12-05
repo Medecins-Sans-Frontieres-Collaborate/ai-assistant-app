@@ -877,7 +877,8 @@
       "retryingModel": "ماډل مصروف دی — بیا هڅه کوي په {seconds}ثانیو کې (کوشش {attempt})…",
       "resumingResponse": "له ماډل سره اړیکه شړل شوې ده — له هماغه ځایه بیا پیل کېږي…",
       "continuingResponse": "ځواب د اوږدوالي محدودې ته رسېدلی — دوام لري…",
-      "trimmingContext": "محاوره د ماډل لپاره ډېره اوږده ده — پخوانۍ تاریخچه لنډه کېږي او بیا هڅه کېږي…"
+      "trimmingContext": "محاوره د ماډل لپاره ډېره اوږده ده — پخوانۍ تاریخچه لنډه کېږي او بیا هڅه کېږي…",
+      "waitingForToolResult": "د {service} پر {tool} ته په تمه یو ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "{count, plural, one {# وسیله کارول شوې} other {# وسایل کارول شوي}}",
@@ -945,7 +946,13 @@
       "approveAllButton": "ټول ومنئ",
       "denyAllButton": "ټول رد کړئ",
       "applySkillTitle": "ایا مهارت \"{skill}\" تطبیق کړئ؟",
-      "skillConsentNote": "یو اډمین دا مهارت داسې تنظیم کړی چې د تطبیقېدلو مخکې اجازه وغواړي. منل به د همدې ځواب لپاره لارښود چمتو کړي."
+      "skillConsentNote": "یو اډمین دا مهارت داسې تنظیم کړی چې د تطبیقېدلو مخکې اجازه وغواړي. منل به د همدې ځواب لپاره لارښود چمتو کړي.",
+      "translateDocumentTitle": "{file} په {language} وژباړم؟",
+      "translateDocumentTitleNumbered": "ضمیمه شوی فایل {number} په {language} وژباړم؟",
+      "translateDocumentGeneric": "دا فایل وژباړم؟",
+      "translateDocumentNote": "د PDF یا پریزنټېشن ژباړل ستاسو د ورځېني ژباړې له امتیاز څخه پاڼې کاروي. ژباړل شوی فایل به چې چمتو شي، د ځواب لاندې ښکاره شي.",
+      "translateDocumentNoteNoPages": "ژباړل شوی فایل به چې چمتو شي، د ځواب لاندې ښکاره شي.",
+      "fullArgumentLabel": "د {argument} بشپړ متن"
     },
     "openImage": "انځور پرانیستل",
     "copyMessage": "پیغام کاپي کړئ",
@@ -1063,7 +1070,8 @@
     "savingToOneDrive": "OneDrive ته خوندي کېږي…",
     "savedToOneDrive": "{name} OneDrive ته خوندي شو.",
     "saveForbidden": "تاسو ته د دې فولډر لیکلو اجازه نه شته.",
-    "saveToOneDriveFailed": "OneDrive ته خوندي نشو — مهرباني وکړئ بیا هڅه وکړئ."
+    "saveToOneDriveFailed": "OneDrive ته خوندي نشو — مهرباني وکړئ بیا هڅه وکړئ.",
+    "speakerLabel": "ویاند {number}"
   },
   "sidebar": {
     "collapseSidebar": "خلاص اړخیز پټه راټیټه کړئ",
@@ -2068,6 +2076,51 @@
       "name": "GPT-6.1 Sol",
       "description": "د GPT-6 Sol پرمختللی بڼه چې د کوډ، اسنادو او اپلکېشنونو لپاره لوړې اړتیاوې پوره کوي. د Astra وړتیا ته نږدې، خو د ټوکن نرخ یې ډېر لږ دی.",
       "tagline": "د Astra نږدې وړتیا، خورا ټیټه بیه"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "د OpenAI د GPT-6 نسل سپکه او چټکه کچه. د چټکو پوښتنو او ساده دندو لپاره غوره، د GPT-5.6 Luna نږدې نیم لګښت کې.",
+      "tagline": "سپک، چټک GPT-6"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "د OpenAI د GPT-6 نسل متوازنه کچه. د ورځني لیکلو، شننې او کوډ لیکلو لپاره ښه، د GPT-6.1 Sol په نیم لګښت.",
+      "tagline": "متوازن ورځنی GPT-6"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "تر ټولو نوی Sol، د GPT-6.1 Sol په پرتله په همدې بیه لا تازه پوهه لري. د کوډ، اسنادو او غوښتنلیکونو په برخه کې د سختو کارونو لپاره.",
+      "tagline": "تر ټولو نوی Sol، هماغه بیه"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "د OpenAI تر ټولو نوی مخکښ ماډل. د سختو پای-تر-پایه کارونو لپاره جوړ شوی: ژوره څېړنه، پېچلې شننه، سافټویر انجینري، او اوږدې څو-پړاوه دندې. د GPT-6 Astra په پرتله لږ لګښت لري.",
+      "tagline": "تر ټولو نوی مخکښ GPT، ټیټ لګښت"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "د Anthropic تر ټولو نوی Opus. د اوږده لیکلو، څېړنې، کوډ لیکلو او دقیقې شننې لپاره غوره، د Opus 5 په پرتله په ټیټ لګښت. Thinking تل فعال وي.",
+      "tagline": "تر ټولو نوی Opus، ټیټ لګښت"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "تر ټولو نوی متوازن Claude. د چټکو ځوابونو سره قوي ورځنی لیکل، شننه او کوډ لیکل.",
+      "tagline": "تر ټولو نوی متوازن Claude"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "تر ټولو چټک Claude، د Haiku 4.5 د لګښت په لسمه برخه کې. د چټکو دندو لپاره ښه دی، کله چې سرعت له ژورتیا ډېر مهم وي.",
+      "tagline": "چټک، ټیټ لګښت Claude"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "د Anthropic تر ټولو ځواکمن ماډل، د تر ټولو سخت استدلال، څېړنې او کوډ لیکلو دندو لپاره، د Fable 5.1 په پرتله په ټیټ لګښت. Thinking تل فعال وي، نو هر وار د Opus په پرتله زیات لګښت لري.",
+      "tagline": "د Anthropic مخکښ ماډل"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "د Moonshot AI لوی ماډل، د لا سختو agentic دندو، کوډ لیکلو او اوږدو اسنادو لپاره. د Kimi K2.6 په پرتله نږدې دوه نیم چنده ډېر لګښت لري.",
+      "tagline": "د سختو کارونو لپاره لوی Kimi"
     }
   },
   "searchMode": {
@@ -2502,7 +2555,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (ازمایشي)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (اصلي ملاتړ)"
+    "engineAzureSpeechNative": "Azure Speech (اصلي ملاتړ)",
+    "separateSpeakersLabel": "ویاندان بېل کړئ",
+    "separateSpeakersLanguageHint": "پورته د ثبت ژبه وټاکئ. ویاندان یوازې هغه وخت بېلېدای شي چې دا ټاکل شوې وي.",
+    "speakersNotSeparatedTitle": "ویاندان نه دي بېل شوي",
+    "speakersNotSeparatedWarning": "ویاندان بېل نه شول، نو دا ثبت له ویاند-نښو پرته لیکلې بڼه ته واړول شو.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "دا ثبت له ویاند-نښو پرته لیکلې بڼه ته واړول شو ځکه چې د ثبت ژبه نه وه ټاکل شوې. د ویاند-نښو د ترلاسه کولو لپاره، ژبه وټاکئ او ثبت بیا ولېږئ. بیا لېږل یې ستاسو د لیکلې بڼې امتیاز دوهم ځل هم مصرفوي.",
+      "unsupportedLanguage": "دا ثبت له ویاند-نښو پرته لیکلې بڼه ته واړول شو ځکه چې د دې ژبې لپاره د ویاند بېلول شته نه دي. بیا لېږل یې به دا حالت بدل نه کړي.",
+      "notConfigured": "دا ثبت له ویاند-نښو پرته لیکلې بڼه ته واړول شو ځکه چې په دې سرور کې د ویاند بېلول نه دي تنظیم شوي. بیا لېږل یې به دا حالت بدل نه کړي.",
+      "tooLarge": "دا ثبت له ویاند-نښو پرته لیکلې بڼه ته واړول شو ځکه چې فایل د ویاند بېلولو لپاره د اندازې له حده لوی دی. د ویاند-نښو د ترلاسه کولو لپاره، د ثبت لنډه برخه ولېږئ. دا به ستاسو د لیکلې بڼې امتیاز بیا مصرف کړي.",
+      "tooLong": "دا ثبت له ویاند-نښو پرته لیکلې بڼه ته واړول شو ځکه چې دا د ویاند بېلولو لپاره ډېر اوږد دی. د ویاند-نښو د ترلاسه کولو لپاره، د ثبت لنډه برخه ولېږئ. دا به ستاسو د لیکلې بڼې امتیاز بیا مصرف کړي.",
+      "serviceFailed": "دا ثبت له ویاند-نښو پرته لیکلې بڼه ته واړول شو ځکه چې د ویاند بېلولو خدمت ونه شو کولای دا پروسس کړي. وروسته یې بیا لېږل ښايي کار وکړي، او ستاسو د لیکلې بڼې امتیاز به دوهم ځل هم مصرف کړي."
+    }
   },
   "documentTranslation": {
     "title": "د سند ژباړه",
@@ -2543,7 +2608,7 @@
     "unofficialLanguageWarning": "دا ژبه رسماً نه ده ملاتړ شوې. د ژباړې کیفیت نه دی تائید شوی. مهرباني وکړئ تر شریکولو مخکې پایله له یو روان یا اصلي ویونکي سره بیا وڅېړئ.",
     "translationSubmitted": "ژباړه پیل شوه — PDFګانې شاليد کې پروسس کېږي.",
     "pendingTitle": "{filename} ژباړل کېږي...",
-    "pendingHint": "د PDF ژباړې شالید کې روانې دي او څو دقیقې وخت نیسي. کار دوام ورکړئ — دا کارت به تازه شي کله چې سند چمتو شي، حتی له بیا چالانولو وروسته.",
+    "pendingHint": "دا ژباړه په شالید کې روانه ده او څو دقیقې وخت نیولی شي. تاسو کولی شئ خپل کار ته دوام ورکړئ. دا کارت به چې فایل چمتو شي، تازه شي، ان که پاڼه بیا هم پورته شي.",
     "asyncFailed": "د سند ژباړه ناکامه شوه: {error}",
     "jobNotFound": "د ژباړې دنده نور شتون نه لري. مهرباني وکړئ بیا هڅه وکړئ.",
     "retryPolling": "بیا وګورئ",
@@ -2559,7 +2624,15 @@
     "saveForbidden": "تاسو ته دلته لیکلو اجازه نشته — له “OneDrive ته خوندي کړئ” سره بل فولډر غوره کړئ.",
     "saveToOneDriveFailed": "OneDrive ته خوندي نشو — مهرباني وکړئ بیا هڅه وکړئ.",
     "textVersion": "د متن بڼه (DOCX)",
-    "textVersionHint": "د ایډیټ وړ Word فایل چې ژباړل شوی متن لري، هره پاڼه د سرچینې هرې پاڼې لپاره. ژباړل شوی فایل خپله اصلي بڼه ساتي."
+    "textVersionHint": "د ایډیټ وړ Word فایل چې ژباړل شوی متن لري، هره پاڼه د سرچینې هرې پاڼې لپاره. ژباړل شوی فایل خپله اصلي بڼه ساتي.",
+    "translatingInto": "په {language} ژباړل کېږي",
+    "cardLabel": "د {filename} ژباړه",
+    "statusPending": "{filename} په {language} ژباړل کېږي. دا څو دقیقې وخت نیولی شي.",
+    "statusReady": "د {filename} ژباړه د ښکته کولو لپاره چمتو ده.",
+    "statusFailed": "د {filename} ژباړه ناکامه شوه.",
+    "failedTitle": "{filename} ونه ژباړل شو",
+    "failedJobNotFound": "د ژباړې دنده نوره شتون نه لري. بیا د ژباړې غوښتنه وکړئ.",
+    "failedNoDetail": "د ژباړې خدمت هېڅ دلیل ورنه کړ. تاسو کولی شئ بیا د ژباړې غوښتنه وکړئ."
   },
   "agentsTab": {
     "organizationAgents": {
@@ -5163,7 +5236,84 @@
     "filterPlaceholder": "نښلوونکي ولټوئ",
     "noMatches": "هیڅ نښلوونکی د “{query}” سره نه سمون خوري.",
     "enabledLabel": "فعال",
-    "enabledToggle": "{name} فعال کړئ"
+    "enabledToggle": "{name} فعال کړئ",
+    "templateSelectLabel": "د نښلونکي ډول",
+    "templateCustomOption": "دودیز MCP سرور (یو پته دننه کړئ)",
+    "templateSurfaceLabel": "څه وصل شي",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "په عمومي ډول شتون لري",
+      "preview": "مخکتنه",
+      "beta": "بېټا"
+    },
+    "templateFieldRequired": "{field} اړین دی",
+    "templateFieldInvalid": "{field} په تمه شوي بڼه کې نه دی",
+    "templateFieldTooLong": "{field} ډېر اوږد دی",
+    "templateRejected": "دا ارزښتونه په یوه معتبره پته بدل نه شول. مهرباني وکړئ یې وګورئ او بیا هڅه وکړئ.",
+    "templateAddressPreview": "له {url} سره نښلي",
+    "templateScopesHint": "هغه د لاسرسي ساحې چې دې اختیار ته اړتیا لري: {scopes}",
+    "templateAcknowledgementRequired": "د دوام مخکې د تایید لپاره بکس نښه کړئ.",
+    "templateFieldHostNotAllowed": "{field} باید له دې څخه په یوه پای ته ورسېږي: {endings}",
+    "templateFieldReserved": "{field} د “{surface}” پته ده. پر ځای یې دا د “What to connect” لاندې وټاکئ.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "{name} سمول",
+    "disconnectNamed": "{name} بېلول",
+    "tokenReenterNote": "ساتل شوی token د پخوانۍ پتې پورې اړه لري او د دې لپاره نه کارول کېږي. د دې پتې token دننه کړئ.",
+    "oauthClientIdRequired": "دا نښلونکی د هغه app څخه client ID ته اړتیا لري چې له provider سره ثبت شوی وي. خپل OAuth app لاندې دننه کړئ، یا له خپل administrator څخه وغواړئ چې یو جوړ کړي.",
+    "ownAppRequiredHint": "دا provider appونه په اوتومات ډول نه ثبتوي، نو د ننوتلو لپاره له provider سره د ثبت شوي app client ID ته اړتیا ده.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "د NetSuite حساب ID",
+        "accountIdHelp": "لکه څنګه چې دا ستاسو د NetSuite په پته کې ښکاري، د بېلګې په توګه 1234567، یا 1234567-sb1 د sandbox لپاره.",
+        "surfaceAll": "د NetSuite ټول وسایل",
+        "description": "د NetSuite ریکارډونه وپلټئ او نوي یې کړئ.",
+        "setupHint": "په NetSuite کې د OAuth 2.0 فعال شوي یو integration record جوړ کړئ او د دې app callback address (د دې سایټ پته چې /mcp-oauth-callback ورپسې راځي) یې د redirect URI په توګه وټاکئ. NetSuite دقیق سمون غواړي، د پای slash په ګډون. د ریکارډ client ID او secret لاندې ونښلوئ. کاروونکي باید د Administrator له رول پرته ننوتل وکړي."
+      },
+      "matomo": {
+        "hostLabel": "د Matomo host",
+        "hostHelp": "ستاسو د Matomo سایټ د host نوم، پرته له https://.",
+        "surfaceReports": "د analytics راپورونه",
+        "description": "د Matomo analytics راپورونه وپلټئ.",
+        "setupHint": "په Matomo کې د McpServer plugin فعال کړئ (په Matomo Cloud کې شامل دی، په on-premise کې په لاسي ډول نصبېږي). هر کاروونکی خپل auth token نښلوي."
+      },
+      "databricks": {
+        "description": "له Genie څخه د خپل Databricks ډیټا په اړه پوښتنه وکړئ، SQL وچلوئ، یو index وپلټئ یا یوه دنده وغواړئ.",
+        "setupHint": "مخکې له دې چې څوک ننوتل وکړای شي، د Databricks حساب administrator باید د حساب په console کې د OAuth app connection اضافه کړي (Settings, App connections). دې ته د دې app callback address ته اړتیا ده، یعنې د دې سایټ پته چې /mcp-oauth-callback ورپسې راځي، او د هغه څه لپاره چې تاسو یې نښلوئ لاندې ښودل شوې access scopes ته هم اړتیا لري. کېدای شي console هر scope ونه ښيي؛ یو scope چې نه یې ښيي باید د Databricks account API له لارې په connection کې وټاکل شي. Databricks appونه په اوتومات ډول نه ثبتوي، نو د ننوتلو لپاره د هماغه connection client ID ته اړتیا ده. کېدای شي یو نوی connection تر 30 دقیقو پورې وخت ونیسي چې کار پیل کړي.",
+        "notePermissions": "هر کس په خپل حساب ننوزي، نو د دوی خپل Unity Catalog permissionونه ټاکي چې څه لیدلی او بدلولی شي.",
+        "notePreviews": "هغه اختیارونه چې د Preview یا Beta په توګه نښه شوي وي، یوازې هغه وخت کار کوي چې administrator یې په Databricks کې فعال کړي.",
+        "dataNotice": "هغه پایلې چې workspace یې بېرته راولي د chat model ته لېږل کېږي.",
+        "bearerNote": "د Databricks personal access token اوږدمهاله وي: تر هغه کار کوي چې یا ختم شي یا لغوه شي. ننوتل ډېر خوندي دي. که token نښلوئ، لنډه موده ورکړئ.",
+        "workspaceHostLabel": "د Workspace host",
+        "workspaceHostHelp": "ستاسو د workspace پتې کې د host نوم. تاسو کولی شئ ټوله پته ونښلوئ: له host نوم پرته نور هر څه لېرې کېږي. د Azure، AWS او Google Cloud workspaces منل کېږي.",
+        "workspaceIdLabel": "د Workspace ID",
+        "workspaceIdHelp": "اختیاري. ستاسو د workspace په پته کې له o= وروسته شمېر؛ په Azure کې دا د host نوم کې له adb- وروسته شمېر هم وي. که پته o= ونه لري، خالي یې پرېږدئ.",
+        "genieAgentIdLabel": "د Genie agent ID",
+        "genieAgentIdHelp": "په Databricks کې Genie agent پرانیزئ او ID یې د Settings له tab څخه کاپي کړئ (پخوا د space ID و).",
+        "catalogLabel": "Catalog",
+        "catalogHelp": "د بشپړ نوم لومړۍ برخه، د بېلګې په توګه main په main.tools.lookup_customer کې.",
+        "schemaLabel": "Schema",
+        "indexLabel": "د انډېکس نوم",
+        "functionLabel": "د فنکشن نوم",
+        "serverPathLabel": "د سرور لاره",
+        "serverPathHelp": "د workspace host وروسته د سرور د پتې برخه، پرته له مخکیني slash. په Unity Gateway کې د ثبت شوې خدمت لپاره: ai-gateway/mcp-services/ او ورپسې یې درې-برخیز نوم. Genie، SQL او نورې لېست شوې ټاکنې د What to connect لاندې خپل جلا انتخاب لري.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "په ساده ژبه په ټول workspace کې پوښتنې وکړئ. کاروونکي system.ai.genie_one_mcp باندې د EXECUTE اجازې ته اړتیا لري.",
+        "surfaceGenieAgent": "یو Genie agent",
+        "surfaceGenieAgentHelp": "له یو غوره شوي Genie agent څخه پوښتنې وکړئ. دا معلومات لولي او نه یې بدلوي. د workspace admin باید د workspace د Previews پاڼه کې Managed MCP Servers فعال کړي.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "په SQL warehouse کې SQL statements چلوي. د account admin باید د account console کې د Enhanced Unity Gateway preview فعال کړي.",
+        "surfaceAiSearch": "د AI Search انډېکس",
+        "surfaceAiSearchHelp": "یو AI Search index (پخوا Vector Search) لټوي. د workspace admin باید د workspace د Previews پاڼه کې Managed MCP Servers فعال کړي.",
+        "surfaceFunction": "د Unity Catalog فنکشن",
+        "surfaceFunctionHelp": "په Unity Catalog کې ثبت شوی یو فنکشن رابولي. د workspace admin باید د workspace د Previews پاڼه کې Managed MCP Servers فعال کړي.",
+        "surfaceCustom": "په workspace کې بل MCP server",
+        "surfaceCustomHelp": "ستاسو خپل MCP server په workspace host کې په یوه پته، لکه په Unity Gateway کې ثبت شوی خدمت. Sign-in د ai-gateway scope غواړي. هغه servers چې د Databricks Apps په توګه کوربه شوي وي، خپله جلا پته لري او دلته نه شي نښلول کېدای.",
+        "sqlWarning": "SQL statements کولی شي معلومات بدل یا حذف کړي، مګر که workspace لیکنې بندې نه کړي. دا د workspace په SQL warehouse کې د workspace په لګښت چلېږي. هر statement ستاسو تایید غواړي او لومړی بشپړ ښودل کېږي، مګر که تاسو دا tool تل تاییدول وټاکئ.",
+        "sqlAcknowledgement": "زه پوهېږم چې statements کولی شي معلومات بدل کړي او دا د workspace SQL warehouse کاروي."
+      }
+    },
+    "ownAppHintRequired": "په خپل {name} حساب کې د لاندې callback URL سره یو OAuth app ثبت کړئ، بیا یې client ID دلته پیسټ کړئ. دا بکسونه یوازې هغه وخت تش پرېږدئ که ستاسو مدیر لا له مخکې د ټولو لپاره یو تنظیم کړی وي."
   },
   "modelSources": {
     "connectButtonShort": "ماډل سرچینه ونښلوئ",
@@ -6414,7 +6564,8 @@
       "m365MailDeepScansPerDay": "د ایمیل ژور اسکن هره ورځ",
       "m365DigestRunsPerDay": "د ورځني Digest چلولو شمېر په ورځ کې",
       "translationPagesPerDay": "د ورځې د سند ژباړې پاڼې",
-      "ocrPagesPerDay": "د ورځې OCR صفحې"
+      "ocrPagesPerDay": "د ورځې OCR صفحې",
+      "mcpToolCallsPerDay": "په ورځ کې د connector tool calls"
     },
     "valueModeLabel": "د محدویت ډول",
     "valueAmountLabel": "د محدویت اندازه",
@@ -6498,7 +6649,8 @@
       "m365MailDeepScansPerDay": "مخلوط د ایمیل ژورې شننې (هضم، ژوره لټون، ژمنتیاوې) په ورځ کې. هره شننه یوه واحده اندازه ګڼل کېږي، که څه هم دننه څو لوستنې لري.",
       "m365DigestRunsPerDay": "Microsoft 365 ورځنی Digest چلولو شمېر په ورځ کې. یو چلول ګڼ شمېر Graph لوستل او دوه analysis-model اړیکې لري؛ د مودې غوره کولو وسیله بیا چلول آسانه کوي، نو معمول محدودیت جدي ټاکل شوی.",
       "translationPagesPerDay": "هره ورځ د سند ژباړې لپاره PDF پاڼې سپارل کېږي.",
-      "ocrPagesPerDay": "PDF صفحې چې د OCR سره ولوستل شوي (د اسکن شویو اسنادو لپاره متن پېژندنه) د ورځې."
+      "ocrPagesPerDay": "PDF صفحې چې د OCR سره ولوستل شوي (د اسکن شویو اسنادو لپاره متن پېژندنه) د ورځې.",
+      "mcpToolCallsPerDay": "په ورځ کې د connector tools calls، په ټولو connectors کې. هغه call چې د خپلې پایلې انتظار باسي، یو ځل شمېرل کېږي. که له حد واوړي، tools د chat د ناکامولو پر ځای د “سبا بیا هڅه وکړئ” پایله بېرته ورکوي."
     },
     "scopeFamily": "کورنۍ",
     "scopeModel": "ماډل",

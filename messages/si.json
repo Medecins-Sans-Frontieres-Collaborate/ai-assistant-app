@@ -787,7 +787,8 @@
       "retryingModel": "මාදිලිය දැන් පවතින්නේ ව්‍යස්ථයි — {seconds} තත්පරකින් නැවත උත්සහ කරමින් (යෝජනාව {attempt})…",
       "resumingResponse": "මාදිලි සමඟ සම්බන්ධතාවය අතහැර දමන ලදි — ඉතිරි වූ තැනින් නැවත ඇරඹෙයි…",
       "continuingResponse": "පිළිතුර දිගු සීමාවට ළඟා විය — ඉදිරියට යමින්…",
-      "trimmingContext": "සංවාදය මාදිලියට ඉතා දිගුයි — පැරණි අැතිවූ ඉතිහාසය කපා නිවැරදිව නැවත උත්සහ කරයි…"
+      "trimmingContext": "සංවාදය මාදිලියට ඉතා දිගුයි — පැරණි අැතිවූ ඉතිහාසය කපා නිවැරදිව නැවත උත්සහ කරයි…",
+      "waitingForToolResult": "{service} හි {tool} සඳහා රැඳී සිටී ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "{count, plural, one {මෙවලමක් භාවිතා විය} other {මෙවලම් # ක් භාවිතා විය}}",
@@ -855,7 +856,13 @@
       "approveAllButton": "සියල්ල අනුමත කරන්න",
       "denyAllButton": "සියල්ල ප්‍රතික්ෂේප කරන්න",
       "applySkillTitle": "“{skill}” කුසලතාව යොදන්නද?",
-      "skillConsentNote": "පරිපාලකයෙකු මෙම කුසලතාව යෙදීමේදී අනුමතිය ලබා ගැනීමට සකසා ඇත. අනුමත කිරීමෙන් මෙම පිළිතුර සඳහා පමණක් එහි මගපෙන්වීම ලබා ගන්නා වේ."
+      "skillConsentNote": "පරිපාලකයෙකු මෙම කුසලතාව යෙදීමේදී අනුමතිය ලබා ගැනීමට සකසා ඇත. අනුමත කිරීමෙන් මෙම පිළිතුර සඳහා පමණක් එහි මගපෙන්වීම ලබා ගන්නා වේ.",
+      "translateDocumentTitle": "{file} {language} වෙත පරිවර්තනය කරන්නද?",
+      "translateDocumentTitleNumbered": "අමුණා ඇති ගොනුව {number} {language} වෙත පරිවර්තනය කරන්නද?",
+      "translateDocumentGeneric": "මෙම ගොනුව පරිවර්තනය කරන්නද?",
+      "translateDocumentNote": "PDF එකක් හෝ presentation එකක් පරිවර්තනය කිරීම ඔබගේ දෛනික පරිවර්තන දීමනාවේ පිටු භාවිත කරයි. පරිවර්තනය කළ ගොනුව සූදානම් වූ විට පිළිතුර යටතේ පෙන්වනු ඇත.",
+      "translateDocumentNoteNoPages": "පරිවර්තනය කළ ගොනුව සූදානම් වූ විට පිළිතුර යටතේ පෙන්වනු ඇත.",
+      "fullArgumentLabel": "{argument} හි සම්පූර්ණ පෙළ"
     },
     "openImage": "පින්තූරය විවෘත කරන්න",
     "copyMessage": "පණිවිඩය පිටපත් කරන්න",
@@ -1544,7 +1551,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (ප්‍රයෝගික)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (ස්වාභාවික සහාය)"
+    "engineAzureSpeechNative": "Azure Speech (ස්වාභාවික සහාය)",
+    "separateSpeakersLabel": "කථිකයන් වෙන් කරන්න",
+    "separateSpeakersLanguageHint": "ඉහත පටිගත කිරීමේ භාෂාව තෝරන්න. කථිකයන් වෙන් කළ හැක්කේ එය සකසා ඇති විට පමණි.",
+    "speakersNotSeparatedTitle": "කථිකයන් වෙන් කර නැත",
+    "speakersNotSeparatedWarning": "කථිකයන් වෙන් කළ නොහැකි වූ නිසා, මෙම පටිගත කිරීම කථික ලේබල් නොමැතිව පිටපත් කරන ලදී.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "පටිගත කිරීමේ භාෂාව තෝරා නොතිබූ නිසා මෙම පටිගත කිරීම කථික ලේබල් නොමැතිව පිටපත් කරන ලදී. කථික ලේබල් ලබා ගැනීමට, භාෂාව තෝරා නැවත පටිගත කිරීම යවන්න. එය නැවත යැවීම ඔබගේ පිටපත් කිරීමේ දීමනාවෙන් දෙවන වරටත් ගණන් ගනු ඇත.",
+      "unsupportedLanguage": "මෙම පටිගත කිරීමේ භාෂාව සඳහා කථික වෙන් කිරීම ලබා නොදෙන නිසා, එය කථික ලේබල් නොමැතිව පිටපත් කරන ලදී. එය නැවත යැවීමෙන් මෙය වෙනස් නොවේ.",
+      "notConfigured": "මෙම server එකේ කථික වෙන් කිරීම සකසා නොමැති නිසා, මෙම පටිගත කිරීම කථික ලේබල් නොමැතිව පිටපත් කරන ලදී. එය නැවත යැවීමෙන් මෙය වෙනස් නොවේ.",
+      "tooLarge": "කථික වෙන් කිරීම සඳහා ගොනුව ප්‍රමාණ සීමාව ඉක්මවා ඇති නිසා, මෙම පටිගත කිරීම කථික ලේබල් නොමැතිව පිටපත් කරන ලදී. කථික ලේබල් ලබා ගැනීමට, පටිගත කිරීමේ කෙටි කොටසක් යවන්න. එය ඔබගේ පිටපත් කිරීමේ දීමනාවෙන් නැවතත් ගණන් ගනු ඇත.",
+      "tooLong": "කථික වෙන් කිරීම සඳහා මෙම පටිගත කිරීම දිග වැඩි නිසා, එය කථික ලේබල් නොමැතිව පිටපත් කරන ලදී. කථික ලේබල් ලබා ගැනීමට, පටිගත කිරීමේ කෙටි කොටසක් යවන්න. එය ඔබගේ පිටපත් කිරීමේ දීමනාවෙන් නැවතත් ගණන් ගනු ඇත.",
+      "serviceFailed": "කථික වෙන් කිරීමේ සේවාවට මෙය සකස් කළ නොහැකි වූ නිසා, මෙම පටිගත කිරීම කථික ලේබල් නොමැතිව පිටපත් කරන ලදී. පසුව නැවත යැවුවහොත් එය ක්‍රියා කර හැකි අතර, එය ඔබගේ පිටපත් කිරීමේ දීමනාවෙන් දෙවන වරටත් ගණන් ගනු ඇත."
+    }
   },
   "transcriptionComplete": "ප්‍රතිලේඛනය සම්පූර්ණයි! පෙළ සංවාදයට එක් වී ඇත.",
   "No prompts found": "ප්‍රේරණ කිසිවක් හමු නොවිණි",
@@ -2066,6 +2085,51 @@
       "name": "GPT-6.1 Sol",
       "description": "කේත, ලේඛන හා යෙදුම් සඳහා, වැඩි ඉල්ලුම් සහිත කටයුතු සඳහා GPT-6 Sol හි උත්කර්ෂණයකි. Astra ට සමීප හැකියාවක්, ටෝකන මිලට මිශ්‍ර අගයක්.",
       "tagline": "Astra-ට වෙසක් ලාභ, වියදම වඩා අඩුය"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "OpenAI හි GPT-6 පරම්පරාවේ සැහැල්ලු, වේගවත් ස්තරය. ඉක්මන් ප්‍රශ්න සහ සරල කාර්ය සඳහා වඩාත් සුදුසුයි, GPT-5.6 Luna වියදමේ අඩක් පමණට.",
+      "tagline": "සැහැල්ලු, වේගවත් GPT-6"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "OpenAI හි GPT-6 පරම්පරාවේ සමතුලිත ස්තරය. දෛනික ලිවීම, විශ්ලේෂණය සහ coding සඳහා හොඳයි, GPT-6.1 Sol වියදමේ අඩක් පමණට.",
+      "tagline": "සමතුලිත දෛනික GPT-6"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "නවතම Sol, එම මිලට GPT-6.1 Sol ට වඩා නවතම දැනුම සමඟ. code, ලේඛන සහ applications හරහා ඉල්ලුම වැඩි කාර්ය සඳහා.",
+      "tagline": "නවතම Sol, එම මිල"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "OpenAI හි නවතම ප්‍රමුඛ මාදිලිය. ඉල්ලුම වැඩි end-to-end කාර්ය සඳහා නිර්මාණය කර ඇත: ගැඹුරු පර්යේෂණ, සංකීර්ණ විශ්ලේෂණය, software engineering, සහ දිගු බහු-පියවර කාර්ය. GPT-6 Astra ට වඩා අඩු වියදමක්.",
+      "tagline": "නවතම GPT ප්‍රමුඛ මාදිලිය, අඩු වියදම"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Anthropic හි නවතම Opus. දිගු ලිවීම, පර්යේෂණ, coding, සහ සැලකිලිමත් විශ්ලේෂණය සඳහා විශිෂ්ටයි, Opus 5 ට වඩා අඩු වියදමකින්. Thinking සැමවිටම සක්‍රියයි.",
+      "tagline": "නවතම Opus, අඩු වියදම"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "නවතම සමතුලිත Claude. ඉක්මන් ප්‍රතිචාර සමඟ ශක්තිමත් දෛනික ලිවීම, විශ්ලේෂණය සහ coding.",
+      "tagline": "නවතම සමතුලිත Claude"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "වඩාත් වේගවත් Claude, Haiku 4.5 වියදමේ දහයෙන් එකක පමණට. ගැඹුරට වඩා වේගය වැදගත් වන ඉක්මන් කාර්ය සඳහා හොඳයි.",
+      "tagline": "වේගවත්, අඩු-වියදම් Claude"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Anthropic හි වඩාත්ම හැකියාව ඇති මාදිලිය, අතිශය දුෂ්කර තර්කානුකූල කිරීම, පර්යේෂණ, සහ coding කාර්ය සඳහා, Fable 5.1 ට වඩා අඩු වියදමකින්. Thinking සැමවිටම සක්‍රිය බැවින්, සෑම වාරයකම Opus ට වඩා වැඩි වියදමක් වේ.",
+      "tagline": "Anthropic හි frontier මාදිලිය"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Moonshot AI හි විශාලතම මාදිලිය, වඩා දුෂ්කර agentic කාර්ය, coding, සහ දිගු ලේඛන සඳහා. Kimi K2.6 ට වඩා සවා දෙකහමාරක් පමණ වියදම් වේ.",
+      "tagline": "වඩා දුෂ්කර වැඩ සඳහා විශාල Kimi"
     }
   },
   "searchMode": {
@@ -2335,7 +2399,8 @@
     "savingToOneDrive": "OneDrive වෙත සුරැකෙමින්…",
     "savedToOneDrive": "{name} OneDrive වෙත සුරක්ෂිත කර ඇත.",
     "saveForbidden": "ඔබට එම ෆෝල්ඩරයට ලිවීමට අවසර නැත.",
-    "saveToOneDriveFailed": "OneDrive වෙත සුරැකීමට නොහැකි විය — කරුණාකර නැවත උත්සාහ කරන්න."
+    "saveToOneDriveFailed": "OneDrive වෙත සුරැකීමට නොහැකි විය — කරුණාකර නැවත උත්සාහ කරන්න.",
+    "speakerLabel": "කථිකයා {number}"
   },
   "userMessage": {
     "open": "විවෘත කරන්න",
@@ -2545,7 +2610,7 @@
     "unofficialLanguageWarning": "මෙම භාෂාව නිල වශයෙන් සහාය නොදක්වයි. පරිවර්තන තත්ත්වය සනාථ කර නොමැත. කරුණාකර ප්‍රතිඵලය බෙදා ගැනීමට පෙර පළපුරුදු හෝ දේශීය කතාන පුද්ගලයෙකු විසින් සමාලෝචනය කොට බලන්න.",
     "translationSubmitted": "පරිවර්තනය ආරම්භ කරන ලදි — PDF පසුබිමෙන් ක්‍රියාත්මක වේ.",
     "pendingTitle": "{filename} පරිවර්තනය වෙමින්...",
-    "pendingHint": "PDF පරිවර්තන පසුබිමෙන් ක්‍රියාත්මක වන අතර මිනිත්තු කිහිපයක් ගත විය හැක. ඔබට වැඩ අඛණ්ඩව තබාගත හැක — ලේඛනය සූදානම් වූ විට මෙම කාඩ්පත යාවත්කාලීන වේ, පැළැඳීමෙන් පසුවත්.",
+    "pendingHint": "මෙම පරිවර්තනය පසුබිම තුළ ක්‍රියාත්මක වන අතර මිනිත්තු කිහිපයක් ගත විය හැක. ඔබට වැඩ දිගටම කරගෙන යා හැක. reload කළ පසුවත්, ගොනුව සූදානම් වූ විට මෙම card එක යාවත්කාලීන වේ.",
     "asyncFailed": "ලේඛන පරිවර්තනය අසාර්ථකයි: {error}",
     "jobNotFound": "පරිවර්තන කාර්යය දැන් ලබාගත නොහැක. කරුණාකර නැවත උත්සාහ කරන්න.",
     "retryPolling": "නැවත පරීක්ෂා කරන්න",
@@ -2561,7 +2626,15 @@
     "saveForbidden": "ඔබට එම ෆෝල්ඩරයට ලිවීමට අවසර නැත — “OneDrive වෙත සුරකින්න” මඟින් වෙනත් එකක් තෝරන්න.",
     "saveToOneDriveFailed": "OneDrive වෙත සුරැකීමට නොහැකි විය — කරුණාකර නැවත උත්සාහ කරන්න.",
     "textVersion": "පෙළ සංස්කරණය (DOCX)",
-    "textVersionHint": "පරිවර්තිත පෙළ සහිත සංස්කරණයට හැකි Word ගොනුවක්, හැරී හැම මූලාශ්‍ර පිටුවකටම පිටුවක්. පරිවර්තිත ගොනුව මුල් ආකෘතිය තැන්පත් කරයි."
+    "textVersionHint": "පරිවර්තිත පෙළ සහිත සංස්කරණයට හැකි Word ගොනුවක්, හැරී හැම මූලාශ්‍ර පිටුවකටම පිටුවක්. පරිවර්තිත ගොනුව මුල් ආකෘතිය තැන්පත් කරයි.",
+    "translatingInto": "{language} වෙත පරිවර්තනය වෙමින්",
+    "cardLabel": "{filename} හි පරිවර්තනය",
+    "statusPending": "{filename} {language} වෙත පරිවර්තනය වෙමින් පවතී. මෙයට මිනිත්තු කිහිපයක් ගත විය හැක.",
+    "statusReady": "{filename} හි පරිවර්තනය බාගැනීමට සූදානම්ය.",
+    "statusFailed": "{filename} හි පරිවර්තනය අසාර්ථක විය.",
+    "failedTitle": "{filename} පරිවර්තනය කළ නොහැකි විය",
+    "failedJobNotFound": "පරිවර්තන කාර්යය තවදුරටත් ලබාගත නොහැක. නැවත පරිවර්තනය ඉල්ලන්න.",
+    "failedNoDetail": "පරිවර්තන සේවාව කිසිදු හේතුවක් ලබා දුන්නේ නැත. ඔබට නැවත පරිවර්තනය ඉල්ලා සිටිය හැක."
   },
   "terms": {
     "officialLanguages": "නිළ අනුවාදය:",
@@ -5179,7 +5252,84 @@
     "filterPlaceholder": "සම්බන්ධක සොයන්න",
     "noMatches": "“{query}” සඳහා ගැලපෙන සම්බන්ධක නොමැත.",
     "enabledLabel": "සක්‍රීය කළා",
-    "enabledToggle": "{name} සක්‍රීය කරන්න"
+    "enabledToggle": "{name} සක්‍රීය කරන්න",
+    "templateSelectLabel": "Connector වර්ගය",
+    "templateCustomOption": "අභිරුචි MCP server (ලිපිනයක් ඇතුළත් කරන්න)",
+    "templateSurfaceLabel": "සම්බන්ධ කළ යුත්තේ කුමක්ද",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "සාමාන්‍යයෙන් ලබාගත හැකිය",
+      "preview": "පෙරදසුන",
+      "beta": "බීටා"
+    },
+    "templateFieldRequired": "{field} අවශ්‍යයි",
+    "templateFieldInvalid": "{field} අපේක්ෂිත ආකෘතියේ නොමැත",
+    "templateFieldTooLong": "{field} ඉතා දිගයි",
+    "templateRejected": "මෙම අගයන් වලින් වලංගු ලිපිනයක් සෑදිය නොහැකි විය. ඒවා පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
+    "templateAddressPreview": "{url} වෙත සම්බන්ධ වේ",
+    "templateScopesHint": "මෙම විකල්පයට අවශ්‍ය ප්‍රවේශ scopes: {scopes}",
+    "templateAcknowledgementRequired": "ඉදිරියට යාමට පෙර තහවුරු කිරීමට කොටුවට ලකුණක් දමන්න.",
+    "templateFieldHostNotAllowed": "{field} මෙයින් එකකින් අවසන් විය යුතුය: {endings}",
+    "templateFieldReserved": "{field} යනු “{surface}” හි ලිපිනයයි. ඒ වෙනුවට එය “සම්බන්ධ කළ යුත්තේ කුමක්ද” යටතේ තෝරන්න.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "{name} සංස්කරණය කරන්න",
+    "disconnectNamed": "{name} විසන්ධි කරන්න",
+    "tokenReenterNote": "සුරකින ලද token එක පෙර ලිපිනයට අයත් වන අතර මෙයට භාවිතා නොවේ. මෙම ලිපිනය සඳහා token එක ඇතුළත් කරන්න.",
+    "oauthClientIdRequired": "මෙම connector සඳහා provider සමඟ ලියාපදිංචි කළ app එකක client ID අවශ්‍යයි. පහතින් ඔබගේම OAuth app එක ඇතුළත් කරන්න, නැතහොත් එකක් සකස් කිරීමට ඔබගේ පරිපාලකගෙන් ඉල්ලන්න.",
+    "ownAppRequiredHint": "මෙම provider ස්වයංක්‍රීයව apps ලියාපදිංචි නොකරන බැවින්, sign-in සඳහා provider සමඟ ලියාපදිංචි කළ app එකක client ID අවශ්‍යයි.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "NetSuite account ID",
+        "accountIdHelp": "ඔබගේ NetSuite ලිපිනයේ පෙනෙන පරිදි, උදාහරණයක් ලෙස 1234567, හෝ sandbox එකක් සඳහා 1234567-sb1.",
+        "surfaceAll": "සියලු NetSuite tools",
+        "description": "NetSuite records විමසන්න සහ යාවත්කාලීන කරන්න.",
+        "setupHint": "OAuth 2.0 සක්‍රීය කර ඇති integration record එකක් NetSuite තුළ සාදන්න, සහ redirect URI ලෙස මෙම app හි callback ලිපිනය (මෙම site එකේ ලිපිනයට පසු /mcp-oauth-callback) භාවිතා කරන්න. NetSuite සඳහා trailing slash එක ඇතුළුව නිශ්චිත ගැළපීමක් අවශ්‍යයි. එම record හි client ID සහ secret පහතින් අලවන්න. පරිශීලකයන් Administrator නොවන role එකකින් sign in විය යුතුය."
+      },
+      "matomo": {
+        "hostLabel": "Matomo host",
+        "hostHelp": "https:// නොමැතිව ඔබගේ Matomo site හි host name එක.",
+        "surfaceReports": "විශ්ලේෂණ වාර්තා",
+        "description": "Matomo විශ්ලේෂණ වාර්තා විමසන්න.",
+        "setupHint": "Matomo තුළ McpServer plugin එක සක්‍රීය කරන්න (Matomo Cloud තුළ bundled, on-premise සඳහා අතින් ස්ථාපනය කළ යුතුය). සෑම පරිශීලකයෙකුම තමන්ගේ auth token එක අලවයි."
+      },
+      "databricks": {
+        "description": "ඔබගේ Databricks දත්ත ගැන Genie වෙතින් අසන්න, SQL ධාවනය කරන්න, index එකක් සොයන්න හෝ function එකක් කැඳවන්න.",
+        "setupHint": "කෙනෙකුටවත් sign in වීමට පෙර, Databricks account admin කෙනෙකු account console එකේ (Settings, App connections) OAuth app connection එකක් එක් කළ යුතුය. එයට මෙම app හි callback ලිපිනය අවශ්‍ය වේ, එනම් මෙම site එකේ ලිපිනයට පසු /mcp-oauth-callback, සහ ඔබ සම්බන්ධ කරන දේ සඳහා පහතින් පෙන්වන access scopes ද අවශ්‍යයි. console එක සෑම scope එකක්ම නොපෙන්විය හැක; එය නොපෙන්වන එකක් Databricks account API හරහා connection එක මත සැකසිය යුතුය. Databricks ස්වයංක්‍රීයව apps ලියාපදිංචි නොකරන බැවින්, sign-in සඳහා එම connection හි client ID අවශ්‍යයි. අලුත් connection එකක් ක්‍රියාත්මක වීමට මිනිත්තු 30 දක්වා ගත විය හැක.",
+        "notePermissions": "සෑම පුද්ගලයෙකුම තමන් ලෙස sign in වන බැවින්, ඔවුන්ට කුමක් දැකීමට සහ වෙනස් කිරීමට හැකිද යන්න තීරණය කරන්නේ ඔවුන්ගේම Unity Catalog permissions වේ.",
+        "notePreviews": "Preview හෝ Beta ලෙස සලකුණු කළ විකල්ප ක්‍රියා කරන්නේ admin කෙනෙකු ඒවා Databricks තුළ සක්‍රීය කළ පසු පමණි.",
+        "dataNotice": "workspace එකෙන් ආපසු ලැබෙන ප්‍රතිඵල chat model වෙත යවනු ලැබේ.",
+        "bearerNote": "Databricks personal access token එකක් දිගු කාලයක් වලංගුය: එය කල් ඉකුත් වන තුරු හෝ අවලංගු කරන තුරු ක්‍රියා කරයි. Sign in වීම වඩා ආරක්ෂිතයි. ඔබ token එකක් අලවන්නේ නම්, එයට කෙටි ආයු කාලයක් දෙන්න.",
+        "workspaceHostLabel": "Workspace host",
+        "workspaceHostHelp": "ඔබගේ workspace ලිපිනයේ ඇති host name එක. ඔබට සම්පූර්ණ ලිපිනයම අලවිය හැක: host name එක හැර අනෙකුත් සියල්ල ඉවත් කරනු ලැබේ. Azure, AWS සහ Google Cloud workspaces පිළිගනු ලැබේ.",
+        "workspaceIdLabel": "Workspace ID",
+        "workspaceIdHelp": "විකල්පමයයි. ඔබගේ workspace ලිපිනයේ o= ට පසු ඇති අංකය; Azure හි එය host name එකේ adb- ට පසු ඇති අංකයද වේ. ලිපිනයේ o= නොමැති නම් මෙය හිස්ව තබන්න.",
+        "genieAgentIdLabel": "Genie agent ID",
+        "genieAgentIdHelp": "Databricks තුළ Genie agent එක විවෘත කර, එහි Settings tab එකෙන් ID එක පිටපත් කරන්න (පෙරදී space ID ලෙස හැඳින්වූයේ මෙයයි).",
+        "catalogLabel": "Catalog",
+        "catalogHelp": "සම්පූර්ණ නාමයේ පළමු කොටස, උදාහරණයක් ලෙස main.tools.lookup_customer හි main.",
+        "schemaLabel": "Schema",
+        "indexLabel": "දර්ශක නාමය",
+        "functionLabel": "Function නාමය",
+        "serverPathLabel": "Server path",
+        "serverPathHelp": "Workspace host එකට පසු server ලිපිනයේ කොටස, ආරම්භක slash එකක් නොමැතිව. Unity Gateway හි ලියාපදිංචි කළ service එකක් සඳහා: ai-gateway/mcp-services/ යන්නට පසු එහි කොටස් තුනක නාමය යොදන්න. Genie, SQL සහ ලැයිස්තුගත අනෙක් විකල්ප සඳහා What to connect යටතේ තමන්ටම වෙන් වූ තේරීමක් ඇත.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Workspace එක පුරා සරල භාෂාවෙන් ප්‍රශ්න අසන්න. භාවිතා කරන්නන්ට system.ai.genie_one_mcp සඳහා EXECUTE අවසරය අවශ්‍යයි.",
+        "surfaceGenieAgent": "එක් Genie agent එකක්",
+        "surfaceGenieAgentHelp": "තෝරා සකස් කළ එක් Genie agent එකකින් ප්‍රශ්න අසන්න. එය දත්ත කියවයි, වෙනස් නොකරයි. Workspace admin කෙනෙකු workspace Previews පිටුවේ Managed MCP Servers සක්‍රිය කළ යුතුය.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "SQL warehouse එකක SQL statements ක්‍රියාත්මක කරයි. Account admin කෙනෙකු account console තුළ Enhanced Unity Gateway preview සක්‍රිය කළ යුතුය.",
+        "surfaceAiSearch": "AI Search දර්ශකය",
+        "surfaceAiSearchHelp": "එක් AI Search දර්ශකයක් (කලින් Vector Search) සොයයි. Workspace admin කෙනෙකු workspace Previews පිටුවේ Managed MCP Servers සක්‍රිය කළ යුතුය.",
+        "surfaceFunction": "Unity Catalog function",
+        "surfaceFunctionHelp": "Unity Catalog හි ලියාපදිංචි කළ එක් function එකක් කැඳවයි. Workspace admin කෙනෙකු workspace Previews පිටුවේ Managed MCP Servers සක්‍රිය කළ යුතුය.",
+        "surfaceCustom": "Workspace එකේ වෙනත් MCP server එකක්",
+        "surfaceCustomHelp": "Unity Gateway හි ලියාපදිංචි කළ service එකක් වැනි, workspace host හි ලිපිනයක ඇති ඔබගේම MCP server එක. Sign-in කිරීමේදී ai-gateway scope එක ඉල්ලා සිටියි. Databricks Apps ලෙස host කර ඇති servers සතුව තමන්ගේම ලිපිනයක් ඇති අතර මෙහි සම්බන්ධ කළ නොහැක.",
+        "sqlWarning": "Workspace එක ලිවීම් අවහිර නොකරන්නේ නම් SQL statements මගින් දත්ත වෙනස් කිරීමට හෝ මකා දැමීමට හැක. ඒවා workspace එකේ SQL warehouse මත, workspace එකේ වියදමින් ක්‍රියාත්මක වේ. ඔබ tool එකට සැමවිටම අනුමැතිය දීමට තෝරා නොගන්නේ නම්, එක් එක් statement සඳහා ඔබගේ අනුමැතිය ඉල්ලා සිටින අතර පෙර එය සම්පූර්ණයෙන් පෙන්වනු ලැබේ.",
+        "sqlAcknowledgement": "Statements මගින් දත්ත වෙනස් කළ හැකි බවත්, ඒවා workspace එකේ SQL warehouse භාවිතා කරන බවත් මම තේරුම් ගනිමි."
+      }
+    },
+    "ownAppHintRequired": "පහත callback URL එක සමඟ ඔබගේ {name} ගිණුමේ OAuth app එකක් ලියාපදිංචි කර, එහි client ID එක මෙහි අලවන්න. ඔබගේ පරිපාලකයා දැනටමත් සියලු දෙනා සඳහා එකක් සකසා තිබේ නම් පමණක් මෙම කොටු හිස්ව තබන්න."
   },
   "modelSources": {
     "connectButtonShort": "මාදිලි මූලාශ්‍රයක් සම්බන්ධ කරන්න",
@@ -6430,7 +6580,8 @@
       "m365MailDeepScansPerDay": "දිනයකට පණිවිඩ ගැඹුරු පරිලෝකන",
       "m365DigestRunsPerDay": "දිනපතා Digest ක්‍රියාත්මක වීමේ සංඛ්‍යාව",
       "translationPagesPerDay": "දිනයකට ලේඛන පරිවර්තන පිටු",
-      "ocrPagesPerDay": "දවසකට OCR පිටු"
+      "ocrPagesPerDay": "දවසකට OCR පිටු",
+      "mcpToolCallsPerDay": "දිනකට connector tool calls"
     },
     "valueModeLabel": "සීමා වර්ගය",
     "valueAmountLabel": "සීමාවේ ප්‍රමාණය",
@@ -6514,7 +6665,8 @@
       "m365MailDeepScansPerDay": "යුතුකමි (digests, deep search, commitments) වැනි සංයුක්ත තැපැල් විශ්ලේෂණය දිනකට. ඇසුරුමක් තුළ කියවීම් ගණන නොසලකා එක් එක විශ්ලේෂණයක් තනි ඒකකයකි.",
       "m365DigestRunsPerDay": "Microsoft 365 දෛනික Digest ක්‍රියාත්මක වන සංඛ්‍යාව. එක් වරක් ධාවනය වීමෙන් වැඩි ගණනක් Graph කියවීම් සහ විශ්ලේෂණ මාදිලි ඇමතුම් දෙකක් සිදු වේ; කාල පරාසය තෝරනය යළි ධාවනය ඉතා පහසු මොළමක් නිසා පෙරනිමි අගය තදකි.",
       "translationPagesPerDay": "PDF ලේඛන පරිවර්තනය සඳහා දිනයකට ඉදිරිපත් කළ පිටු.",
-      "ocrPagesPerDay": "දවසකට OCR (ස්කෑන් ලේඛන සඳහා පෙළ හඳුනා ගැනීම) සමඟ කියවන PDF පිටු."
+      "ocrPagesPerDay": "දවසකට OCR (ස්කෑන් ලේඛන සඳහා පෙළ හඳුනා ගැනීම) සමඟ කියවන PDF පිටු.",
+      "mcpToolCallsPerDay": "සියලු connectors හරහා දිනකට connector tools වෙත වන calls. තමන්ගේම ප්‍රතිඵලය සඳහා රැඳී සිටින call එකක් එක් වරක් ලෙස ගණන් කෙරේ. සීමාව ඉක්මවූ විට, chat එක අසාර්ථක කිරීම වෙනුවට tools “හෙට නැවත උත්සාහ කරන්න” යන ප්‍රතිඵලයක් ලබා දෙයි."
     },
     "scopeFamily": "පවුල",
     "scopeModel": "මාදිලිය",

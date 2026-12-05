@@ -819,7 +819,8 @@
       "retryingModel": "Model meşgul — {seconds}s içinde tekrar denenecek (deneme {attempt})…",
       "resumingResponse": "Model ile bağlantı kesildi — kaldığı yerden devam ediliyor…",
       "continuingResponse": "Yanıt uzunluk sınırına ulaştı — devam ediliyor…",
-      "trimmingContext": "Sohbet modeli için çok uzun — eski geçmiş kısaltılıyor ve tekrar deneniyor…"
+      "trimmingContext": "Sohbet modeli için çok uzun — eski geçmiş kısaltılıyor ve tekrar deneniyor…",
+      "waitingForToolResult": "{service} üzerinde {tool} bekleniyor ({seconds} sn)…"
     },
     "toolSummary": {
       "usedTools": "{count, plural, one {# araç kullanıldı} other {# araç kullanıldı}}",
@@ -887,7 +888,13 @@
       "approveAllButton": "Tümünü onayla",
       "denyAllButton": "Tümünü reddet",
       "applySkillTitle": "“{skill}” becerisi uygulansın mı?",
-      "skillConsentNote": "Bir admin bu becerinin uygulanmadan önce sormasını belirledi. Onayladığınızda, yalnızca bu cevap için yönlendirmesi yüklenir."
+      "skillConsentNote": "Bir admin bu becerinin uygulanmadan önce sormasını belirledi. Onayladığınızda, yalnızca bu cevap için yönlendirmesi yüklenir.",
+      "translateDocumentTitle": "{file} dosyası {language} diline çevrilsin mi?",
+      "translateDocumentTitleNumbered": "Ekli dosya {number} {language} diline çevrilsin mi?",
+      "translateDocumentGeneric": "Bu dosya çevrilsin mi?",
+      "translateDocumentNote": "Bir PDF veya sunuyu çevirmek, günlük çeviri kotanızdan sayfa kullanır. Çevrilen dosya hazır olduğunda yanıtın altında görünür.",
+      "translateDocumentNoteNoPages": "Çevrilen dosya hazır olduğunda yanıtın altında görünür.",
+      "fullArgumentLabel": "{argument} için tam metin"
     },
     "openImage": "Görseli aç",
     "copyMessage": "Mesajı kopyala",
@@ -1914,6 +1921,51 @@
       "name": "GPT-6.1 Sol",
       "description": "Kod, doküman ve uygulamalarda yoğun işler için GPT-6 Sol'un yükseltilmiş hali. Astra ile benzer yeteneğe, çok daha düşük token fiyatı ile ulaşır.",
       "tagline": "Astra'ya yakın yetenek, çok daha düşük maliyet"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "OpenAI'ın GPT-6 neslinin hafif ve hızlı katmanı. GPT-5.6 Luna'nın yaklaşık yarı maliyetiyle, hızlı sorular ve basit görevler için en iyisi.",
+      "tagline": "Hafif, hızlı GPT-6"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "OpenAI'ın GPT-6 neslinin dengeli katmanı. GPT-6.1 Sol'un yarı maliyetiyle günlük yazma, analiz ve kodlama için uygundur.",
+      "tagline": "Dengeli günlük GPT-6"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "En yeni Sol; aynı fiyata GPT-6.1 Sol'dan daha güncel bilgiye sahiptir. Kod, belgeler ve uygulamalar genelinde zorlu işler için.",
+      "tagline": "En yeni Sol, aynı fiyat"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "OpenAI'ın en yeni amiral gemisi. Uçtan uca zorlu işler için tasarlandı: derin araştırma, karmaşık analiz, yazılım mühendisliği ve uzun çok adımlı görevler. GPT-6 Astra'dan daha düşük maliyetlidir.",
+      "tagline": "En yeni GPT amiral gemisi, daha düşük maliyet"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Anthropic'in en yeni Opus'u. Opus 5'e göre daha düşük maliyetle uzun yazılar, araştırma, kodlama ve dikkatli analiz için mükemmeldir. Düşünme her zaman açıktır.",
+      "tagline": "En yeni Opus, daha düşük maliyet"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "En yeni dengeli Claude. Hızlı yanıtlarla güçlü günlük yazma, analiz ve kodlama sunar.",
+      "tagline": "En yeni dengeli Claude"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "En hızlı Claude; Haiku 4.5'in maliyetinin onda biri. Derinlikten çok hızın önemli olduğu hızlı görevler için uygundur.",
+      "tagline": "Hızlı, düşük maliyetli Claude"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Anthropic'in en yetenekli modeli; en zor muhakeme, araştırma ve kodlama görevleri için, Fable 5.1'den daha düşük maliyetlidir. Düşünme her zaman açıktır, bu nedenle her tur Opus'tan daha pahalıdır.",
+      "tagline": "Anthropic'in frontier modeli"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Moonshot AI'ın daha büyük modeli; daha zorlu agentic görevler, kodlama ve uzun belgeler için. Kimi K2.6'dan yaklaşık iki buçuk kat daha pahalıdır.",
+      "tagline": "Daha zorlu işler için daha büyük Kimi"
     }
   },
   "searchMode": {
@@ -2107,7 +2159,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (deneysel)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (yerel destek)"
+    "engineAzureSpeechNative": "Azure Speech (yerel destek)",
+    "separateSpeakersLabel": "Konuşmacıları ayır",
+    "separateSpeakersLanguageHint": "Yukarıdan kayıt dilini seçin. Konuşmacılar yalnızca bu ayar yapıldığında ayrılabilir.",
+    "speakersNotSeparatedTitle": "Konuşmacılar ayrılmadı",
+    "speakersNotSeparatedWarning": "Konuşmacılar ayrılamadı, bu nedenle bu kaydın deşifresi konuşmacı etiketleri olmadan yapıldı.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "Bu kaydın deşifresi, kayıt dili seçilmediği için konuşmacı etiketleri olmadan yapıldı. Konuşmacı etiketlerini almak için dili seçin ve kaydı tekrar gönderin. Tekrar göndermek, deşifre kotanızdan ikinci kez düşer.",
+      "unsupportedLanguage": "Bu kaydın deşifresi, dili için konuşmacı ayırma özelliği mevcut olmadığından konuşmacı etiketleri olmadan yapıldı. Tekrar göndermek bunu değiştirmez.",
+      "notConfigured": "Bu kaydın deşifresi, bu sunucuda konuşmacı ayırma yapılandırılmadığı için konuşmacı etiketleri olmadan yapıldı. Tekrar göndermek bunu değiştirmez.",
+      "tooLarge": "Bu kaydın deşifresi, dosya konuşmacı ayırma için boyut sınırını aştığı için konuşmacı etiketleri olmadan yapıldı. Konuşmacı etiketlerini almak için kaydın daha kısa bir bölümünü gönderin. Bu, deşifre kotanızdan tekrar düşer.",
+      "tooLong": "Bu kaydın deşifresi, konuşmacı ayırma için çok uzun olduğu için konuşmacı etiketleri olmadan yapıldı. Konuşmacı etiketlerini almak için kaydın daha kısa bir bölümünü gönderin. Bu, deşifre kotanızdan tekrar düşer.",
+      "serviceFailed": "Bu kaydın deşifresi, konuşmacı ayırma hizmeti bunu işleyemediği için konuşmacı etiketleri olmadan yapıldı. Daha sonra tekrar göndermek işe yarayabilir ve deşifre kotanızdan ikinci kez düşer."
+    }
   },
   "migration": {
     "status": {
@@ -2335,7 +2399,8 @@
     "savingToOneDrive": "OneDrive'a kaydediliyor…",
     "savedToOneDrive": "{name}, OneDrive'a kaydedildi.",
     "saveForbidden": "Bu klasöre yazma izniniz yok.",
-    "saveToOneDriveFailed": "OneDrive'a kaydedilemedi — lütfen tekrar deneyin."
+    "saveToOneDriveFailed": "OneDrive'a kaydedilemedi — lütfen tekrar deneyin.",
+    "speakerLabel": "Konuşmacı {number}"
   },
   "userMessage": {
     "open": "Aç",
@@ -2545,7 +2610,7 @@
     "unofficialLanguageWarning": "Bu dil resmî olarak desteklenmemektedir. Çeviri kalitesi doğrulanmamıştır. Sonucu paylaşmadan önce akıcı veya ana dili olan birine kontrol ettiriniz.",
     "translationSubmitted": "Çeviri başlatıldı — PDF'ler arka planda işleniyor.",
     "pendingTitle": "{filename} çevriliyor…",
-    "pendingHint": "PDF çevirileri arka planda çalışır ve birkaç dakika sürebilir. İşinize devam edebilirsiniz — belge hazır olduğunda bu kart güncellenir, sayfayı yeniden yükleseniz bile.",
+    "pendingHint": "Bu çeviri arka planda çalışır ve birkaç dakika sürebilir. Çalışmaya devam edebilirsiniz. Dosya hazır olduğunda bu kart, sayfa yeniden yüklense bile güncellenir.",
     "asyncFailed": "Belge çevirisi başarısız oldu: {error}",
     "jobNotFound": "Çeviri işi artık mevcut değil. Lütfen tekrar deneyin.",
     "retryPolling": "Tekrar kontrol et",
@@ -2561,7 +2626,15 @@
     "saveForbidden": "Bu klasöre yazma izniniz yok — “OneDrive'a kaydet” ile başka bir klasör seçin.",
     "saveToOneDriveFailed": "OneDrive'a kaydedilemedi — lütfen tekrar deneyin.",
     "textVersion": "Metin sürümü (DOCX)",
-    "textVersionHint": "Her kaynak sayfa için birer olmak üzere, çevrilmiş metni içeren düzenlenebilir bir Word dosyası. Çevirisi yapılan dosya orijinal düzeni korur."
+    "textVersionHint": "Her kaynak sayfa için birer olmak üzere, çevrilmiş metni içeren düzenlenebilir bir Word dosyası. Çevirisi yapılan dosya orijinal düzeni korur.",
+    "translatingInto": "{language} diline çevriliyor",
+    "cardLabel": "{filename} çevirisi",
+    "statusPending": "{filename}, {language} diline çevriliyor. Bu işlem birkaç dakika sürebilir.",
+    "statusReady": "{filename} çevirisi indirilmeye hazır.",
+    "statusFailed": "{filename} çevirisi başarısız oldu.",
+    "failedTitle": "{filename} çevrilemedi",
+    "failedJobNotFound": "Çeviri işi artık kullanılamıyor. Çeviriyi yeniden isteyin.",
+    "failedNoDetail": "Çeviri hizmeti bir neden belirtmedi. Çeviriyi yeniden isteyebilirsiniz."
   },
   "terms": {
     "officialLanguages": "Resmi sürüm:",
@@ -5179,7 +5252,84 @@
     "filterPlaceholder": "Konektörlerde ara",
     "noMatches": "Hiçbir konektör “{query}” ile eşleşmiyor.",
     "enabledLabel": "Etkin",
-    "enabledToggle": "{name} etkinleştir"
+    "enabledToggle": "{name} etkinleştir",
+    "templateSelectLabel": "Bağlayıcı türü",
+    "templateCustomOption": "Özel MCP sunucusu (bir adres girin)",
+    "templateSurfaceLabel": "Bağlanılacak öğe",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "Genel kullanıma açık",
+      "preview": "Önizleme",
+      "beta": "Beta"
+    },
+    "templateFieldRequired": "{field} zorunludur",
+    "templateFieldInvalid": "{field} beklenen biçimde değil",
+    "templateFieldTooLong": "{field} çok uzun",
+    "templateRejected": "Bu değerler geçerli bir adrese dönüştürülemedi. Kontrol edip yeniden deneyin.",
+    "templateAddressPreview": "{url} adresine bağlanır",
+    "templateScopesHint": "Bu seçeneğin gerektirdiği erişim kapsamları: {scopes}",
+    "templateAcknowledgementRequired": "Devam etmeden önce onaylamak için kutuyu işaretleyin.",
+    "templateFieldHostNotAllowed": "{field} şu son eklerden biriyle bitmelidir: {endings}",
+    "templateFieldReserved": "{field}, “{surface}” adresidir. Bunun yerine “Bağlanılacak öğe” altında onu seçin.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "{name} öğesini düzenle",
+    "disconnectNamed": "{name} bağlantısını kes",
+    "tokenReenterNote": "Kaydedilen token önceki adrese aittir ve bu adres için kullanılmaz. Bu adresin token'ını girin.",
+    "oauthClientIdRequired": "Bu bağlayıcı, sağlayıcıya kayıtlı bir uygulamadan istemci kimliği gerektirir. Aşağıya kendi OAuth uygulamanızı girin veya yöneticinizden bir tane ayarlamasını isteyin.",
+    "ownAppRequiredHint": "Bu sağlayıcı uygulamaları otomatik olarak kaydetmez, bu nedenle oturum açmak için sağlayıcıya kayıtlı bir uygulamanın istemci kimliği gerekir.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "NetSuite hesap kimliği",
+        "accountIdHelp": "NetSuite adresinizde göründüğü şekliyle, örneğin 1234567 veya sandbox için 1234567-sb1.",
+        "surfaceAll": "Tüm NetSuite araçları",
+        "description": "NetSuite kayıtlarını sorgulayın ve güncelleyin.",
+        "setupHint": "NetSuite'te OAuth 2.0 etkinleştirilmiş ve bu uygulamanın callback adresi (bu sitenin adresi sonuna /mcp-oauth-callback eklenmiş hali) redirect URI olarak ayarlanmış bir entegrasyon kaydı oluşturun. NetSuite tam eşleşme ister; sondaki eğik çizgi de dahil. Kaydın client ID ve secret değerlerini aşağıya yapıştırın. Kullanıcılar Administrator olmayan bir rolle oturum açmalıdır."
+      },
+      "matomo": {
+        "hostLabel": "Matomo host adı",
+        "hostHelp": "Matomo sitenizin host adı, https:// olmadan.",
+        "surfaceReports": "Analitik raporları",
+        "description": "Matomo analitik raporlarını sorgulayın.",
+        "setupHint": "Matomo'da McpServer eklentisini etkinleştirin (Matomo Cloud'da dahildir, şirket içi kurulumlarda elle yüklenir). Her kullanıcı kendi auth token'ını yapıştırır."
+      },
+      "databricks": {
+        "description": "Databricks verileriniz hakkında Genie'ye soru sorun, SQL çalıştırın, bir index arayın veya bir function çağırın.",
+        "setupHint": "Birinin oturum açabilmesi için önce bir Databricks hesap yöneticisinin hesap konsolunda (Settings, App connections) bir OAuth uygulama bağlantısı eklemesi gerekir. Bunun için bu uygulamanın callback adresi, yani bu sitenin adresi sonuna /mcp-oauth-callback eklenmiş hali ve bağlandığınız şeye göre aşağıda gösterilen erişim kapsamları gerekir. Konsol her kapsamı listelemeyebilir; listede olmayanlardan biri Databricks hesap API üzerinden bağlantıya ayarlanmalıdır. Databricks uygulamaları otomatik olarak kaydetmez, bu nedenle oturum açmak için bu bağlantının client ID'si gerekir. Yeni bir bağlantının çalışması 30 dakikayı bulabilir.",
+        "notePermissions": "Her kişi kendisi olarak oturum açar, bu nedenle neyi görebileceklerini ve değiştirebileceklerini kendi Unity Catalog izinleri belirler.",
+        "notePreviews": "Önizleme veya Beta olarak işaretlenen seçenekler yalnızca bir yönetici bunları Databricks'te etkinleştirdikten sonra çalışır.",
+        "dataNotice": "Workspace tarafından döndürülen sonuçlar sohbet modeline gönderilir.",
+        "bearerNote": "Bir Databricks personal access token uzun ömürlüdür: süresi dolana veya iptal edilene kadar çalışmaya devam eder. Oturum açmak daha güvenlidir. Bir token yapıştırırsanız, kısa bir kullanım süresi verin.",
+        "workspaceHostLabel": "Workspace host adı",
+        "workspaceHostHelp": "Workspace adresinizdeki host adı. Tüm adresi yapıştırabilirsiniz: host adı dışındaki her şey kaldırılır. Azure, AWS ve Google Cloud workspaceleri kabul edilir.",
+        "workspaceIdLabel": "Workspace kimliği",
+        "workspaceIdHelp": "İsteğe bağlı. Workspace adresinizde o= sonrasındaki sayı; Azure'da ayrıca host adında adb- sonrasındaki sayıdır. Adreste o= yoksa boş bırakın.",
+        "genieAgentIdLabel": "Genie ajan kimliği",
+        "genieAgentIdHelp": "Databricks'te Genie ajanını açın ve Settings sekmesinden kimliği kopyalayın (eski adıyla space ID).",
+        "catalogLabel": "Catalog",
+        "catalogHelp": "Tam adın ilk bölümü; örneğin main.tools.lookup_customer içindeki main.",
+        "schemaLabel": "Schema",
+        "indexLabel": "Dizin adı",
+        "functionLabel": "İşlev adı",
+        "serverPathLabel": "Sunucu yolu",
+        "serverPathHelp": "Sunucu adresinin workspace host'tan sonraki bölümü; başında eğik çizgi olmamalıdır. Unity Gateway'e kaydedilmiş bir hizmet için: ai-gateway/mcp-services/ ve ardından üç parçalı adı. Genie, SQL ve listelenen diğer seçeneklerin Ne bağlanacak altında kendi seçeneği vardır.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Workspace genelinde doğal dille sorular sorun. Kullanıcıların system.ai.genie_one_mcp üzerinde EXECUTE iznine sahip olması gerekir.",
+        "surfaceGenieAgent": "Bir Genie agentı",
+        "surfaceGenieAgentHelp": "Seçilmiş bir Genie agentına soru sorun. Verileri okur ve değiştirmez. Bir workspace yöneticisinin workspace Previews sayfasında Managed MCP Servers'ı etkinleştirmesi gerekir.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "SQL warehouse üzerinde SQL ifadelerini çalıştırır. Bir hesap yöneticisinin account console'da Enhanced Unity Gateway preview'u etkinleştirmesi gerekir.",
+        "surfaceAiSearch": "AI Search dizini",
+        "surfaceAiSearchHelp": "Bir AI Search dizininde arama yapar (eski adıyla Vector Search). Bir workspace yöneticisinin workspace Previews sayfasında Managed MCP Servers'ı etkinleştirmesi gerekir.",
+        "surfaceFunction": "Unity Catalog işlevi",
+        "surfaceFunctionHelp": "Unity Catalog'a kaydedilmiş bir işlevi çağırır. Bir workspace yöneticisinin workspace Previews sayfasında Managed MCP Servers'ı etkinleştirmesi gerekir.",
+        "surfaceCustom": "Workspace üzerindeki başka bir MCP sunucusu",
+        "surfaceCustomHelp": "Workspace host üzerindeki bir adreste bulunan kendi MCP sunucunuz; örneğin Unity Gateway'e kaydedilmiş bir hizmet. Oturum açma, ai-gateway scope'unu ister. Databricks Apps olarak barındırılan sunucuların kendi adresleri vardır ve buradan bağlanamaz.",
+        "sqlWarning": "Workspace yazma işlemlerini engellemediği sürece SQL ifadeleri verileri değiştirebilir veya silebilir. İfadeler, workspace'in maliyetiyle workspace'in SQL warehouse'unda çalıştırılır. Her ifade onayınızı ister ve aracı her zaman onaylamayı seçmediğiniz sürece önce tam olarak gösterilir.",
+        "sqlAcknowledgement": "İfadelerin verileri değiştirebileceğini ve workspace'in SQL warehouse'unu kullandığını anlıyorum."
+      }
+    },
+    "ownAppHintRequired": "Aşağıdaki callback URL ile {name} hesabınızda bir OAuth uygulaması kaydedin, ardından istemci kimliğini buraya yapıştırın. Yalnızca yöneticiniz herkes için zaten bir tane ayarladıysa bu kutuları boş bırakın."
   },
   "modelSources": {
     "connectButtonShort": "Bir model kaynağı bağlayın",
@@ -6430,7 +6580,8 @@
       "m365MailDeepScansPerDay": "Günde e-posta derin taramaları",
       "m365DigestRunsPerDay": "Günlük özeti çalışma sayısı",
       "translationPagesPerDay": "Günlük belge çevirisi sayfa limiti",
-      "ocrPagesPerDay": "Günlük OCR sayfa hakkı"
+      "ocrPagesPerDay": "Günlük OCR sayfa hakkı",
+      "mcpToolCallsPerDay": "Günlük bağlayıcı araç çağrıları"
     },
     "valueModeLabel": "Sınır türü",
     "valueAmountLabel": "Sınır miktarı",
@@ -6514,7 +6665,8 @@
       "m365MailDeepScansPerDay": "Bileşik e-posta analizleri (özetler, derin arama, taahhütler) günlük limiti. Her tarama, içine kaç okuma girerse girsin bir bütçe birimidir.",
       "m365DigestRunsPerDay": "Microsoft 365 günlük özeti çalışma sayısı. Bir çalışma, onlarca Graph okuması ve iki analiz modeli çağrısı içerir; dönem seçicisi tekrar çalıştırmaları kolaylaştırır, bu yüzden varsayılan sınır sıkıdır.",
       "translationPagesPerDay": "Belge çevirisi için gönderilen PDF sayfa sayısı (günlük).",
-      "ocrPagesPerDay": "Günde OCR ile okunan PDF sayfa sayısı (taranmış belgeler için metin tanıma)."
+      "ocrPagesPerDay": "Günde OCR ile okunan PDF sayfa sayısı (taranmış belgeler için metin tanıma).",
+      "mcpToolCallsPerDay": "Tüm bağlayıcılardaki günlük bağlayıcı araç çağrıları. Kendi sonucunu bekleyen bir çağrı bir kez sayılır. Limit aşıldığında araçlar sohbeti başarısız kılmak yerine “yarın tekrar deneyin” sonucu döndürür."
     },
     "scopeFamily": "Aile",
     "scopeModel": "Model",

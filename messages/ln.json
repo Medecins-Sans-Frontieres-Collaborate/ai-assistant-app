@@ -877,7 +877,8 @@
       "retryingModel": "Model ezali na mosala mingi — kobosana lisusu na {seconds}s (esayo ya {attempt})…",
       "resumingResponse": "Connection na model ekitaki — tokotindela epai esilaki…",
       "continuingResponse": "Eyano ekomi na ndelo ya boyokani — ezali kokoba…",
-      "trimmingContext": "Lisolo ezali molai mingi mpo na model — ezali kolongola masolo ya kala mpe kobosana lisusu…"
+      "trimmingContext": "Lisolo ezali molai mingi mpo na model — ezali kolongola masolo ya kala mpe kobosana lisusu…",
+      "waitingForToolResult": "Kozela {tool} na {service} ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "Outils esalelamaki: {count, plural, one {# outil} other {# ba outils}}",
@@ -945,7 +946,13 @@
       "approveAllButton": "Kondima nyonso",
       "denyAllButton": "Kokanga nyonso",
       "applySkillTitle": "Kolakisa mayele \"{skill}\"?",
-      "skillConsentNote": "Admin asalaki ete mayele oyo asengeli kosɛnga liboso esalama. Kondima ekopesa mabɔkɔ kaka mpo na eyano oyo."
+      "skillConsentNote": "Admin asalaki ete mayele oyo asengeli kosɛnga liboso esalama. Kondima ekopesa mabɔkɔ kaka mpo na eyano oyo.",
+      "translateDocumentTitle": "Bobongola {file} na {language}?",
+      "translateDocumentTitleNumbered": "Bobongola fishe oyo ekangami {number} na {language}?",
+      "translateDocumentGeneric": "Bobongola fishe oyo?",
+      "translateDocumentNote": "Kobongola PDF to présentation esalelaka nkasa ya ndingisa na yo ya bobongoli ya mokolo. Fishe oyo ebongolami ekobima na nse ya eyano ntango ekokoka.",
+      "translateDocumentNoteNoPages": "Fishe oyo ebongolami ekobima na nse ya eyano ntango ekokoka.",
+      "fullArgumentLabel": "Mokanda mobimba ya {argument}"
     },
     "openImage": "Kofungola elilingi",
     "copyMessage": "Kokɔpya nsango",
@@ -1063,7 +1070,8 @@
     "savingToOneDrive": "Kobomba na OneDrive…",
     "savedToOneDrive": "Ebombi {name} na OneDrive.",
     "saveForbidden": "Ozungeli ndingisa te ya kokoma na dosiye yango.",
-    "saveToOneDriveFailed": "Ekokaki te kobomba yango na OneDrive — meka lisusu."
+    "saveToOneDriveFailed": "Ekokaki te kobomba yango na OneDrive — meka lisusu.",
+    "speakerLabel": "Molobi {number}"
   },
   "sidebar": {
     "collapseSidebar": "Kokokisa sidebar",
@@ -2068,6 +2076,51 @@
       "name": "GPT-6.1 Sol",
       "description": "Mbongwana ya GPT-6 Sol mpo na mosala makasi na code, ba document, mpe ba applications. Ekomela penza bokoki ya Astra na ndambo ya motuya ya token.",
       "tagline": "Bokoki pene ya Astra, motuya ya moke mingi"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "Niveau ya pete mpe ya mbangu ya génération GPT-6 ya OpenAI. Eleki malamu mpo na mituna ya noki mpe misala ya pɛtɛɛ, na ntalo pene na ndambo ya GPT-5.6 Luna.",
+      "tagline": "GPT-6 ya pete mpe ya mbangu"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "Niveau ya bokatikati ya génération GPT-6 ya OpenAI. Ezali malamu mpo na bokomi ya mokolo na mokolo, analyse, mpe coding na ndambo ya ntalo ya GPT-6.1 Sol.",
+      "tagline": "GPT-6 ya bokatikati mpo na mokolo na mokolo"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "Sol ya sika koleka, na boyebi ya sika koleka GPT-6.1 Sol na ntalo moko. Mpo na mosala oyo esengi mingi na coding, mikanda, mpe ba application.",
+      "tagline": "Sol ya sika koleka, ntalo kaka moko"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "Modèle phare ya sika koleka ya OpenAI. Esalemi mpo na misala ya kilo banda na ebandeli tii na suka: bolukiluki ya mozindo, analyse ya mindondo, ingénierie logicielle, mpe misala milai ya bitape mingi. Eutaka ntalo moke koleka GPT-6 Astra.",
+      "tagline": "Modèle phare ya sika ya GPT, ntalo moke"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Opus ya sika koleka ya Anthropic. Eleki malamu mpo na bokomi molai, bolukiluki, coding, mpe analyse na bokebi, na ntalo moke koleka Opus 5. Kokanisa ezalaka ntango nyonso polele.",
+      "tagline": "Opus ya sika koleka, ntalo moke"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "Claude ya bokatikati ya sika koleka. Makasi mpo na bokomi ya mokolo na mokolo, analyse, mpe coding na biyano ya noki.",
+      "tagline": "Claude ya bokatikati ya sika koleka"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "Claude oyo eleki mbangu, na ndambo moko ya zomi ya ntalo ya Haiku 4.5. Ezali malamu mpo na misala ya noki esika mbangu eleki mozindo na ntina.",
+      "tagline": "Claude ya mbangu, na ntalo moke"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Modèle ya makoki mingi koleka ya Anthropic, mpo na misala ya reasoning ya makasi koleka, bolukiluki, mpe coding, na ntalo moke koleka Fable 5.1. Kokanisa ezalaka ntango nyonso polele, yango wana tour nyonso eutaka ntalo mingi koleka Opus.",
+      "tagline": "Modèle ya liboso ya Anthropic"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Modèle ya monene ya Moonshot AI, mpo na misala agentique ya kilo koleka, coding, mpe mikanda milai. Eutaka ntalo pene na mbala mibale na ndambo koleka Kimi K2.6.",
+      "tagline": "Kimi ya monene mpo na misala ya kilo"
     }
   },
   "searchMode": {
@@ -2502,7 +2555,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (ya mai ya sika)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (mosungi ya mboka)"
+    "engineAzureSpeechNative": "Azure Speech (mosungi ya mboka)",
+    "separateSpeakersLabel": "Kokabola balobi",
+    "separateSpeakersLanguageHint": "Pona monoko ya enregistrement na likolo. Balobi bakoki kaka kokabolama soki etiamaki.",
+    "speakersNotSeparatedTitle": "Balobi bakabwanaki te",
+    "speakersNotSeparatedWarning": "Balobi bakokaki kokabolama te, yango wana enregistrement oyo ekomamaki kozanga bilembo ya balobi.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "Enregistrement oyo ekomamaki kozanga bilembo ya balobi mpo monoko ya enregistrement eponamaki te. Mpo ozwa bilembo ya balobi, pona monoko mpe tinda lisusu enregistrement. Kotinda yango lisusu ekotángama lisusu na ndingisa na yo ya transcription mpo na mbala ya mibale.",
+      "unsupportedLanguage": "Enregistrement oyo ekomamaki kozanga bilembo ya balobi mpo kokabola balobi ezali te mpo na monoko na yango. Kotinda yango lisusu ekobongola likambo yango te.",
+      "notConfigured": "Enregistrement oyo ekomamaki kozanga bilembo ya balobi mpo kokabola balobi etiamaki naino te na serveur oyo. Kotinda yango lisusu ekobongola likambo yango te.",
+      "tooLarge": "Enregistrement oyo ekomamaki kozanga bilembo ya balobi mpo fishe eleki ndelo ya bonene mpo na kokabola balobi. Mpo ozwa bilembo ya balobi, tinda eteni mokuse ya enregistrement. Yango ekotángama lisusu na ndingisa na yo ya transcription.",
+      "tooLong": "Enregistrement oyo ekomamaki kozanga bilembo ya balobi mpo ezali molai mingi mpo na kokabola balobi. Mpo ozwa bilembo ya balobi, tinda eteni mokuse ya enregistrement. Yango ekotángama lisusu na ndingisa na yo ya transcription.",
+      "serviceFailed": "Enregistrement oyo ekomamaki kozanga bilembo ya balobi mpo service ya kokabola balobi ekokaki kosala yango te. Kotinda yango lisusu na sima ekoki kosala, mpe ekotángama lisusu na ndingisa na yo ya transcription mpo na mbala ya mibale."
+    }
   },
   "documentTranslation": {
     "title": "Kokufa ya mikanda ya dokumente",
@@ -2543,7 +2608,7 @@
     "unofficialLanguageWarning": "Lokota oyo ezali na kati ya basungi te. Koki ya kobongola elakisami te. Svp, tika ete moto ayebaka malamu lokota oyo atala liboso otindela moto mosusu.",
     "translationSubmitted": "Kobongola ebandi — baPDF ezali kosalema na ndambu ya sima.",
     "pendingTitle": "Kobongola {filename}…",
-    "pendingHint": "Kobongola baPDF esalemi na ndambu ya sima mpe ekoki kozwa miniti mingi. Okoki kokoba kosala misala; karte oyo ekobongwana soki document esili, ata soki osili refresh.",
+    "pendingHint": "Bobongoli oyo ezali kosalema na nsima mpe ekoki kozwa mwa miniti. Okoki kokoba na mosala. Karte oyo ekomibongisa soki fishe ezali pene, ata nsima ya kozongisa lokasa.",
     "asyncFailed": "Kobongola document eboyaki: {error}",
     "jobNotFound": "mosala ya kobongola ezalaka lisusu te. Senga lisusu s'il vous plaît.",
     "retryPolling": "Kufa lisusu",
@@ -2559,7 +2624,15 @@
     "saveForbidden": "Ozungeli ndingisa te ya kokoma na dosiye yango — poná mosusu na « Kobomba na OneDrive ».",
     "saveToOneDriveFailed": "Ekokaki te kobomba na OneDrive — meka lisusu.",
     "textVersion": "Version ya maloba (DOCX)",
-    "textVersionHint": "Fichie ya Word oyo ekoki kobongisama, elanda maloba nyonso ebongolami, lokola liboso na mokolo moko na page ya ebandeli. Fichie yango ekobatela esika ya masolo ya ebandeli."
+    "textVersionHint": "Fichie ya Word oyo ekoki kobongisama, elanda maloba nyonso ebongolami, lokola liboso na mokolo moko na page ya ebandeli. Fichie yango ekobatela esika ya masolo ya ebandeli.",
+    "translatingInto": "Kobongola na {language}",
+    "cardLabel": "Bobongoli ya {filename}",
+    "statusPending": "Kobongola {filename} na {language}. Yango ekoki kozwa mwa miniti.",
+    "statusReady": "Bobongoli ya {filename} ezali pene mpo na téléchargement.",
+    "statusFailed": "Bobongoli ya {filename} elongaki te.",
+    "failedTitle": "Ekokaki kobongolama te {filename}",
+    "failedJobNotFound": "Mosala ya bobongoli ezali lisusu te. Senga lisusu bobongoli.",
+    "failedNoDetail": "Service ya bobongoli epesaki ntina moko te. Okoki kosenga lisusu bobongoli."
   },
   "agentsTab": {
     "organizationAgents": {
@@ -5163,7 +5236,84 @@
     "filterPlaceholder": "Luka ba connector",
     "noMatches": "Bikonnecteur moko te ezalaka na “{query}”.",
     "enabledLabel": "Efungwami",
-    "enabledToggle": "Fungola {name}"
+    "enabledToggle": "Fungola {name}",
+    "templateSelectLabel": "Lolenge ya connecteur",
+    "templateCustomOption": "Serveur MCP ya ndenge na yo (kotia adresse)",
+    "templateSurfaceLabel": "Oyo ya kokangisa",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "Ezali na bozwi mpo na bato nyonso",
+      "preview": "Botali liboso",
+      "beta": "Beta"
+    },
+    "templateFieldRequired": "Esengeli kotia {field}",
+    "templateFieldInvalid": "{field} ezali na format oyo ezelamaki te",
+    "templateFieldTooLong": "{field} eleki molai",
+    "templateRejected": "Ba valeurs oyo ekokaki te kobongwana na adresse ya malamu. Tala yango mpe meka lisusu.",
+    "templateAddressPreview": "Ekangami na {url}",
+    "templateScopesHint": "Ba scopes ya accès oyo option oyo esengeli na yango: {scopes}",
+    "templateAcknowledgementRequired": "Tia elembo na lwataku mpo na kondima liboso okoba.",
+    "templateFieldHostNotAllowed": "{field} esengeli kosuka na moko ya oyo: {endings}",
+    "templateFieldReserved": "{field} ezali adresse ya “{surface}”. Pona yango na “Oyo ya kokangisa” na esika na yango.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "Bobongisa {name}",
+    "disconnectNamed": "Longola boyokani ya {name}",
+    "tokenReenterNote": "Token oyo ebombamaki ezali ya adresse ya liboso mpe esalelami te mpo na oyo. Tia token mpo na adresse oyo.",
+    "oauthClientIdRequired": "Connecteur oyo esengeli na client ID oyo ewuti na app oyo ekomamaki epai ya provider. Tia OAuth app na yo moko awa na nse, to senga administrateur na yo abongisa moko.",
+    "ownAppRequiredHint": "Provider oyo ekomisaka ba apps automatique te, yango wana bokoti esengeli na client ID ya app oyo ekomamaki epai ya provider.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "ID ya compte NetSuite",
+        "accountIdHelp": "Ndenge emonanaka na adresse na yo ya NetSuite, ndakisa 1234567, to 1234567-sb1 mpo na sandbox.",
+        "surfaceAll": "Bisaleli nyonso ya NetSuite",
+        "description": "Tuna mpe bongisa ba enregistrements ya NetSuite.",
+        "setupHint": "Sala integration record na NetSuite na OAuth 2.0 efungolami mpe adresse ya callback ya app oyo (adresse ya site oyo elandi na /mcp-oauth-callback) lokola redirect URI na yango. NetSuite esengaka kokokana mpenza, ata trailing slash esengeli kozala. Colle client ID mpe secret ya record na nse. Basaleli basengeli kokota na rôle oyo ezali Administrator te."
+      },
+      "matomo": {
+        "hostLabel": "Host ya Matomo",
+        "hostHelp": "Nkombo ya host ya site na yo ya Matomo, kozanga https://.",
+        "surfaceReports": "Ba rapports ya analytics",
+        "description": "Tuna ba rapports ya analytics ya Matomo.",
+        "setupHint": "Fungola plugin McpServer na Matomo (esangisami na Matomo Cloud, ekotisama na maboko mpo na on-premise). Mosaleli moko na moko akotisaka auth token na ye moko."
+      },
+      "databricks": {
+        "description": "Tuna Genie mpo na ba données na yo ya Databricks, sala SQL, luka index to benga fonction.",
+        "setupHint": "Liboso moto moko akoka kokota, admin ya compte Databricks asengeli kobakisa boyokani ya OAuth app na console ya compte (Settings, App connections). Esengeli na adresse ya callback ya app oyo, oyo ezali adresse ya site oyo elandi na /mcp-oauth-callback, mpe ba scopes ya accès oyo emonisami na nse mpo na oyo ozali kokangisa. Console ekoki komonisa ba scopes nyonso te; moko oyo emonisami te esengeli kotyama na boyokani na nzela ya Databricks account API. Databricks ekomisaka ba apps automatique te, yango wana bokoti esengeli na client ID ya boyokani yango. Boyokani ya sika ekoki kozua kino miniti 30 mpo na kosala.",
+        "notePermissions": "Moto moko na moko akotaka lokola ye moko, yango wana ndingisa na ye moko ya Unity Catalog nde ekataka oyo akoki komona mpe kobongisa.",
+        "notePreviews": "Ba options oyo etiamaki elembo Preview to Beta ekosalaka kaka soki admin afungoli yango na Databricks.",
+        "dataNotice": "Ba résultats oyo workspace ezongisi etindamaka na modèle ya chat.",
+        "bearerNote": "Databricks personal access token eumelaka mingi: ekobaka kosala kino ekosila to ekolongolama. Kokota ezali na bokengi mingi koleka. Soki ocoller token, pesa yango bomoi mokuse.",
+        "workspaceHostLabel": "Host ya workspace",
+        "workspaceHostHelp": "Nkombo ya host na adresse ya workspace na yo. Okoki kocoller adresse mobimba: nyonso longola nkombo ya host ekolongolama. Ba workspaces ya Azure, AWS mpe Google Cloud endimamaka.",
+        "workspaceIdLabel": "ID ya workspace",
+        "workspaceIdHelp": "Ya kopona. Motango oyo ezali sima ya o= na adresse ya workspace na yo; na Azure ezali mpe motango oyo ezali sima ya adb- na nkombo ya host. Tika yango mpamba soki adresse ezali na o= te.",
+        "genieAgentIdLabel": "ID ya agent Genie",
+        "genieAgentIdHelp": "Fungola agent Genie na Databricks mpe copie ID uta na onglet Settings na yango (liboso ezalaki space ID).",
+        "catalogLabel": "Catalogue",
+        "catalogHelp": "Eteni ya liboso ya nkombo mobimba, ndakisa main na main.tools.lookup_customer.",
+        "schemaLabel": "Schema",
+        "indexLabel": "Nkombo ya index",
+        "functionLabel": "Nkombo ya fonction",
+        "serverPathLabel": "Nzela ya serveur",
+        "serverPathHelp": "Eteni ya adresse ya serveur nsima ya workspace host, kozanga slash ya liboso. Mpo na service oyo ekomami na Unity Gateway: ai-gateway/mcp-services/ elandi na nkombo na yango ya biteni misato. Genie, SQL mpe maponi mosusu oyo ezali na liste ezali na maponi na yango moko na nse ya What to connect.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Tuna mituna na lokota ya polele na workspace mobimba. Bato basengeli kozala na EXECUTE na system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "Agent moko ya Genie",
+        "surfaceGenieAgentHelp": "Tuna agent moko ya Genie oyo ebongisami. Etangaka ba données mpe ebongolaka yango te. Administrateur ya workspace asengeli kofungola Managed MCP Servers na lokasa ya workspace Previews.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "Ekotambwisa ba instructions SQL na SQL warehouse. Administrateur ya compte asengeli kofungola preview ya Enhanced Unity Gateway na console ya compte.",
+        "surfaceAiSearch": "Index ya AI Search",
+        "surfaceAiSearchHelp": "Elukaka index moko ya AI Search (liboso ezalaki Vector Search). Administrateur ya workspace asengeli kofungola Managed MCP Servers na lokasa ya workspace Previews.",
+        "surfaceFunction": "Fonction ya Unity Catalog",
+        "surfaceFunctionHelp": "Ebengaka fonction moko oyo ekomami na Unity Catalog. Administrateur ya workspace asengeli kofungola Managed MCP Servers na lokasa ya workspace Previews.",
+        "surfaceCustom": "Serveur MCP mosusu na workspace",
+        "surfaceCustomHelp": "Serveur MCP na yo moko na adresse moko na workspace host, lokola service oyo ekomami na Unity Gateway. Kokota esengaka scope ya ai-gateway. Ba serveurs oyo ehostami lokola Databricks Apps bazali na adresse na bango moko mpe bakoki kokangama awa te.",
+        "sqlWarning": "Ba instructions SQL ekoki kobongola to kolongola ba données soki workspace epekisi te kokoma. Etambolaka na SQL warehouse ya workspace, na motuya ya workspace. Instruction moko na moko esengaka bondimi na yo mpe emonisamaka mobimba liboso, longola kaka soki oponi kondima outil yango ntango nyonso.",
+        "sqlAcknowledgement": "Nayebi ete ba instructions ekoki kobongola ba données mpe ete esalelaka SQL warehouse ya workspace."
+      }
+    },
+    "ownAppHintRequired": "Komisa app ya OAuth na compte na yo ya {name} na URL ya callback oyo ezali awa na nse, na nsima bakisa client ID na yango awa. Tika ba-kare oyo polele kaka soki administrateur na yo asilá kobongisa moko mpo na bato nyonso."
   },
   "modelSources": {
     "connectButtonShort": "Sangisa eteni ya modèle",
@@ -6414,7 +6564,8 @@
       "m365MailDeepScansPerDay": "Ba deep scan ya email na mokolo",
       "m365DigestRunsPerDay": "Nbongo ya mokuse ya mokolo na mokolo",
       "translationPagesPerDay": "Masolo ya kobongola ya mokolo moko",
-      "ocrPagesPerDay": "Ba pages ya OCR na mokolo"
+      "ocrPagesPerDay": "Ba pages ya OCR na mokolo",
+      "mcpToolCallsPerDay": "Ba appels ya bisaleli ya connecteur na mokolo"
     },
     "valueModeLabel": "Motindo ya mingambo",
     "valueAmountLabel": "Motango ya mingambo",
@@ -6498,7 +6649,8 @@
       "m365MailDeepScansPerDay": "Analyse ya baranseli ya email mokolo moko (digest, koluka makasi, commitments). Scan moko ezali unité moko ata bonene na yango.",
       "m365DigestRunsPerDay": "Microsoft 365 ebongisaka mokuse ya mokolo na mokolo. Eloko moko ezali kopesa ba-Graph mingi mpe mibeko mibale ya modèlé d'analyse; pondu ya tango esalaka komipesa lisusu mpasi te, yango wana motungisi ya liboso ezali makasi.",
       "translationPagesPerDay": "Masolo ya PDF oyo epesami mpo na kobongola document na mokolo moko.",
-      "ocrPagesPerDay": "Ba pages ya PDF epesamaka na OCR (mayokani ya koluka maloba mpo na ba documents ya scanner) na mokolo."
+      "ocrPagesPerDay": "Ba pages ya PDF epesamaka na OCR (mayokani ya koluka maloba mpo na ba documents ya scanner) na mokolo.",
+      "mcpToolCallsPerDay": "Ba appels na bisaleli ya connecteur na mokolo, na ba connecteurs nyonso. Appel oyo ezali kozela résultat na yango moko etangamaka mbala moko. Soki eleki ndelo, bisaleli ekozongisa résultat ya “meka lisusu lobi” na esika ya kosala ete chat elonga te."
     },
     "scopeFamily": "Famille",
     "scopeModel": "Modèle",

@@ -877,7 +877,8 @@
       "retryingModel": "Model ngoodi — nguruɗo nder {seconds}s (gollal {attempt})…",
       "resumingResponse": "Jokkondiral e model hokkani — nguuru moɓbu e laɓtunde makko…",
       "continuingResponse": "Jawliijo rewti maso — ummbude kaɗi…",
-      "trimmingContext": "Gilat ngal yewta laawol model — yottude ɓurnde jawliiko ñande e nguruɗo…"
+      "trimmingContext": "Gilat ngal yewta laawol model — yottude ɓurnde jawliiko ñande e nguruɗo…",
+      "waitingForToolResult": "E sabbii {tool} e {service} ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "Njoɓɗo {count, plural, one {# nguurndam} other {# nguurndeeji}}",
@@ -945,7 +946,13 @@
       "approveAllButton": "Ayda fow",
       "denyAllButton": "Suus fow",
       "applySkillTitle": "Ndene “{skill}” hañnde?",
-      "skillConsentNote": "Admin ngal o jagii ndene ngol so mbaɗen tan kadi. Terewa hande ngal loowdi e tawa ngal."
+      "skillConsentNote": "Admin ngal o jagii ndene ngol so mbaɗen tan kadi. Terewa hande ngal loowdi e tawa ngal.",
+      "translateDocumentTitle": "Firto {file} e {language}?",
+      "translateDocumentTitleNumbered": "Firto fiilde ɗokkondirde {number} e {language}?",
+      "translateDocumentGeneric": "Firto ndee fiilde?",
+      "translateDocumentNote": "Firto PDF walla présentation huutortoo kelle ɗee e baawal ma firtol mawɗo nyalnde. Fiilde ndee firtaande maa yiytee ley jaabgol nde so nde hebbii.",
+      "translateDocumentNoteNoPages": "Fiilde ndee firtaande maa yiytee ley jaabgol nde so nde hebbii.",
+      "fullArgumentLabel": "Binndi kikkuunde ɗoo nde {argument}"
     },
     "openImage": "Uddu njaajeendi",
     "copyMessage": "Natto ndemgol",
@@ -1063,7 +1070,8 @@
     "savingToOneDrive": "Nana danndude e OneDrive…",
     "savedToOneDrive": "{name} danndii e OneDrive.",
     "saveForbidden": "Alaa sikki ma faamu ndokkude e folder mum.",
-    "saveToOneDriveFailed": "Danndude e OneDrive feewaani — jokkondir leydi."
+    "saveToOneDriveFailed": "Danndude e OneDrive feewaani — jokkondir leydi.",
+    "speakerLabel": "Wowludo {number}"
   },
   "sidebar": {
     "collapseSidebar": "Ñiƴƴu palal",
@@ -2068,6 +2076,51 @@
       "name": "GPT-6.1 Sol",
       "description": "Ko cilole GPT-6 Sol e ligge wedɗi e code, dokumente, e aplikasyoore. Daanira kapitaal Astra e leydi token ngol.",
       "tagline": "Fotti Astra, njarma baɗi kaɗo"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "Darajaa GPT-6 OpenAI ngol weɗi e yaawi. Ɓurɗo moƴƴi ngam naamne lawle e kuugal seeɗa, e yoore ɗee feere hakkunde kuddi GPT-5.6 Luna.",
+      "tagline": "GPT-6 weɗi, yaawi"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "Darajaa GPT-6 OpenAI ngol potii hakkunde. Moƴƴi ngam binndol ñalawma, laƴƴinol, e kodii e yoore ɗee feere hakkunde kuddi GPT-6.1 Sol.",
+      "tagline": "GPT-6 ñalawma mo potii hakkunde"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "Sol keso ɗo, e andal hesere ɓurnde GPT-6.1 Sol, e njoɓdi gooto. Ngam kuugal tiiɗɗungal e code, dokiman, e aplikasyonoji.",
+      "tagline": "Sol keso, njoɓdi gooto"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "Model mawɗo OpenAI ɓurɗo hesɗitde. Mahaa ngam kuugal tiiɗɗungal daga fuɗɗoode haa gasirde: yiilndam luggu, laƴƴinol caggal, software engineering, e kuugal juutngal jooɗɗingal. O waɗi e kuddi les ɗi GPT-6 Astra.",
+      "tagline": "GPT mawɗo keso, e kuddi les"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Opus keso ɗo mo Anthropic. Ɓurɗo moƴƴi ngam binndol juutngol, yiilndam, kodii, e laƴƴinol e hakkiilo, e kuddi les ɗi Opus 5. Miilgol ena hurmi sahaa kala.",
+      "tagline": "Opus keso, e kuddi les"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "Claude keso mo potii hakkunde. Binndol ñalawma, laƴƴinol, e kodii ɗi semmbiɗi, e jaabiiɗe yaawɗe.",
+      "tagline": "Claude keso mo potii hakkunde"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "Claude ɓurɗo yaawde, e sappoore gooto tan e kuddi Haiku 4.5. Moƴƴi ngam kuugal lawle to yaawde ɓuri luggal teeŋtude.",
+      "tagline": "Claude yaawɗo, e kuddi les"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Model mo Anthropic ɓurɗo waawde, ngam kuugal miilgol caɗngol, yiilndam, e kodii ɓurɗe saɗde, e kuddi les ɗi Fable 5.1. Miilgol ena hurmi sahaa kala, ngam non wuttu kala ena waɗi e kuddi ɓurɗi Opus.",
+      "tagline": "Model frontier mo Anthropic"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Model mawɗo mo Moonshot AI, ngam kuugal agentic ɓurɗe saɗde, kodii, e dokiman juutɗi. O waɗi e kuddi ɗi ɗiɗi e feere e nder tatte ɗi Kimi K2.6.",
+      "tagline": "Kimi mawɗo ngam kuugal ɓurɗe saɗde"
     }
   },
   "searchMode": {
@@ -2502,7 +2555,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (bannduɗe)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (doole goonga)"
+    "engineAzureSpeechNative": "Azure Speech (doole goonga)",
+    "separateSpeakersLabel": "Ceertu wowludɓe",
+    "separateSpeakersLanguageHint": "Suɓo ɗemngal rekoding to dow. Wowludɓe mbaawi ceertineede tan so nde waɗaama.",
+    "speakersNotSeparatedTitle": "Wowludɓe ceertinaaka",
+    "speakersNotSeparatedWarning": "Wowludɓe mbaawaayi ceertineede, ɗum waɗi ndee rekoding waɗaa binndol mum tawaalaa ko ɗume wowludo.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "Ndee rekoding waɗaa binndol mum tawaalaa ko ɗume wowludo sabu ɗemngal rekoding suɓaaka. Ngam heɓde ko ɗume wowludo, suɓo ɗemngal ngal tee neldu rekoding ngal kadi. Neldude ngal kadi limoto e baawal ma binnditagol nde ɗiɗaɓere.",
+      "unsupportedLanguage": "Ndee rekoding waɗaa binndol mum tawaalaa ko ɗume wowludo sabu ceertingol wowludɓe waɗaaka e ɗemngal mayre. Neldude ngal kadi waylataa ɗum.",
+      "notConfigured": "Ndee rekoding waɗaa binndol mum tawaalaa ko ɗume wowludo sabu ceertingol wowludɓe teeltaaka e ndee sarwer. Neldude ngal kadi waylataa ɗum.",
+      "tooLarge": "Ndee rekoding waɗaa binndol mum tawaalaa ko ɗume wowludo sabu fiilde ndee ɓuri keɓol mawɗo ngam ceertingol wowludɓe. Ngam heɓde ko ɗume wowludo, neldu geɗal rekoding ngal ɓurngal huseede. Ɗum kadi limoto e baawal ma binnditagol.",
+      "tooLong": "Ndee rekoding waɗaa binndol mum tawaalaa ko ɗume wowludo sabu ndee juutii haa ɓuri ko ceertingol wowludɓe waawi. Ngam heɓde ko ɗume wowludo, neldu geɗal rekoding ngal ɓurngal huseede. Ɗum kadi limoto e baawal ma binnditagol.",
+      "serviceFailed": "Ndee rekoding waɗaa binndol mum tawaalaa ko ɗume wowludo sabu cuɓoraaɗo ceertingol wowludɓe waawaayi gollude ɗum. Neldude ngal kadi yeeso ena waawi golleede, tee ɗum limoto e baawal ma binnditagol nde ɗiɗaɓere."
+    }
   },
   "documentTranslation": {
     "title": "Firgol Ɗerewol",
@@ -2543,7 +2608,7 @@
     "unofficialLanguageWarning": "Ɗemngal tawii ummoraama e jam. Hinaa anndidiri tammbitaako. Fawa, neɗɗo nannde walla e jam ɗemngal fow teddina e caɗeele.",
     "translationSubmitted": "Daaƴne mum tawii—PDF heɓani feere e leñol.",
     "pendingTitle": "Nana daaƴna {filename}…",
-    "pendingHint": "Daaƴndiral PDF heɓani feere e leñol, e mbarna feere. A waawi ndiyam laawol mum—kaarte nde mbaɗi ndokkude so dokmenta heɓi, e hoore e reewtol.",
+    "pendingHint": "Ndee firto ena dogga e caggal, tee ena waawi heɓde daqiiqaaji seɗɗa. Aɗa waawi jokkuude golle maa. Ndee kaad maa hesɗitineede so fiilde nde hebbii, baa caggal loowtaade kadi.",
     "asyncFailed": "Daaƴndiral dokmenta suusii: {error}",
     "jobNotFound": "gaa daaƴndiral laawol on yetti nden. Tiiɗno fuɗɗi ndagain.",
     "retryPolling": "Huɗin ndagain",
@@ -2559,7 +2624,15 @@
     "saveForbidden": "Alaa sikki ma faamu ndokkude e folder — suɓo gooto e “Danndu e OneDrive”.",
     "saveToOneDriveFailed": "Danndude e OneDrive feewaani — jokkondir leydi.",
     "textVersion": "Taarihi hinnde (DOCX)",
-    "textVersionHint": "Fiilu Word moɗɗo e hinnde jokkude, pottal goɗɗo e pottal maɓɓe. Fiilu jokkude mo ɗon faalaaama leejo maɓɓe."
+    "textVersionHint": "Fiilu Word moɗɗo e hinnde jokkude, pottal goɗɗo e pottal maɓɓe. Fiilu jokkude mo ɗon faalaaama leejo maɓɓe.",
+    "translatingInto": "Ena firtoo e {language}",
+    "cardLabel": "Firto {filename}",
+    "statusPending": "Ena firtoo {filename} e {language}. Ɗum ena waawi heɓde daqiiqaaji seɗɗa.",
+    "statusReady": "Firto {filename} hebbii ngam awtagol.",
+    "statusFailed": "Firto {filename} waɗaaki.",
+    "failedTitle": "{filename} waawaaki firteede",
+    "failedJobNotFound": "Golle firtol ngol nattii heɓtineede. Naamno firtol kadi.",
+    "failedNoDetail": "Cuɓoraaɗo firtol ngol hokki sababu walaa. Aɗa waawi naamnaade firtol kadi."
   },
   "agentsTab": {
     "organizationAgents": {
@@ -5163,7 +5236,84 @@
     "filterPlaceholder": "Yiylo connectors",
     "noMatches": "Connector sooma e “{query}”.",
     "enabledLabel": "Naatnude",
-    "enabledToggle": "Naatnu {name}"
+    "enabledToggle": "Naatnu {name}",
+    "templateSelectLabel": "Noone ceŋtol",
+    "templateCustomOption": "Sarweer MCP moƴƴinɗo (naatnu ñiiɓirde)",
+    "templateSurfaceLabel": "Ko ɗume ceŋteede",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "Heɓotooɗo e guudum",
+      "preview": "Yiytorde artiinde",
+      "beta": "Beta"
+    },
+    "templateFieldRequired": "{field} ena waɗɗii",
+    "templateFieldInvalid": "{field} wonaa e mbaydi ndiɗiinde",
+    "templateFieldTooLong": "{field} ɓurii juutde",
+    "templateRejected": "Ɗee kiisol ngalaa wayi waylitde ko ñiiɓirde moƴƴunde. Ƴeewtu ɗe tee puɗɗito kadi.",
+    "templateAddressPreview": "E ceŋta e {url}",
+    "templateScopesHint": "Jaaje naatgol cuɓol ɗoo ena waɗi: {scopes}",
+    "templateAcknowledgementRequired": "Maantor suudu nduu ngam tabbitinde hade maa jokku.",
+    "templateFieldHostNotAllowed": "{field} fotiima gasirde e gooto e ɗii: {endings}",
+    "templateFieldReserved": "{field} woni ñiiɓirde “{surface}”. Suɓo ɗum ley “Ko ɗume ceŋteede” badii.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "Taƴto {name}",
+    "disconnectNamed": "Ittu ceŋol {name}",
+    "tokenReenterNote": "Tokken ɗi ndanndaaɗo ngoni ɗum ñiiɓirde ɓennunde tee mo huutoretaa e ɗum ɗoo. Naatnu tokken ngam ñiiɓirde ndee.",
+    "oauthClientIdRequired": "Ceŋtol ɗoo ena sokli client ID iwde e app binndaaɗo e jokkondiral ngol. Naatnu app maa OAuth ley ɗoo, walla naamnu yiilorde maa nde waɗana ɗum.",
+    "ownAppRequiredHint": "Jokkondiral ɗoo winndita appaji e jaajol alaa, ngolno maa seŋaade sokli client ID app binndaaɗo e jokkondiral ngol.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "NetSuite account ID",
+        "accountIdHelp": "No ngol woniri e ñiiɓirde maa NetSuite, yeru 1234567, walla 1234567-sb1 ngam sandbox.",
+        "surfaceAll": "Kuutorɗe NetSuite fof",
+        "description": "Ƴamtu tee hesɗitin binndolaji NetSuite.",
+        "setupHint": "Sos record integration e NetSuite e OAuth 2.0 hurmiiɗo e ñiiɓirde wartirgol app ɗoo (ñiiɓirde ndee lowre ɗoo rewtii e /mcp-oauth-callback) no redirect URI mum. NetSuite ena sokli nandi goonga, haray slash caggal maa. Ɗakku client ID e secret record ngol ley ɗoo. Huutorɓe poti seŋaade e role wonaa Administrator."
+      },
+      "matomo": {
+        "hostLabel": "Host Matomo",
+        "hostHelp": "Innde host lowre maa Matomo, alaa https://.",
+        "surfaceReports": "Jaŋtol analitik",
+        "description": "Ƴamtu jaŋtolaji analitik Matomo.",
+        "setupHint": "Hurmin plugin McpServer e Matomo (ena waɗaa e Matomo Cloud, e lowre mum waɗetee e juuɗe). Kala kuutoro ɗakka token auth mum kewngal."
+      },
+      "databricks": {
+        "description": "Naamnu Genie baɗte keɓe maa Databricks, dog SQL, yiylo index walla noddu golle.",
+        "setupHint": "Hade goɗɗo seŋaade, admin account Databricks ena foti ɓeydude ceŋol app OAuth e console account (Settings, App connections). Ena sokli ñiiɓirde wartirgol app ɗoo, ɗum woni ñiiɓirde ndee lowre rewtii e /mcp-oauth-callback, e jaaje naatgol kollaaɗe ley ɗoo ngam ko ceŋataa. Console ndii wayi holla alaa kala scope; gooto mo hollataa fotiima suusde e ceŋol ngol tawa huutoraa Databricks account API. Databricks winndita appaji e jaajol alaa, ngolno maa seŋaade sokli client ID ceŋol ngol. Ceŋol hesere ena waawi hooƴde haa daqiiqaji 30 ngam gollaade.",
+        "notePermissions": "Kala neɗɗo seŋii e hoore mum, ɗum waɗi jaaje mum Unity Catalog cuɓii ko o waawi yiyde e baylitde.",
+        "notePreviews": "Cuɓe maantoraaɗe Preview walla Beta ngollata tan nde admin hurminii ɗe e Databricks.",
+        "dataNotice": "Njaɓtugolaji iwɗi e workspace ɗoo neldetee to model chat.",
+        "bearerNote": "Databricks personal access token ena juutii e nduurndam: e jokkondir gollude haa nde ɗum gasii walla haañaa. Seŋaade ɓuri hisna. So a ɗakkii token, hokku ɗum ñalngu buudiiɗo.",
+        "workspaceHostLabel": "Host workspace",
+        "workspaceHostHelp": "Innde host e ñiiɓirde workspace maa. Aɗa waawi ɗakkude ñiiɓirde fof: kala ko wonaa innde host maa momtetee. Workspaceaji Azure, AWS e Google Cloud jaɓaaɗi ngoni.",
+        "workspaceIdLabel": "Workspace ID",
+        "workspaceIdHelp": "Suɓaande. Limre nde rewtii e o= e ñiiɓirde workspace maa; e Azure ɗum woni kadi limre nde rewtii e adb- e innde host ndee. Al ɗum ɓoloyaaɗum so ñiiɓirde ndee alaa o=.",
+        "genieAgentIdLabel": "Genie agent ID",
+        "genieAgentIdHelp": "Uddit agent Genie e Databricks tee nattin ID mum e tab Settings mum (ko ɓennunde ko noddunooye space ID).",
+        "catalogLabel": "Catalog",
+        "catalogHelp": "Banngol arande e innde timmunde, yeru main e main.tools.lookup_customer.",
+        "schemaLabel": "Schema",
+        "indexLabel": "Innde indeks",
+        "functionLabel": "Innde golle",
+        "serverPathLabel": "Laawol sarworde",
+        "serverPathHelp": "Banngol ñiiɗngol sarworde caggal host workspace, tawaalaa e slash arande. Ngam adeegal binndingal e Unity Gateway: ai-gateway/mcp-services/ rewti e innde mayre taƴre tati. Genie, SQL e cuɓe goɗɗe doggol ɗee ngoodi cuɓal mum e les What to connect.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Naamnu ƴamɗe e ɗemngal laaɓngal e nder workspace oo. Yimɓe poti heɓde EXECUTE e system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "Gooto agente Genie",
+        "surfaceGenieAgentHelp": "Naamnu agente Genie gooto cuɓaaɗo. O janngata keɓe tee o waylitataa ɗe. Admin workspace foti waɗde Managed MCP Servers e hello e hello e hello e hello? No. A workspace admin must turn on Managed MCP Servers on the workspace Previews page.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "Waɗa statements SQL e SQL warehouse. Account admin foti waɗde hello Enhanced Unity Gateway preview e account console.",
+        "surfaceAiSearch": "Indeks AI Search",
+        "surfaceAiSearchHelp": "Yiylaa indeks AI Search gooto (ko wonnooɗo Vector Search). Admin workspace foti waɗde Managed MCP Servers e hello e yaasi Previews ngam workspace.",
+        "surfaceFunction": "Golle Unity Catalog",
+        "surfaceFunctionHelp": "Nodda golle gooto binndingol e Unity Catalog. Admin workspace foti waɗde Managed MCP Servers e yaasi Previews ngal ngam workspace.",
+        "surfaceCustom": "Sarworde MCP woɗnde e workspace oo",
+        "surfaceCustomHelp": "Sarworde MCP maa e ñiiɗngol e host workspace, no adeegal binndingal e Unity Gateway. Seŋorde naatgol ƴam ai-gateway scope. Sarwordeji cuuɓaaɗi no Databricks Apps ngoodi ñiiɗngol mum tee mbaawataa jokkeede ɗoo.",
+        "sqlWarning": "Statements SQL ɗi mbaawi waylude walla momtu keɓe so workspace oo haɗaani binndannde. Ɗi doggataa e SQL warehouse workspace oo, e kost workspace oo. Kala statement ɗaɓɓitii yamiroore maa tee holliree fof ɗoo arande, si a suɓaayi yoo yamir jooni sahaa fof ngam kuutorɗe.",
+        "sqlAcknowledgement": "Mi faamii ko statements mbaawi waylude keɓe e ko ɗi kuutortoo SQL warehouse workspace oo."
+      }
+    },
+    "ownAppHintRequired": "Winndito app OAuth e konte maa {name} e URL callback gonngol les ɗoo, kisa ɗaɓɓu client ID makko ɗoo. Accu kaase ɗee meere tan so yiɗii ko administeer maa waɗii gootal ngam fof."
   },
   "modelSources": {
     "connectButtonShort": "Labbinaa lesdi model",
@@ -6414,7 +6564,8 @@
       "m365MailDeepScansPerDay": "Jayaanu email booyre",
       "m365DigestRunsPerDay": "Digest jooni ñalaw taara",
       "translationPagesPerDay": "Pottal jokkude e dokomento ñande",
-      "ocrPagesPerDay": "Lesdi OCR dii jam"
+      "ocrPagesPerDay": "Lesdi OCR dii jam",
+      "mcpToolCallsPerDay": "Nodde kuutorɗe connector kala ñalngu"
     },
     "valueModeLabel": "Noone gannugol",
     "valueAmountLabel": "Sari gannugol",
@@ -6498,7 +6649,8 @@
       "m365MailDeepScansPerDay": "Dolli analise buum imeli (dige, njiilaw nguurndu, ballal) kala ñalngu. Kala analise kaŋko ɗiɗi ko unit e budget.",
       "m365DigestRunsPerDay": "Microsoft 365 digest jooni ñalaw taara. Jooni e walii Graph reads e analysis-model ñaari; period picker moƴƴa jangkooma, kono default noon moƴƴi.",
       "translationPagesPerDay": "Pottal PDF jogii e dokomento jokkude ñande.",
-      "ocrPagesPerDay": "Lesdi PDF tanndi e OCR (tanndugol tekst dokumant scanndirde) dii jam."
+      "ocrPagesPerDay": "Lesdi PDF tanndi e OCR (tanndugol tekst dokumant scanndirde) dii jam.",
+      "mcpToolCallsPerDay": "Nodde kuutorɗe connector kala ñalngu, e dow connectors fof. Nodde nde sabbiiɗi gollol mayre tan limteede nde gooto. So ɗum ɓurii keerol, kuutorɗe ngartirta ko “eto ɗo fu” teddugol nden e ndeenaango, ɓe wonaa waɗde chat oo waɗde goof."
     },
     "scopeFamily": "Sarɗi",
     "scopeModel": "Moodel",
