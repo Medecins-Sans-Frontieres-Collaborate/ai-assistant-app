@@ -18,6 +18,38 @@ import type { ChatContext } from '../pipeline/ChatContext';
 import { env } from '@/config/environment';
 
 /**
+ * Whether listing a tool server would MOVE this turn off the Responses
+ * path onto the chat.completions tool loop (StandardChatService): an Azure
+ * Responses-API model on a request that carries no connector entry. The
+ * move costs the turn its visible reasoning summaries, the
+ * deployment-not-found fallback chain and the native code interpreter, so
+ * a tool has to justify it.
+ *
+ * "Carries no connector entry" reads the request's MCP entries as the
+ * browser sent them, before they are resolved: an entry that later
+ * resolves to no server (an unknown id, a connector an admin revoked)
+ * still counts, so such a request is treated as being on the tool loop.
+ *
+ * This is the ONE statement of that condition. Every gate that depends on
+ * it calls this function: the native code interpreter
+ * (nativeInterpreterCapable), tool-delivered skills
+ * (SkillEnricher.skillDeliveryMode), the attachment reader tools
+ * (attachmentToolsAvailable) and the translation tool
+ * (documentTranslationOffer).
+ *
+ * @param context - The chat context, at any pipeline stage.
+ * @returns True when the turn is on the Responses path and a tool server
+ *   would take it off. Pure: no I/O.
+ */
+export function toolServerLeavesResponsesPath(context: ChatContext): boolean {
+  return (
+    context.model?.supportsResponsesApi === true &&
+    context.model.sdk === 'azure-openai' &&
+    !context.mcpServers?.length
+  );
+}
+
+/**
  * Whether the PICKED model can run code_interpreter natively in-turn on
  * the Responses path (Phase 2). MCP turns are excluded — they execute on
  * chat.completions, which has no server-side tools — and fall back to the
@@ -28,18 +60,17 @@ import { env } from '@/config/environment';
 export function nativeInterpreterCapable(context: ChatContext): boolean {
   return (
     context.model?.supportsCodeInterpreter === true &&
-    context.model?.supportsResponsesApi === true &&
-    context.model?.sdk === 'azure-openai' &&
     // Persona skill loops run on chat.completions. Preserve interpreter
     // functionality via the existing bounded pre-turn sub-tool path.
     !context.agentSkillsEnabled &&
     !context.model?.isCustomSourceModel &&
-    // ANY connector toolset — network servers and the builtin M365 one
-    // alike — sends the turn through the chat.completions tool loop
-    // (StandardChatService), which cannot carry the native interpreter.
-    // Claiming native capability there skips the sub-tool round-trip too,
-    // leaving the turn with no way to run code or produce a file.
-    !context.mcpServers?.length
+    // A Responses-path turn with no connector. ANY connector toolset —
+    // network servers and the builtin M365 one alike — sends the turn
+    // through the chat.completions tool loop (StandardChatService), which
+    // cannot carry the native interpreter. Claiming native capability
+    // there skips the sub-tool round-trip too, leaving the turn with no
+    // way to run code or produce a file.
+    toolServerLeavesResponsesPath(context)
   );
 }
 
