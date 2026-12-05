@@ -18,6 +18,7 @@ import {
   unauthorizedResponse,
 } from '@/lib/utils/server/api/apiResponse';
 import { sanitizeForLog } from '@/lib/utils/server/log/logSanitization';
+import { mcpTemplateReferenceSchema } from '@/lib/utils/shared/mcp/templateReferenceSchema';
 
 import { auth } from '@/auth';
 import type { AuthorizationServerMetadata } from '@modelcontextprotocol/sdk/shared/auth.js';
@@ -43,6 +44,9 @@ const serverSchema = z
     catalogKey: z.string().max(64).optional(),
     connectorId: z.string().max(64).optional(),
     url: z.string().max(2048).optional(),
+    // Template instance: keys and field values only; the server derives
+    // the URL, the OAuth endpoints and the scopes.
+    template: mcpTemplateReferenceSchema.optional(),
   })
   .strict();
 
