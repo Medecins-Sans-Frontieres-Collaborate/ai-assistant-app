@@ -138,7 +138,7 @@ describe('ModelSelect — usage-limit states', () => {
   describe('fail-open', () => {
     it("renders today's picker when the policy is not enforced, even with exhausted entries", () => {
       limitsState.enforce = false;
-      limitsState.models = { [OpenAIModelID.DEEPSEEK_V3_1]: exhausted() };
+      limitsState.models = { [OpenAIModelID.DEEPSEEK_V3_2]: exhausted() };
       render(<ModelSelect />);
 
       expect(screen.queryByTestId('model-limit-badge')).toBeNull();
@@ -151,7 +151,7 @@ describe('ModelSelect — usage-limit states', () => {
 
     it('treats an entry with a cap but no reason as available (usage unreadable)', () => {
       limitsState.models = {
-        [OpenAIModelID.DEEPSEEK_V3_1]: { allowed: true, limit: 20 },
+        [OpenAIModelID.DEEPSEEK_V3_2]: { allowed: true, limit: 20 },
       };
       render(<ModelSelect />);
       expect(screen.queryByTestId('model-limit-badge')).toBeNull();
@@ -164,9 +164,9 @@ describe('ModelSelect — usage-limit states', () => {
       // The conversation sits on DeepSeek so the family row fronts it
       // (selection wins) and the exhausted state is on the visible row.
       mockUseConversations.selectedConversation = conversationOn(
-        OpenAIModelID.DEEPSEEK_V3_1,
+        OpenAIModelID.DEEPSEEK_V3_2,
       );
-      limitsState.models = { [OpenAIModelID.DEEPSEEK_V3_1]: exhausted() };
+      limitsState.models = { [OpenAIModelID.DEEPSEEK_V3_2]: exhausted() };
       render(<ModelSelect />);
 
       const row = rowNamed('DeepSeek');
@@ -180,10 +180,10 @@ describe('ModelSelect — usage-limit states', () => {
 
     it('uses the no-reset wording when the server sent no resetAt', () => {
       mockUseConversations.selectedConversation = conversationOn(
-        OpenAIModelID.DEEPSEEK_V3_1,
+        OpenAIModelID.DEEPSEEK_V3_2,
       );
       limitsState.models = {
-        [OpenAIModelID.DEEPSEEK_V3_1]: exhausted({ resetAt: undefined }),
+        [OpenAIModelID.DEEPSEEK_V3_2]: exhausted({ resetAt: undefined }),
       };
       render(<ModelSelect />);
       expect(
@@ -219,7 +219,7 @@ describe('ModelSelect — usage-limit states', () => {
 
     it('family-exhausted members carry the family wording', () => {
       mockUseConversations.selectedConversation = conversationOn(
-        OpenAIModelID.DEEPSEEK_V3_1,
+        OpenAIModelID.DEEPSEEK_V3_2,
       );
       limitsState.models = Object.fromEntries(
         mockUseSettings.models
@@ -238,7 +238,7 @@ describe('ModelSelect — usage-limit states', () => {
       // Nothing in the GPT family is selected (conversation on DeepSeek):
       // the default representative is the newest rank-1 member, GPT-5.6 Sol.
       mockUseConversations.selectedConversation = conversationOn(
-        OpenAIModelID.DEEPSEEK_V3_1,
+        OpenAIModelID.DEEPSEEK_V3_2,
       );
       limitsState.models = { 'gpt-5.6-sol': exhausted() };
       render(<ModelSelect />);
@@ -303,7 +303,7 @@ describe('ModelSelect — usage-limit states', () => {
       // (nothing to route around to), so tapping GPT must not disturb the
       // mobile view meant for the DeepSeek row the user is actually on.
       mockUseConversations.selectedConversation = conversationOn(
-        OpenAIModelID.DEEPSEEK_V3_1,
+        OpenAIModelID.DEEPSEEK_V3_2,
       );
       limitsState.models = Object.fromEntries(
         mockUseSettings.models
@@ -391,10 +391,10 @@ describe('ModelSelect — usage-limit states', () => {
   describe('low-remaining annotation', () => {
     it('shows "{remaining} left" at or under 10 % of the cap (never below 1)', () => {
       mockUseConversations.selectedConversation = conversationOn(
-        OpenAIModelID.DEEPSEEK_V3_1,
+        OpenAIModelID.DEEPSEEK_V3_2,
       );
       limitsState.models = {
-        [OpenAIModelID.DEEPSEEK_V3_1]: {
+        [OpenAIModelID.DEEPSEEK_V3_2]: {
           allowed: true,
           limit: 20,
           used: 18,
@@ -414,10 +414,10 @@ describe('ModelSelect — usage-limit states', () => {
 
     it('stays quiet above the threshold', () => {
       mockUseConversations.selectedConversation = conversationOn(
-        OpenAIModelID.DEEPSEEK_V3_1,
+        OpenAIModelID.DEEPSEEK_V3_2,
       );
       limitsState.models = {
-        [OpenAIModelID.DEEPSEEK_V3_1]: {
+        [OpenAIModelID.DEEPSEEK_V3_2]: {
           allowed: true,
           limit: 20,
           used: 17,
