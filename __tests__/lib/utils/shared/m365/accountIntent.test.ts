@@ -12,6 +12,16 @@ describe('looksLikeAccountRequest', () => {
     'Find the deck Sam shared with me last week',
     '¿Qué reuniones tengo mañana?',
     'Montre-moi mes messages non lus',
+    "What was decided in yesterday's coordination call?",
+    "Who said they would send the budget in last week's planning meeting?",
+    'I missed the security sync on Thursday, what did they talk about?',
+    'Summarise the meeting I had with Fatima this morning',
+    "Pull up the transcript of Monday's Teams meeting with the logistics cluster",
+    'What did we agree in the budget call?',
+    'Who said they would follow up after our sync?',
+    'What was discussed in the briefing this morning?',
+    'Did anyone talk about the generator in the stand-up I missed?',
+    'Get me the transcript of the call we had on Friday',
   ])('matches a request about the user’s own account: %s', (text) => {
     expect(looksLikeAccountRequest(text)).toBe(true);
   });
@@ -23,6 +33,20 @@ describe('looksLikeAccountRequest', () => {
     'Write a Python function that lists a user’s messages with the Microsoft Graph API',
     'Give me a good agenda for a 30 minute project kickoff meeting',
     'What is the difference between cholera and typhoid?',
+    'How do I turn on transcription in a Teams meeting?',
+    "Write an agenda for next week's coordination call",
+    'What makes a good meeting summary?',
+    // A meeting or call that is not the user's own: history, news, quotes.
+    'Who said "call me Ishmael"?',
+    'What is usually discussed in a board meeting?',
+    'What was decided at the Yalta conference call?',
+    'Did the Fed discuss rates at its last meeting?',
+    'Who said the meeting could have been an email?',
+    // How a product works, even when it names a transcript.
+    'How do I get a transcript of a Zoom call?',
+    'How do I download the transcript of a Teams meeting?',
+    'What does a transcript of a court hearing or a conference call contain?',
+    'Summarise this meeting transcript:\n\nSelma Aydin: The generator arrives on the 4th.\nPavel Novak: Agreed.',
     '',
   ])(
     'stays quiet for a question that is not about their account: %s',
