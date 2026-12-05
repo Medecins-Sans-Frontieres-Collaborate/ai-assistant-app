@@ -40,6 +40,7 @@ import { sanitizeForLog } from '@/lib/utils/server/log/logSanitization';
 
 import { auth } from '@/auth';
 import { MCP_CATALOG } from '@/config/mcpCatalog';
+import { getConnectorTemplatesFor } from '@/config/mcpConnectorPresets';
 import { z } from 'zod';
 
 /**
@@ -64,15 +65,42 @@ import { z } from 'zod';
  * vendors issue public clients.
  */
 
-/** Catalog keys an OAuth app makes sense for (oauth-capable entries only). */
-function oauthCapableCatalogKeys(): Set<string> {
-  return new Set(
-    Object.values(MCP_CATALOG)
+/** Something a deployment-wide OAuth app can be stored for. */
+interface OauthAppTarget {
+  key: string;
+  label: string;
+  supportsDynamicRegistration: boolean;
+}
+
+/**
+ * Everything an OAuth app makes sense for: oauth-capable catalog entries,
+ * plus connector templates individuals can sign in to (one app then serves
+ * every user's instance of that template). The two key sets are disjoint.
+ */
+function oauthAppTargets(): OauthAppTarget[] {
+  return [
+    ...Object.values(MCP_CATALOG)
       .filter(
         (entry) => entry.auth.style === 'oauth' || entry.alsoSupportsOauth,
       )
-      .map((entry) => entry.key),
-  );
+      .map((entry) => ({
+        key: entry.key,
+        label: entry.label,
+        supportsDynamicRegistration: entry.supportsDynamicRegistration === true,
+      })),
+    ...getConnectorTemplatesFor('individual')
+      .filter((template) => template.authStyles.includes('oauth'))
+      .map((template) => ({
+        key: template.key,
+        label: template.label,
+        supportsDynamicRegistration: template.allowDynamicClientRegistration,
+      })),
+  ];
+}
+
+/** Keys an OAuth app makes sense for (see oauthAppTargets). */
+function oauthCapableCatalogKeys(): Set<string> {
+  return new Set(oauthAppTargets().map((target) => target.key));
 }
 
 const putSchema = z
@@ -143,26 +171,21 @@ export async function GET() {
     }
     const byKey = new Map(stored.map((entry) => [entry.app.id, entry]));
 
-    const entries = Object.values(MCP_CATALOG)
-      .filter(
-        (entry) => entry.auth.style === 'oauth' || entry.alsoSupportsOauth,
-      )
-      .map((entry) => {
-        const record = byKey.get(entry.key);
-        return {
-          catalogKey: entry.key,
-          name: entry.label,
-          supportsDynamicRegistration:
-            entry.supportsDynamicRegistration === true,
-          envConfigured: getStaticOauthClient(entry.key) !== null,
-          adminConfigured: record !== undefined,
-          clientId: record?.app.clientId ?? null,
-          hasClientSecret: record?.app.clientSecret !== undefined,
-          updatedBy: record?.app.updatedBy ?? null,
-          updatedAt: record?.app.updatedAt ?? null,
-          etag: record?.etag ?? null,
-        };
-      });
+    const entries = oauthAppTargets().map((entry) => {
+      const record = byKey.get(entry.key);
+      return {
+        catalogKey: entry.key,
+        name: entry.label,
+        supportsDynamicRegistration: entry.supportsDynamicRegistration,
+        envConfigured: getStaticOauthClient(entry.key) !== null,
+        adminConfigured: record !== undefined,
+        clientId: record?.app.clientId ?? null,
+        hasClientSecret: record?.app.clientSecret !== undefined,
+        updatedBy: record?.app.updatedBy ?? null,
+        updatedAt: record?.app.updatedAt ?? null,
+        etag: record?.etag ?? null,
+      };
+    });
 
     return successResponse({
       entries,
