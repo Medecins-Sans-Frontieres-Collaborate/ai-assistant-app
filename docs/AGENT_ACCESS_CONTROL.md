@@ -468,11 +468,287 @@ puts it in storage:
   `CONNECTOR_SECRET_UNREADABLE` (503) telling an admin to re-enter it — never a silent fallback to
   DCR, which would authenticate as the wrong client and fail confusingly at the vendor.
 
-### Presets
+### Connector templates (formerly presets)
 
-`config/mcpConnectorPresets.ts` prefills the editor for NetSuite and Matomo. A preset is a
-convenience only — never a trust boundary; the admin substitutes the `{placeholder}` and the server
-re-validates the final URL. Presets exist precisely because both vendors are per-tenant.
+`config/mcpConnectorPresets.ts` holds connector templates: NetSuite, Matomo and Databricks today.
+A template declares named fields (label, help, validation pattern, required or optional), one or
+more surfaces (a URL template, transport, required OAuth scopes, a maturity label, an optional help
+line, setup warning and acknowledgement), the host suffixes its URLs may have, the auth styles it
+offers, whether dynamic client registration may be attempted, and explicit OAuth endpoint templates
+for providers that publish no discovery. The expansion code is
+`lib/utils/shared/mcp/connectorTemplate.ts`.
+
+Two rules of the expansion apply to every template:
+
+- An optional field is only legal as a query value; left blank, its `name=value` pair is dropped
+  from the address.
+- A surface whose path holds a free `path` field cannot be pointed at an address that another
+  surface of the same template produces (compared without regard to letter case). The value is
+  refused with the field error `reserved` and the owning surface is named, in the forms and on the
+  server alike. Otherwise an instance could reach a dedicated surface's endpoint without that
+  surface's maturity label, warning, acknowledgement and start-and-poll pairs.
+
+Conveniences of the forms, in front of validation and never instead of it
+(`normalizeTemplateFieldValues`): an address pasted into a `hostname` field is reduced to its host
+name when the person leaves the field or saves, and a field that declares
+`pastedUrlQueryParameter` is filled from that address's query when it is still empty. An address
+with a user name, a password or a port is left as typed and refused. The server only ever receives
+field values.
+
+What a template says to people is also data, drawn by `ConnectorTemplateFields.tsx` for any
+template that declares it, in the user's form and in the admin editor alike:
+
+- `setupHint` and `notes`: what has to be registered at the vendor first, and what else to know.
+- `dataNotice`: one line about where results go. Shown at setup and on every connector row made
+  from the template (user-added rows and organization rows).
+- `bearerNote`: shown under the token box when the person pastes a token.
+- `tokenHelpUrl`, and `tokenHelpUrlsByHostSuffix` for a vendor that documents each cloud
+  separately: the "Create a token" link under the token box in the user's form, and the prefill of
+  the admin's "Link to token instructions" box, chosen by the host typed
+  (`getTemplateTokenHelpUrl`).
+- Per surface: `help` (what it is and what it needs), the OAuth scopes it requests (listed at
+  setup while sign-in is the chosen authentication, so the person registering the app knows which
+  to allow), `warning`, and `acknowledgement`.
+- `maturity`: a surface that is not generally available is labelled Preview or Beta in the surface
+  picker and on the connector row.
+
+The name offered for a new connector is the template's label followed by the surface's label when
+the template has more than one surface ("Databricks SQL"), and follows the choice until the person
+types a name of their own. A user-added row made from such a template also says which surface it
+is, and its edit and disconnect buttons carry the server's name.
+
+An `acknowledgement` is the wording of a checkbox. Neither form saves a connector on that surface
+until it is ticked: Save stays available, says "Tick the box to confirm" at the checkbox and moves
+focus there. A saved instance is not asked again when it is edited on the same surface. It is a
+setup step only: it is not stored, grants nothing, and changes no tool handling.
+
+Errors in the template part are said on the control they belong to. A value is judged when the
+person leaves its field, never while it is being typed and never before it was touched; a
+well-formed host the template does not list is reported on the host field with the endings that
+are accepted. In the user's form a refused Save shows every problem at once (name, fields,
+acknowledgement, token, client ID) and moves focus to the first control that is wrong; a failed
+connection moves focus to the message at the top. The form is a modal dialog through `useModal`:
+focus moves in when it opens and back to the opener when it closes, Tab stays inside, Escape
+closes.
+
+A template that does not offer the `none` auth style needs a credential, so its token box is
+required: a blank one is refused in the form and nothing is sent. A free address keeps its
+optional token.
+
+A saved credential stays with its host. When a user edits a server so that it points at another
+host (another workspace, another free address, or a template that is no longer offered), the saved
+token, the saved OAuth client and the user's own OAuth app secret are not used for the new host:
+the token has to be entered again and sign-in starts without them. Changing only the surface or
+the path on the same host keeps them.
+
+For an **admin**, a template is a convenience only, never a trust boundary. Choosing one in the
+editor shows its fields; as they are filled in, the Server URL and OAuth endpoint boxes receive the
+expanded addresses (until then they hold the raw `{placeholder}` templates, which block Save). The
+boxes stay editable, and the server re-validates the final URL under the same rules as any
+admin-authored connector (https, public-shaped host). The record stores `templateKey` and
+`templateSurfaceKey` so generic mechanisms can find the surface's metadata; they carry no authority
+over the URL.
+
+For an **individual** (templates whose `audiences` include `individual`; Databricks is the first),
+the template is the trust boundary. A user adds an instance in Settings, Connectors, "Other MCP
+servers", behind the same gates as a free URL (`MCP_CUSTOM_SERVERS_ENABLED`, the
+`mcpArbitraryServers` flag and the user's opt-in). The browser sends only the template key, the
+surface key and the field values; `resolveTemplateInstance` in `config/mcpCatalog.ts` rebuilds the
+URL, the OAuth endpoints and the scopes, checks every value, enforces the allowed host suffixes on
+label boundaries, and the result resolves as an untrusted server (DNS check, redirects refused).
+When a template forbids dynamic client registration and no client id is available (the user's own
+OAuth app, a deployment OAuth app an admin stored for the template key through
+`/api/agent-access/catalog-oauth`, or env), sign-in refuses to start with
+`OAUTH_CLIENT_ID_REQUIRED`.
+
+A template for individuals that spells out no OAuth endpoints is discovered like any other server,
+from the host the user typed. Because that host also chooses the metadata it publishes, every
+discovered endpoint (authorization server, issuer, authorization, token and registration
+endpoints) must be on the template's allowed hosts as well, or the OAuth routes answer
+`OAUTH_DISCOVERY_REJECTED` (`assertEndpointsWithinTemplateHosts` in `mcpOauthDiscovery.ts`). The
+authorization code, the refresh token and a deployment app's client secret therefore never leave
+the hosts the template lists, whichever way its endpoints are obtained.
+
+#### Start-and-poll tools
+
+Some connectors answer in two steps: one tool starts a job and returns a handle, a second tool is
+called until the job is done. A surface can declare such a pair in `metadata.startPollPairs`: the
+start tool, the poll tool, how each poll argument is obtained (a value read from the start result,
+or a named argument copied from the start call), how a result says the job is running or failed,
+and an optional cancel tool. Values are read declaratively, by JSON pointer with a regular
+expression over the text as a fallback (`lib/utils/shared/mcp/toolResultReader.ts`); a template
+never supplies code. `describeTemplateProblems` checks every declaration.
+
+When the model calls a declared start tool and the user approves it, the tool loop follows the polls
+itself inside that one call (`lib/services/mcp/pollContinuation.ts`, used by both provider loops
+through `toolLoopCore.ts`): one approval card, one tool record, one tool round, one unit of the
+daily connector limit. Polls wait 1 s at first and 1.5 times longer each time, up to 8 s, and the
+whole exchange stops 5 s short of the 120 s per-call budget, or of the time the turn has for tools
+when that is less (below). The outcomes:
+
+- Finished: the poll result is the tool result.
+- Failed: the poll result is returned as a failed call.
+- A poll that cannot be made, or that the connector answers with a tool error (a rate limit, a
+  gateway error): a failed call that keeps the connector's text and names the poll tool and its
+  arguments, and says the job may still be running. Without the handle the model's only way
+  forward would be to start the job, possibly a write, a second time.
+- Still running at the budget: a normal result that names the poll tool and its arguments, so the
+  model can poll once more in a later round (which asks for approval like any call). The job is
+  not cancelled.
+- Turn abandoned (Stop, tab closed, stage timeout): the cancel tool, if declared, is called once
+  with the poll arguments.
+- A handle that is missing or is not a short printable value: nothing is polled, and the start
+  result is returned with a note.
+
+Time. Approved calls run before the model inside the model handler stage, under the one stage
+timer that also covers the model's time to first byte (the user's model timeout, 90 s by default).
+A turn that resumes approved calls therefore gets their time added to that timer: 120 s for each
+group of four calls, since four run at a time (`resumedToolBudgetMs` in
+`lib/services/chat/pipeline/turnWorkload.ts`, `planTurnBudget`). The model's own wait is never
+shortened, and under the 10 minute ceiling it is the tools that give way. The handler passes the
+loop the moment the tools' share ends (`toolExecutionDeadlineAt`), and a start-and-poll call hands
+its job over to the model at that moment at the latest, so a slow job reaches the model as "still
+running, here is the handle" and never as a stage timeout that loses the handle.
+
+Approvals are not loosened by this. Polls happen only as part of an approved start call, with
+arguments the server builds from the declaration alone; the poll and cancel tools stay listed, and
+a call the model makes to either of them goes through approval as usual. Declare a pair only when
+the poll tool does nothing but read the job that the start call created. The same applies to an
+admin connector whose record names a template surface.
+
+#### The Databricks template
+
+One template, `databricks`, for admins and individuals. An instance is a workspace plus one
+surface, so a person can add several side by side under their own names (for example a Genie
+instance and a SQL instance on the same workspace). Every address is on the workspace host the
+person types (or pastes: the browser's workspace address is reduced to its host name, and its
+`o=` number fills the workspace ID), which must end in `azuredatabricks.net` (Azure), `cloud.databricks.com` (AWS) or
+`gcp.databricks.com` (Google Cloud). Account-wide custom URLs and government or China clouds are
+not accepted; adding one is a new entry in `allowedHostSuffixes`.
+
+| Surface (`key`)                                | Maturity            | Address after the workspace host                                    | OAuth scope     | Tools                                                                                 |
+| ---------------------------------------------- | ------------------- | ------------------------------------------------------------------- | --------------- | ------------------------------------------------------------------------------------- |
+| Genie (`genie`, default)                       | Generally available | `/ai-gateway/mcp-services/system.ai.genie_one_mcp?o=<workspace id>` | `ai-gateway`    | `genie_ask`, `genie_poll_response`, `genie_get_query_result`, `genie_cancel_response` |
+| One Genie agent (`genie-agent`)                | Preview             | `/api/2.0/mcp/genie/<genie agent id>`                               | `genie`         | `query_space_<id>`                                                                    |
+| SQL (`sql`)                                    | Beta                | `/ai-gateway/mcp-services/system.ai.dbsql?o=<workspace id>`         | `ai-gateway`    | `execute_sql`, `execute_sql_read_only`, `poll_sql_result`                             |
+| AI Search index (`ai-search`)                  | Preview             | `/api/2.0/mcp/ai-search/<catalog>/<schema>/<index>`                 | `ai-search`     | one per index                                                                         |
+| Unity Catalog function (`uc-function`)         | Preview             | `/api/2.0/mcp/functions/<catalog>/<schema>/<function>`              | `unity-catalog` | one per function                                                                      |
+| Another MCP server on the workspace (`custom`) | not labelled        | `/<path the person types>?o=<workspace id>`                         | `ai-gateway`    | whatever the server offers                                                            |
+
+`offline_access` is added to every scope list so sign-in returns a refresh token.
+
+The workspace ID is optional. The hosts the template accepts are per-workspace addresses, which
+identify the workspace by themselves ("Per-workspace URLs already identify the workspace, so the o
+parameter is optional for them"), and an AWS or Google Cloud address may show no `o=` at all. Left
+blank, `?o=` is dropped from the address.
+
+The custom surface cannot stand in for one of the others: a server path that is the address of
+Genie, SQL, a Genie agent, an AI Search index or a function is refused and the form names the
+choice to make instead, so SQL cannot be connected without its Beta label, warning and
+acknowledgement.
+
+Sign-in. Databricks has no dynamic client registration for third-party apps, so the template sets
+`allowDynamicClientRegistration: false` and spells the workspace endpoints out
+(`/oidc/v1/authorize`, `/oidc/v1/token`; authorization code with PKCE). A Databricks account admin
+must first add an OAuth app connection (account console, Settings, App connections) with this app's
+callback address (`<app origin>/mcp-oauth-callback`) and the scopes of the surfaces in use.
+UNVERIFIED: which of those scopes the console form offers. The documentation shows `ai-gateway`
+entered there; for `genie`, `ai-search` and `unity-catalog` no page shows a console choice, and
+fine-grained scopes are documented as set through the account API. The setup text says so. The
+client id then comes from the usual places, in the usual order: the user's own OAuth app, then the
+deployment app an admin stored for the `databricks` template key through
+`/api/agent-access/catalog-oauth` (there is no `MCP_OAUTH_*` environment variable for it), never
+registration. A stored deployment app only serves workspaces of the Databricks account it was
+registered in. With no client id available the form says so before any window opens. An admin-authored connector needs a client
+secret, so its app connection must be created with "Generate a client secret"; a user's own app may
+be a public client. A personal access token is offered through the bearer style on every surface;
+the form notes that such tokens are long-lived and links to the token page of the workspace's
+cloud. The documentation supports a token through Unity Gateway ("MCP authentication": "Supported
+through Unity Gateway. Not supported for MCP servers on Databricks Apps"), which covers Genie, SQL
+and registered services. For the workspace endpoints (`/api/2.0/mcp/...`: Genie agent, AI Search,
+functions) the only statement is on "Connect Claude desktop", as a local-testing option ("It works
+for Databricks-provided and registered MCPs, and workspace MCP endpoints"). UNVERIFIED on each
+preview endpoint; a rejected token ends in an authentication error from the workspace.
+
+SQL is Beta. It is labelled Beta in the surface picker and on the connector row, the setup form
+warns that statements can change data unless the workspace blocks writes and that they run on the
+workspace's SQL warehouse at its cost, and the person must tick the acknowledgement once to add
+the instance. The warning says each statement asks for approval and is shown in full "unless you
+choose to always approve the tool", because that is what happens. Tool handling is the ordinary
+one: every call asks (no auto-approval, and no
+always-confirm status either, so a user's own "always approve" rule applies as for any connector),
+and the consent card shows the whole statement (see "Long text arguments on the consent card"
+below). An admin can publish Genie without SQL: they are separate surfaces, hence separate
+connectors with their own access rules.
+
+Start-and-poll pairs are declared for Genie (`genie_ask` then `genie_poll_response` with
+`conversation_id` and `response_id` read from the start result's structured content, status
+`in_progress` meaning "poll again" and `failed` meaning failed, `genie_cancel_response` on an
+abandoned turn) and for SQL (`execute_sql` and `execute_sql_read_only` then `poll_sql_result` with
+`statement_id`, state `PENDING` or `RUNNING` meaning "poll again", `FAILED` or `CANCELED` meaning
+failed, no cancel tool). The other surfaces declare none.
+
+Limits and cost. Calls count against the generic daily connector limit below; there is no
+Databricks limit. Tool definitions are sent only for instances that are on for the chat (enabled in
+settings, not turned off or pinned away in the connector tray), so an unused instance costs no
+tokens. The documented surfaces are small (five tools at most); a custom server can expose any
+number, and no per-group index is built for it.
+
+Not covered: a server hosted as a Databricks App. It lives on its own app hostname, takes scopes
+chosen per app and accepts no personal access tokens, so it needs its own surface (an app host
+field, the app host suffixes and a per-instance scope). Silent Microsoft Entra sign-in for Azure
+Databricks is not built.
+
+Facts above were read from the vendor's public documentation in December 2026 and are cited beside
+each value in `config/mcpConnectorPresets.ts`. Still to be checked against a real workspace with a
+registered client id:
+
+- That sign-in completes against `/oidc/v1/authorize` and `/oidc/v1/token` with this app's callback
+  and PKCE, that the listed scopes are accepted for a custom app connection, and that the refresh
+  token works (default lifetime 7 days, set on the app connection).
+- That each address answers the MCP handshake over streamable HTTP, and which tools it lists.
+- The real shape of Genie and SQL results (handles and status where the template reads them), and
+  the arguments `genie_cancel_response` takes (the documentation does not list them; it is called
+  with the poll arguments).
+- Whether the Genie agent surface needs polling. The documentation names no poll tool for it, so
+  no pair is declared.
+- Answer times against the 120 s per-call budget.
+- That a personal access token is accepted on each preview endpoint (Genie agent, AI Search,
+  functions), and on Genie and SQL through Unity Gateway.
+- Which scopes the account console's app connection form offers, and how `genie`, `ai-search` and
+  `unity-catalog` are set when it does not offer them.
+- That an address without `?o=` answers on a per-workspace host of each cloud.
+- Whether a path other than a Unity Gateway service works on the custom surface with the
+  `ai-gateway` scope, and whether the `o` parameter is accepted on such a path.
+
+### Long text arguments on the consent card
+
+The approval card (`components/Chat/ChatMessages/ApprovalConsentCard.tsx`) shows a tool call's
+arguments as indented JSON. A top-level string argument that has a line break or is at least 120
+characters long (a SQL statement, a prompt) is taken out of the JSON and shown whole under its
+argument name, with its real line breaks, wrapped, in a block that scrolls and can be focused from
+the keyboard (`splitLongTextArguments` in `lib/utils/shared/chat/formatToolArguments.ts`). Nothing
+is shortened. This applies to every connector.
+
+### Tool results
+
+`lib/services/mcp/McpClientService.ts` turns a tool result into text. A result with a text block
+reads as its text blocks. A result without one is rendered from its `structuredContent` as compact
+JSON, followed by the text of embedded resources; other blocks are named (`[image content]`). The
+existing caps apply to that text as to any other: 60,000 characters to the model, 30,000 in the
+tool record.
+
+### Daily connector tool-call limit
+
+`feature.mcp.toolCallsPerDay` (`config/limits.ts`, in the "Connectors (MCP)" group of the admin
+limits page) counts calls to remote connectors across all of them. It is unlimited until an admin
+sets a figure: the key meters every remote connector, including the curated and admin connectors
+people already use, so it ships without a cap of its own. It is charged in
+`toolLoopCore.ts` once per approved call, immediately before the call is sent: denied or
+unanswered calls, calls whose arguments cannot be parsed, and calls whose connector cannot be
+reached cost nothing, and a start call with its polls costs one. Over the limit the call is not
+made and the model is told "Daily connector tool limit reached"; the chat continues. Microsoft 365
+tools keep their own `feature.m365.*` limits and are not counted here.
 
 ### Known limitations (connectors)
 
