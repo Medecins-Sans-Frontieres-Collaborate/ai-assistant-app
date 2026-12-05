@@ -45,8 +45,10 @@ import {
   unauthorizedResponse,
 } from '@/lib/utils/server/api/apiResponse';
 import { sanitizeForLog } from '@/lib/utils/server/log/logSanitization';
+import { findTemplateSurface } from '@/lib/utils/shared/mcp/connectorTemplate';
 
 import { auth } from '@/auth';
+import { getConnectorTemplate } from '@/config/mcpConnectorPresets';
 import { randomUUID } from 'crypto';
 import { z } from 'zod';
 
@@ -97,6 +99,13 @@ const connectorFieldsSchema = z
     oauthAuthorizationUrl: z.string().trim().max(2000).optional(),
     oauthTokenUrl: z.string().trim().max(2000).optional(),
     oauthRefreshUrl: z.string().trim().max(2000).optional(),
+    /**
+     * The template and surface the editor started from, when it did. Both or
+     * neither, and both must name something admins may use. The URL is NOT
+     * re-derived from them: an admin connector keeps the admin host rules.
+     */
+    templateKey: z.string().trim().min(1).max(64).optional(),
+    templateSurfaceKey: z.string().trim().min(1).max(64).optional(),
   })
   .strict();
 
@@ -134,6 +143,24 @@ function validateConnectorFields(
   }
   if (fields.tokenHelpUrl && !isHttpsPublicShapedUrl(fields.tokenHelpUrl)) {
     return 'tokenHelpUrl must be an https URL pointing at a public host';
+  }
+  if (
+    (fields.templateKey === undefined) !==
+    (fields.templateSurfaceKey === undefined)
+  ) {
+    return 'templateKey and templateSurfaceKey must be provided together';
+  }
+  if (
+    fields.templateKey !== undefined &&
+    fields.templateSurfaceKey !== undefined
+  ) {
+    const template = getConnectorTemplate(fields.templateKey);
+    if (
+      !template?.audiences.includes('admin') ||
+      !findTemplateSurface(template, fields.templateSurfaceKey)
+    ) {
+      return 'Unknown connector template or surface';
+    }
   }
 
   if (fields.authStyle !== 'oauth') {
@@ -393,6 +420,8 @@ export async function POST(request: NextRequest) {
       oauthAuthorizationUrl: parsed.data.oauthAuthorizationUrl,
       oauthTokenUrl: parsed.data.oauthTokenUrl,
       oauthRefreshUrl: parsed.data.oauthRefreshUrl,
+      templateKey: parsed.data.templateKey,
+      templateSurfaceKey: parsed.data.templateSurfaceKey,
       createdBy: userMail,
       createdAt: now,
       updatedBy: userMail,
@@ -580,6 +609,11 @@ export async function PUT(request: NextRequest) {
       oauthAuthorizationUrl: parsed.data.oauthAuthorizationUrl,
       oauthTokenUrl: parsed.data.oauthTokenUrl,
       oauthRefreshUrl: parsed.data.oauthRefreshUrl,
+      // Create-time facts: the editor only offers templates on create, so an
+      // update that does not mention them keeps what is stored.
+      templateKey: parsed.data.templateKey ?? existing.connector.templateKey,
+      templateSurfaceKey:
+        parsed.data.templateSurfaceKey ?? existing.connector.templateSurfaceKey,
       updatedBy: userMail,
       updatedAt: now,
     };
