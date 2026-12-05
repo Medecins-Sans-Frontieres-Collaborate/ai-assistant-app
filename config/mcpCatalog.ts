@@ -1,4 +1,21 @@
-import { MCP_SERVER_ID_PATTERN, McpServerRequestEntry } from '@/types/mcp';
+import {
+  TemplateExpansionErrorCode,
+  TemplateFieldErrorCode,
+  expandConnectorTemplate,
+  findTemplateSurface,
+} from '@/lib/utils/shared/mcp/connectorTemplate';
+
+import {
+  MCP_SERVER_ID_PATTERN,
+  McpServerRequestEntry,
+  McpTemplateReference,
+} from '@/types/mcp';
+
+import {
+  McpConnectorTemplate,
+  McpConnectorTemplateSurface,
+  getConnectorTemplate,
+} from '@/config/mcpConnectorPresets';
 
 /**
  * Curated MCP server catalog — the server-authoritative source of truth for
@@ -155,6 +172,25 @@ export const MCP_CATALOG: Record<string, McpCatalogEntry> = {
   },
 };
 
+/** Which template surface a resolved server was made from. */
+export interface McpTemplateSurfaceRef {
+  templateKey: string;
+  surfaceKey: string;
+}
+
+/**
+ * Sign-in rules for a user's template instance, derived server-side from the
+ * template. The OAuth routes read these instead of anything in the request.
+ */
+export interface McpTemplateOauthPolicy {
+  /** False when the template does not offer OAuth at all. */
+  allowed: boolean;
+  /** Scopes for the authorization request (the surface's). */
+  scopes: readonly string[];
+  /** False: without a client id, sign-in must refuse to start. */
+  allowDynamicClientRegistration: boolean;
+}
+
 /** A server entry after catalog resolution — safe to hand to the MCP client. */
 export interface ResolvedMcpServer {
   id: string;
@@ -174,9 +210,10 @@ export interface ResolvedMcpServer {
   provenance?: 'builtin';
   authToken?: string;
   /**
-   * Admin-stored OAuth endpoints (connectors only) — used INSTEAD of RFC
-   * 9728/8414 discovery for providers that publish no metadata (NetSuite).
-   * Server-resolved from the connector record, never client-supplied.
+   * Explicit OAuth endpoints, used INSTEAD of RFC 9728/8414 discovery for
+   * providers that publish no metadata (NetSuite). Two sources, both
+   * server-side: an admin connector record, or a template's endpoint
+   * templates expanded with validated field values. Never client-supplied.
    */
   oauthEndpoints?: {
     authorizationUrl: string;
@@ -184,6 +221,25 @@ export interface ResolvedMcpServer {
     /** Defaults to tokenUrl when absent. */
     refreshUrl?: string;
   };
+  /**
+   * The template surface this server came from: set for a user's template
+   * instance, and for an admin connector whose record names its template.
+   * Read through getServerTemplateSurface for the surface's metadata.
+   */
+  templateSurface?: McpTemplateSurfaceRef;
+  /**
+   * Set ONLY for a user's template instance (never for admin connectors,
+   * whose record carries its own client and scopes).
+   */
+  oauthPolicy?: McpTemplateOauthPolicy;
+  /**
+   * Set only on the builtin server that carries m365_open: the Microsoft
+   * 365 groups this turn offers the user, which the system prompt lists
+   * (mcpSystemContext.ts) and m365_open declares. Server-computed from the
+   * user's consent, never client-supplied. Absent: the consent is not
+   * known and the whole catalog is described.
+   */
+  offeredGroups?: readonly string[];
 }
 
 export interface ResolveMcpServersOptions {
@@ -209,13 +265,127 @@ export interface ResolveMcpServersOptions {
   resolveConnector?: (connectorId: string) => ResolvedMcpServer | null;
 }
 
+/** The server-derived parts of a user's template instance. */
+export type TemplateInstanceResolution =
+  | {
+      ok: true;
+      url: string;
+      transport: 'streamable-http' | 'sse';
+      auth: McpCatalogAuth;
+      oauthEndpoints?: ResolvedMcpServer['oauthEndpoints'];
+      templateSurface: McpTemplateSurfaceRef;
+      oauthPolicy: McpTemplateOauthPolicy;
+    }
+  | {
+      ok: false;
+      code: TemplateExpansionErrorCode | 'unknown_template' | 'url_rejected';
+      fieldErrors?: Record<string, TemplateFieldErrorCode>;
+    };
+
+/**
+ * Rebuilds a user's template instance from the template. The single
+ * server-side source of such an instance's URL, OAuth endpoints and scopes:
+ * the reference carries keys and field values only, and nothing else the
+ * client sent (a `url`, an endpoint, a scope) is consulted.
+ *
+ * Order of checks: the template and surface must exist and be offered to
+ * individuals; every field value must pass its kind and pattern; the built
+ * URLs must match the template's allowed host suffixes; and the result must
+ * then pass the same URL guard as an arbitrary server (`isAllowedUrl`:
+ * https, public-shaped host). The DNS check and the redirect refusal apply
+ * at connection time because the instance resolves as untrusted.
+ *
+ * @param reference - Template key, surface key and field values (untrusted).
+ * @param isAllowedUrl - The arbitrary-server URL guard.
+ * @returns The derived config, or a failure code a form can explain.
+ */
+export function resolveTemplateInstance(
+  reference: McpTemplateReference,
+  isAllowedUrl: (url: string) => boolean,
+): TemplateInstanceResolution {
+  const template = getConnectorTemplate(reference.key);
+  if (!template) return { ok: false, code: 'unknown_template' };
+
+  const expansion = expandConnectorTemplate(template, {
+    surfaceKey: reference.surface,
+    fieldValues: reference.fields,
+    audience: 'individual',
+  });
+  if (!expansion.ok) {
+    return {
+      ok: false,
+      code: expansion.code,
+      ...(expansion.fieldErrors ? { fieldErrors: expansion.fieldErrors } : {}),
+    };
+  }
+
+  const endpoints = expansion.oauthEndpoints;
+  const urls = [
+    expansion.url,
+    ...(endpoints
+      ? [endpoints.authorizationUrl, endpoints.tokenUrl, endpoints.refreshUrl]
+      : []),
+  ].filter((url): url is string => url !== undefined);
+  if (!urls.every(isAllowedUrl)) return { ok: false, code: 'url_rejected' };
+
+  const offersCredential = template.authStyles.some(
+    (style) => style !== 'none',
+  );
+  return {
+    ok: true,
+    url: expansion.url,
+    transport: expansion.transport,
+    // A pasted token and an OAuth access token are both relayed as a Bearer
+    // credential, so one style covers every authenticated template.
+    auth: offersCredential ? { style: 'bearer' } : { style: 'none' },
+    ...(endpoints ? { oauthEndpoints: endpoints } : {}),
+    templateSurface: {
+      templateKey: template.key,
+      surfaceKey: expansion.surface.key,
+    },
+    oauthPolicy: {
+      allowed: template.authStyles.includes('oauth'),
+      scopes: expansion.oauthScopes,
+      allowDynamicClientRegistration: template.allowDynamicClientRegistration,
+    },
+  };
+}
+
+/**
+ * The template and surface a resolved server was made from, for generic
+ * mechanisms that read surface metadata (maturity, start-and-poll pairs).
+ *
+ * @param server - A resolved server, or just its `templateSurface`.
+ * @returns The definitions, or null when the server did not come from a
+ *   template or its template or surface no longer exists.
+ */
+export function getServerTemplateSurface(
+  server: Pick<ResolvedMcpServer, 'templateSurface'>,
+): {
+  template: McpConnectorTemplate;
+  surface: McpConnectorTemplateSurface;
+} | null {
+  if (!server.templateSurface) return null;
+  const template = getConnectorTemplate(server.templateSurface.templateKey);
+  if (!template) return null;
+  const surface = findTemplateSurface(
+    template,
+    server.templateSurface.surfaceKey,
+  );
+  return surface ? { template, surface } : null;
+}
+
 /**
  * Maps client-sent server entries to executable configs.
  *
  * - `catalogKey` present: url/transport/auth ALWAYS come from the catalog;
  *   any client-sent url is ignored (spoof-proofing). Unknown keys drop.
- * - No `catalogKey`: kept only when custom servers are allowed AND the URL
- *   passes the injected guard.
+ * - `template` present: url, OAuth endpoints and scopes ALWAYS come from the
+ *   template (see resolveTemplateInstance); any client-sent url is ignored.
+ *   It is still a user-added server, so it needs `allowCustom` and resolves
+ *   as untrusted.
+ * - Neither: kept only when custom servers are allowed AND the URL passes
+ *   the injected guard.
  *
  * Invalid entries are dropped silently (mirrors /api/agents' degrade-don't-
  * fail handling of invalid sources); the chat must never break because one
@@ -272,6 +442,36 @@ export function resolveMcpServers(
     }
 
     if (!options.allowCustom) continue;
+
+    if (entry.template !== undefined) {
+      // Rejected values drop the entry. Never fall through to the free-URL
+      // branch: a template instance must not become reachable through a
+      // `url` the client sent alongside the reference.
+      const instance = resolveTemplateInstance(
+        entry.template,
+        options.isAllowedCustomUrl,
+      );
+      if (!instance.ok) continue;
+      seenIds.add(entry.id);
+      resolved.push({
+        id: entry.id,
+        label: entry.name,
+        url: instance.url,
+        transport: instance.transport,
+        auth: instance.auth,
+        // Constrained to the template's hosts, but still a host the user
+        // named: it gets the DNS check and the redirect refusal.
+        trusted: false,
+        authToken: instance.auth.style === 'none' ? undefined : entry.authToken,
+        ...(instance.oauthEndpoints
+          ? { oauthEndpoints: instance.oauthEndpoints }
+          : {}),
+        templateSurface: instance.templateSurface,
+        oauthPolicy: instance.oauthPolicy,
+      });
+      continue;
+    }
+
     if (!entry.url || !options.isAllowedCustomUrl(entry.url)) continue;
     seenIds.add(entry.id);
     resolved.push({
