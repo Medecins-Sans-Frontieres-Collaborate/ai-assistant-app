@@ -33,6 +33,8 @@ import {
   getTranscriptionLanguageByCode,
   getTranscriptionLanguageMetadata,
   getUnofficialTranscriptionLanguages,
+  isSpeakerSeparationOffered,
+  speakerSeparationSelection,
 } from '@/lib/constants/transcriptionLanguages';
 
 /**
@@ -145,13 +147,34 @@ export const TranscriptionOptions: FC<TranscriptionOptionsProps> = ({
   const languageId = useId();
   const engineId = `${languageId}-engine`;
   const warningId = `${languageId}-warning`;
+  const speakersId = `${languageId}-speakers`;
+  const speakersHintId = `${languageId}-speakers-hint`;
   // Azure Speech is offered only for languages it natively covers; the
   // engine choice resets when the language changes, so a stale azureSpeech
   // selection never applies to an unmapped language.
   const speechAvailable =
     getAzureSpeechLocales(filePreview.transcriptionLanguage).length > 0;
+  // Speaker separation exists only on Azure Speech, which needs a language
+  // it covers. The choice is offered while that is still reachable (no
+  // language yet, or a covered one); while no language is chosen a hint says
+  // one is needed, so the choice never fails silently.
+  const speakerSeparationOffered = isSpeakerSeparationOffered(
+    filePreview.transcriptionLanguage,
+  );
+  const separateSpeakers =
+    speakerSeparationOffered && filePreview.separateSpeakers === true;
+  // A recording known to have several speakers (a Teams import): separation
+  // switches on when a covered language is chosen, and the hint says so.
+  const speakerSeparationSuggested =
+    speakerSeparationOffered && filePreview.speakerSeparationSuggested === true;
+  const speakersNeedLanguage =
+    (separateSpeakers || speakerSeparationSuggested) && !speechAvailable;
+  // The engine that will transcribe. Speaker separation implies Azure Speech
+  // without overwriting the user's own selection (`transcriptionEngine`), so
+  // turning separation off shows their selection again.
   const engine =
-    speechAvailable && filePreview.transcriptionEngine === 'azureSpeech'
+    speechAvailable &&
+    (filePreview.transcriptionEngine === 'azureSpeech' || separateSpeakers)
       ? 'azureSpeech'
       : 'whisper';
   const languageMetadata = getTranscriptionLanguageMetadata(
@@ -178,9 +201,21 @@ export const TranscriptionOptions: FC<TranscriptionOptionsProps> = ({
 
   const handleLanguageChange = (e: ChangeEvent<HTMLSelectElement>) => {
     const value = e.target.value;
+    const language = value || undefined;
+    // Speaker separation survives a language change that can still honour
+    // it. A suggested separation (a Teams recording) switches on with the
+    // first language that can run it. The engine selection resets with the
+    // language, as it always has.
+    const keepSpeakers =
+      filePreview.separateSpeakers === true &&
+      isSpeakerSeparationOffered(language);
+    const acceptSuggestion =
+      filePreview.speakerSeparationSuggested === true &&
+      getAzureSpeechLocales(language).length > 0;
     updateFilePreview({
-      transcriptionLanguage: value || undefined,
+      transcriptionLanguage: language,
       transcriptionEngine: undefined,
+      separateSpeakers: keepSpeakers || acceptSuggestion ? true : undefined,
     });
   };
 
@@ -188,6 +223,28 @@ export const TranscriptionOptions: FC<TranscriptionOptionsProps> = ({
     const value = e.target.value;
     updateFilePreview({
       transcriptionEngine: value === 'azureSpeech' ? 'azureSpeech' : undefined,
+      // Whisper cannot separate speakers: choosing it drops the choice, and
+      // a suggestion with it.
+      ...(value !== 'azureSpeech' && {
+        separateSpeakers: undefined,
+        speakerSeparationSuggested: undefined,
+      }),
+    });
+  };
+
+  const handleSeparateSpeakersChange = (e: ChangeEvent<HTMLInputElement>) => {
+    if (e.target.checked) {
+      updateFilePreview(
+        speakerSeparationSelection(filePreview.transcriptionLanguage),
+      );
+      return;
+    }
+    // Turning it off is the user's decision: a suggestion must not switch it
+    // back on. The engine selection was never touched by this option, so the
+    // selector shows the user's own choice again.
+    updateFilePreview({
+      separateSpeakers: undefined,
+      speakerSeparationSuggested: undefined,
     });
   };
 
@@ -281,6 +338,44 @@ export const TranscriptionOptions: FC<TranscriptionOptionsProps> = ({
             size={12}
             className="absolute end-2 top-1/2 -translate-y-1/2 pointer-events-none text-gray-500"
           />
+        </div>
+      )}
+
+      {/* Speaker separation: a real checkbox, so it is keyboard operable and
+          announced with its state; the hint is tied to it for screen readers. */}
+      {speakerSeparationOffered && (
+        <div>
+          <label
+            htmlFor={speakersId}
+            className="flex min-h-11 cursor-pointer items-center gap-2 text-xs text-gray-900 dark:text-gray-100"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <input
+              id={speakersId}
+              type="checkbox"
+              checked={separateSpeakers}
+              onChange={handleSeparateSpeakersChange}
+              aria-describedby={
+                speakersNeedLanguage ? speakersHintId : undefined
+              }
+              className="h-4 w-4 shrink-0 cursor-pointer rounded border-gray-300 text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-gray-600"
+            />
+            <span>{t('transcription.separateSpeakersLabel')}</span>
+          </label>
+          {speakersNeedLanguage && (
+            <p
+              id={speakersHintId}
+              role="status"
+              className="flex items-start gap-1 text-xs text-amber-900 dark:text-amber-200"
+            >
+              <IconInfoCircle
+                size={12}
+                aria-hidden="true"
+                className="mt-0.5 flex-shrink-0"
+              />
+              <span>{t('transcription.separateSpeakersLanguageHint')}</span>
+            </p>
+          )}
         </div>
       )}
 
