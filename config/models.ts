@@ -119,6 +119,16 @@ const STATIC_LIST_EXCLUSIONS: string[] = [
   OpenAIModelID.DEEPSEEK_V4_FLASH,
   OpenAIModelID.LLAMA_4_SCOUT,
   OpenAIModelID.LLAMA_3_3_70B,
+  // Catalog-only metadata (2026-12-05): offered by Azure, deployed nowhere yet.
+  OpenAIModelID.GPT_6_LUNA,
+  OpenAIModelID.GPT_6_1_TERRA,
+  OpenAIModelID.GPT_6_2_SOL,
+  OpenAIModelID.GPT_6_2_ASTRA,
+  OpenAIModelID.CLAUDE_OPUS_5_5,
+  OpenAIModelID.CLAUDE_SONNET_5_5,
+  OpenAIModelID.CLAUDE_HAIKU_5_5,
+  OpenAIModelID.CLAUDE_FABLE_5_2,
+  OpenAIModelID.KIMI_K3_1_PRO,
 ];
 
 const modelConfigs: Record<Environment, EnvironmentConfig> = {
