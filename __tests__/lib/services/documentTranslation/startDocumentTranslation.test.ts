@@ -492,6 +492,8 @@ describe('the batch path, for a PDF', () => {
       sourceLanguage: undefined,
       glossaryUrl: expect.stringContaining(`${base}_glossary.tsv?sp=rl`),
       glossaryFormat: 'tsv',
+      // The submit's own time limit (BATCH_SUBMIT_TIMEOUT_MS).
+      signal: expect.any(AbortSignal),
     });
     const record = JSON.parse(mockUpload.mock.calls[3][2] as string);
     expect(record).toEqual({
@@ -679,12 +681,64 @@ describe('a request that is stopped', () => {
     expect(mockTranslateDocument.mock.calls[0][2]).toMatchObject({
       signal: stop.signal,
     });
+  });
+
+  it('bounds the batch submit with its own time limit, not the stop signal', async () => {
+    const stop = new AbortController();
     await startDocumentTranslation(
       inputFor('Contrat.pdf', { signal: stop.signal }),
     );
-    expect(mockSubmitBatch.mock.calls[0][0]).toMatchObject({
-      signal: stop.signal,
-    });
+    const submitSignal = mockSubmitBatch.mock.calls[0][0].signal;
+    expect(submitSignal).toBeInstanceOf(AbortSignal);
+    expect(submitSignal).not.toBe(stop.signal);
+    // The caller's stop does not reach a request that may already have
+    // been accepted.
+    stop.abort(new Error('client went away'));
+    expect(submitSignal.aborted).toBe(false);
+  });
+
+  it('keeps a batch that was stopped while it was being submitted: the job runs, so it is charged and returned', async () => {
+    const stop = new AbortController();
+    let accept!: (operationId: string) => void;
+    mockSubmitBatch.mockImplementation(
+      () =>
+        new Promise<string>((resolve) => {
+          accept = resolve;
+        }),
+    );
+    const starting = startDocumentTranslation(
+      inputFor('Contrat.pdf', { signal: stop.signal }),
+    );
+    await vi.waitFor(() => expect(mockSubmitBatch).toHaveBeenCalled());
+
+    stop.abort(new Error('deadline passed'));
+    accept('operation-after-stop');
+    const started = await starting;
+
+    expect(isPendingDocumentTranslation(started)).toBe(true);
+    expect(jobsRollback).not.toHaveBeenCalled();
+    expect(pagesRollback).not.toHaveBeenCalled();
+  });
+
+  it('gives everything back when the submit itself fails after a stop', async () => {
+    const stop = new AbortController();
+    let refuse!: (error: Error) => void;
+    mockSubmitBatch.mockImplementation(
+      () =>
+        new Promise<string>((_, reject) => {
+          refuse = reject;
+        }),
+    );
+    const failure = failureOf(inputFor('Contrat.pdf', { signal: stop.signal }));
+    await vi.waitFor(() => expect(mockSubmitBatch).toHaveBeenCalled());
+
+    stop.abort(new Error('deadline passed'));
+    refuse(new Error('Batch translation submit failed: HTTP 503'));
+    const error = await failure;
+
+    expect(error.code).toBe('TRANSLATION_FAILED');
+    expect(jobsRollback).toHaveBeenCalledTimes(1);
+    expect(pagesRollback).toHaveBeenCalledTimes(1);
   });
 
   it('stores nothing when the Translator answers after the stop', async () => {
