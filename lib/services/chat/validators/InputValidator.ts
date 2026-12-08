@@ -389,40 +389,101 @@ const ExtractionRequestSchema = z
 /** Longest file name kept from a client-sent file entry. */
 const MAX_FILENAME_CHARS = 255;
 
+/** Longest extension kept when a long name is cut (".docx", ".xliff"). */
+const MAX_KEPT_EXTENSION_CHARS = 16;
+
+/** The name used when nothing of a file's own name or address is usable. */
+const UNNAMED_FILE = 'file';
+
+/**
+ * Cuts a name to MAX_FILENAME_CHARS without losing its extension: the stem
+ * is shortened and the extension kept, because the extension is what
+ * decides how a file is treated (whether it can be translated, how it is
+ * read). Cut on whole characters, so no surrogate pair is split.
+ */
+const cutFilename = (name: string): string => {
+  if (name.length <= MAX_FILENAME_CHARS) return name;
+  const dot = name.lastIndexOf('.');
+  const extension =
+    dot > 0 && name.length - dot <= MAX_KEPT_EXTENSION_CHARS
+      ? name.slice(dot)
+      : '';
+  let stem = '';
+  for (const character of extension ? name.slice(0, dot) : name) {
+    if (stem.length + character.length + extension.length > MAX_FILENAME_CHARS)
+      break;
+    stem += character;
+  }
+  return stem + extension;
+};
+
 /**
  * A client-sent file name brought within the bounds a message attachment's
  * name must meet (isSafeFilename, MAX_FILENAME_CHARS): control characters
- * and path separators are removed and the rest is cut to length.
+ * and path separators are removed and the rest is cut to length, keeping
+ * the extension.
  *
  * Used where the name is required, so an odd one cannot be dropped the way
  * the optional message field drops it, and rejecting it would refuse the
  * whole chat request over a stored file's name.
+ *
+ * @returns The safe name; empty when no character of it could be kept.
  */
 const toSafeFilename = (name: string): string =>
-  Array.from(name)
-    .filter((character) => isSafeFilename(character))
-    .join('')
-    .slice(0, MAX_FILENAME_CHARS);
+  cutFilename(
+    Array.from(name)
+      .filter((character) => isSafeFilename(character))
+      .join(''),
+  );
 
-const ActiveFileSchema = z.object({
-  id: z.string(),
-  url: urlOrDataUrl('Invalid file URL'),
-  // The name is repeated to the model (the active-file context, the
-  // translation tool's file list), so it gets the same bounds as a message
-  // attachment's name.
-  originalFilename: z.string().transform(toSafeFilename),
-  addedAt: z.string(),
-  sourceMessageId: z.string(),
-  status: z.enum(['idle', 'processing', 'ready', 'error']),
-  lastUsedAt: z.string().optional(),
-  errorMessage: z.string().optional(),
-  pinned: z.boolean().optional(),
-  autoPinned: z.boolean().optional(),
-  processedContent: ActiveFileProcessedContentSchema.optional(),
-  mimeType: z.string().optional(),
-  sizeBytes: z.number().int().nonnegative().optional(),
-  sha256: z.string().optional(),
-});
+/**
+ * The name a file has at its address: the last path segment of its URL,
+ * made safe. For an active file whose own name had nothing usable in it.
+ *
+ * @returns The name, or UNNAMED_FILE when the URL gives none (a data URL,
+ *   an address without a path segment).
+ */
+const filenameFromUrl = (url: string): string => {
+  if (url.startsWith('data:')) return UNNAMED_FILE;
+  // Read from the text: stored files have app-relative addresses
+  // (/api/file/<name>), which the URL parser refuses without a base.
+  const path = url.split(/[?#]/, 1)[0];
+  let segment = path.split('/').filter(Boolean).pop() ?? '';
+  try {
+    segment = decodeURIComponent(segment);
+  } catch {
+    // A malformed escape: the segment is used as it is written.
+  }
+  return toSafeFilename(segment) || UNNAMED_FILE;
+};
+
+const ActiveFileSchema = z
+  .object({
+    id: z.string(),
+    url: urlOrDataUrl('Invalid file URL'),
+    // The name is repeated to the model (the active-file context, the
+    // translation tool's file list), so it gets the same bounds as a message
+    // attachment's name.
+    originalFilename: z.string().transform(toSafeFilename),
+    addedAt: z.string(),
+    sourceMessageId: z.string(),
+    status: z.enum(['idle', 'processing', 'ready', 'error']),
+    lastUsedAt: z.string().optional(),
+    errorMessage: z.string().optional(),
+    pinned: z.boolean().optional(),
+    autoPinned: z.boolean().optional(),
+    processedContent: ActiveFileProcessedContentSchema.optional(),
+    mimeType: z.string().optional(),
+    sizeBytes: z.number().int().nonnegative().optional(),
+    sha256: z.string().optional(),
+  })
+  // A name with nothing usable in it is replaced by the one at the file's
+  // address: the pipeline never sees an active file without a name.
+  .transform((file) =>
+    file.originalFilename
+      ? file
+      : { ...file, originalFilename: filenameFromUrl(file.url) },
+  );
 
 /**
  * Zod schema for the main chat request body.
