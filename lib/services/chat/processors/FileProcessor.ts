@@ -2,6 +2,7 @@ import { createBlobStorageClient } from '@/lib/services/blobStorageFactory';
 import { FileProcessingService } from '@/lib/services/chat';
 import { guardTranscriptionMinutes } from '@/lib/services/limits/transcriptionBudget';
 import { getAzureMonitorLogger } from '@/lib/services/observability';
+import { findSpeakerSeparationBlocker } from '@/lib/services/transcription/speakerSeparationGate';
 
 import { FILE_SIZE_LIMITS, WHISPER_MAX_SIZE } from '@/lib/utils/app/const';
 import type { TranscriptMetadata } from '@/lib/utils/app/metadata';
@@ -30,7 +31,6 @@ import {
   FAST_TRANSCRIPTION_MAX_SIZE,
   getFastTranscriptionService,
 } from '../../transcription/fastTranscriptionService';
-import { findSpeakerSeparationBlocker } from '../../transcription/speakerSeparationGate';
 import { TranscriptionServiceFactory } from '../../transcriptionService';
 import {
   nativeInterpreterPlanned,
@@ -627,6 +627,19 @@ export class FileProcessor extends BasePipelineStage {
                         `[FileProcessor] Azure Speech failed a request with speaker separation; ` +
                           `transcribing without it: ${sanitizeForLog(fastError)}`,
                       );
+                      // The engine the user chose comes before Whisper:
+                      // the same request without separation. Its failure
+                      // is a plain Azure Speech failure and is thrown.
+                      if (plainAzureSpeechUsable) {
+                        transcript = await fastService.transcribe(
+                          fileToTranscribe,
+                          {
+                            language: file.transcriptionLanguage,
+                            signal: context.stageSignal,
+                          },
+                        );
+                        transcribedByAzureSpeech = true;
+                      }
                     }
                   }
 
