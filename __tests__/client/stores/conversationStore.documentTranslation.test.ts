@@ -196,6 +196,44 @@ describe('settleDocumentTranslation', () => {
     expect(other.updatedAt).not.toBe(SEEDED_AT);
   });
 
+  it('stores an expired job without marking the conversation as updated', () => {
+    useConversationStore.setState({
+      conversations: [
+        conversation('conv-old', [
+          user,
+          group(0, [call('c', pending(JOB_ID))]),
+        ]),
+      ],
+    });
+    const expired = {
+      ...failed(JOB_ID),
+      failureCode: 'job_not_found' as const,
+    };
+
+    expect(settle(JOB_ID, expired)).toBe(true);
+
+    expect(storedTranslation('conv-old', 1, 0, 0)).toEqual(expired);
+    expect(useConversationStore.getState().conversations[0].updatedAt).toBe(
+      SEEDED_AT,
+    );
+  });
+
+  it('marks the conversation as updated for any other failure', () => {
+    useConversationStore.setState({
+      conversations: [
+        conversation('conv-1', [user, group(0, [call('c', pending(JOB_ID))])]),
+      ],
+    });
+    const failure = failed(JOB_ID);
+    expect(failure.failureCode).not.toBe('job_not_found');
+
+    expect(settle(JOB_ID, failure)).toBe(true);
+
+    expect(useConversationStore.getState().conversations[0].updatedAt).not.toBe(
+      SEEDED_AT,
+    );
+  });
+
   it('finds the record in a reply version that is not the one shown', () => {
     useConversationStore.setState({
       conversations: [
