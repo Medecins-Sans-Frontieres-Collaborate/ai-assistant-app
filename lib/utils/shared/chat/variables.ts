@@ -293,63 +293,140 @@ export const promptSegments = (
   return segments;
 };
 
-/** Longest stretch of text kept either side of a variable in its context. */
+/** Longest stretch kept either side of a variable in its context. */
 const CONTEXT_SIDE_CHARS = 60;
 
-/** Ends a sentence: a stop followed by a space or the end, or a line break. */
-const SENTENCE_END = /[.!?](?=\s|$)|\n/g;
-
-/** Total length of the segments' text. */
-const segmentsLength = (segments: PromptSegment[]): number =>
-  segments.reduce((sum, segment) => sum + segment.text.length, 0);
+/**
+ * Ends a sentence. In order: a mark that always does (CJK); a mark that does
+ * before a space or the end; a full stop, only when what follows starts a
+ * sentence (a capital, a letter of a script without capitals, an opening
+ * quote or bracket); a line break.
+ *
+ * A full stop before a small letter, a digit or a variable is taken for an
+ * abbreviation ("e.g. nurses", "approx. 200", "Dr. {{name}}"): cutting
+ * there leaves a fragment. See also TITLE_BEFORE_STOP.
+ */
+const SENTENCE_END =
+  /[。！？]|[!?؟।။።](?=\s|$)|\.(?=\s+(?:\p{Lu}|\p{Lo}|["'“«([]))|\n/gu;
 
 /**
- * Where a variable sits in its prompt: the sentence (or line) around its
- * first use, as segments (see promptSegments). Either side longer than
- * CONTEXT_SIDE_CHARS is shortened at a word, with an ellipsis. This is
- * what tells a person what a variable is for.
+ * A short capitalised word at the end of a text: before a full stop it is
+ * taken for a title or an abbreviation ("Dr. Smith", "Mme. Diallo",
+ * "No. 5"), not the end of a sentence. Words all in capitals ("the UN.")
+ * do end one.
+ */
+const TITLE_BEFORE_STOP = /(?:^|[^\p{L}])\p{Lu}\p{Ll}{0,2}$/u;
+
+/** Where the sentences of a text end (SENTENCE_END), in order. */
+function sentenceEnds(text: string): { index: number; mark: string }[] {
+  return [...text.matchAll(SENTENCE_END)]
+    .map((end) => ({ index: end.index ?? 0, mark: end[0] }))
+    .filter(
+      (end) =>
+        end.mark !== '.' || !TITLE_BEFORE_STOP.test(text.slice(0, end.index)),
+    );
+}
+
+/** The end of a line that introduces what is on the next one. */
+const LABEL_LINE_END = /[:：]\s*$/;
+
+/** Markdown that opens a line: a heading, a list item, a quote. */
+const LINE_MARKER = /^\s*(?:#{1,6}|[-*+>]|\d+[.)])\s+/;
+
+/** Markdown emphasis and code marks. */
+const INLINE_MARKS = /\*\*|`/g;
+
+/** A variable as a context shows it: its name in words, in brackets. */
+export const variablePlaceholder = (name: string): string =>
+  `[${humanizeVariableName(name)}]`;
+
+/** Length of the segments as a context shows them. */
+const shownLength = (segments: PromptSegment[]): number =>
+  segments.reduce(
+    (sum, segment) =>
+      sum +
+      (segment.kind === 'text'
+        ? segment.text.length
+        : variablePlaceholder(segment.name).length),
+    0,
+  );
+
+/**
+ * Where a variable sits in its prompt: the sentence (or line) around it, as
+ * segments (see promptSegments). This is what tells a person what a
+ * variable is for.
+ *
+ * - Variables are meant to be shown by name (variablePlaceholder), not by
+ *   value, so the context is the same whatever has been typed.
+ * - Of several uses of the variable, the one whose sentence says the most
+ *   (contextWords) is taken; the first of equals.
+ * - A variable alone on its line takes the line above when that line ends
+ *   with a colon ("Text to summarise:").
+ * - Either side longer than CONTEXT_SIDE_CHARS is shortened at a word, or
+ *   mid-text where there are no spaces, with an ellipsis.
+ * - Markdown marks are removed: "- **Audience**: {{who}}" reads
+ *   "Audience: [Who]".
  *
  * @param content - The prompt.
  * @param name - The variable.
- * @param values - What is typed so far, for the other variables in reach.
  * @returns The segments around the variable, or an empty list when the
  *   prompt does not use it.
  * @example
- * variableContext('Hi. Write to {{who}}. Be brief.', 'who', {})
+ * variableContext('Hi. Write to {{who}}. Be brief.', 'who')
  * // text 'Write to ', variable who, text '.'
  */
 export const variableContext = (
   content: string,
   name: string,
-  values: Record<string, string>,
 ): PromptSegment[] => {
-  const segments = promptSegments(content, values);
-  const at = segments.findIndex(
-    (segment) => segment.kind === 'variable' && segment.name === name,
-  );
-  if (at === -1) return [];
+  const segments = promptSegments(content, {});
+  let best: PromptSegment[] = [];
+  let bestWords = -1;
+  segments.forEach((segment, at) => {
+    if (segment.kind !== 'variable' || segment.name !== name) return;
+    const context = contextAt(segments, at);
+    const words = contextWords(context, name).length;
+    if (words > bestWords) {
+      best = context;
+      bestWords = words;
+    }
+  });
+  return best;
+};
 
+/** The context of the variable at one position of the prompt's segments. */
+function contextAt(segments: PromptSegment[], at: number): PromptSegment[] {
   // Back to the start of the sentence.
-  const before: PromptSegment[] = [];
+  let before: PromptSegment[] = [];
   for (let i = at - 1; i >= 0; i -= 1) {
     const segment = segments[i];
     if (segment.kind === 'variable') {
       before.unshift(segment);
       continue;
     }
-    const ends = [...segment.text.matchAll(SENTENCE_END)];
+    const ends = sentenceEnds(segment.text);
     const last = ends[ends.length - 1];
     if (!last) {
       before.unshift(segment);
       continue;
     }
-    before.unshift({
-      kind: 'text',
-      text: segment.text.slice(last.index + last[0].length),
-    });
+    const sentence = segment.text.slice(last.index + last.mark.length);
+    const aboveLine = segment.text.slice(0, last.index);
+    const aloneOnLine =
+      last.mark === '\n' && !sentence.trim() && before.length === 0;
+    if (aloneOnLine && LABEL_LINE_END.test(aboveLine)) {
+      const aboveEnds = sentenceEnds(aboveLine);
+      const aboveLast = aboveEnds[aboveEnds.length - 1];
+      const label = aboveLast
+        ? aboveLine.slice(aboveLast.index + aboveLast.mark.length)
+        : aboveLine;
+      before = [{ kind: 'text', text: `${label.trimEnd()} ` }];
+    } else {
+      before.unshift({ kind: 'text', text: sentence });
+    }
     break;
   }
-  // On to the end of the sentence, its stop included.
+  // On to the end of the sentence, its mark included.
   const after: PromptSegment[] = [];
   for (let i = at + 1; i < segments.length; i += 1) {
     const segment = segments[i];
@@ -357,69 +434,177 @@ export const variableContext = (
       after.push(segment);
       continue;
     }
-    const end = new RegExp(SENTENCE_END.source).exec(segment.text);
+    const end = sentenceEnds(segment.text)[0];
     if (!end) {
       after.push(segment);
       continue;
     }
-    const stop = end[0] === '\n' ? end.index : end.index + 1;
+    const stop = end.mark === '\n' ? end.index : end.index + end.mark.length;
     after.push({ kind: 'text', text: segment.text.slice(0, stop) });
     break;
   }
 
-  return [...shortenStart(before), segments[at], ...shortenEnd(after)];
+  return withoutMarkdown([
+    ...shortenStart(before),
+    segments[at],
+    ...shortenEnd(after),
+  ]);
+}
+
+/** The context without the Markdown that opens its line or marks emphasis. */
+function withoutMarkdown(context: PromptSegment[]): PromptSegment[] {
+  return context
+    .map((segment, index): PromptSegment => {
+      if (segment.kind !== 'text') return segment;
+      const text = segment.text.replace(INLINE_MARKS, '');
+      return {
+        kind: 'text',
+        text: index === 0 ? text.replace(LINE_MARKER, '') : text,
+      };
+    })
+    .filter((segment) => segment.kind !== 'text' || segment.text !== '');
+}
+
+/** A letter of a script written right to left. */
+const RTL_LETTER =
+  /\p{Script=Arabic}|\p{Script=Hebrew}|\p{Script=Syriac}|\p{Script=Thaana}|\p{Script=Nko}|\p{Script=Adlam}/u;
+
+/**
+ * The direction a prompt is written in: that of the first letter of its
+ * own text, variables left out (the rule the browser's dir="auto" follows).
+ * For laying out a part of the prompt that has no text of its own to take
+ * a direction from.
+ *
+ * @param content - The prompt.
+ * @returns 'rtl' or 'ltr'; undefined when the prompt has no letters
+ *   outside its variables.
+ * @example
+ * promptDirection('{{name}} مرحبا') // 'rtl'
+ */
+export const promptDirection = (content: string): 'rtl' | 'ltr' | undefined => {
+  const text = content.replace(VARIABLE_REGEX, ' ');
+  const first = /\p{L}/u.exec(text)?.[0];
+  if (!first) return undefined;
+  return RTL_LETTER.test(first) ? 'rtl' : 'ltr';
 };
 
 /**
- * The text before a variable, no longer than CONTEXT_SIDE_CHARS: cut from
- * its start at a word, marked with an ellipsis, leading space removed.
+ * The words a variable's context (see variableContext) adds to the
+ * variable's own name: the words of its text that the name, read in words,
+ * does not already hold. Other variables are not counted.
+ *
+ * @param context - The segments variableContext returned.
+ * @param name - The variable the context is for.
+ * @returns The words, lower-cased, in order; repeated words repeated.
+ * @example
+ * contextWords(variableContext('Target audience: {{audience}}', 'audience'), 'audience')
+ * // ['target']
+ */
+export const contextWords = (
+  context: PromptSegment[],
+  name: string,
+): string[] => {
+  const inName = new Set(wordsOf(humanizeVariableName(name)));
+  const text = context
+    .filter((segment) => segment.kind === 'text')
+    .map((segment) => segment.text)
+    .join(' ');
+  return wordsOf(text).filter((word) => !inName.has(word));
+};
+
+/**
+ * Whether a variable's context is worth showing under the variable's name:
+ * it says something the name does not (contextWords is not empty). A prompt
+ * laid out as a form ("Audience: {{audience}}") gives a context that only
+ * repeats the name.
+ *
+ * @param context - The segments variableContext returned.
+ * @param name - The variable the context is for.
+ * @example
+ * contextExplains(variableContext('Audience: {{audience}}', 'audience'), 'audience') // false
+ * contextExplains(variableContext('Translate to {{language}}.', 'language'), 'language') // true
+ */
+export const contextExplains = (
+  context: PromptSegment[],
+  name: string,
+): boolean => contextWords(context, name).length > 0;
+
+/** Made on first use and kept: a form asks once per field per render. */
+let wordSegmenter: Intl.Segmenter | null | undefined;
+
+/**
+ * The words of a text, lower-cased, split the way its language separates
+ * them (so Japanese and Thai, written without spaces, give words too).
+ * Without Intl.Segmenter: runs of letters and digits between spaces.
+ */
+function wordsOf(text: string): string[] {
+  if (wordSegmenter === undefined) {
+    wordSegmenter =
+      typeof Intl !== 'undefined' && 'Segmenter' in Intl
+        ? new Intl.Segmenter(undefined, { granularity: 'word' })
+        : null;
+  }
+  const words = wordSegmenter
+    ? [...wordSegmenter.segment(text)]
+        .filter((part) => part.isWordLike)
+        .map((part) => part.segment)
+    : text.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  return words.map((word) => word.toLowerCase());
+}
+
+/**
+ * The part of a context before its variable, no longer than
+ * CONTEXT_SIDE_CHARS as shown: cut from its start at a word (mid-text when
+ * there are no spaces), marked with an ellipsis, leading space removed.
  */
 function shortenStart(before: PromptSegment[]): PromptSegment[] {
   const pieces = [...before];
-  while (pieces.length > 0 && segmentsLength(pieces) > CONTEXT_SIDE_CHARS) {
+  let cut = false;
+  while (pieces.length > 0 && shownLength(pieces) > CONTEXT_SIDE_CHARS) {
+    cut = true;
     const first = pieces[0];
-    const excess = segmentsLength(pieces) - CONTEXT_SIDE_CHARS;
+    const excess = shownLength(pieces) - CONTEXT_SIDE_CHARS;
     if (first.kind === 'variable' || first.text.length <= excess) {
       pieces.shift();
       continue;
     }
     const space = first.text.indexOf(' ', excess);
-    const cut = space === -1 ? first.text.length : space + 1;
-    pieces[0] = { kind: 'text', text: `…${first.text.slice(cut)}` };
+    const from = space === -1 ? excess : space + 1;
+    pieces[0] = { kind: 'text', text: first.text.slice(from) };
     break;
   }
   const first = pieces[0];
   if (first?.kind === 'text') {
     pieces[0] = { kind: 'text', text: first.text.trimStart() };
   }
-  return pieces;
+  return cut ? [{ kind: 'text', text: '…' }, ...pieces] : pieces;
 }
 
 /**
- * The text after a variable, no longer than CONTEXT_SIDE_CHARS: cut at a
- * word, marked with an ellipsis, trailing space removed.
+ * The part of a context after its variable, no longer than
+ * CONTEXT_SIDE_CHARS as shown: cut at a word (mid-text when there are no
+ * spaces), marked with an ellipsis, trailing space removed.
  */
 function shortenEnd(after: PromptSegment[]): PromptSegment[] {
   const pieces = [...after];
-  while (pieces.length > 0 && segmentsLength(pieces) > CONTEXT_SIDE_CHARS) {
+  let cut = false;
+  while (pieces.length > 0 && shownLength(pieces) > CONTEXT_SIDE_CHARS) {
+    cut = true;
     const last = pieces[pieces.length - 1];
-    const excess = segmentsLength(pieces) - CONTEXT_SIDE_CHARS;
+    const excess = shownLength(pieces) - CONTEXT_SIDE_CHARS;
     if (last.kind === 'variable' || last.text.length <= excess) {
       pieces.pop();
       continue;
     }
     const keep = last.text.length - excess;
     const space = last.text.lastIndexOf(' ', keep);
-    const cut = space <= 0 ? keep : space;
-    pieces[pieces.length - 1] = {
-      kind: 'text',
-      text: `${last.text.slice(0, cut).trimEnd()}…`,
-    };
+    const to = space <= 0 ? keep : space;
+    pieces[pieces.length - 1] = { kind: 'text', text: last.text.slice(0, to) };
     break;
   }
   const last = pieces[pieces.length - 1];
   if (last?.kind === 'text') {
     pieces[pieces.length - 1] = { kind: 'text', text: last.text.trimEnd() };
   }
-  return pieces;
+  return cut ? [...pieces, { kind: 'text', text: '…' }] : pieces;
 }
