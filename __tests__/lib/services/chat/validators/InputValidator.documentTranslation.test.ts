@@ -164,14 +164,17 @@ describe('validateChatRequest: the names of active files', () => {
   const MAX_NAME = 255;
 
   /** The validated name of one active file sent with the given name. */
-  function validatedName(originalFilename: string): string {
+  function validatedName(
+    originalFilename: string,
+    url = `/api/file/${'a'.repeat(64)}.docx`,
+  ): string {
     const result = new InputValidator().validateChatRequest({
       model: MODEL,
       messages: [{ role: 'user', content: 'translate the report' }],
       activeFiles: [
         {
           id: 'active-1',
-          url: `/api/file/${'a'.repeat(64)}.docx`,
+          url,
           originalFilename,
           addedAt: '2026-12-04T10:15:00.000Z',
           sourceMessageId: 'message-1',
@@ -205,5 +208,41 @@ describe('validateChatRequest: the names of active files', () => {
     expect(validatedName('n'.repeat(MAX_NAME))).toHaveLength(MAX_NAME);
     expect(validatedName('n'.repeat(MAX_NAME + 1))).toHaveLength(MAX_NAME);
     expect(validatedName('n'.repeat(40_000))).toHaveLength(MAX_NAME);
+  });
+
+  it('cuts the stem of a long name and keeps its extension', () => {
+    // One over the limit, and far over it.
+    for (const stemLength of [MAX_NAME - 4, 300, 40_000]) {
+      const name = validatedName(`${'n'.repeat(stemLength)}.docx`);
+      expect(name).toHaveLength(MAX_NAME);
+      expect(name.endsWith('.docx')).toBe(true);
+    }
+    // Exactly at the limit: untouched.
+    const atLimit = `${'n'.repeat(MAX_NAME - 5)}.docx`;
+    expect(validatedName(atLimit)).toBe(atLimit);
+  });
+
+  it('does not treat a long tail after a dot as an extension to keep', () => {
+    const name = validatedName(`v1.${'n'.repeat(400)}`);
+    expect(name).toHaveLength(MAX_NAME);
+    expect(name.startsWith('v1.nnn')).toBe(true);
+  });
+
+  it('never splits a character in two when it cuts', () => {
+    // Each emoji is two UTF-16 units; an odd budget must not leave a half.
+    const name = validatedName(`${'\u{1F4C4}'.repeat(200)}.pdf`);
+    expect(name.length).toBeLessThanOrEqual(MAX_NAME);
+    expect(name.endsWith('.pdf')).toBe(true);
+    expect(name.isWellFormed()).toBe(true);
+  });
+
+  it('falls back to the name at the file address when nothing of the name is usable', () => {
+    expect(validatedName('\n\t/\\')).toBe(`${'a'.repeat(64)}.docx`);
+    expect(validatedName('')).toBe(`${'a'.repeat(64)}.docx`);
+    // An absolute address with a query, and one that names nothing.
+    expect(
+      validatedName('', 'https://files.example.org/u/Rapport%20final.pdf?sv=1'),
+    ).toBe('Rapport final.pdf');
+    expect(validatedName('', 'data:text/plain;base64,aGk=')).toBe('file');
   });
 });
