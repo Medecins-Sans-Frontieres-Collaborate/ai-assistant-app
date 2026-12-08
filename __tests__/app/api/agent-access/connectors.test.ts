@@ -506,6 +506,12 @@ describe('/api/agent-access/connectors', () => {
         );
 
         expect(res.status).toBe(200);
+        // Saved, but no longer as an instance of the template: what the
+        // surface declares must not act on a server it does not describe.
+        const saved = vi.mocked(writeConnector).mock.calls[0][1];
+        expect(saved.url).toBe('https://mcp.partner.example/mcp');
+        expect(saved.templateKey).toBeUndefined();
+        expect(saved.templateSurfaceKey).toBeUndefined();
       });
 
       it('still refuses a non-public URL whatever the template says', async () => {
@@ -621,6 +627,54 @@ describe('/api/agent-access/connectors', () => {
       });
 
       const res = await PUT(putRequest({ ...validBody, id: CONNECTOR_ID }));
+
+      expect(res.status).toBe(200);
+      expect(vi.mocked(writeConnector).mock.calls[0][1]).toMatchObject({
+        templateKey: 'netsuite',
+        templateSurfaceKey: 'all',
+      });
+    });
+
+    it('drops the stored template reference when the URL is changed to another server', async () => {
+      vi.mocked(readConnector).mockResolvedValue({
+        connector: makeConnector({
+          templateKey: 'netsuite',
+          templateSurfaceKey: 'all',
+        }),
+        etag: ETAG,
+      });
+
+      const res = await PUT(
+        putRequest({
+          ...validBody,
+          id: CONNECTOR_ID,
+          url: 'https://mcp.partner.example/mcp',
+        }),
+      );
+
+      expect(res.status).toBe(200);
+      const saved = vi.mocked(writeConnector).mock.calls[0][1];
+      expect(saved.url).toBe('https://mcp.partner.example/mcp');
+      expect(saved.templateKey).toBeUndefined();
+      expect(saved.templateSurfaceKey).toBeUndefined();
+    });
+
+    it('keeps the stored template reference when the URL moves within the surface', async () => {
+      vi.mocked(readConnector).mockResolvedValue({
+        connector: makeConnector({
+          templateKey: 'netsuite',
+          templateSurfaceKey: 'all',
+        }),
+        etag: ETAG,
+      });
+
+      const res = await PUT(
+        putRequest({
+          ...validBody,
+          id: CONNECTOR_ID,
+          url: 'https://acct999-sb1.suitetalk.api.netsuite.com/services/mcp/v1/all',
+        }),
+      );
 
       expect(res.status).toBe(200);
       expect(vi.mocked(writeConnector).mock.calls[0][1]).toMatchObject({
