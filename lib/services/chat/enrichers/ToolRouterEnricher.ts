@@ -930,10 +930,19 @@ export class ToolRouterEnricher extends BasePipelineStage {
           ? { skillCatalog, signal: context.stageSignal }
           : {}),
       });
-      if (translationHint.documentTranslationCandidates?.length) {
+      // The router may answer its own questions and leave this field out
+      // (ToolRouterService.omittableToolFields). That is not a "no": the
+      // decision stays open and decideDocumentTranslation asks on its own.
+      // Only a failed router call is recorded as "not requested" here, so
+      // a helper that is down is not asked twice.
+      const translationAnswer = decided.wantsDocumentTranslation;
+      if (
+        translationHint.documentTranslationCandidates?.length &&
+        (typeof translationAnswer === 'boolean' || decided.degraded)
+      ) {
         context = ToolRouterEnricher.withDocumentTranslationDecision(
           context,
-          decided.wantsDocumentTranslation ?? null,
+          translationAnswer ?? null,
           'tool router call',
         );
       }
