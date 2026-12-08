@@ -1,14 +1,18 @@
 import {
   PromptSegment,
   VariableDefinition,
+  contextExplains,
+  contextWords,
   getVariableDefinitions,
   humanizeVariableName,
   parseVariableDefinition,
   parseVariables,
+  promptDirection,
   promptSegments,
   replaceVariables,
   replaceVariablesWithMap,
   variableContext,
+  variablePlaceholder,
 } from '@/lib/utils/shared/chat/variables';
 
 import { describe, expect, it } from 'vitest';
@@ -466,51 +470,216 @@ describe('prompt variables as a person fills them in', () => {
     });
   });
 
+  describe('promptDirection', () => {
+    it('is that of the first letter outside the variables', () => {
+      expect(promptDirection('Topic: {{topic}}')).toBe('ltr');
+      expect(promptDirection('الموضوع: {{topic}}')).toBe('rtl');
+      expect(promptDirection('נושא: {{topic}}')).toBe('rtl');
+      // A Latin variable name or default does not decide for an Arabic prompt.
+      expect(promptDirection('{{name:Guest}} مرحبا')).toBe('rtl');
+      expect(promptDirection('{{الاسم}} welcome')).toBe('ltr');
+      // Digits and punctuation have no direction of their own.
+      expect(promptDirection('1. — {{a}} مرحبا')).toBe('rtl');
+    });
+
+    it('is undefined for a prompt with no letters of its own', () => {
+      expect(promptDirection('{{first}} {{second}}')).toBeUndefined();
+      expect(promptDirection('{{a}}: 123 / {{b}}')).toBeUndefined();
+    });
+  });
+
+  /** A context as the form shows it: every variable as its name in brackets. */
+  const shown = (content: string, name: string) =>
+    variableContext(content, name)
+      .map((segment) =>
+        segment.kind === 'text'
+          ? segment.text
+          : variablePlaceholder(segment.name),
+      )
+      .join('');
+  const explains = (content: string, name: string) =>
+    contextExplains(variableContext(content, name), name);
+
+  describe('contextExplains', () => {
+    it('is false when the sentence only repeats the name, true from one word more', () => {
+      expect(explains('Audience: {{audience}}', 'audience')).toBe(false);
+      expect(explains('Target audience: {{audience}}', 'audience')).toBe(true);
+      expect(
+        contextWords(
+          variableContext('Target audience: {{audience}}', 'audience'),
+          'audience',
+        ),
+      ).toEqual(['target']);
+    });
+
+    it('compares with the name as it is read, whatever its spelling', () => {
+      expect(explains('Project name: {{project_name}}', 'project_name')).toBe(
+        false,
+      );
+      expect(explains('PROJECT NAME: {{projectName}}', 'projectName')).toBe(
+        false,
+      );
+    });
+
+    it('keeps a short instruction: it says what the name does not', () => {
+      expect(explains('Translate to {{language}}.', 'language')).toBe(true);
+      expect(explains('You are {{role}}.', 'role')).toBe(true);
+    });
+
+    it('does not count other variables, punctuation or Markdown as words', () => {
+      expect(explains('{{a}} - {{b:one two three}} / {{c}}', 'b')).toBe(false);
+      expect(explains('- **Topic**: {{topic}} ... !!!', 'topic')).toBe(false);
+    });
+
+    it('counts words in a language written without spaces', () => {
+      expect(explains('{{topic}}：', 'topic')).toBe(false);
+      expect(explains('{{topic}}について', 'topic')).toBe(true);
+    });
+
+    it('is false for a variable the prompt does not use', () => {
+      expect(explains('Write to {{who}} about the visit.', 'other')).toBe(
+        false,
+      );
+    });
+  });
+
   describe('variableContext', () => {
-    it('gives the sentence a variable sits in, spaces kept', () => {
-      expect(read(variableContext(FORMULA, 'formula', {}))).toBe(
-        'Explain the formula [formula=!] step by step for [audience=a non-specialist].',
-      );
-      expect(read(variableContext(FORMULA, 'audience', {}))).toBe(
-        'Explain the formula [formula=!] step by step for [audience=a non-specialist].',
-      );
+    it('gives the sentence a variable sits in, variables to be shown by name', () => {
+      const sentence =
+        'Explain the formula [Formula] step by step for [Audience].';
+      expect(shown(FORMULA, 'formula')).toBe(sentence);
+      expect(shown(FORMULA, 'audience')).toBe(sentence);
     });
 
     it('starts at the sentence, not the start of the prompt', () => {
+      expect(shown('Hello there. Write to {{who}}. Be brief.', 'who')).toBe(
+        'Write to [Who].',
+      );
+      expect(shown('What is {{term}}? Explain it simply.', 'term')).toBe(
+        'What is [Term]?',
+      );
+    });
+
+    it('ends sentences at the marks of other scripts', () => {
+      expect(shown('ما هو {{term}}؟ اشرح ذلك ببساطة.', 'term')).toBe(
+        'ما هو [Term]؟',
+      );
       expect(
-        read(
-          variableContext(
-            'Hello there. Write to {{who}}. Be brief.',
-            'who',
-            {},
-          ),
+        shown(
+          '次の文章を{{language}}に翻訳してください。丁寧に書いてください。',
+          'language',
         ),
-      ).toBe('Write to [who=!].');
+      ).toBe('次の文章を[Language]に翻訳してください。');
+    });
+
+    // A stop after an abbreviation is not the end of the sentence. Each case
+    // sits beside the one that must still be cut.
+    it('does not cut at an abbreviation', () => {
+      expect(
+        shown(
+          'Write a report for the donor (e.g. {{donor}}) about it.',
+          'donor',
+        ),
+      ).toBe('Write a report for the donor (e.g. [Donor]) about it.');
+      expect(
+        shown('Cover water, etc. for {{place}} this month.', 'place'),
+      ).toBe('Cover water, etc. for [Place] this month.');
+      expect(shown('Translate {{text}} into approx. 200 words.', 'text')).toBe(
+        'Translate [Text] into approx. 200 words.',
+      );
+      expect(shown('Écris à M. {{nom}} au sujet de la visite.', 'nom')).toBe(
+        'Écris à M. [Nom] au sujet de la visite.',
+      );
+      expect(
+        shown('Send {{file}} to Dr. Smith at the office today.', 'file'),
+      ).toBe('Send [File] to Dr. Smith at the office today.');
+    });
+
+    it('still cuts where a new sentence starts', () => {
+      expect(
+        shown('Send {{file}} to the doctor. Smith will reply.', 'file'),
+      ).toBe('Send [File] to the doctor.');
+      expect(shown('Report to the UN. Send {{file}} today.', 'file')).toBe(
+        'Send [File] today.',
+      );
+      expect(
+        shown('The deadline is 5 p.m. Send it to {{who}} then.', 'who'),
+      ).toBe('Send it to [Who] then.');
+    });
+
+    it('takes the use of a variable whose sentence says the most', () => {
+      const content =
+        'Dear {{name}},\n\nWe will send the documents to {{name}} at the address on file.';
+      expect(shown(content, 'name')).toBe(
+        'We will send the documents to [Name] at the address on file.',
+      );
+      // The first of equals.
+      expect(shown('Ask {{who}} first. Tell {{who}} after.', 'who')).toBe(
+        'Ask [Who] first.',
+      );
+    });
+
+    it('gives a variable alone on its line the line above, when that introduces it', () => {
+      expect(shown('Here is the text to summarise:\n{{text}}', 'text')).toBe(
+        'Here is the text to summarise: [Text]',
+      );
+      // A line that does not end with a colon introduces nothing.
+      expect(shown('Some background.\n{{text}}', 'text')).toBe('[Text]');
+    });
+
+    it('removes the Markdown that opens a line or marks emphasis', () => {
+      expect(shown('- **Target audience**: {{who}}', 'who')).toBe(
+        'Target audience: [Who]',
+      );
+      expect(shown('## Report for {{project}} in the field', 'project')).toBe(
+        'Report for [Project] in the field',
+      );
+      expect(shown('2) List the risks in {{country}}', 'country')).toBe(
+        'List the risks in [Country]',
+      );
     });
 
     it('shortens a long side at a word, with an ellipsis', () => {
-      expect(read(variableContext(FORMULA, 'example_values', {}))).toBe(
-        'Define every symbol, work one example using [example_values=realistic values], ' +
+      expect(shown(FORMULA, 'example_values')).toBe(
+        'Define every symbol, work one example using [Example values], ' +
           'and finish with one sentence on when the formula does not…',
       );
       const long =
         'This is a very long opening that goes on and on without any stop at all ' +
         'for quite a while and then {{x}} appears and the text keeps going for a ' +
         'long long time without stopping anywhere soon';
-      expect(read(variableContext(long, 'x', {}))).toBe(
-        '…and on without any stop at all for quite a while and then [x=!] ' +
+      expect(shown(long, 'x')).toBe(
+        '…and on without any stop at all for quite a while and then [X] ' +
           'appears and the text keeps going for a long long time…',
       );
     });
 
-    it('shows what is typed for the other variables in reach', () => {
+    it('shortens text written without spaces mid-text, keeping what is nearest', () => {
+      const before = 'あ'.repeat(70);
+      const after = 'い'.repeat(70);
+      const context = shown(`${before}{{reader}}${after}`, 'reader');
+      expect(context).toBe(`…${'あ'.repeat(60)}[Reader]${'い'.repeat(60)}…`);
+    });
+
+    it('marks a side with an ellipsis when a whole variable is dropped from it', () => {
+      const content = `Compare {{first_item}} ${'and so on '.repeat(7)}with {{x}}.`;
+      const context = shown(content, 'x');
+      expect(context.startsWith('…')).toBe(true);
+      expect(context).not.toContain('[First item]');
+      expect(context.endsWith('with [X].')).toBe(true);
+    });
+
+    // What is typed, and how long a default is, must not move the sentence.
+    it('is the same whatever the defaults are', () => {
+      const hint =
+        'who will read this, for example nurses new to the ward or the coordination team';
       expect(
-        read(variableContext(FORMULA, 'audience', { formula: 'E = mc^2' })),
-      ).toContain('[formula=E = mc^2]');
+        shown(`Write for {{audience:${hint}}} about {{topic}}.`, 'topic'),
+      ).toBe('Write for [Audience] about [Topic].');
     });
 
     it('is empty for a variable the prompt does not use', () => {
-      expect(variableContext(FORMULA, 'nothing', {})).toEqual([]);
+      expect(variableContext(FORMULA, 'nothing')).toEqual([]);
     });
   });
 });
