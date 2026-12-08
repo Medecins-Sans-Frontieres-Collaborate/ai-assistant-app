@@ -30,8 +30,16 @@ vi.mock('@/lib/services/m365/tools/scopeProbe', () => ({
 // The daily-budget helper, so a test can see which context and key the
 // handler binds the connector budget hook to.
 const consumeToolBudgetMock = vi.hoisted(() => vi.fn(async () => true));
+const BUDGET_RESERVATION = vi.hoisted(() => ({
+  allowed: true,
+  refund: async () => {},
+}));
+const reserveToolBudgetMock = vi.hoisted(() =>
+  vi.fn(async () => BUDGET_RESERVATION),
+);
 vi.mock('@/lib/services/limits/toolBudget', () => ({
   consumeToolBudget: consumeToolBudgetMock,
+  reserveToolBudget: reserveToolBudgetMock,
 }));
 
 // buildFinalMessages/executeStage are private/protected; expose them via a
@@ -405,13 +413,17 @@ describe('StandardChatHandler — builtin M365 server seam', () => {
 
     await handler.executeStage(context);
 
+    // A reservation, not a plain boolean: the loop gives the unit back
+    // for a call it never sends.
     const hook = handleChat.mock.calls[0][0].mcpConsumeBudget as (
       limitKey: string,
-    ) => Promise<boolean>;
-    consumeToolBudgetMock.mockClear();
-    await expect(hook('feature.mcp.toolCallsPerDay')).resolves.toBe(true);
-    expect(consumeToolBudgetMock).toHaveBeenCalledTimes(1);
-    expect(consumeToolBudgetMock).toHaveBeenCalledWith(
+    ) => Promise<{ allowed: boolean; refund?: () => Promise<void> }>;
+    reserveToolBudgetMock.mockClear();
+    await expect(hook('feature.mcp.toolCallsPerDay')).resolves.toBe(
+      BUDGET_RESERVATION,
+    );
+    expect(reserveToolBudgetMock).toHaveBeenCalledTimes(1);
+    expect(reserveToolBudgetMock).toHaveBeenCalledWith(
       context,
       'feature.mcp.toolCallsPerDay',
     );
