@@ -4,6 +4,7 @@ import {
   FC,
   KeyboardEvent,
   ReactNode,
+  useEffect,
   useId,
   useMemo,
   useRef,
@@ -14,10 +15,13 @@ import { useTranslations } from 'next-intl';
 
 import {
   PromptSegment,
+  contextExplains,
   getVariableDefinitions,
   humanizeVariableName,
+  promptDirection,
   promptSegments,
   variableContext,
+  variablePlaceholder,
 } from '@/lib/utils/shared/chat/variables';
 
 import { Prompt } from '@/types/prompt';
@@ -44,10 +48,13 @@ const MAX_FIELD_ROWS = 6;
 /**
  * Fills in a prompt's variables before it goes into the message box.
  *
- * Each field is named in words ("Example values" for {{example_values}})
- * and shows the sentence of the prompt it sits in, so what to type is
- * clear from the prompt itself. Below the fields, the message as it will
- * read, updated while typing. A variable with a default can be left empty.
+ * Each field is named in words ("Example values" for {{example_values}}).
+ * Under the name, what the prompt's author wrote for it after the colon
+ * ({{audience:who will read this}}), in full: it is what an empty field
+ * sends, and it is where authors say what to enter. Then the sentence of
+ * the prompt the variable sits in, variables shown by name, when it says
+ * something the name does not (contextExplains); it does not change while
+ * typing. Below the fields, the message as it will read, which does.
  *
  * Keys: Enter moves to the next field and, in the last one, inserts the
  * prompt; Shift+Enter starts a new line; Ctrl/Cmd+Enter inserts from any
@@ -60,6 +67,21 @@ export const VariableModal: FC<Props> = ({ prompt, onSubmit, onClose }) => {
     () => getVariableDefinitions(prompt.content),
     [prompt.content],
   );
+  // Each variable's sentence, and whether to show it: fixed by the prompt.
+  const contexts = useMemo(
+    () =>
+      Object.fromEntries(
+        definitions.map(({ name }) => {
+          const context = variableContext(prompt.content, name);
+          return [name, contextExplains(context, name) ? context : null];
+        }),
+      ),
+    [definitions, prompt.content],
+  );
+  const direction = useMemo(
+    () => promptDirection(prompt.content),
+    [prompt.content],
+  );
   const [values, setValues] = useState<Record<string, string>>({});
   const [missing, setMissing] = useState<string[]>([]);
   const [active, setActive] = useState<string | null>(
@@ -67,6 +89,14 @@ export const VariableModal: FC<Props> = ({ prompt, onSubmit, onClose }) => {
   );
   const fields = useRef<Record<string, HTMLTextAreaElement | null>>({});
   const firstField = useRef<HTMLTextAreaElement | null>(null);
+  const groups = useRef<Record<string, HTMLDivElement | null>>({});
+
+  // A field is read with its name and sentence above it and any message
+  // below it. Focus alone brings only the field into view, and does so
+  // before a message under it exists, so the whole group follows here.
+  useEffect(() => {
+    if (active) groups.current[active]?.scrollIntoView?.({ block: 'nearest' });
+  }, [active, missing]);
   const typedSomething = Object.values(values).some((value) => value.trim());
 
   const setValue = (name: string, value: string) => {
@@ -78,7 +108,8 @@ export const VariableModal: FC<Props> = ({ prompt, onSubmit, onClose }) => {
 
   const submit = () => {
     const empty = definitions
-      .filter((definition) => !definition.isOptional)
+      // "{{name:}}" has a colon but no default: nothing would fill it.
+      .filter((definition) => !definition.defaultValue)
       .map((definition) => definition.name)
       .filter((name) => !values[name]?.trim());
     if (empty.length > 0) {
@@ -123,6 +154,9 @@ export const VariableModal: FC<Props> = ({ prompt, onSubmit, onClose }) => {
       // Typed values are not thrown away by a stray click beside the dialog.
       preventOutsideClick={typedSomething}
       closeWithButton={false}
+      // A prompt can have any number of variables: the fields scroll
+      // between the title and the buttons, which stay in view.
+      scrollBody
       footer={
         <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
           <p className="me-auto text-xs text-gray-500 dark:text-gray-400">
@@ -146,7 +180,7 @@ export const VariableModal: FC<Props> = ({ prompt, onSubmit, onClose }) => {
       }
     >
       {prompt.description && (
-        <p className="-mt-2 mb-4 text-sm text-gray-600 dark:text-gray-400">
+        <p dir="auto" className="mb-4 text-sm text-gray-600 dark:text-gray-400">
           {prompt.description}
         </p>
       )}
@@ -161,37 +195,83 @@ export const VariableModal: FC<Props> = ({ prompt, onSubmit, onClose }) => {
       >
         {definitions.map((definition, index) => {
           const { name } = definition;
-          const fieldId = `${formId}-${name}`;
+          // By position, not by name: a name may hold spaces, which split
+          // an aria-describedby list, or end like one of the suffixes below.
+          const fieldId = `${formId}-field-${index}`;
           const contextId = `${fieldId}-context`;
+          const defaultId = `${fieldId}-default`;
           const errorId = `${fieldId}-error`;
           const isMissing = missing.includes(name);
           const value = values[name] ?? '';
+          const context = contexts[name];
+          const showContext = context !== null;
+          const describedBy = [
+            isMissing ? errorId : null,
+            definition.defaultValue ? defaultId : null,
+            showContext ? contextId : null,
+          ]
+            .filter(Boolean)
+            .join(' ');
           return (
-            <div key={name} className="flex flex-col gap-1.5">
+            // The prompt is the person's own text, in whatever language they
+            // wrote it, so a field is laid out in the prompt's direction,
+            // not the UI's. dir="auto" takes it from the first letter it
+            // finds, and skips <bdi>, fields and anything with its own dir:
+            // with the name, the values and the UI's own words set apart
+            // that way, the letter it finds is the sentence's. A field shown
+            // without its sentence takes the direction of the whole prompt.
+            <div
+              key={name}
+              ref={(element) => {
+                groups.current[name] = element;
+              }}
+              dir={showContext ? 'auto' : direction}
+              className="flex flex-col gap-1.5"
+            >
               <label
                 htmlFor={fieldId}
                 className="text-sm font-medium text-gray-900 dark:text-gray-100"
               >
-                {humanizeVariableName(name)}
-                {definition.isOptional && (
-                  // A real space, so the name reads "Audience (optional)".
-                  <span className="font-normal text-gray-500 dark:text-gray-400">
+                <bdi>{humanizeVariableName(name)}</bdi>
+                {definition.defaultValue && (
+                  // A real space, so the name reads "Audience (optional)";
+                  // outside the span, so it stays between the two whichever
+                  // way each runs.
+                  <>
                     {' '}
-                    {t('variableModal.optionalSuffix')}
-                  </span>
+                    <span
+                      dir="auto"
+                      className="font-normal text-gray-500 dark:text-gray-400"
+                    >
+                      {t('variableModal.optionalSuffix')}
+                    </span>
+                  </>
                 )}
               </label>
-              <p
-                id={contextId}
-                className="text-xs leading-relaxed text-gray-500 dark:text-gray-400"
-              >
-                <PromptText
-                  segments={variableContext(prompt.content, name, values)}
-                  active={name}
-                />
-              </p>
+              {definition.defaultValue && (
+                <p
+                  id={defaultId}
+                  className="break-words text-sm leading-relaxed text-gray-700 dark:text-gray-300"
+                >
+                  <span dir="auto" className="text-gray-500 dark:text-gray-400">
+                    {t('variableModal.default')}
+                  </span>{' '}
+                  <bdi>{definition.defaultValue}</bdi>
+                </p>
+              )}
+              {showContext && (
+                <p
+                  id={contextId}
+                  className="break-words text-xs leading-relaxed text-gray-500 dark:text-gray-400"
+                >
+                  <PromptText segments={context} active={name} byName />
+                </p>
+              )}
               <textarea
                 id={fieldId}
+                // What is typed sets its own direction; an empty field
+                // waits in the sentence's.
+                dir={value ? 'auto' : undefined}
                 ref={(element) => {
                   fields.current[name] = element;
                   if (index === 0) firstField.current = element;
@@ -201,17 +281,8 @@ export const VariableModal: FC<Props> = ({ prompt, onSubmit, onClose }) => {
                   MAX_FIELD_ROWS,
                   Math.max(1, value.split('\n').length),
                 )}
-                placeholder={
-                  definition.defaultValue
-                    ? t('variableModal.defaultPlaceholder', {
-                        defaultValue: definition.defaultValue,
-                      })
-                    : undefined
-                }
                 aria-invalid={isMissing || undefined}
-                aria-describedby={
-                  isMissing ? `${contextId} ${errorId}` : contextId
-                }
+                aria-describedby={describedBy || undefined}
                 onChange={(event) => setValue(name, event.target.value)}
                 onFocus={() => setActive(name)}
                 onKeyDown={(event) => onFieldKeyDown(event, index)}
@@ -224,6 +295,7 @@ export const VariableModal: FC<Props> = ({ prompt, onSubmit, onClose }) => {
               {isMissing && (
                 <p
                   id={errorId}
+                  dir="auto"
                   role="alert"
                   className="text-xs text-red-600 dark:text-red-400"
                 >
@@ -241,7 +313,10 @@ export const VariableModal: FC<Props> = ({ prompt, onSubmit, onClose }) => {
           >
             {t('variableModal.preview')}
           </h4>
-          <div className="max-h-40 overflow-y-auto whitespace-pre-wrap rounded-lg bg-gray-50 px-3 py-2 text-sm leading-relaxed text-gray-800 dark:bg-gray-800/60 dark:text-gray-200">
+          <div
+            dir="auto"
+            className="max-h-40 overflow-y-auto whitespace-pre-wrap break-words rounded-lg bg-gray-50 px-3 py-2 text-sm leading-relaxed text-gray-800 dark:bg-gray-800/60 dark:text-gray-200"
+          >
             <PromptText segments={preview} active={active} />
           </div>
         </section>
@@ -253,32 +328,36 @@ export const VariableModal: FC<Props> = ({ prompt, onSubmit, onClose }) => {
 /**
  * Prompt text with its variables marked: the one being filled (`active`)
  * highlighted, a value or default as typed, and a variable still to fill
- * as its name in brackets.
+ * as its name in brackets. With `byName` every variable is its name in
+ * brackets, whatever fills it. Each variable is a <bdi>: what fills it may
+ * run the other way from the sentence, and must not turn the sentence
+ * around.
  */
 function PromptText({
   segments,
   active,
+  byName = false,
 }: {
   segments: PromptSegment[];
   active: string | null;
+  byName?: boolean;
 }): ReactNode {
   return segments.map((segment, index) => {
     if (segment.kind === 'text') return segment.text;
     const isActive = segment.name === active;
-    const shown = segment.missing
-      ? `[${humanizeVariableName(segment.name)}]`
-      : segment.text;
+    const named = byName || segment.missing;
+    const shown = named ? variablePlaceholder(segment.name) : segment.text;
     const look = isActive
       ? 'rounded bg-blue-100 px-0.5 text-blue-900 dark:bg-blue-900/50 dark:text-blue-100'
-      : segment.missing
+      : named
         ? 'text-gray-500 dark:text-gray-400'
         : segment.usesDefault
           ? 'italic'
           : 'font-medium text-gray-900 dark:text-gray-100';
     return (
-      <span key={index} data-variable={segment.name} className={look}>
+      <bdi key={index} data-variable={segment.name} className={look}>
         {shown}
-      </span>
+      </bdi>
     );
   });
 }
