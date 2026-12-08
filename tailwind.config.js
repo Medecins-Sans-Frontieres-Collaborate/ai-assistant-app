@@ -207,5 +207,12 @@ module.exports = {
       visibility: ['group-hover'],
     },
   },
-  plugins: [require('@tailwindcss/typography')],
+  plugins: [
+    require('@tailwindcss/typography'),
+    // `tall:` applies when the viewport has room for a dialog with a fixed
+    // title and footer and a useful scrolling area between them. Below it
+    // (a phone on its side, a window zoomed to 400%) such a dialog scrolls
+    // as a whole instead. See Modal's `scrollBody`.
+    ({ addVariant }) => addVariant('tall', '@media (min-height: 32rem)'),
+  ],
 };
