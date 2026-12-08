@@ -45,7 +45,10 @@ import {
   unauthorizedResponse,
 } from '@/lib/utils/server/api/apiResponse';
 import { sanitizeForLog } from '@/lib/utils/server/log/logSanitization';
-import { findTemplateSurface } from '@/lib/utils/shared/mcp/connectorTemplate';
+import {
+  findTemplateSurface,
+  urlBelongsToTemplateSurface,
+} from '@/lib/utils/shared/mcp/connectorTemplate';
 
 import { auth } from '@/auth';
 import { getConnectorTemplate } from '@/config/mcpConnectorPresets';
@@ -103,6 +106,8 @@ const connectorFieldsSchema = z
      * The template and surface the editor started from, when it did. Both or
      * neither, and both must name something admins may use. The URL is NOT
      * re-derived from them: an admin connector keeps the admin host rules.
+     * The reference is only stored while the URL is one the surface
+     * describes (templateReferenceFor).
      */
     templateKey: z.string().trim().min(1).max(64).optional(),
     templateSurfaceKey: z.string().trim().min(1).max(64).optional(),
@@ -128,6 +133,39 @@ const CONNECTOR_ID_PATTERN = /^connector-[a-f0-9]{12}$/;
 function toAdminView(connector: McpConnector) {
   const { oauthClientSecret, ...rest } = connector;
   return { ...rest, hasClientSecret: oauthClientSecret !== undefined };
+}
+
+/** The template and surface a connector record refers to, when it does. */
+interface TemplateReference {
+  templateKey?: string;
+  templateSurfaceKey?: string;
+}
+
+/**
+ * The template reference a connector may keep for its URL.
+ *
+ * A reference lets the surface's declarations act on the connector (its
+ * start-and-poll pairs run follow-up calls without a second approval), so
+ * it only stands while the URL is an address that surface describes. An
+ * admin who edits the URL to another server keeps the connector and loses
+ * the reference; nothing is refused.
+ *
+ * @param reference - The keys sent by the editor or stored on the record.
+ * @param url - The connector's URL as it is about to be saved.
+ * @returns Both keys, or neither when the reference is incomplete, names
+ *   nothing known, or the URL is not the surface's.
+ */
+function templateReferenceFor(
+  reference: TemplateReference,
+  url: string,
+): TemplateReference {
+  const { templateKey, templateSurfaceKey } = reference;
+  if (!templateKey || !templateSurfaceKey) return {};
+  const template = getConnectorTemplate(templateKey);
+  return template &&
+    urlBelongsToTemplateSurface(template, templateSurfaceKey, url)
+    ? { templateKey, templateSurfaceKey }
+    : {};
 }
 
 /**
@@ -420,8 +458,7 @@ export async function POST(request: NextRequest) {
       oauthAuthorizationUrl: parsed.data.oauthAuthorizationUrl,
       oauthTokenUrl: parsed.data.oauthTokenUrl,
       oauthRefreshUrl: parsed.data.oauthRefreshUrl,
-      templateKey: parsed.data.templateKey,
-      templateSurfaceKey: parsed.data.templateSurfaceKey,
+      ...templateReferenceFor(parsed.data, parsed.data.url),
       createdBy: userMail,
       createdAt: now,
       updatedBy: userMail,
@@ -610,10 +647,17 @@ export async function PUT(request: NextRequest) {
       oauthTokenUrl: parsed.data.oauthTokenUrl,
       oauthRefreshUrl: parsed.data.oauthRefreshUrl,
       // Create-time facts: the editor only offers templates on create, so an
-      // update that does not mention them keeps what is stored.
-      templateKey: parsed.data.templateKey ?? existing.connector.templateKey,
-      templateSurfaceKey:
-        parsed.data.templateSurfaceKey ?? existing.connector.templateSurfaceKey,
+      // update that does not mention them keeps what is stored, for as long
+      // as the saved URL is still the surface's. Cleared explicitly first:
+      // the spread above would otherwise carry a dropped reference over.
+      templateKey: undefined,
+      templateSurfaceKey: undefined,
+      ...templateReferenceFor(
+        parsed.data.templateKey !== undefined
+          ? parsed.data
+          : existing.connector,
+        parsed.data.url,
+      ),
       updatedBy: userMail,
       updatedAt: now,
     };
