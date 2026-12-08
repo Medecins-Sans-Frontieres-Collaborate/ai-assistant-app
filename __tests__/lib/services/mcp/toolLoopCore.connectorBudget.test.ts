@@ -1,6 +1,6 @@
 import { policy } from '@/__tests__/lib/services/limits/policyFixtures';
 import type { ChatContext } from '@/lib/services/chat/pipeline/ChatContext';
-import { consumeToolBudget } from '@/lib/services/limits/toolBudget';
+import { reserveToolBudget } from '@/lib/services/limits/toolBudget';
 import type { CounterRequest } from '@/lib/services/limits/usageStore';
 import type { BuiltinExecutor } from '@/lib/services/mcp/builtinExecutor';
 import {
@@ -48,7 +48,17 @@ vi.mock('@/lib/services/limits/usageStore', () => ({
           (usedByCell.get(counter.cell) ?? 0) + counter.cost,
         );
       }
-      return { allowed: true };
+      return { allowed: true, debited: counters };
+    },
+  ),
+  release: vi.fn(
+    async (_subject: string, _kind: string, counters: CounterRequest[]) => {
+      for (const counter of counters) {
+        usedByCell.set(
+          counter.cell,
+          (usedByCell.get(counter.cell) ?? 0) - counter.cost,
+        );
+      }
     },
   ),
 }));
@@ -56,7 +66,8 @@ vi.mock('@/lib/services/limits/usageStore', () => ({
 /**
  * The daily connector tool-call limit, enforced in the tool loop where
  * remote connector calls are executed. The hook is the real
- * consumeToolBudget over a policy; only the usage blob is replaced.
+ * reserveToolBudget over a policy (what StandardChatHandler binds); only
+ * the usage blob is replaced.
  */
 
 const server: ResolvedMcpServer = {
@@ -104,7 +115,7 @@ function budgetOf(limit: number | 'catalog default') {
       blockedModelIds: [],
     },
   } as unknown as ChatContext;
-  return vi.fn((limitKey: string) => consumeToolBudget(context, limitKey));
+  return vi.fn((limitKey: string) => reserveToolBudget(context, limitKey));
 }
 
 function calls(count: number): McpPendingToolCall[] {
@@ -291,13 +302,56 @@ describe('daily connector tool-call limit', () => {
     );
     expect(consumeBudget).not.toHaveBeenCalled();
 
+    // An unreachable connector: the unit is reserved before the
+    // connection is tried, and given back when it fails.
     mockConnectMcp.mockRejectedValue(
       new Error('MCP server "Lumenhall" unreachable (connection error)'),
     );
     const { fedBack } = await resume([aborted], { consumeBudget });
     expect(fedBack[0].text).toContain('unreachable');
-    expect(consumeBudget).not.toHaveBeenCalled();
+    expect(consumeBudget).toHaveBeenCalledTimes(1);
     expect(used()).toBe(0);
+  });
+
+  it('does not contact the connector for the call of a person at the limit', async () => {
+    // The loop also connects once to list the tools for the model's next
+    // round; that connection is the baseline, measured under the limit.
+    connect();
+    await resume(calls(1), { consumeBudget: budgetOf(5) });
+    const connectionsWhenAllowed = mockConnectMcp.mock.calls.length;
+    expect(connectionsWhenAllowed).toBeGreaterThan(0);
+
+    vi.clearAllMocks();
+    clearToolSchemaCache();
+    const connection = connect();
+    usedByCell.set(MCP_TOOL_CALLS_PER_DAY_LIMIT_KEY, 2);
+    const { fedBack } = await resume(calls(1), { consumeBudget: budgetOf(2) });
+
+    expect(fedBack[0].text).toBe(`Tool failed: ${CONNECTOR_BUDGET_MESSAGE}`);
+    expect(connection.callTool).not.toHaveBeenCalled();
+    expect(mockConnectMcp.mock.calls.length).toBe(connectionsWhenAllowed - 1);
+    expect(used()).toBe(2);
+  });
+
+  it('keeps the unit for a call that was sent and then failed in transit', async () => {
+    const connection = connect();
+    connection.callTool.mockRejectedValue(new Error('socket hang up'));
+
+    const { fedBack } = await resume(calls(1), { consumeBudget: budgetOf(5) });
+
+    // The connector may have run it: charged, never refunded.
+    expect(fedBack[0].isError).toBe(true);
+    expect(used()).toBe(1);
+  });
+
+  it('keeps the plain boolean contract: no refund is attempted without a reservation', async () => {
+    mockConnectMcp.mockRejectedValue(new Error('unreachable'));
+    const consumeBudget = vi.fn(async () => true);
+
+    const { fedBack } = await resume(calls(1), { consumeBudget });
+
+    expect(fedBack[0].isError).toBe(true);
+    expect(consumeBudget).toHaveBeenCalledTimes(1);
   });
 
   it('does not charge builtin tools, which meter themselves', async () => {
