@@ -9,6 +9,7 @@ import {
   isHostnameAllowed,
   isTemplateFieldHostAllowed,
   normalizeTemplateFieldValues,
+  urlBelongsToTemplateSurface,
   validateTemplateFieldValue,
 } from '@/lib/utils/shared/mcp/connectorTemplate';
 
@@ -651,6 +652,82 @@ describe('a free path and the surfaces that own an address', () => {
         }
       }
     }
+  });
+});
+
+describe('urlBelongsToTemplateSurface', () => {
+  const databricks = getConnectorTemplate('databricks')!;
+  const netsuite = getConnectorTemplate('netsuite')!;
+  const GENIE =
+    'https://adb-1234567890123456.7.azuredatabricks.net/ai-gateway/mcp-services/system.ai.genie_one_mcp';
+
+  it('accepts the address a surface produces, with or without its query', () => {
+    expect(urlBelongsToTemplateSurface(databricks, 'genie', GENIE)).toBe(true);
+    expect(
+      urlBelongsToTemplateSurface(databricks, 'genie', `${GENIE}?o=42`),
+    ).toBe(true);
+    expect(
+      urlBelongsToTemplateSurface(
+        netsuite,
+        'all',
+        'https://acct123.suitetalk.api.netsuite.com/services/mcp/v1/all',
+      ),
+    ).toBe(true);
+  });
+
+  it.each([
+    ['another vendor', 'https://mcp.partner.example/mcp'],
+    [
+      'the same path on a host outside the allowed suffixes',
+      'https://adb-1.azuredatabricks.net.evil.example/ai-gateway/mcp-services/system.ai.genie_one_mcp',
+    ],
+    [
+      'the right host with the path of another surface',
+      'https://adb-1.7.azuredatabricks.net/ai-gateway/mcp-services/system.ai.dbsql',
+    ],
+    ['a path one segment longer', `${GENIE}/extra`],
+    ['a port', GENIE.replace('.net/', '.net:8443/')],
+    ['userinfo', GENIE.replace('https://', 'https://user@')],
+    ['plain http', GENIE.replace('https://', 'http://')],
+    ['something that is not a URL', 'not a url'],
+  ])('refuses %s', (_label, url) => {
+    expect(urlBelongsToTemplateSurface(databricks, 'genie', url)).toBe(false);
+  });
+
+  it('holds a fixed host part to its literal, not only to the suffix list', () => {
+    // On netsuite.com, but not the MCP host the surface names.
+    expect(
+      urlBelongsToTemplateSurface(
+        netsuite,
+        'all',
+        'https://acct123.app.netsuite.com/services/mcp/v1/all',
+      ),
+    ).toBe(false);
+  });
+
+  it('refuses an unknown surface', () => {
+    expect(urlBelongsToTemplateSurface(databricks, 'nope', GENIE)).toBe(false);
+  });
+
+  it('does not let the free-path surface claim an address a dedicated surface owns', () => {
+    const host = 'https://adb-1.7.azuredatabricks.net';
+    expect(
+      urlBelongsToTemplateSurface(databricks, 'custom', `${host}/apps/my-mcp`),
+    ).toBe(true);
+    expect(
+      urlBelongsToTemplateSurface(
+        databricks,
+        'custom',
+        `${host}/ai-gateway/mcp-services/system.ai.dbsql`,
+      ),
+    ).toBe(false);
+    expect(
+      urlBelongsToTemplateSurface(
+        databricks,
+        'custom',
+        `${host}/api/2.0/mcp/sql`,
+      ),
+    ).toBe(false);
   });
 });
 
