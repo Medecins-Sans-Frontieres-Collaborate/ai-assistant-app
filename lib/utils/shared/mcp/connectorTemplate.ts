@@ -452,6 +452,97 @@ function findSurfaceOwningPath(
   });
 }
 
+/**
+ * The hostnames a surface's URL template can produce, as a pattern. A
+ * `hostLabel` field stands for one DNS label and a `hostname` field for one
+ * or more; everything else in the host is literal. Case is ignored, as DNS
+ * does.
+ */
+function hostShapeOf(
+  urlTemplate: string,
+  fieldsByKey: ReadonlyMap<string, McpConnectorTemplateField>,
+): RegExp | null {
+  const parts = URL_TEMPLATE_PATTERN.exec(urlTemplate);
+  if (!parts) return null;
+  const hostTemplate = parts[1];
+  let source = '';
+  let literalStart = 0;
+  for (const match of hostTemplate.matchAll(TOKEN_PATTERN)) {
+    source += escapeForRegExp(hostTemplate.slice(literalStart, match.index));
+    source +=
+      fieldsByKey.get(match[1])?.kind === 'hostname'
+        ? '[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*'
+        : '[A-Za-z0-9-]+';
+    literalStart = match.index + match[0].length;
+  }
+  source += escapeForRegExp(hostTemplate.slice(literalStart));
+  return new RegExp(`^${source}$`, 'i');
+}
+
+/**
+ * Whether an address is one that a surface of a template describes: the
+ * host has the shape of the surface's host and is on the template's allowed
+ * suffixes (when it lists any), and the path is one the surface's URL
+ * template produces and no dedicated surface owns.
+ *
+ * This is the check for a connector whose URL was NOT built from the
+ * template at the time of use (an admin connector, whose URL box can be
+ * edited by hand): what a surface declares (its start-and-poll pairs, its
+ * maturity label, its warnings) may only be applied to a server the
+ * surface is about. The query string is not compared: it selects within a
+ * server and never changes which server or tool set is reached.
+ *
+ * @param template - The template (trusted configuration).
+ * @param surfaceKey - The surface the connector claims.
+ * @param url - The connector's address (untrusted).
+ * @returns False for an unknown surface, an address that does not parse as
+ *   plain https (userinfo or a port included), and any host or path the
+ *   surface does not describe. Never throws.
+ *
+ * @example
+ * urlBelongsToTemplateSurface(template, 'reports', connector.url);
+ */
+export function urlBelongsToTemplateSurface(
+  template: McpConnectorTemplate,
+  surfaceKey: string,
+  url: string,
+): boolean {
+  const surface = findTemplateSurface(template, surfaceKey);
+  if (!surface) return false;
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return false;
+  }
+  if (
+    parsed.protocol !== 'https:' ||
+    parsed.username !== '' ||
+    parsed.password !== '' ||
+    parsed.port !== ''
+  ) {
+    return false;
+  }
+  const fieldsByKey = new Map(template.fields.map((f) => [f.key, f]));
+  const hostShape = hostShapeOf(surface.urlTemplate, fieldsByKey);
+  const pathShape = pathShapeOf(surface.urlTemplate, fieldsByKey);
+  if (!hostShape || !pathShape) return false;
+  if (!hostShape.test(parsed.hostname)) return false;
+  if (
+    template.allowedHostSuffixes.length > 0 &&
+    !isHostnameAllowed(parsed.hostname, template.allowedHostSuffixes)
+  ) {
+    return false;
+  }
+  if (!pathShape.pattern.test(parsed.pathname)) return false;
+  return !findSurfaceOwningPath(
+    template,
+    surface,
+    parsed.pathname,
+    fieldsByKey,
+  );
+}
+
 /** The keys of a surface's fields that sit in the given URL part kinds. */
 function surfaceFieldKeysOfKinds(
   template: McpConnectorTemplate,
