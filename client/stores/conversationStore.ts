@@ -276,7 +276,9 @@ interface ConversationStore {
    * reference on the stored tool-call record of that job (whichever
    * conversation and reply version holds it) with the finished reference
    * or the failure, so a reload shows the outcome and the card does not
-   * poll again. Persisted like every other conversation change.
+   * poll again. Persisted like every other conversation change, except
+   * that an expired job (`job_not_found`) does not mark the conversation
+   * as updated: nothing about it changed for the person.
    *
    * @param jobId - The batch job whose outcome is known.
    * @param outcome - The reference to store in place of the pending one.
@@ -1085,10 +1087,16 @@ export const useConversationStore = create<ConversationStore>()(
             );
             if (messages === conversation.messages) return conversation;
             settled = true;
+            // A job that is simply gone (an old card opened after its
+            // record expired) tells nothing new: any device finds the same,
+            // so the conversation is not marked as changed and keeps its
+            // place. A real outcome is content and is persisted as a change.
+            const isExpiry =
+              'failed' in outcome && outcome.failureCode === 'job_not_found';
             return {
               ...conversation,
               messages,
-              updatedAt: new Date().toISOString(),
+              ...(isExpiry ? {} : { updatedAt: new Date().toISOString() }),
             };
           });
           return settled ? { conversations } : state;
