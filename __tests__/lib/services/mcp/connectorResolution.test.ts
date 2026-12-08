@@ -251,6 +251,21 @@ describe('createConnectorResolver', () => {
     expect(resolved?.trusted).toBe(true);
   });
 
+  it('carries no template surface when the stored URL is not one the surface describes', async () => {
+    serviceMock.getConnectorById.mockReturnValue({
+      ...CONNECTOR,
+      url: 'https://mcp.partner.example/mcp',
+      templateKey: 'netsuite',
+      templateSurfaceKey: 'all',
+    });
+
+    const resolved = (await createConnectorResolver(session))(CONNECTOR.id);
+
+    // Still usable as the admin's own connector, without the surface.
+    expect(resolved?.url).toBe('https://mcp.partner.example/mcp');
+    expect(resolved).not.toHaveProperty('templateSurface');
+  });
+
   it('carries no template surface for a connector made from scratch or half-referenced', async () => {
     expect(
       (await createConnectorResolver(session))(CONNECTOR.id),
