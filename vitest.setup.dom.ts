@@ -1415,7 +1415,7 @@ const mockMessages: Record<string, unknown> = {
     changePlaybackSpeed: 'Change playback speed',
   },
   variableModal: {
-    defaultPlaceholder: '{defaultValue} (default)',
+    default: 'Default:',
     cancel: 'Cancel',
     optionalSuffix: '(optional)',
     missing: 'Fill this in to use the prompt.',
