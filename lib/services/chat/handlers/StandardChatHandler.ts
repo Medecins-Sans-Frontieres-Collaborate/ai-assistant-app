@@ -14,7 +14,10 @@ import {
   buildDocumentTranslationServer,
   documentTranslationToolFor,
 } from '@/lib/services/chat/tools/documentTranslationTool';
-import { consumeToolBudget } from '@/lib/services/limits/toolBudget';
+import {
+  consumeToolBudget,
+  reserveToolBudget,
+} from '@/lib/services/limits/toolBudget';
 import type { M365BuiltinExecutor } from '@/lib/services/m365/tools/executor';
 import { createM365ToolExecutor } from '@/lib/services/m365/tools/executor';
 import {
@@ -616,9 +619,10 @@ export class StandardChatHandler extends BasePipelineStage {
             mcpMaxRounds:
               context.limits?.ceilings['feature.mcp.roundsPerRequest'],
             // One unit of the daily connector budget per approved remote
-            // call; the loop names the key (toolLoopCore.ts).
+            // call; the loop names the key and gives the unit back when
+            // the call is never sent (toolLoopCore.ts).
             mcpConsumeBudget: (limitKey) =>
-              consumeToolBudget(context, limitKey),
+              reserveToolBudget(context, limitKey),
             mcpToolExecutionDeadlineAt: toolExecutionDeadlineAt(context),
             blockedModelIds: context.limits?.blockedModelIds,
             mcpPlan: context.mcpPlan,
