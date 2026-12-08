@@ -10,11 +10,10 @@
  * client-sent list may be empty, and counting only that list metered the
  * approval as a second chat message.
  */
+import type { ChatContext } from '@/lib/services/chat/pipeline/ChatContext';
 import { SKILL_SERVER_ID } from '@/lib/services/skills/skillTools';
 
 import { DOCUMENT_TRANSLATION_SERVER_ID } from '@/lib/utils/shared/chat/documentTranslationToolCalls';
-
-import type { ChatContext } from './ChatContext';
 
 /**
  * Servers the chat handler registers from the context alone, whose calls
