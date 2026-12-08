@@ -16,7 +16,13 @@ import {
   continuationActivityKey,
 } from '@/lib/services/chat/streamContinuation';
 import { mintContinuationToken } from '@/lib/services/limits/continuationToken';
+import type { ToolBudgetReservation } from '@/lib/services/limits/toolBudget';
 import type { M365BuiltinExecutor } from '@/lib/services/m365/tools/executor';
+import {
+  POLL_BUDGET_MARGIN_MS,
+  findStartPollPair,
+  runStartPollCall,
+} from '@/lib/services/mcp/pollContinuation';
 import { MetricsService } from '@/lib/services/observability/MetricsService';
 import { ToolCallTelemetry } from '@/lib/services/observability/tokenUsageRecorder';
 
@@ -47,11 +53,6 @@ import {
 } from './mcpPlan';
 import { buildConnectorInstructionsAddendum } from './mcpSystemContext';
 import { AssembledToolCall } from './openaiToolCallAccumulator';
-import {
-  POLL_BUDGET_MARGIN_MS,
-  findStartPollPair,
-  runStartPollCall,
-} from './pollContinuation';
 import { parseToolArguments, partitionApprovals } from './toolLoopReducer';
 import { fromModelToolName, toModelToolName } from './toolNameMapping';
 import {
@@ -281,12 +282,19 @@ export interface ToolLoopCoreOptions<TMessage> {
   maxImmediateRounds?: number;
   /**
    * Daily budget hook for remote connector calls: receives
-   * MCP_TOOL_CALLS_PER_DAY_LIMIT_KEY once per approved call, just before it
-   * is sent. False means the budget is used up: the call is not made and
-   * the model gets CONNECTOR_BUDGET_MESSAGE. Absent means unmetered. Same
-   * contract as the Microsoft 365 executor's `consumeBudget`.
+   * MCP_TOOL_CALLS_PER_DAY_LIMIT_KEY once per approved call, before the
+   * connector is contacted. Not allowed means the budget is used up: no
+   * connection is opened, the call is not made and the model gets
+   * CONNECTOR_BUDGET_MESSAGE. Absent means unmetered.
+   *
+   * A plain boolean is the contract of the Microsoft 365 executor's
+   * `consumeBudget`. A hook that returns a ToolBudgetReservation also gets
+   * its unit back when the call is then never sent (the connector cannot
+   * be reached, or the turn is stopped first).
    */
-  consumeBudget?: (limitKey: string) => Promise<boolean>;
+  consumeBudget?: (
+    limitKey: string,
+  ) => Promise<boolean | ToolBudgetReservation>;
   /**
    * Epoch milliseconds by which resumed tool calls should have returned, so
    * that the model still has its own wait before the caller's timer on the
@@ -648,32 +656,42 @@ export async function runToolLoopCore<TMessage>(
                 }),
               );
             }
+            // The daily unit of a remote call, and whether the call went
+            // out: a unit whose call was never sent is given back.
+            let budgetUnit: ToolBudgetReservation | undefined;
+            let wasSent = false;
             try {
               // Builtin dispatch: in-process execution, no connection to
               // open or close. The executor never throws (failures come
               // back as isError results), so the catch below only fires
               // for network servers or executor-contract violations.
-              const connection =
+              const isBuiltin =
                 server.provenance === 'builtin' &&
-                (options.builtinExecutors?.[server.id] ??
-                  options.builtinExecutor)
-                  ? null
-                  : await connectMcp(server);
+                !!(
+                  options.builtinExecutors?.[server.id] ??
+                  options.builtinExecutor
+                );
+              // Charged here and not earlier: a call that was denied or
+              // could not be parsed costs nothing. Charged before the
+              // connection: a person at the limit must not cause one. A
+              // start call and its polls are this one unit. Builtin tools
+              // meter themselves.
+              if (!isBuiltin && options.consumeBudget) {
+                const answer = await options.consumeBudget(
+                  MCP_TOOL_CALLS_PER_DAY_LIMIT_KEY,
+                );
+                budgetUnit =
+                  typeof answer === 'boolean' ? { allowed: answer } : answer;
+              }
+              const budgetExhausted = budgetUnit?.allowed === false;
+              const connection =
+                isBuiltin || budgetExhausted ? null : await connectMcp(server);
               try {
                 checkAborted();
                 // What a builtin attaches for the browser only (the card of
                 // a started translation); never part of the model's text.
                 let documentTranslation: BuiltinToolResult['documentTranslation'];
-                // Charged here and not earlier: a call that was denied,
-                // could not be parsed, or never reached its connector costs
-                // nothing. A start call and its polls are this one unit.
-                const budgetExhausted =
-                  !!connection &&
-                  !!options.consumeBudget &&
-                  !(await options.consumeBudget(
-                    MCP_TOOL_CALLS_PER_DAY_LIMIT_KEY,
-                  ));
-                const startPollPair = connection
+                const startPollPair = !isBuiltin
                   ? findStartPollPair(server, call.toolName)
                   : undefined;
                 const callConnector = (
@@ -712,10 +730,13 @@ export async function runToolLoopCore<TMessage>(
                           ),
                       })
                     : live.callTool(call.toolName, args);
-                const result = connection
-                  ? budgetExhausted
-                    ? { text: CONNECTOR_BUDGET_MESSAGE, isError: true }
-                    : await budgeted(callConnector(connection))
+                // From here the connector may have run the call, whatever
+                // happens to the answer: the unit stays charged.
+                wasSent = !!connection;
+                const result = !isBuiltin
+                  ? connection
+                    ? await budgeted(callConnector(connection))
+                    : { text: CONNECTOR_BUDGET_MESSAGE, isError: true }
                   : await budgeted(
                       (options.builtinExecutors?.[server.id] ??
                         options.builtinExecutor)!
@@ -737,10 +758,10 @@ export async function runToolLoopCore<TMessage>(
                           };
                         }),
                     );
-                const resumedExecutor = connection
-                  ? undefined
-                  : (options.builtinExecutors?.[server.id] ??
-                    options.builtinExecutor);
+                const resumedExecutor = isBuiltin
+                  ? (options.builtinExecutors?.[server.id] ??
+                    options.builtinExecutor)
+                  : undefined;
                 write(
                   toolResultToRecordMarker(
                     call,
@@ -803,6 +824,9 @@ export async function runToolLoopCore<TMessage>(
                 await connection?.close();
               }
             } catch (error) {
+              // Never sent (the connector could not be reached, or the
+              // turn was stopped first): the call costs nothing.
+              if (!wasSent) await budgetUnit?.refund?.();
               const isAuth = isMcpAuthError(error);
               const errorMessage = isAuth
                 ? `Authentication with ${server.label} expired. Reconnect it in Settings → Connectors.`
