@@ -194,6 +194,32 @@ describe('ToolRouterEnricher: whole-file translation on the Responses path', () 
       expect(result.systemPrompt).toBe(before.systemPrompt);
     });
 
+    it('asks with its own call when the router answered without the field', async () => {
+      // The router accepts a reply that leaves the field out; that is an
+      // open question, not a no.
+      router.determineTool.mockResolvedValue({ tools: [] });
+      router.classifyDocumentTranslation.mockResolvedValue(true);
+
+      const result = await enricher.execute(routed());
+
+      expect(router.determineTool).toHaveBeenCalledTimes(1);
+      expect(router.classifyDocumentTranslation).toHaveBeenCalledTimes(1);
+      expect(result.documentTranslationRequested).toBe(true);
+      expect(documentTranslationToolAvailable(result)).toBe(true);
+    });
+
+    it('keeps the tool off when both the router and the own call leave it unanswered', async () => {
+      router.determineTool.mockResolvedValue({ tools: [] });
+      router.classifyDocumentTranslation.mockResolvedValue(null);
+      vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+      const result = await enricher.execute(routed());
+
+      expect(router.classifyDocumentTranslation).toHaveBeenCalledTimes(1);
+      expect(result.documentTranslationRequested).toBe(false);
+      expect(documentTranslationToolAvailable(result)).toBe(false);
+    });
+
     it('keeps the tool off when the router call failed, without asking twice', async () => {
       router.determineTool.mockResolvedValue({
         tools: [],
