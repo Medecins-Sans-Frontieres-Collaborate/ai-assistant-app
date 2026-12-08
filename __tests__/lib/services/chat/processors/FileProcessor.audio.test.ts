@@ -720,6 +720,47 @@ describe('FileProcessor A/V branch', () => {
         });
       });
 
+      it('retries the chosen Azure Speech engine without separation before Whisper', async () => {
+        fastMocks.transcribe
+          .mockRejectedValueOnce(rejection())
+          .mockResolvedValueOnce('azure plain transcript');
+        whisperMocks.transcribe.mockResolvedValue('plain transcript');
+        const { processor } = makeProcessor();
+        const result = await processor.execute(
+          audioContext('meeting.mp3', undefined, 'en', 'azureSpeech', true),
+        );
+        expect(result.errors ?? []).toHaveLength(0);
+        expect(whisperMocks.transcribe).not.toHaveBeenCalled();
+        expect(fastMocks.transcribe).toHaveBeenCalledTimes(2);
+        expect(fastMocks.transcribe.mock.calls[0][1]).toMatchObject({
+          separateSpeakers: true,
+        });
+        expect(fastMocks.transcribe.mock.calls[1][1]).not.toHaveProperty(
+          'separateSpeakers',
+        );
+        expect(result.processedContent?.transcripts?.[0]).toMatchObject({
+          transcript: 'azure plain transcript',
+          languageMetadata: {
+            engine: 'azureSpeech',
+            speakerSeparationUnavailable: 'serviceFailed',
+          },
+        });
+      });
+
+      it('fails the turn when the chosen engine also fails without separation', async () => {
+        fastMocks.transcribe.mockRejectedValue(rejection());
+        whisperMocks.transcribe.mockResolvedValue('plain transcript');
+        const { processor } = makeProcessor();
+        const result = await processor.execute(
+          audioContext('meeting.mp3', undefined, 'en', 'azureSpeech', true),
+        );
+        expect(fastMocks.transcribe).toHaveBeenCalledTimes(2);
+        expect(whisperMocks.transcribe).not.toHaveBeenCalled();
+        expect(result.errors?.[0].message).toContain(
+          'AudioLengthLimitExceeded',
+        );
+      });
+
       it('still fails a plain Azure Speech request, which has no fallback', async () => {
         fastMocks.transcribe.mockRejectedValue(rejection());
         whisperMocks.transcribe.mockResolvedValue('plain transcript');
