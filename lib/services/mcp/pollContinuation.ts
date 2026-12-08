@@ -1,12 +1,14 @@
 import { sleepWithSignal } from '@/lib/services/chat/modelRetry';
+import type {
+  McpConnection,
+  McpToolCallResult,
+} from '@/lib/services/mcp/McpClientService';
 
 import {
   isSafeHandleValue,
   readJobState,
   readResultValue,
 } from '@/lib/utils/shared/mcp/toolResultReader';
-
-import type { McpConnection, McpToolCallResult } from './McpClientService';
 
 import {
   ResolvedMcpServer,
