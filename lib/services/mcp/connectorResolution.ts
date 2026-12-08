@@ -25,7 +25,27 @@ import {
   McpConnector,
 } from '@/lib/services/agentAccess/types';
 
+import { urlBelongsToTemplateSurface } from '@/lib/utils/shared/mcp/connectorTemplate';
+
 import { McpCatalogAuth, ResolvedMcpServer } from '@/config/mcpCatalog';
+import { getConnectorTemplate } from '@/config/mcpConnectorPresets';
+
+/**
+ * Whether a connector's URL is an address the template surface it refers to
+ * describes. False for a connector without a complete, known reference.
+ */
+function isTemplateSurfaceUrl(connector: McpConnector): boolean {
+  if (!connector.templateKey || !connector.templateSurfaceKey) return false;
+  const template = getConnectorTemplate(connector.templateKey);
+  return (
+    !!template &&
+    urlBelongsToTemplateSurface(
+      template,
+      connector.templateSurfaceKey,
+      connector.url,
+    )
+  );
+}
 
 /** Connector auth style → the shape the MCP client consumes. */
 function toCatalogAuth(connector: McpConnector): McpCatalogAuth {
@@ -101,8 +121,13 @@ export async function createConnectorResolver(
             },
           }
         : {}),
-      // Reference only: the URL above is the admin's, not re-derived.
-      ...(connector.templateKey && connector.templateSurfaceKey
+      // Reference only: the URL above is the admin's, not re-derived. It is
+      // checked again here, as at write time, so a record saved before that
+      // check (or edited by hand) cannot lend a surface's start-and-poll
+      // pairs to a server the surface does not describe.
+      ...(connector.templateKey &&
+      connector.templateSurfaceKey &&
+      isTemplateSurfaceUrl(connector)
         ? {
             templateSurface: {
               templateKey: connector.templateKey,
