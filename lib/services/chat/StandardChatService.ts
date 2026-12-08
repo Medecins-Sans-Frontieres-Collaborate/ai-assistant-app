@@ -1,6 +1,7 @@
 import { Session } from 'next-auth';
 
 import { ContextBudgetService } from '@/lib/services/contextBudget/ContextBudgetService';
+import type { ToolBudgetReservation } from '@/lib/services/limits/toolBudget';
 import type { M365BuiltinExecutor } from '@/lib/services/m365/tools/executor';
 import { runAnthropicMcpToolLoop } from '@/lib/services/mcp/AnthropicMcpToolLoopService';
 import { planMcpSteps } from '@/lib/services/mcp/McpPlannerService';
@@ -197,9 +198,13 @@ export interface StandardChatRequest {
   /**
    * Daily budget hook for remote connector tool calls
    * (`feature.mcp.toolCallsPerDay`), bound to the request's resolved limits
-   * by StandardChatHandler. Absent means unmetered.
+   * by StandardChatHandler. Absent means unmetered. A reservation (not a
+   * plain boolean) lets the loop give the unit back for a call that was
+   * never sent.
    */
-  mcpConsumeBudget?: (limitKey: string) => Promise<boolean>;
+  mcpConsumeBudget?: (
+    limitKey: string,
+  ) => Promise<boolean | ToolBudgetReservation>;
   /**
    * Epoch milliseconds by which resumed connector tool calls should have
    * returned, leaving the model its own wait inside the stage timer (see
