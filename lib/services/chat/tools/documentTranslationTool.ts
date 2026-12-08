@@ -53,6 +53,7 @@
 import type { Session } from 'next-auth';
 import type { NextRequest } from 'next/server';
 
+import type { ChatContext } from '@/lib/services/chat/pipeline/ChatContext';
 import {
   TranslatableAttachment,
   documentTranslationToolAvailable,
@@ -97,8 +98,6 @@ import {
   TRANSLATION_PAGES_LIMIT_KEY,
   requiresAsyncTranslation,
 } from '@/types/documentTranslation';
-
-import type { ChatContext } from '../pipeline/ChatContext';
 
 import type { ResolvedMcpServer } from '@/config/mcpCatalog';
 import {
