@@ -2702,7 +2702,7 @@
     "contactUs": "Lumikizanani nafe nthawi yomweyo ngati muli ndi nkhawa za chinsinsi:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (choyamba)",
+    "default": "Choyamba:",
     "cancel": "Letsani",
     "optionalSuffix": "(mwa kufuna)",
     "missing": "Lembani apa kuti mugwiritse ntchito lamulo.",

@@ -2702,7 +2702,7 @@
     "contactUs": "Агар дар бораи махфият масъала ё муаммо доред, фавран бо мо тамос гиред:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (пешфарз)",
+    "default": "Пешфарз:",
     "cancel": "Бекор кардан",
     "optionalSuffix": "(ихтиёрӣ)",
     "missing": "Барои истифодаи промпт инро пур кунед.",

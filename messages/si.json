@@ -2718,7 +2718,7 @@
     "contactUs": "රහස්‍යතා සැලකිලිමත්කම් ඇත්නම් වහාම අපව සම්බන්ධ කරගන්න:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (පෙරනිමි)",
+    "default": "පෙරනිමි:",
     "cancel": "අවලංගු කරන්න",
     "optionalSuffix": "(විකල්ප)",
     "missing": "ප්‍රොම්ප්ට් එක භාවිත කිරීමට මෙය පුරවන්න.",

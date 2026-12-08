@@ -2718,7 +2718,7 @@
     "contactUs": "Neem onmiddellijk contact met ons op als u privacyzorgen heeft:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (standaard)",
+    "default": "Standaard:",
     "cancel": "Annuleren",
     "optionalSuffix": "(optioneel)",
     "missing": "Vul dit in om de prompt te gebruiken.",

@@ -2702,7 +2702,7 @@
     "contactUs": "Duhamagare ako kanya niba ufite ibibazo by'ibanga:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (ibisanzwe)",
+    "default": "Ibisanzwe:",
     "cancel": "Hagarika",
     "optionalSuffix": "(si ngombwa)",
     "missing": "Uzuza aha kugira ngo ukoreshe iri bwiriza.",

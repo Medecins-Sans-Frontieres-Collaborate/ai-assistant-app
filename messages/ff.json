@@ -2702,7 +2702,7 @@
     "contactUs": "Jokkondiru e amen law so aɗa jogii ngañamaame suturo:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (goowɗo)",
+    "default": "Goowɗo:",
     "cancel": "Haaytu",
     "optionalSuffix": "(suɓaade)",
     "missing": "Hebbin ɗum ngam huutoraade jaŋde ndee.",

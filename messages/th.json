@@ -2718,7 +2718,7 @@
     "contactUs": "ติดต่อเราทันทีหากคุณมีข้อกังวลด้านความเป็นส่วนตัว:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (ค่าเริ่มต้น)",
+    "default": "ค่าเริ่มต้น:",
     "cancel": "ยกเลิก",
     "optionalSuffix": "(ไม่บังคับ)",
     "missing": "กรอกช่องนี้เพื่อใช้พรอมต์",

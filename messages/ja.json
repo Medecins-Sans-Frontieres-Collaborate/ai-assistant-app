@@ -2718,7 +2718,7 @@
     "contactUs": "プライバシーに関する懸念がある場合は、すぐにご連絡ください："
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue}（デフォルト）",
+    "default": "デフォルト：",
     "cancel": "キャンセル",
     "optionalSuffix": "（任意）",
     "missing": "プロンプトを使うには入力してください。",

@@ -2702,7 +2702,7 @@
     "contactUs": "Контактирајте нас одмах ако имате забринутости о приватности:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (подразумевано)",
+    "default": "Подразумевано:",
     "cancel": "Откажи",
     "optionalSuffix": "(опционо)",
     "missing": "Попуните ово да бисте користили упит.",

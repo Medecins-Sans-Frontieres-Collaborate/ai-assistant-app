@@ -2718,7 +2718,7 @@
     "contactUs": "Kontaktujte nás okamžitě, pokud máte obavy o soukromí:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (výchozí)",
+    "default": "Výchozí:",
     "cancel": "Zrušit",
     "optionalSuffix": "(nepovinné)",
     "missing": "Vyplňte to, abyste mohli prompt použít.",

@@ -2702,7 +2702,7 @@
     "contactUs": "Komibatela soki ozali na mituna ya ebombame:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (ya suka)",
+    "default": "Ya suka:",
     "cancel": "Kolanda te",
     "optionalSuffix": "(soki olingi)",
     "missing": "Tondisa yango mpo na kosalela motuna.",

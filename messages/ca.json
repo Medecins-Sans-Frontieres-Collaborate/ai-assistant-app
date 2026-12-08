@@ -2718,7 +2718,7 @@
     "contactUs": "Contacteu-nos immediatament si teniu preocupacions de privacitat:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (per defecte)",
+    "default": "Per defecte:",
     "cancel": "Cancel·la",
     "optionalSuffix": "(opcional)",
     "missing": "Ompliu-ho per fer servir la indicació.",

@@ -2718,7 +2718,7 @@
     "contactUs": "Entre em contato conosco imediatamente se tiver preocupações com a privacidade:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (padrão)",
+    "default": "Padrão:",
     "cancel": "Cancelar",
     "optionalSuffix": "(opcional)",
     "missing": "Preencha para usar o prompt.",

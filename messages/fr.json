@@ -2718,7 +2718,7 @@
     "contactUs": "Contactez-nous immédiatement si vous avez des préoccupations en matière de confidentialité :"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (par défaut)",
+    "default": "Par défaut :",
     "cancel": "Annuler",
     "optionalSuffix": "(facultatif)",
     "missing": "Remplissez ce champ pour utiliser l’invite.",

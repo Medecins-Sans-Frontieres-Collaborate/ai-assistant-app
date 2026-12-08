@@ -2718,7 +2718,7 @@
     "contactUs": "در صورت داشتن نگرانی درباره حریم خصوصی فوراً با ما تماس بگیرید:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (پیش‌فرض)",
+    "default": "پیش‌فرض:",
     "cancel": "لغو",
     "optionalSuffix": "(اختیاری)",
     "missing": "برای استفاده از پرامپت این را پر کنید.",

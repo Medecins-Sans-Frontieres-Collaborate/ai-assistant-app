@@ -2702,7 +2702,7 @@
     "contactUs": "Twandikire bidatevye nimba ufise ibibazo vy'ibanga:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (bisanzwe)",
+    "default": "Bisanzwe:",
     "cancel": "Hagarika",
     "optionalSuffix": "(si itegeko)",
     "missing": "Uzuza aha kugira ukoreshe iyi ndongozi.",

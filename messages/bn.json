@@ -2718,7 +2718,7 @@
     "contactUs": "গোপনীয়তার উদ্বেগ থাকলে অবিলম্বে আমাদের সাথে যোগাযোগ করুন:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (ডিফল্ট)",
+    "default": "ডিফল্ট:",
     "cancel": "বাতিল",
     "optionalSuffix": "(ঐচ্ছিক)",
     "missing": "প্রম্পটটি ব্যবহার করতে এটি পূরণ করুন।",

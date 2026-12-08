@@ -2702,7 +2702,7 @@
     "contactUs": "Kontakte nou imedyatman si ou gen enkyetid sou konfidansyalite:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (pa defo)",
+    "default": "Pa defo:",
     "cancel": "Anile",
     "optionalSuffix": "(si ou vle)",
     "missing": "Ranpli sa a pou itilize envit la.",

@@ -2702,7 +2702,7 @@
     "contactUs": "Contact us immediately if you have privacy concerns:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (default)",
+    "default": "Default:",
     "cancel": "Cancel",
     "optionalSuffix": "(na mbeni ngangu pëpe)",
     "missing": "Sï ndo so ti sâra kua na komandë.",

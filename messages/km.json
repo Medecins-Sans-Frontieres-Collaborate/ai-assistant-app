@@ -2702,7 +2702,7 @@
     "contactUs": "សូមទាក់ទងយើងភ្លាមៗ ប្រសិនបើអ្នកកំពុងមានបញ្ហាភាពឯកជន៖"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (លំនាំដើម)",
+    "default": "លំនាំដើម៖",
     "cancel": "បោះបង់",
     "optionalSuffix": "(ស្រេចចិត្ត)",
     "missing": "បំពេញវាដើម្បីប្រើប្រអប់បញ្ចូលនេះ។",

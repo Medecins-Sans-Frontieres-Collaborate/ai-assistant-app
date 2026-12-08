@@ -2702,7 +2702,7 @@
     "contactUs": "Sithinte ngokushesha uma unokukhathazeka ngobumfihlo:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (okuzenzakalelayo)",
+    "default": "Okuzenzakalelayo:",
     "cancel": "Khansela",
     "optionalSuffix": "(okuzikhethela)",
     "missing": "Gcwalisa lokhu ukuze usebenzise isiqondiso.",

@@ -2702,7 +2702,7 @@
     "contactUs": "Nala soo xidhiidh isla markiiba haddii aad leedahay walaacyo asturnaanta:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (caadiga ah)",
+    "default": "Caadiga ah:",
     "cancel": "Ka noqo",
     "optionalSuffix": "(ikhtiyaari)",
     "missing": "Buuxi tan si aad u isticmaasho tilmaanta.",

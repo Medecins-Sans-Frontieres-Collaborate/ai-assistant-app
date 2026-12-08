@@ -2718,7 +2718,7 @@
     "contactUs": "Skontaktuj się z nami natychmiast, jeśli masz obawy dotyczące prywatności:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (domyślne)",
+    "default": "Domyślne:",
     "cancel": "Anuluj",
     "optionalSuffix": "(opcjonalne)",
     "missing": "Wypełnij to, aby użyć promptu.",

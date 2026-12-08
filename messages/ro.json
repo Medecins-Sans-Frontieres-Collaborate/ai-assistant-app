@@ -2718,7 +2718,7 @@
     "contactUs": "Contactați-ne imediat dacă aveți preocupări legate de confidențialitate:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (implicit)",
+    "default": "Implicit:",
     "cancel": "Anulează",
     "optionalSuffix": "(opțional)",
     "missing": "Completați pentru a folosi promptul.",

@@ -2749,7 +2749,7 @@
     "contactUs": "如果您有隐私问题，请立即联系我们："
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue}（默认）",
+    "default": "默认值：",
     "cancel": "取消",
     "optionalSuffix": "（可选）",
     "missing": "请填写此项以使用提示词。",

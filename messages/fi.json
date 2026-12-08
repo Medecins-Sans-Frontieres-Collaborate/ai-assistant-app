@@ -2718,7 +2718,7 @@
     "contactUs": "Ota meihin yhteyttä välittömästi, jos sinulla on tietosuojahuolia:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (oletus)",
+    "default": "Oletus:",
     "cancel": "Peruuta",
     "optionalSuffix": "(valinnainen)",
     "missing": "Täytä tämä käyttääksesi kehotetta.",

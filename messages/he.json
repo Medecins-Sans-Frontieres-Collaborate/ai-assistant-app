@@ -2718,7 +2718,7 @@
     "contactUs": "צור איתנו קשר מיד אם יש לך חששות בנוגע לפרטיות:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (ברירת מחדל)",
+    "default": "ברירת מחדל:",
     "cancel": "ביטול",
     "optionalSuffix": "(אופציונלי)",
     "missing": "יש למלא כדי להשתמש בהנחיה.",

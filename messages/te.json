@@ -2718,7 +2718,7 @@
     "contactUs": "గోప్యతా ఆందోళనలు ఉంటే వెంటనే మమ్మల్ని సంప్రదించండి:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (డిఫాల్ట్)",
+    "default": "డిఫాల్ట్:",
     "cancel": "రద్దు చేయండి",
     "optionalSuffix": "(ఐచ్ఛికం)",
     "missing": "ప్రాంప్ట్‌ను ఉపయోగించడానికి దీన్ని పూరించండి.",

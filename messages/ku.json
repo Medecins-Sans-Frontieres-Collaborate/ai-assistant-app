@@ -2232,7 +2232,7 @@
     "contactUs": "ئێمە پەیوەندیمان پێوە بکە فەرمانی تایبەتمەندی هەبیت:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (بنەڕەت)",
+    "default": "بنەڕەت:",
     "cancel": "پاشگەزبوونەوە",
     "optionalSuffix": "(vebijarkî)",
     "missing": "Ji bo bikaranîna fermanê vê dagire.",

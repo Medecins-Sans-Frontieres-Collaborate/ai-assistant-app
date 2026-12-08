@@ -2718,7 +2718,7 @@
     "contactUs": "የግላዊነት ስጋቶች ካሉዎት ወዲያውኑ ያግኙን:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (ነባሪ)",
+    "default": "ነባሪ:",
     "cancel": "ሰርዝ",
     "optionalSuffix": "(አማራጭ)",
     "missing": "ጥያቄውን ለመጠቀም ይህን ይሙሉ።",

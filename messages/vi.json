@@ -2749,7 +2749,7 @@
     "contactUs": "Liên hệ ngay với chúng tôi nếu bạn có lo ngại về quyền riêng tư:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (mặc định)",
+    "default": "Mặc định:",
     "cancel": "Hủy",
     "optionalSuffix": "(không bắt buộc)",
     "missing": "Điền vào đây để dùng lời nhắc.",

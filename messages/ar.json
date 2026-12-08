@@ -2718,7 +2718,7 @@
     "contactUs": "اتصل بنا فوراً إذا كانت لديك مخاوف بشأن الخصوصية:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (افتراضي)",
+    "default": "افتراضي:",
     "cancel": "إلغاء",
     "optionalSuffix": "(اختياري)",
     "missing": "املأ هذا الحقل لاستخدام الموجه.",

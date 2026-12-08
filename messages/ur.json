@@ -2738,7 +2738,7 @@
     "placeholder": "{key} کی قیمت درج کریں",
     "submit": "ایجنٹ شروع کریں",
     "cancel": "منسوخ کریں",
-    "defaultPlaceholder": "{defaultValue} (ڈیفالٹ)",
+    "default": "ڈیفالٹ:",
     "optionalSuffix": "(اختیاری)",
     "missing": "پرامپٹ استعمال کرنے کے لیے اسے بھریں۔",
     "keysHint": "Enter: اگلا خانہ · Shift+Enter: نئی سطر",

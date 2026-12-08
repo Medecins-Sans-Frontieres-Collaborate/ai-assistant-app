@@ -2718,7 +2718,7 @@
     "contactUs": "Hubungi kami segera jika Anda memiliki kekhawatiran privasi:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (default)",
+    "default": "Default:",
     "cancel": "Batal",
     "optionalSuffix": "(opsional)",
     "missing": "Isi ini untuk menggunakan prompt.",

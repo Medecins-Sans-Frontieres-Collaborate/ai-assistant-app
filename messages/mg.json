@@ -2702,7 +2702,7 @@
     "contactUs": "Mifandraisa aminay avy hatrany raha manana ahiahy momba ny fiainam-pirenena ianao:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (tsy miovaova)",
+    "default": "Tsy miovaova:",
     "cancel": "Ajanony",
     "optionalSuffix": "(tsy voatery)",
     "missing": "Fenoy ity hampiasana ny baiko.",

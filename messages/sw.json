@@ -2718,7 +2718,7 @@
     "contactUs": "Wasiliana nasi mara moja ikiwa una wasiwasi kuhusu faragha:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (chaguomsingi)",
+    "default": "Chaguomsingi:",
     "cancel": "Ghairi",
     "optionalSuffix": "(si lazima)",
     "missing": "Jaza hapa ili kutumia maelekezo.",

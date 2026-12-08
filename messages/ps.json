@@ -2702,7 +2702,7 @@
     "contactUs": "که چېرې د محرمیت اندېښنه لرئ، سمدلاسه له موږ سره تماس ونیسئ:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (اصلي)",
+    "default": "اصلي:",
     "cancel": "لغوه",
     "optionalSuffix": "(اختیاري)",
     "missing": "د پرامپټ کارولو لپاره دا ډک کړئ.",

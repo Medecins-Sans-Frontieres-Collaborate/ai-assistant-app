@@ -2718,7 +2718,7 @@
     "contactUs": "Kontakta oss omedelbart om du har integritetsfrågor:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (standard)",
+    "default": "Standard:",
     "cancel": "Avbryt",
     "optionalSuffix": "(valfritt)",
     "missing": "Fyll i detta för att använda prompten.",

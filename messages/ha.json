@@ -2702,7 +2702,7 @@
     "contactUs": "Tuntube mu gaggawa idan akwai damuwa dangane da sirri:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (tsoho)",
+    "default": "Tsoho:",
     "cancel": "Soke",
     "optionalSuffix": "(na zaɓi)",
     "missing": "Cike wannan don amfani da umarnin.",

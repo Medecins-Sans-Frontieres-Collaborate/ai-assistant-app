@@ -2702,7 +2702,7 @@
     "contactUs": "गोपनीयता चिन्ता भएमा तुरुन्तै हामीलाई सम्पर्क गर्नुहोस्:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (पूर्वनिर्धारित)",
+    "default": "पूर्वनिर्धारित:",
     "cancel": "रद्द गर्नुहोस्",
     "optionalSuffix": "(ऐच्छिक)",
     "missing": "प्रम्प्ट प्रयोग गर्न यो भर्नुहोस्।",

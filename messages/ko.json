@@ -2718,7 +2718,7 @@
     "contactUs": "개인정보 보호에 대한 우려가 있으시면 즉시 연락주세요:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (기본값)",
+    "default": "기본값:",
     "cancel": "취소",
     "optionalSuffix": "(선택 사항)",
     "missing": "프롬프트를 사용하려면 입력하세요.",

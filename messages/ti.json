@@ -2702,7 +2702,7 @@
     "contactUs": "ናይ ብሕትና ስክፍታ እንተ ኣለካ ብቕልጡፍ ርኸቡና:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (ውሁድ)",
+    "default": "ውሁድ:",
     "cancel": "ሰርዝ",
     "optionalSuffix": "(ኣማራጺ)",
     "missing": "ነቲ መምርሒ ንምጥቃም እዚ ምልኡ።",

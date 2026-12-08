@@ -2718,7 +2718,7 @@
     "contactUs": "Kontaktieren Sie uns umgehend bei Datenschutzbedenken:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (Standard)",
+    "default": "Standard:",
     "cancel": "Abbrechen",
     "optionalSuffix": "(optional)",
     "missing": "Füllen Sie dies aus, um den Prompt zu verwenden.",

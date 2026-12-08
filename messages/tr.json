@@ -2718,7 +2718,7 @@
     "contactUs": "Gizlilik endişeleriniz varsa derhal bizimle iletişime geçin:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (varsayılan)",
+    "default": "Varsayılan:",
     "cancel": "İptal",
     "optionalSuffix": "(isteğe bağlı)",
     "missing": "İstemi kullanmak için bunu doldurun.",

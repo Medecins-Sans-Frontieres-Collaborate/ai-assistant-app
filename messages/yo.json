@@ -2702,7 +2702,7 @@
     "contactUs": "Kàn sí wa lẹ́sẹ̀kẹsẹ̀ tí o bá ní àwọn àníyàn àṣírí:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (ìbẹ̀rẹ̀)",
+    "default": "Ìbẹ̀rẹ̀:",
     "cancel": "Fagilé",
     "optionalSuffix": "(àṣàyàn)",
     "missing": "Fọwọ́ sí èyí láti lo ìtọ́ni náà.",

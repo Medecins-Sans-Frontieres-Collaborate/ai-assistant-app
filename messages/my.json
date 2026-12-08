@@ -2718,7 +2718,7 @@
     "contactUs": "ကိုယ်ရေးအချက်အလက် စိုးရိမ်မှုများ ရှိပါက ချက်ချင်း ဆက်သွယ်ပါ:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (ပုံသေ)",
+    "default": "ပုံသေ:",
     "cancel": "ဖျက်သိမ်းပါ",
     "optionalSuffix": "(ရွေးချယ်နိုင်)",
     "missing": "Prompt ကိုသုံးရန် ဤနေရာကိုဖြည့်ပါ။",
