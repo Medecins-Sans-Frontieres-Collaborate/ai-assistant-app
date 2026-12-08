@@ -22,11 +22,16 @@
  * or the deck's slides. Whatever was reserved is given back when the
  * translation does not start, whatever the reason.
  *
- * STOPPING. A caller's `signal` ends the work: the requests to the
- * Translator are cancelled with it, the call rejects as soon as it aborts
- * (it does not wait for a request that ignores the signal), and everything
- * reserved is given back. A chat tool uses it to stay inside its time
- * budget, so a translation the model was told had failed is never charged.
+ * STOPPING. A caller's `signal` ends the work: the call rejects as soon as
+ * it aborts (it does not wait for a request that ignores the signal), and
+ * everything reserved is given back. A chat tool uses it to stay inside its
+ * time budget, so a translation the model was told had failed is never
+ * charged. The one exception is a batch that has been handed to the
+ * Translator: from that moment the job runs whether or not anybody follows
+ * it, so a stop no longer ends the call. The submit is bounded by its own
+ * time limit (BATCH_SUBMIT_TIMEOUT_MS) instead, and the call returns the
+ * pending reference with its allowances kept: a job that runs is a job that
+ * was started.
  */
 import { Session } from 'next-auth';
 import { NextRequest, NextResponse } from 'next/server';
@@ -100,6 +105,13 @@ const CONFIGURATION_VARIABLES: readonly string[] = [
 ];
 
 const BYTES_PER_MEGABYTE = 1024 * 1024;
+
+/**
+ * How long the batch submit request may take. It replaces the caller's stop
+ * signal for that one request (see STOPPING in the module description) and
+ * is short enough to fit a chat tool's margin after its deadline.
+ */
+export const BATCH_SUBMIT_TIMEOUT_MS = 10_000;
 
 /** A file handed to the service: its bytes and the name that says its type. */
 export interface TranslationFileInput {
@@ -218,20 +230,38 @@ class Reservations {
 }
 
 /**
+ * Whether a batch has been handed to the Translator. Set by the batch path
+ * just before it submits; read when a stop arrives, to tell work that can
+ * still be abandoned for free from a job that will run regardless.
+ */
+interface BatchHandOff {
+  submitted: boolean;
+}
+
+/**
  * Waits for work, but no longer than a signal allows.
  *
  * @param work - The translation in progress.
  * @param signal - The caller's stop signal, when there is one.
+ * @param handOff - The batch hand-off of this request. Once it is
+ *   submitted, a stop is ignored and the work's own outcome stands.
  * @returns What the work resolved with.
  * @throws The signal's reason as soon as it aborts, even when the work
  *   never settles; otherwise whatever the work rejected with. Work that is
  *   abandoned this way keeps running to its own end; its late failure is
  *   swallowed and its late success is logged.
  */
-function unlessAborted<T>(work: Promise<T>, signal?: AbortSignal): Promise<T> {
+function unlessAborted<T>(
+  work: Promise<T>,
+  signal: AbortSignal | undefined,
+  handOff: BatchHandOff,
+): Promise<T> {
   if (!signal) return work;
   return new Promise<T>((resolve, reject) => {
     const stop = (): void => {
+      // The job is at the Translator: it settles on its own, bounded by
+      // the submit's time limit, and its outcome is the call's outcome.
+      if (handOff.submitted) return;
       work.then(
         () =>
           console.warn(
@@ -495,11 +525,14 @@ async function stageGlossary(
  *
  * @param reservations - The request's reservations; the page reservation
  *   is added to it.
+ * @param handOff - Marked as submitted just before the batch goes to the
+ *   Translator, after which the caller's stop signal is no longer read.
  * @returns The pending reference the caller polls the status route with.
  */
 async function submitBatch(
   request: ValidatedRequest,
   reservations: Reservations,
+  handOff: BatchHandOff,
 ): Promise<DocumentTranslationPendingReference> {
   const { document, session, userId, targetLanguageCode } = request;
   // A deck is made ready first: its slide count is what is charged.
@@ -590,8 +623,12 @@ async function submitBatch(
   );
 
   // Last point at which stopping costs nothing: once submitted, the batch
-  // runs at the Translator whether or not anybody follows it.
+  // runs at the Translator whether or not anybody follows it. A stop that
+  // arrived mid-request could not tell an accepted batch from a refused
+  // one, so the submit runs to its own time limit instead of the caller's
+  // signal, and what follows it is not interrupted.
   request.signal?.throwIfAborted();
+  handOff.submitted = true;
   const operationId =
     await new DocumentTranslationService().submitBatchTranslation({
       sourceUrl,
@@ -600,7 +637,7 @@ async function submitBatch(
       sourceLanguage: request.sourceLanguage,
       glossaryUrl,
       glossaryFormat,
-      signal: request.signal,
+      signal: AbortSignal.timeout(BATCH_SUBMIT_TIMEOUT_MS),
     });
 
   await createTranslationJob(userStorage, {
@@ -750,7 +787,9 @@ function failureFrom(error: unknown): DocumentTranslationError {
  *   is one of DOCUMENT_TRANSLATION_ERROR_CODES and its `message` is safe to
  *   show. Every allowance reserved for the request has been given back.
  *   When `input.signal` aborts, it rejects at once with `TRANSLATION_FAILED`
- *   whose `cause` is the signal's reason.
+ *   whose `cause` is the signal's reason, unless a batch was already
+ *   handed to the Translator: that call resolves with its pending
+ *   reference.
  *
  * @example
  * const started = await startDocumentTranslation({
@@ -781,11 +820,13 @@ export async function startDocumentTranslation(
     await requireAllowance(jobsGuard);
     reservations.add(jobsGuard.rollback);
 
+    const handOff: BatchHandOff = { submitted: false };
     return await unlessAborted<StartedDocumentTranslation>(
       requiresAsyncTranslation(request.document.filename)
-        ? submitBatch(request, reservations)
+        ? submitBatch(request, reservations, handOff)
         : translateNow(request),
       request.signal,
+      handOff,
     );
   } catch (error) {
     await reservations.release();
