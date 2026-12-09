@@ -476,7 +476,12 @@ describe('a pending translation', () => {
     );
 
     // The stored record now holds the finished reference, save-back folder
-    // included; its neighbour is untouched.
+    // included; its neighbour is untouched. The card is drawn from its own
+    // state first and the store is written in an effect after it, so the
+    // write can land a moment after the button appears.
+    await waitFor(() =>
+      expect(storedCalls()[1].document_translation).not.toHaveProperty('async'),
+    );
     const [neighbour, settled] = storedCalls();
     expect(neighbour).toEqual(record('call_0'));
     // Everything the card uses; not the storage path the status route also
@@ -559,7 +564,9 @@ describe('a pending translation', () => {
       act(() => seedConversation([record('call_1', PENDING)]));
 
       const { blobPath: _path, ...forCard } = reference;
-      expect(storedCalls()[0].document_translation).toEqual(forCard);
+      await waitFor(() =>
+        expect(storedCalls()[0].document_translation).toEqual(forCard),
+      );
       expect(statusCalls(fetchMock)).toBe(1);
     });
 
@@ -699,6 +706,9 @@ describe('a translation that fails', () => {
       screen.queryByRole('button', { name: 'Download' }),
     ).not.toBeInTheDocument();
 
+    await waitFor(() =>
+      expect(storedCalls()[0].document_translation).toHaveProperty('failed'),
+    );
     expect(storedCalls()[0].document_translation).toEqual({
       failed: true,
       jobId: JOB_ID,
@@ -769,6 +779,9 @@ describe('a translation that fails', () => {
     render(<StoredCards />);
 
     await screen.findByText('Contract.pdf could not be translated');
+    await waitFor(() =>
+      expect(storedCalls()[0].document_translation).toHaveProperty('failed'),
+    );
     const stored = storedCalls()[0].document_translation as {
       failureDetail: string;
     };
