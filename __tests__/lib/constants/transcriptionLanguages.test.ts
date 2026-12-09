@@ -1,11 +1,17 @@
 import {
   AZURE_SPEECH_LOCALES,
+  SPEAKER_SEPARATION_UNAVAILABLE_REASONS,
   TRANSCRIPTION_LANGUAGES,
   getAzureSpeechLocales,
   getOfficialTranscriptionLanguages,
   getTranscriptionLanguageMetadata,
   getUnofficialTranscriptionLanguages,
+  isSpeakerSeparationOffered,
+  resolveCompletedTranscriptionMetadata,
+  speakerSeparationSelection,
   toAzureWhisperLanguageRequest,
+  toSpeakerSeparationUnavailableReason,
+  withSpeakerSeparationUnavailable,
 } from '@/lib/constants/transcriptionLanguages';
 import english from '@/messages/en.json';
 import { describe, expect, it } from 'vitest';
@@ -151,6 +157,85 @@ describe('transcription language registry', () => {
         language: 'so',
         officiallySupported: false,
       });
+    });
+  });
+
+  describe('speaker separation', () => {
+    it('is offered for automatic detection and covered languages only', () => {
+      expect(isSpeakerSeparationOffered()).toBe(true);
+      expect(isSpeakerSeparationOffered('en')).toBe(true);
+      expect(isSpeakerSeparationOffered('so')).toBe(true);
+      // Haitian Creole has no Azure Speech locale.
+      expect(isSpeakerSeparationOffered('ht')).toBe(false);
+    });
+
+    it('selects the choice alone, never the engine, or nothing', () => {
+      // The engine selection stays the user's own, so turning the option off
+      // again cannot leave them on an engine they did not pick.
+      expect(speakerSeparationSelection()).toEqual({ separateSpeakers: true });
+      expect(speakerSeparationSelection('en')).toEqual({
+        separateSpeakers: true,
+      });
+      expect(speakerSeparationSelection('en')).not.toHaveProperty(
+        'transcriptionEngine',
+      );
+      expect(speakerSeparationSelection('ht')).toEqual({});
+    });
+
+    it('recognises the reasons it knows and nothing else', () => {
+      for (const reason of SPEAKER_SEPARATION_UNAVAILABLE_REASONS) {
+        expect(toSpeakerSeparationUnavailableReason(reason)).toBe(reason);
+      }
+      // Metadata stored before reasons existed carried `true`.
+      expect(toSpeakerSeparationUnavailableReason(true)).toBeUndefined();
+      expect(
+        toSpeakerSeparationUnavailableReason('quotaSpent'),
+      ).toBeUndefined();
+      expect(toSpeakerSeparationUnavailableReason(undefined)).toBeUndefined();
+    });
+
+    it('marks metadata with the notice without touching the language caution', () => {
+      expect(
+        withSpeakerSeparationUnavailable(
+          { language: 'ht', officiallySupported: false },
+          'unsupportedLanguage',
+        ),
+      ).toEqual({
+        language: 'ht',
+        officiallySupported: false,
+        speakerSeparationUnavailable: 'unsupportedLanguage',
+      });
+      // Automatic detection: a notice, and no claim that raises a caution.
+      expect(withSpeakerSeparationUnavailable(undefined, 'noLanguage')).toEqual(
+        {
+          language: '',
+          officiallySupported: true,
+          speakerSeparationUnavailable: 'noLanguage',
+        },
+      );
+    });
+
+    it('carries the notice from the request onto a finished job', () => {
+      const completed = { language: 'en', officiallySupported: true };
+      const requested = withSpeakerSeparationUnavailable(completed, 'tooLarge');
+      // The reason travels with the notice: the caution words itself by it.
+      expect(requested.speakerSeparationUnavailable).toBe('tooLarge');
+      expect(
+        resolveCompletedTranscriptionMetadata(completed, requested),
+      ).toEqual(requested);
+      expect(
+        resolveCompletedTranscriptionMetadata(undefined, requested),
+      ).toEqual(requested);
+      // No notice requested: the job's metadata is returned as it is.
+      expect(resolveCompletedTranscriptionMetadata(completed, completed)).toBe(
+        completed,
+      );
+      expect(resolveCompletedTranscriptionMetadata(undefined, completed)).toBe(
+        completed,
+      );
+      expect(
+        resolveCompletedTranscriptionMetadata(undefined, undefined),
+      ).toBeUndefined();
     });
   });
 });

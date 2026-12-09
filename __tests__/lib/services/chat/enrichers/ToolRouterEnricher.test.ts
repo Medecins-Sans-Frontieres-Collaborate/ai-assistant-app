@@ -901,6 +901,74 @@ describe('ToolRouter Enricher', () => {
         );
       });
 
+      it('flags turns that list the whole-file translation tool, and only those', async () => {
+        const toolCapable = {
+          id: 'claude-sonnet-5',
+          sdk: 'anthropic-foundry',
+          supportsTools: true,
+        };
+        const deck = {
+          id: 'active-deck',
+          url: `/api/file/${'d'.repeat(64)}.pptx`,
+          originalFilename: 'Board deck.pptx',
+          addedAt: '2026-12-01T09:00:00.000Z',
+          sourceMessageId: 'message-1',
+          status: 'ready' as const,
+        };
+        /** A turn whose message attaches the given file (or none). */
+        const turn = (
+          model: Record<string, unknown>,
+          attached?: { name: string; url: string },
+        ) =>
+          createTestChatContext({
+            model: model as never,
+            searchMode: SearchMode.INTELLIGENT,
+            messages: [
+              createTestMessage({
+                content: attached
+                  ? [
+                      { type: 'text', text: 'Translate the deck into French' },
+                      {
+                        type: 'file_url',
+                        url: attached.url,
+                        originalFilename: attached.name,
+                      },
+                    ]
+                  : 'Translate the deck into French',
+              }),
+            ],
+          });
+        const attachedDeck = { name: deck.originalFilename, url: deck.url };
+        const lastHint = () =>
+          mockToolRouterService.determineTool.mock.calls.at(-1)![0]
+            .hasDocumentTranslationTool;
+
+        await enricher.execute(turn(toolCapable, attachedDeck));
+        expect(lastHint()).toBe(true);
+
+        // No translatable file in reach.
+        await enricher.execute(turn(toolCapable));
+        expect(lastHint()).toBe(false);
+        await enricher.execute(
+          turn(toolCapable, {
+            name: 'photo.png',
+            url: deck.url.replace('.pptx', '.png'),
+          }),
+        );
+        expect(lastHint()).toBe(false);
+        // A deck that is still active in the conversation but that nothing
+        // recent attached: the tool is not listed, so the router is not told.
+        // createTestChatContext does not carry activeFiles through.
+        await enricher.execute({ ...turn(toolCapable), activeFiles: [deck] });
+        expect(lastHint()).toBe(false);
+
+        // A file, but a model that will not be given the tool.
+        await enricher.execute(
+          turn({ id: 'Mistral-Large-3', sdk: 'openai' }, attachedDeck),
+        );
+        expect(lastHint()).toBe(false);
+      });
+
       it('flags turns with processed file content', async () => {
         const context = createTestChatContext({
           searchMode: SearchMode.INTELLIGENT,

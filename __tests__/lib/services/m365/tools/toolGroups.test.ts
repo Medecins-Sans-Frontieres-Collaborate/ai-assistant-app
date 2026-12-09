@@ -3,6 +3,7 @@ import {
   M365_GROUPS,
   M365_INDEX_SECTION,
   M365_LISTED_GROUPS,
+  explicitGroupOfTool,
   groupOfTool,
   groupsWithTools,
   m365IndexSection,
@@ -16,6 +17,57 @@ describe('Microsoft 365 tool groups', () => {
     for (const spec of M365_TOOL_SPECS) {
       expect(M365_GROUPS).toContain(groupOfTool(spec.name));
     }
+  });
+
+  it('routes every catalog tool by an explicit rule, never by the fallback', () => {
+    // groupOfTool sends a name no rule covers to chats. A new tool with a
+    // new prefix must fail here instead of landing there unnoticed.
+    const unrouted = M365_TOOL_SPECS.map((spec) => spec.name).filter(
+      (name) => explicitGroupOfTool(name) === undefined,
+    );
+    expect(unrouted).toEqual([]);
+    for (const spec of M365_TOOL_SPECS) {
+      expect(groupOfTool(spec.name)).toBe(explicitGroupOfTool(spec.name));
+    }
+  });
+
+  it('has no explicit route for an unknown prefix, and falls back to chats', () => {
+    // The case the guard above exists for.
+    expect(explicitGroupOfTool('notes_search')).toBeUndefined();
+    expect(explicitGroupOfTool('meeting_find')).toBeUndefined();
+    expect(groupOfTool('notes_search')).toBe('chats');
+  });
+
+  it('routes the meeting tools to their own group, not calendar or chats', () => {
+    expect(groupOfTool('meetings_find')).toBe('meetings');
+    expect(groupOfTool('meetings_transcript')).toBe('meetings');
+    expect(groupOfTool('calendar_list_events')).toBe('calendar');
+    expect(groupOfTool('chats_search')).toBe('chats');
+    expect(groupOfTool('teams_list')).toBe('chats');
+    expect(groupOfTool('channels_list')).toBe('chats');
+    expect(M365_LISTED_GROUPS).toContain('meetings');
+    expect(
+      M365_TOOL_SPECS.filter((s) => groupOfTool(s.name) === 'meetings').map(
+        (s) => s.name,
+      ),
+    ).toEqual(['meetings_find', 'meetings_transcript']);
+  });
+
+  it('gives the meetings group one index line about past meetings', () => {
+    const lines = M365_INDEX_SECTION.split('\n').filter((line) =>
+      line.startsWith('- meetings: '),
+    );
+    expect(lines).toEqual([
+      '- meetings: what was said, decided or promised in a past Teams meeting or call, from its transcript',
+    ]);
+    // Upcoming meetings and scheduling stay on the calendar line.
+    expect(M365_INDEX_SECTION).toContain(
+      '- calendar: their meetings, free time, colleagues availability',
+    );
+    expect(m365IndexSection(['calendar'])).not.toContain("yesterday's call");
+    expect(m365IndexSection(['meetings'])).toContain(
+      '"what did we decide on yesterday\'s call?"',
+    );
   });
 
   it('keeps the rollup tools apart from plain mail search', () => {

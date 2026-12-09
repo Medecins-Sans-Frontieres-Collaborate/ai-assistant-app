@@ -5,6 +5,13 @@
  * is needed for user queries.
  */
 import { ToolRouterService } from '@/lib/services/chat/ToolRouterService';
+import {
+  DOCUMENT_TRANSLATION_CALL_TOKENS,
+  DOCUMENT_TRANSLATION_DECISION_TIMEOUT_MS,
+  DOCUMENT_TRANSLATION_DECISION_TOKENS,
+} from '@/lib/services/chat/routing/documentTranslationIntent';
+
+import { countTokens } from '@/lib/utils/server/tiktoken/tiktokenCache';
 
 import { Message, MessageType } from '@/types/chat';
 
@@ -560,6 +567,68 @@ describe('ToolRouterService', () => {
         });
         expect(both).toContain(
           'needsWebSearch=false and needsCodeExecution=false',
+        );
+      });
+
+      it('tells the classifier about whole-file translation only when the tool is listed', async () => {
+        const reply = {
+          choices: [
+            {
+              message: {
+                content: JSON.stringify({
+                  needsWebSearch: false,
+                  searchQuery: '',
+                  searchRecency: 'none',
+                  searchComprehensive: false,
+                  additionalSearchQueries: [],
+                  needsCodeExecution: false,
+                  codeTask: '',
+                }),
+              },
+            },
+          ],
+        };
+        const HINT = 'translate an attached document as a whole file';
+        const promptFor = async (request: {
+          hasDocumentTranslationTool?: boolean;
+          considerCodeExecution?: boolean;
+        }) => {
+          mockOpenAIClient.chat.completions.create.mockResolvedValue(reply);
+          await service.determineTool({
+            messages: [],
+            currentMessage: 'Translate this report into French',
+            ...request,
+          });
+          return mockOpenAIClient.chat.completions.create.mock.calls.at(-1)![0]
+            .messages[0].content as string;
+        };
+
+        // Absent and false both leave the prompt as it was.
+        expect(await promptFor({})).not.toContain(HINT);
+        expect(
+          await promptFor({ hasDocumentTranslationTool: false }),
+        ).not.toContain(HINT);
+        expect(
+          await promptFor({
+            hasDocumentTranslationTool: false,
+            considerCodeExecution: true,
+          }),
+        ).not.toContain(HINT);
+
+        const search = await promptFor({ hasDocumentTranslationTool: true });
+        expect(search).toContain(HINT);
+        expect(search).toContain('needs NEITHER tool: needsWebSearch=false.');
+        // Code execution is not being decided: it is not mentioned.
+        expect(search.slice(search.indexOf(HINT))).not.toContain(
+          'needsCodeExecution',
+        );
+
+        const both = await promptFor({
+          hasDocumentTranslationTool: true,
+          considerCodeExecution: true,
+        });
+        expect(both).toContain(
+          'needsWebSearch=false and needsCodeExecution=false, even though the result is a file',
         );
       });
 
@@ -1541,6 +1610,326 @@ describe('ToolRouterService', () => {
           choices: [{ message: { content: 'not json' } }],
         });
         expect(await service.classifyDocumentTrim(baseRequest)).toBeNull();
+      });
+    });
+
+    /**
+     * "Does this turn ask for an attached file to be translated as a whole
+     * file?" is asked only when the request names candidate files. The
+     * same field and wording serve the combined decision and the one-field
+     * call. Requests are written in several languages on purpose: nothing
+     * here may depend on a keyword.
+     */
+    describe('whole-file translation decision', () => {
+      const INTENT_FIELD = 'wantsDocumentTranslation';
+      const CANDIDATES = ['Rapport annuel 2026.docx', 'Budget 2026.xlsx'];
+      const userTurn = (text: string) => ({
+        messages: [
+          {
+            role: 'user' as const,
+            content: text,
+            messageType: MessageType.TEXT,
+          },
+        ],
+        currentMessage: text,
+      });
+      const reply = (payload: unknown) =>
+        mockOpenAIClient.chat.completions.create.mockResolvedValue({
+          choices: [{ message: { content: JSON.stringify(payload) } }],
+        });
+      const sentParams = () =>
+        mockOpenAIClient.chat.completions.create.mock.calls[0][0];
+      const sentSchema = () => sentParams().response_format.json_schema.schema;
+
+      describe('inside the tool router decision (determineTool)', () => {
+        it('asks the extra field, names the files, and returns a yes', async () => {
+          reply({ [INTENT_FIELD]: true, needsWebSearch: false });
+
+          const result = await service.determineTool({
+            ...userTurn(
+              'Traduis ce rapport en arabe en gardant la mise en page',
+            ),
+            documentTranslationCandidates: CANDIDATES,
+          });
+
+          expect(result.wantsDocumentTranslation).toBe(true);
+          expect(result.tools).toEqual([]);
+          // One model call carried both decisions.
+          expect(
+            mockOpenAIClient.chat.completions.create,
+          ).toHaveBeenCalledTimes(1);
+          const prompt = sentParams().messages[0].content as string;
+          expect(prompt).toContain(`Decide ${INTENT_FIELD}`);
+          for (const name of CANDIDATES) expect(prompt).toContain(name);
+          expect(sentSchema().properties[INTENT_FIELD]).toMatchObject({
+            type: 'boolean',
+          });
+          expect(sentSchema().required).toContain(INTENT_FIELD);
+        });
+
+        it('returns a no next to a search decision of the same call', async () => {
+          reply({
+            [INTENT_FIELD]: false,
+            needsWebSearch: true,
+            searchQuery: 'cholera outbreak Sudan',
+          });
+
+          const result = await service.determineTool({
+            ...userTurn('¿Qué dice este informe sobre el brote de cólera?'),
+            documentTranslationCandidates: CANDIDATES,
+          });
+
+          expect(result.wantsDocumentTranslation).toBe(false);
+          expect(result.tools).toEqual(['web_search']);
+        });
+
+        it('leaves the prompt and the schema untouched when no file is named', async () => {
+          for (const candidates of [undefined, []]) {
+            mockOpenAIClient.chat.completions.create.mockClear();
+            reply({ needsWebSearch: false });
+
+            const result = await service.determineTool({
+              ...userTurn('Translate "bonjour" into English'),
+              documentTranslationCandidates: candidates,
+            });
+
+            expect(result).not.toHaveProperty(INTENT_FIELD);
+            expect(sentParams().messages[0].content).not.toContain(
+              INTENT_FIELD,
+            );
+            expect(sentSchema().properties).not.toHaveProperty(INTENT_FIELD);
+            expect(sentSchema().required).not.toContain(INTENT_FIELD);
+          }
+        });
+
+        it('does not ask when the tool is listed anyway', async () => {
+          reply({ needsWebSearch: false });
+
+          await service.determineTool({
+            ...userTurn('Translate this report into French'),
+            hasDocumentTranslationTool: true,
+          });
+
+          expect(sentSchema().properties).not.toHaveProperty(INTENT_FIELD);
+          expect(sentParams().messages[0].content).not.toContain(INTENT_FIELD);
+        });
+
+        it("adds the field's tokens to the output cap only when it asks", async () => {
+          reply({ needsWebSearch: false });
+          await service.determineTool(userTurn('Übersetze den Bericht'));
+          const withoutField = sentParams().max_completion_tokens;
+
+          mockOpenAIClient.chat.completions.create.mockClear();
+          reply({ [INTENT_FIELD]: true, needsWebSearch: false });
+          await service.determineTool({
+            ...userTurn('Übersetze den Bericht'),
+            documentTranslationCandidates: CANDIDATES,
+          });
+
+          expect(sentParams().max_completion_tokens).toBeGreaterThan(
+            withoutField,
+          );
+        });
+
+        it('carries no answer when the router call fails: degraded, not "no"', async () => {
+          mockOpenAIClient.chat.completions.create.mockRejectedValue(
+            new Error('Request timed out'),
+          );
+
+          const result = await service.determineTool({
+            ...userTurn('この報告書をフランス語に翻訳してください'),
+            documentTranslationCandidates: CANDIDATES,
+          });
+
+          expect(result.degraded).toBe(true);
+          expect(result.wantsDocumentTranslation).toBeUndefined();
+          expect(result.tools).toEqual([]);
+        });
+
+        it('rejects a reply whose field is not a boolean', async () => {
+          reply({ [INTENT_FIELD]: 'yes', needsWebSearch: false });
+
+          const result = await service.determineTool({
+            ...userTurn('Translate this deck'),
+            documentTranslationCandidates: CANDIDATES,
+          });
+
+          expect(result.degraded).toBe(true);
+          expect(result.wantsDocumentTranslation).toBeUndefined();
+        });
+
+        /**
+         * A helper model outside strict mode (json_object plus a schema
+         * instruction) can leave the extra boolean out. The client here
+         * returns the reply as written, with nothing filled in.
+         */
+        describe('a reply that leaves the field out', () => {
+          const searchDecision = {
+            needsWebSearch: true,
+            searchQuery: 'cholera outbreak Sudan',
+            searchRecency: 'none',
+            searchComprehensive: false,
+            searchCategory: 'general',
+            searchLanguage: 'es',
+            additionalSearchQueries: [],
+          };
+          const ask = () =>
+            new ToolRouterService(mockOpenAIClient).determineTool({
+              ...userTurn('¿Qué dice este informe sobre el brote de cólera?'),
+              documentTranslationCandidates: CANDIDATES,
+            });
+
+          it('keeps the search decision and carries no translation answer', async () => {
+            reply(searchDecision);
+
+            const result = await ask();
+
+            expect(result.degraded).toBeUndefined();
+            expect(result.tools).toEqual(['web_search']);
+            expect(result.searchQuery).toBe('cholera outbreak Sudan');
+            expect(result.wantsDocumentTranslation).toBeUndefined();
+          });
+
+          it('still rejects a reply that leaves out the search decision', async () => {
+            const { needsWebSearch: _omitted, ...withoutSearch } =
+              searchDecision;
+            reply({ ...withoutSearch, [INTENT_FIELD]: false });
+
+            const result = await ask();
+
+            expect(result.degraded).toBe(true);
+            expect(result.tools).toEqual([]);
+          });
+        });
+      });
+
+      describe('as its own call (classifyDocumentTranslation)', () => {
+        const ask = (
+          text: string,
+          candidates: readonly string[] = CANDIDATES,
+        ) =>
+          service.classifyDocumentTranslation({
+            ...userTurn(text),
+            candidates,
+          });
+
+        it("returns the model's yes and its no", async () => {
+          reply({ [INTENT_FIELD]: true });
+          expect(await ask('ترجم هذا الملف إلى الإنجليزية')).toBe(true);
+
+          reply({ [INTENT_FIELD]: false });
+          expect(await ask('Résume ce rapport en deux phrases')).toBe(false);
+        });
+
+        it('asks exactly one field, with the wording of the combined decision', async () => {
+          reply({ [INTENT_FIELD]: true });
+          await ask('Translate this report into French');
+
+          expect(sentSchema().required).toEqual([INTENT_FIELD]);
+          expect(Object.keys(sentSchema().properties)).toEqual([INTENT_FIELD]);
+          const prompt = sentParams().messages[0].content as string;
+          expect(prompt).toContain(`Decide ${INTENT_FIELD}`);
+          for (const name of CANDIDATES) expect(prompt).toContain(name);
+          // Nothing about the decisions this call does not make.
+          expect(prompt).not.toContain('needsWebSearch');
+          expect(prompt).not.toContain('needsCodeExecution');
+          // The user's message is the last one sent.
+          expect(sentParams().messages.at(-1).content).toBe(
+            'Translate this report into French',
+          );
+        });
+
+        it('makes no call when there is no file to ask about', async () => {
+          expect(await ask('Translate this report into French', [])).toBeNull();
+          expect(
+            mockOpenAIClient.chat.completions.create,
+          ).not.toHaveBeenCalled();
+        });
+
+        it('returns null, never throws, when the call fails, and logs no user content', async () => {
+          const secret = 'Tradúceme el contrato de Okonkwo al francés';
+          mockOpenAIClient.chat.completions.create.mockRejectedValue(
+            new Error(`Request timed out while sending: ${secret}`),
+          );
+          const logged = vi
+            .spyOn(console, 'error')
+            .mockImplementation(() => {});
+
+          expect(await ask(secret)).toBeNull();
+
+          const lines = logged.mock.calls.map((call) => call.join(' '));
+          expect(
+            lines.some((line) =>
+              line.includes('Whole-file translation decision unavailable'),
+            ),
+          ).toBe(true);
+          for (const line of lines) {
+            expect(line).not.toContain('Okonkwo');
+            for (const name of CANDIDATES) expect(line).not.toContain(name);
+          }
+          logged.mockRestore();
+        });
+
+        it('returns null for a reply that is not the asked boolean', async () => {
+          reply({ [INTENT_FIELD]: 'maybe' });
+          vi.spyOn(console, 'error').mockImplementation(() => {});
+          expect(await ask('Translate this report into French')).toBeNull();
+        });
+
+        it('returns null for a reply that leaves its one field out', async () => {
+          // The client returns the reply as written, nothing filled in.
+          reply({});
+          vi.spyOn(console, 'error').mockImplementation(() => {});
+
+          expect(
+            await new ToolRouterService(
+              mockOpenAIClient,
+            ).classifyDocumentTranslation({
+              ...userTurn('Translate this report into French'),
+              candidates: CANDIDATES,
+            }),
+          ).toBeNull();
+        });
+
+        it('has its own output budget, with room beyond the bare answer', async () => {
+          reply({ [INTENT_FIELD]: false });
+          await ask('Résume ce rapport en deux phrases');
+
+          // The answer as a model may write it outside strict mode: spaced,
+          // on several lines, inside a code fence.
+          const padded = `\`\`\`json\n${JSON.stringify({ [INTENT_FIELD]: false }, null, 2)}\n\`\`\``;
+          expect(sentParams().max_completion_tokens).toBe(
+            DOCUMENT_TRANSLATION_CALL_TOKENS,
+          );
+          expect(DOCUMENT_TRANSLATION_CALL_TOKENS).toBeGreaterThanOrEqual(
+            2 * (await countTokens(padded)),
+          );
+          // What the field adds to the combined decision stays small.
+          expect(DOCUMENT_TRANSLATION_DECISION_TOKENS).toBeLessThan(
+            DOCUMENT_TRANSLATION_CALL_TOKENS,
+          );
+        });
+
+        it('is a short best-effort call: its own deadline and no second chance', async () => {
+          reply({ [INTENT_FIELD]: true });
+          await ask('Translate this report into French');
+
+          const options =
+            mockOpenAIClient.chat.completions.create.mock.calls[0][1];
+          expect(options.timeout).toBe(
+            DOCUMENT_TRANSLATION_DECISION_TIMEOUT_MS,
+          );
+
+          // The tool router's own decision keeps the full routing deadline.
+          mockOpenAIClient.chat.completions.create.mockClear();
+          reply({ needsWebSearch: false });
+          await service.determineTool(userTurn('Translate this report'));
+          const routerOptions =
+            mockOpenAIClient.chat.completions.create.mock.calls[0][1];
+          expect(DOCUMENT_TRANSLATION_DECISION_TIMEOUT_MS).toBeLessThan(
+            routerOptions.timeout,
+          );
+        });
       });
     });
 

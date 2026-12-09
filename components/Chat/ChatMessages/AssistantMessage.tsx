@@ -57,6 +57,7 @@ import {
   ConsentCard,
   ConsentRequest,
 } from '@/components/Chat/ChatMessages/ConsentCard';
+import { DocumentTranslationCards } from '@/components/Chat/ChatMessages/DocumentTranslationCards';
 import { DocumentTranslationContent } from '@/components/Chat/ChatMessages/DocumentTranslationContent';
 import { GeneratedFilesPanel } from '@/components/Chat/ChatMessages/GeneratedFilesPanel';
 import { InterimSearchPanel } from '@/components/Chat/ChatMessages/InterimSearchPanel';
@@ -881,6 +882,9 @@ export const AssistantMessage: FC<AssistantMessageProps> = React.memo(
                       prominently on the message — never only inside the
                       collapsed tool strip. */}
                   <GeneratedFilesPanel toolCalls={liveCalls} />
+                  {/* Whole-file translations a tool started or finished:
+                      the download (or its progress) under the reply. */}
+                  <DocumentTranslationCards toolCalls={liveCalls} />
                   <SkillUsageChip toolCalls={skillCalls} />
                   <ToolCallSummary
                     toolCalls={otherCalls}

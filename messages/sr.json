@@ -877,7 +877,8 @@
       "retryingModel": "Model je zauzet — pokušavam ponovo za {seconds}s (pokušaj {attempt})…",
       "resumingResponse": "Veza sa modelom je prekinuta — nastavljamo odakle je stalo…",
       "continuingResponse": "Odgovor je dostigao ograničenje dužine — nastavljamo…",
-      "trimmingContext": "Razgovor je predug za model — skraćujem stariju istoriju i pokušavam ponovo…"
+      "trimmingContext": "Razgovor je predug za model — skraćujem stariju istoriju i pokušavam ponovo…",
+      "waitingForToolResult": "Čekanje na {tool} na servisu {service} ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "Korišćen{count, plural, one {# alat} other {# alata}}",
@@ -945,7 +946,13 @@
       "approveAllButton": "Odobri sve",
       "denyAllButton": "Odbij sve",
       "applySkillTitle": "Primeni veštinu „{skill}“?",
-      "skillConsentNote": "Administrator je postavio ovu veštinu da zahteva odobrenje pre primene. Odlukom se učitavaju uputstva samo za ovaj odgovor."
+      "skillConsentNote": "Administrator je postavio ovu veštinu da zahteva odobrenje pre primene. Odlukom se učitavaju uputstva samo za ovaj odgovor.",
+      "translateDocumentTitle": "Prevesti {file} na {language}?",
+      "translateDocumentTitleNumbered": "Prevesti priloženi fajl {number} na {language}?",
+      "translateDocumentGeneric": "Prevesti ovaj fajl?",
+      "translateDocumentNote": "Prevođenje PDF-a ili prezentacije koristi stranice iz vašeg dnevnog limita za prevođenje. Prevedeni fajl će se pojaviti ispod odgovora kada bude spreman.",
+      "translateDocumentNoteNoPages": "Prevedeni fajl će se pojaviti ispod odgovora kada bude spreman.",
+      "fullArgumentLabel": "Pun tekst za {argument}"
     },
     "openImage": "Otvori sliku",
     "copyMessage": "Kopiraj poruku",
@@ -1063,7 +1070,8 @@
     "savingToOneDrive": "Čuvanje na OneDrive…",
     "savedToOneDrive": "Sačuvano {name} na OneDrive.",
     "saveForbidden": "Nemate dozvolu za pisanje u taj folder.",
-    "saveToOneDriveFailed": "Nije moguće sačuvati na OneDrive — pokušajte ponovo."
+    "saveToOneDriveFailed": "Nije moguće sačuvati na OneDrive — pokušajte ponovo.",
+    "speakerLabel": "Govornik {number}"
   },
   "sidebar": {
     "collapseSidebar": "Скупи бочну траку",
@@ -2068,6 +2076,51 @@
       "name": "GPT-6.1 Sol",
       "description": "Nadogradnja za GPT-6 Sol za zahtevne zadatke sa kodovima, dokumentima i aplikacijama. Dostiže Astra mogućnosti po znatno nižoj ceni za tokene.",
       "tagline": "Blizu Astra sposobnosti, znatno niža cena"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "Lagana, brza varijanta OpenAI GPT-6 generacije. Najbolja za brza pitanja i jednostavne zadatke, uz približno upola nižu cenu od GPT-5.6 Luna.",
+      "tagline": "Lagan, brz GPT-6"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "Uravnotežena varijanta OpenAI GPT-6 generacije. Dobra za svakodnevno pisanje, analizu i kodiranje uz upola nižu cenu od GPT-6.1 Sol.",
+      "tagline": "Uravnotežen GPT-6 za svaki dan"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "Najnoviji Sol, sa novijim znanjem od GPT-6.1 Sol po istoj ceni. Za zahtevne zadatke u kodu, dokumentima i aplikacijama.",
+      "tagline": "Najnoviji Sol, ista cena"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "OpenAI-jev najnoviji vodeći model. Napravljen za zahtevne end-to-end zadatke: dubinsko istraživanje, složenu analizu, softverski inženjering i duge višekoračne zadatke. Košta manje od GPT-6 Astra.",
+      "tagline": "Najnoviji vodeći GPT, niža cena"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Anthropic-ov najnoviji Opus. Odličan za dugo pisanje, istraživanje, kodiranje i pažljivu analizu, uz nižu cenu od Opus 5. Razmišljanje je uvek uključeno.",
+      "tagline": "Najnoviji Opus, niža cena"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "Najnoviji uravnoteženi Claude. Odlično svakodnevno pisanje, analiza i kodiranje uz brze odgovore.",
+      "tagline": "Najnoviji uravnoteženi Claude"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "Najbrži Claude, uz desetinu cene Haiku 4.5. Dobar za brze zadatke kada je brzina važnija od dubine.",
+      "tagline": "Brz Claude uz nisku cenu"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Anthropic-ov najsposobniji model, za najteže zadatke rezonovanja, istraživanja i kodiranja, uz nižu cenu od Fable 5.1. Razmišljanje je uvek uključeno, pa svaki korak košta više nego Opus.",
+      "tagline": "Anthropic-ov frontier model"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Veći model kompanije Moonshot AI, za teže agentske zadatke, kodiranje i duge dokumente. Košta oko dva i po puta više od Kimi K2.6.",
+      "tagline": "Veći Kimi za zahtevniji rad"
     }
   },
   "searchMode": {
@@ -2502,7 +2555,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (eksperimentalno)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (nativna podrška)"
+    "engineAzureSpeechNative": "Azure Speech (nativna podrška)",
+    "separateSpeakersLabel": "Razdvoji govornike",
+    "separateSpeakersLanguageHint": "Izaberite jezik snimka iznad. Govornici mogu biti razdvojeni samo kada je on podešen.",
+    "speakersNotSeparatedTitle": "Govornici nisu razdvojeni",
+    "speakersNotSeparatedWarning": "Govornici nisu mogli biti razdvojeni, pa je ovaj snimak transkribovan bez oznaka govornika.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "Ovaj snimak je transkribovan bez oznaka govornika jer nije izabran jezik snimka. Da biste dobili oznake govornika, izaberite jezik i ponovo pošaljite snimak. Ponovno slanje će se drugi put računati u vaš limit za transkripciju.",
+      "unsupportedLanguage": "Ovaj snimak je transkribovan bez oznaka govornika jer razdvajanje govornika nije dostupno za njegov jezik. Ponovno slanje to neće promeniti.",
+      "notConfigured": "Ovaj snimak je transkribovan bez oznaka govornika jer razdvajanje govornika nije podešeno na ovom serveru. Ponovno slanje to neće promeniti.",
+      "tooLarge": "Ovaj snimak je transkribovan bez oznaka govornika jer fajl prelazi ograničenje veličine za razdvajanje govornika. Da biste dobili oznake govornika, pošaljite kraći deo snimka. To će se ponovo računati u vaš limit za transkripciju.",
+      "tooLong": "Ovaj snimak je transkribovan bez oznaka govornika jer je predugačak za razdvajanje govornika. Da biste dobili oznake govornika, pošaljite kraći deo snimka. To će se ponovo računati u vaš limit za transkripciju.",
+      "serviceFailed": "Ovaj snimak je transkribovan bez oznaka govornika jer servis za razdvajanje govornika nije mogao da ga obradi. Ponovno slanje kasnije može uspeti, a računa se drugi put u vaš limit za transkripciju."
+    }
   },
   "documentTranslation": {
     "title": "Превод документа",
@@ -2543,7 +2608,7 @@
     "unofficialLanguageWarning": "Ovaj jezik nije zvanično podržan. Kvalitet prevoda nije verifikovan. Molimo da rezultat proveri osoba koja tečno govori ili je izvorni govornik pre deljenja.",
     "translationSubmitted": "Prevod je započet — PDF fajlovi se obrađuju u pozadini.",
     "pendingTitle": "Prevodi se {filename}…",
-    "pendingHint": "PDF prevodi se obrađuju u pozadini i mogu trajati nekoliko minuta. Možete nastaviti sa radom — ova kartica će se ažurirati kada dokument bude spreman, čak i nakon ponovnog učitavanja.",
+    "pendingHint": "Ovo prevođenje se odvija u pozadini i može potrajati nekoliko minuta. Možete nastaviti da radite. Ova kartica se ažurira kada fajl bude spreman, čak i nakon ponovnog učitavanja.",
     "asyncFailed": "Prevod dokumenta nije uspeo: {error}",
     "jobNotFound": "posao za prevod više nije dostupan. Pokušajte ponovo.",
     "retryPolling": "Proveri ponovo",
@@ -2559,7 +2624,15 @@
     "saveForbidden": "Nemate dozvolu za pisanje u taj folder — izaberite drugi uz „Sačuvaj na OneDrive“.",
     "saveToOneDriveFailed": "Nije moguće sačuvati na OneDrive — pokušajte ponovo.",
     "textVersion": "Tekstualna verzija (DOCX)",
-    "textVersionHint": "Izmenjiva Word datoteka sa prevedenim tekstom, jedna stranica po izvornoj stranici. Prevedena datoteka zadržava originalni izgled."
+    "textVersionHint": "Izmenjiva Word datoteka sa prevedenim tekstom, jedna stranica po izvornoj stranici. Prevedena datoteka zadržava originalni izgled.",
+    "translatingInto": "Prevođenje na {language}",
+    "cardLabel": "Prevod fajla {filename}",
+    "statusPending": "Prevođenje fajla {filename} na {language}. Ovo može potrajati nekoliko minuta.",
+    "statusReady": "Prevod fajla {filename} je spreman za preuzimanje.",
+    "statusFailed": "Prevođenje fajla {filename} nije uspelo.",
+    "failedTitle": "Fajl {filename} nije mogao biti preveden",
+    "failedJobNotFound": "Zadatak prevođenja više nije dostupan. Zatražite prevod ponovo.",
+    "failedNoDetail": "Servis za prevođenje nije naveo razlog. Možete ponovo zatražiti prevod."
   },
   "agentsTab": {
     "organizationAgents": {
@@ -2629,7 +2702,7 @@
     "contactUs": "Контактирајте нас одмах ако имате забринутости о приватности:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (подразумевано)",
+    "default": "Подразумевано:",
     "cancel": "Откажи",
     "optionalSuffix": "(опционо)",
     "missing": "Попуните ово да бисте користили упит.",
@@ -5163,7 +5236,84 @@
     "filterPlaceholder": "Pretraži konektore",
     "noMatches": "Nema konektora za „{query}“.",
     "enabledLabel": "Omogućeno",
-    "enabledToggle": "Omogući {name}"
+    "enabledToggle": "Omogući {name}",
+    "templateSelectLabel": "Tip konektora",
+    "templateCustomOption": "Prilagođeni MCP server (unesite adresu)",
+    "templateSurfaceLabel": "Šta povezati",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "Opšte dostupno",
+      "preview": "Pregled",
+      "beta": "Beta"
+    },
+    "templateFieldRequired": "Polje {field} je obavezno",
+    "templateFieldInvalid": "Polje {field} nije u očekivanom formatu",
+    "templateFieldTooLong": "Polje {field} je predugačko",
+    "templateRejected": "Ove vrednosti nije bilo moguće pretvoriti u ispravnu adresu. Proverite ih i pokušajte ponovo.",
+    "templateAddressPreview": "Povezuje se sa {url}",
+    "templateScopesHint": "Opsezi pristupa koje ova opcija zahteva: {scopes}",
+    "templateAcknowledgementRequired": "Označite polje za potvrdu pre nego što nastavite.",
+    "templateFieldHostNotAllowed": "Polje {field} mora da se završava jednim od sledećih: {endings}",
+    "templateFieldReserved": "Polje {field} je adresa za „{surface}”. Umesto toga, izaberite to pod „Šta povezati“.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "Uredi {name}",
+    "disconnectNamed": "Prekini vezu sa {name}",
+    "tokenReenterNote": "Sačuvani token pripada prethodnoj adresi i ne koristi se za ovu. Unesite token za ovu adresu.",
+    "oauthClientIdRequired": "Ovom konektoru je potreban client ID iz aplikacije registrovane kod provajdera. Ispod unesite svoju OAuth aplikaciju ili zamolite administratora da je podesi.",
+    "ownAppRequiredHint": "Ovaj provajder ne registruje aplikacije automatski, pa je za prijavu potreban client ID aplikacije registrovane kod provajdera.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "NetSuite ID naloga",
+        "accountIdHelp": "Kako se pojavljuje u vašoj NetSuite adresi, na primer 1234567 ili 1234567-sb1 za sandbox.",
+        "surfaceAll": "Svi NetSuite alati",
+        "description": "Postavljajte upite nad NetSuite zapisima i ažurirajte ih.",
+        "setupHint": "Kreirajte integration record u NetSuite-u sa omogućenim OAuth 2.0 i callback adresom ove aplikacije (adresa ovog sajta sa dodatkom /mcp-oauth-callback) kao redirect URI. NetSuite zahteva potpuno poklapanje, uključujući završnu kosu crtu. Ispod nalepite client ID i secret tog zapisa. Korisnici moraju da se prijavljuju ulogom koja nije Administrator."
+      },
+      "matomo": {
+        "hostLabel": "Matomo host",
+        "hostHelp": "Naziv hosta vašeg Matomo sajta, bez https://.",
+        "surfaceReports": "Analitički izveštaji",
+        "description": "Postavljajte upite nad Matomo analitičkim izveštajima.",
+        "setupHint": "Omogućite McpServer dodatak u Matomo-u (ugrađen u Matomo Cloud, ručno se instalira on-premise). Svaki korisnik unosi svoj auth token."
+      },
+      "databricks": {
+        "description": "Pitajte Genie o svojim Databricks podacima, pokrenite SQL, pretražite indeks ili pozovite funkciju.",
+        "setupHint": "Pre nego što bilo ko može da se prijavi, administrator Databricks naloga mora da doda OAuth app connection u account console-u (Settings, App connections). Potrebna joj je callback adresa ove aplikacije, odnosno adresa ovog sajta sa dodatkom /mcp-oauth-callback, kao i opsezi pristupa prikazani ispod za ono što povezujete. Console možda neće navesti svaki opseg; jedan koji ne navodi mora da se podesi na vezi putem Databricks account API-ja. Databricks ne registruje aplikacije automatski, pa je za prijavu potreban client ID te veze. Novoj vezi može biti potrebno do 30 minuta da proradi.",
+        "notePermissions": "Svaka osoba se prijavljuje kao ona sama, tako da njene Unity Catalog dozvole određuju šta može da vidi i menja.",
+        "notePreviews": "Opcije označene kao Pregled ili Beta rade tek kada ih administrator omogući u Databricks-u.",
+        "dataNotice": "Rezultati koje vrati workspace šalju se modelu za ćaskanje.",
+        "bearerNote": "Databricks personal access token važi dugo: nastavlja da radi dok ne istekne ili ne bude opozvan. Prijavljivanje je bezbednije. Ako nalepite token, dodelite mu kratak rok trajanja.",
+        "workspaceHostLabel": "Host workspace-a",
+        "workspaceHostHelp": "Naziv hosta u adresi vašeg workspace-a. Možete nalepiti celu adresu: sve osim naziva hosta biće uklonjeno. Prihvaćeni su Azure, AWS i Google Cloud workspace-i.",
+        "workspaceIdLabel": "ID workspace-a",
+        "workspaceIdHelp": "Opciono. Broj posle o= u adresi vašeg workspace-a; na Azure-u je to i broj posle adb- u nazivu hosta. Ostavite prazno ako adresa nema o=.",
+        "genieAgentIdLabel": "ID Genie agenta",
+        "genieAgentIdHelp": "Otvorite Genie agenta u Databricks-u i kopirajte ID sa njegove kartice Settings (ranije space ID).",
+        "catalogLabel": "Katalog",
+        "catalogHelp": "Prvi deo punog naziva, na primer main u main.tools.lookup_customer.",
+        "schemaLabel": "Šema",
+        "indexLabel": "Naziv indeksa",
+        "functionLabel": "Naziv funkcije",
+        "serverPathLabel": "Putanja servera",
+        "serverPathHelp": "Deo adrese servera nakon hosta radnog prostora, bez početne kose crte. Za servis registrovan u Unity Gateway: ai-gateway/mcp-services/ praćen njegovim trodelnim nazivom. Genie, SQL i druge navedene opcije imaju sopstveni izbor pod Šta povezati.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Postavljajte pitanja prirodnim jezikom kroz ceo radni prostor. Korisnici moraju imati EXECUTE dozvolu za system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "Jedan Genie agent",
+        "surfaceGenieAgentHelp": "Postavljajte pitanja jednom odabranom Genie agentu. On čita podatke i ne menja ih. Administrator radnog prostora mora da uključi Managed MCP Servers na stranici Previews radnog prostora.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "Pokreće SQL izjave u SQL warehouse-u. Administrator naloga mora da uključi Enhanced Unity Gateway preview u konzoli naloga.",
+        "surfaceAiSearch": "AI Search indeks",
+        "surfaceAiSearchHelp": "Pretražuje jedan AI Search indeks (ranije Vector Search). Administrator radnog prostora mora da uključi Managed MCP Servers na stranici Previews radnog prostora.",
+        "surfaceFunction": "Unity Catalog funkcija",
+        "surfaceFunctionHelp": "Poziva jednu funkciju registrovanu u Unity Catalog-u. Administrator radnog prostora mora da uključi Managed MCP Servers na stranici Previews radnog prostora.",
+        "surfaceCustom": "Drugi MCP server u radnom prostoru",
+        "surfaceCustomHelp": "Vaš sopstveni MCP server na adresi hosta radnog prostora, kao što je servis registrovan u Unity Gateway-u. Prijavljivanje traži ai-gateway scope. Serveri hostovani kao Databricks Apps imaju sopstvenu adresu i ne mogu se ovde povezati.",
+        "sqlWarning": "SQL izjave mogu da izmene ili obrišu podatke osim ako radni prostor ne blokira upise. Izvršavaju se u SQL warehouse-u radnog prostora, o trošku radnog prostora. Za svaku izjavu traži se vaše odobrenje i prvo se prikazuje u celosti, osim ako ne izaberete da alat uvek odobravate.",
+        "sqlAcknowledgement": "Razumem da izjave mogu da izmene podatke i da koriste SQL warehouse radnog prostora."
+      }
+    },
+    "ownAppHintRequired": "Registrujte OAuth aplikaciju na svom {name} nalogu sa URL-om za povratni poziv ispod, zatim ovde nalepite njen client ID. Ostavite ova polja prazna samo ako je vaš administrator već podesio jednu za sve."
   },
   "modelSources": {
     "connectButtonShort": "Poveži izvor modela",
@@ -6414,7 +6564,8 @@
       "m365MailDeepScansPerDay": "Dubinske pretrage pošte dnevno",
       "m365DigestRunsPerDay": "Dnevnih pokretanja sažetka po danu",
       "translationPagesPerDay": "Stranica dokumenata za prevod dnevno",
-      "ocrPagesPerDay": "OCR stranica dnevno"
+      "ocrPagesPerDay": "OCR stranica dnevno",
+      "mcpToolCallsPerDay": "Pozivi alata konektora po danu"
     },
     "valueModeLabel": "Tip ograničenja",
     "valueAmountLabel": "Vrednost ograničenja",
@@ -6498,7 +6649,8 @@
       "m365MailDeepScansPerDay": "Složene analize pošte (sažeci, dubinsko pretraživanje, obaveze) po danu. Svako skeniranje je jedna budžetska jedinica bez obzira na broj unutrašnjih čitanja.",
       "m365DigestRunsPerDay": "Microsoft 365 dnevni sažetak po danu. Jedno pokretanje obuhvata desetine Graph čitanja i dva poziva analiznog modela; izbor perioda omogućava lako ponovno pokretanje, pa je podrazumevana granica stroga.",
       "translationPagesPerDay": "PDF stranice poslate za prevod dokumenata dnevno.",
-      "ocrPagesPerDay": "PDF stranice pročitane pomoću OCR-a (prepoznavanje teksta kod skeniranih dokumenata) dnevno."
+      "ocrPagesPerDay": "PDF stranice pročitane pomoću OCR-a (prepoznavanje teksta kod skeniranih dokumenata) dnevno.",
+      "mcpToolCallsPerDay": "Pozivi alatima konektora po danu, preko svih konektora. Poziv koji čeka sopstveni rezultat računa se jednom. Kada se prekorači ograničenje, alati vraćaju rezultat „pokušajte ponovo sutra“ umesto da razgovor ne uspe."
     },
     "scopeFamily": "Porodica",
     "scopeModel": "Model",

@@ -16,6 +16,11 @@
 import { FileProcessingService } from '@/lib/services/chat/FileProcessingService';
 import { FileProcessor } from '@/lib/services/chat/processors/FileProcessor';
 import { InputValidator } from '@/lib/services/chat/validators/InputValidator';
+import {
+  SPEAKER_SEPARATION_MAX_DURATION_SECONDS,
+  SPEAKER_SEPARATION_MAX_SIZE,
+  maxSeparableDurationSeconds,
+} from '@/lib/services/transcription/speakerSeparationGate';
 
 import { loadDocument } from '@/lib/utils/server/file/fileHandling';
 
@@ -96,6 +101,19 @@ vi.mock('@/lib/services/transcription/fastTranscriptionService', () => ({
   getFastTranscriptionService: vi.fn().mockReturnValue(fastMocks),
 }));
 
+// ffprobe duration, read by the speaker-separation gate. A real probe would
+// fail on these paths; the default is a 30 minute recording.
+const durationMocks = vi.hoisted(() => ({
+  getAudioDuration: vi.fn(),
+}));
+vi.mock('@/lib/utils/server/audio/audioSplitter', () => durationMocks);
+
+// Daily transcription minutes: allowed by default, as with no policy.
+const budgetMocks = vi.hoisted(() => ({
+  guardTranscriptionMinutes: vi.fn(),
+}));
+vi.mock('@/lib/services/limits/transcriptionBudget', () => budgetMocks);
+
 // Observability logger (fire-and-forget; must resolve).
 vi.mock('@/lib/services/observability', () => ({
   getAzureMonitorLogger: vi.fn().mockReturnValue({
@@ -168,6 +186,7 @@ function audioContext(
   url?: string,
   language?: string,
   engine?: 'whisper' | 'azureSpeech',
+  separateSpeakers?: boolean,
 ) {
   return createTestChatContext({
     hasFiles: true,
@@ -182,6 +201,7 @@ function audioContext(
             originalFilename: filename,
             transcriptionLanguage: language,
             transcriptionEngine: engine,
+            ...(separateSpeakers !== undefined && { separateSpeakers }),
           },
         ],
         messageType: MessageType.FILE,
@@ -207,6 +227,8 @@ describe('FileProcessor A/V branch', () => {
     mockLoadDocument.mockRejectedValue(
       new Error('loadDocument should not be called for A/V files'),
     );
+    durationMocks.getAudioDuration.mockResolvedValue(30 * 60);
+    budgetMocks.guardTranscriptionMinutes.mockResolvedValue({ allowed: true });
   });
 
   it.each(['ht', 'so', 'haw'])(
@@ -342,6 +364,541 @@ describe('FileProcessor A/V branch', () => {
       expect(
         result.processedContent?.transcripts?.[0].languageMetadata,
       ).toEqual({ language: 'so', officiallySupported: false });
+    });
+  });
+
+  describe('speaker separation', () => {
+    beforeEach(() => {
+      validationMocks.validateBufferSignature.mockReturnValue({
+        isValid: true,
+        detectedType: 'audio',
+        detectedFormat: 'mp3',
+      });
+      fastMocks.isAvailable.mockReturnValue(true);
+    });
+
+    const SPEAKER_TRANSCRIPT =
+      'Speaker 1: Good afternoon.\n\nSpeaker 2: Yes. The report first.';
+
+    it('passes the option to Azure Speech and stores the paragraphs untouched', async () => {
+      fastMocks.transcribe.mockResolvedValue(SPEAKER_TRANSCRIPT);
+      const { processor } = makeProcessor();
+      const result = await processor.execute(
+        audioContext('meeting.mp3', undefined, 'en', 'azureSpeech', true),
+      );
+      expect(fastMocks.transcribe).toHaveBeenCalledWith('/tmp/meeting.mp3', {
+        language: 'en',
+        separateSpeakers: true,
+      });
+      // No notice: separation ran. Blank lines between speakers survive.
+      expect(result.processedContent?.transcripts?.[0]).toEqual({
+        filename: 'meeting.mp3',
+        transcript: SPEAKER_TRANSCRIPT,
+        languageMetadata: {
+          language: 'en',
+          officiallySupported: true,
+          engine: 'azureSpeech',
+        },
+      });
+    });
+
+    it('selects Azure Speech by itself, without an engine choice', async () => {
+      fastMocks.transcribe.mockResolvedValue(SPEAKER_TRANSCRIPT);
+      const { processor } = makeProcessor();
+      await processor.execute(
+        audioContext('meeting.mp3', undefined, 'en', undefined, true),
+      );
+      expect(fastMocks.transcribe).toHaveBeenCalledWith('/tmp/meeting.mp3', {
+        language: 'en',
+        separateSpeakers: true,
+      });
+      expect(whisperMocks.transcribe).not.toHaveBeenCalled();
+    });
+
+    it('does not send the option, or change engine, when it is off', async () => {
+      fastMocks.transcribe.mockResolvedValue('plain');
+      whisperMocks.transcribe.mockResolvedValue('plain');
+      const { processor } = makeProcessor();
+      await processor.execute(
+        audioContext('audio.mp3', undefined, 'en', 'azureSpeech', false),
+      );
+      expect(fastMocks.transcribe).toHaveBeenCalledWith('/tmp/audio.mp3', {
+        language: 'en',
+      });
+      // Off without an engine choice stays on the default engine, no notice.
+      fastMocks.transcribe.mockClear();
+      const result = await processor.execute(
+        audioContext('audio.mp3', undefined, 'en', undefined, false),
+      );
+      expect(fastMocks.transcribe).not.toHaveBeenCalled();
+      expect(
+        result.processedContent?.transcripts?.[0].languageMetadata,
+      ).toEqual({ language: 'en', officiallySupported: true });
+    });
+
+    it('says no language was chosen when Whisper transcribed instead', async () => {
+      whisperMocks.transcribe.mockResolvedValue('plain transcript');
+      const { processor } = makeProcessor();
+      const result = await processor.execute(
+        audioContext('meeting.mp3', undefined, undefined, 'azureSpeech', true),
+      );
+      expect(fastMocks.transcribe).not.toHaveBeenCalled();
+      expect(whisperMocks.transcribe).toHaveBeenCalledWith('/tmp/meeting.mp3', {
+        language: undefined,
+        prompt: undefined,
+      });
+      expect(
+        result.processedContent?.transcripts?.[0].languageMetadata,
+      ).toEqual({
+        language: '',
+        officiallySupported: true,
+        speakerSeparationUnavailable: 'noLanguage',
+      });
+    });
+
+    it('says the language is not covered, without probing the recording', async () => {
+      whisperMocks.transcribe.mockResolvedValue('plain transcript');
+      const { processor } = makeProcessor();
+      // Haitian Creole has no Azure Speech locale. The UI never offers the
+      // option for it; a request can still carry both.
+      const result = await processor.execute(
+        audioContext('meeting.mp3', undefined, 'ht', undefined, true),
+      );
+      expect(fastMocks.transcribe).not.toHaveBeenCalled();
+      expect(durationMocks.getAudioDuration).not.toHaveBeenCalled();
+      expect(
+        result.processedContent?.transcripts?.[0].languageMetadata,
+      ).toEqual({
+        language: 'ht',
+        officiallySupported: false,
+        speakerSeparationUnavailable: 'unsupportedLanguage',
+      });
+    });
+
+    it('says Azure Speech is not configured, keeping the language caution truthful', async () => {
+      fastMocks.isAvailable.mockReturnValue(false);
+      whisperMocks.transcribe.mockResolvedValue('fallback transcript');
+      const { processor } = makeProcessor();
+      const result = await processor.execute(
+        audioContext('meeting.mp3', undefined, 'so', 'azureSpeech', true),
+      );
+      expect(whisperMocks.transcribe).toHaveBeenCalled();
+      expect(
+        result.processedContent?.transcripts?.[0].languageMetadata,
+      ).toEqual({
+        language: 'so',
+        officiallySupported: false,
+        speakerSeparationUnavailable: 'notConfigured',
+      });
+    });
+
+    it('keeps the notice off a running chunked job and on its pending record', async () => {
+      fastMocks.isAvailable.mockReturnValue(false);
+      fsMocks.stat.mockResolvedValue({ size: 30 * 1024 * 1024 });
+      chunkedMocks.startJob.mockResolvedValue({
+        jobId: 'job-456',
+        totalChunks: 2,
+      });
+      const { processor } = makeProcessor();
+      const result = await processor.execute(
+        audioContext('meeting.mp3', undefined, 'en', 'azureSpeech', true),
+      );
+      // Applied when the job completes (useTranscriptionPolling).
+      expect(
+        result.processedContent?.pendingTranscriptions?.[0].languageMetadata,
+      ).toEqual({
+        language: 'en',
+        officiallySupported: true,
+        speakerSeparationUnavailable: 'notConfigured',
+      });
+      // The placeholder is not a transcript yet: "transcribed without
+      // speaker labels" would be untrue while it runs and if it fails.
+      expect(result.processedContent?.transcripts?.[0]).toEqual({
+        filename: 'meeting.mp3',
+        transcript: '[Transcription in progress: meeting.mp3]',
+        languageMetadata: { language: 'en', officiallySupported: true },
+      });
+    });
+
+    describe('size and duration limits', () => {
+      it('separates speakers at the size limit and not one byte over', async () => {
+        fastMocks.transcribe.mockResolvedValue(SPEAKER_TRANSCRIPT);
+        chunkedMocks.startJob.mockResolvedValue({
+          jobId: 'job-size',
+          totalChunks: 12,
+        });
+        const { processor } = makeProcessor();
+
+        fsMocks.stat.mockResolvedValue({ size: SPEAKER_SEPARATION_MAX_SIZE });
+        const atLimit = await processor.execute(
+          audioContext('meeting.mp3', undefined, 'en', undefined, true),
+        );
+        expect(fastMocks.transcribe).toHaveBeenCalledTimes(1);
+        expect(chunkedMocks.startJob).not.toHaveBeenCalled();
+        expect(
+          atLimit.processedContent?.transcripts?.[0].languageMetadata,
+        ).toEqual({
+          language: 'en',
+          officiallySupported: true,
+          engine: 'azureSpeech',
+        });
+
+        fastMocks.transcribe.mockClear();
+        fsMocks.stat.mockResolvedValue({
+          size: SPEAKER_SEPARATION_MAX_SIZE + 1,
+        });
+        const over = await processor.execute(
+          audioContext('meeting.mp3', undefined, 'en', undefined, true),
+        );
+        expect(fastMocks.transcribe).not.toHaveBeenCalled();
+        expect(chunkedMocks.startJob).toHaveBeenCalledTimes(1);
+        expect(
+          over.processedContent?.pendingTranscriptions?.[0].languageMetadata,
+        ).toEqual({
+          language: 'en',
+          officiallySupported: true,
+          speakerSeparationUnavailable: 'tooLarge',
+        });
+      });
+
+      it('separates speakers at the duration limit and not a second over', async () => {
+        fastMocks.transcribe.mockResolvedValue(SPEAKER_TRANSCRIPT);
+        whisperMocks.transcribe.mockResolvedValue('plain transcript');
+        const { processor } = makeProcessor();
+
+        durationMocks.getAudioDuration.mockResolvedValue(
+          SPEAKER_SEPARATION_MAX_DURATION_SECONDS,
+        );
+        await processor.execute(
+          audioContext('meeting.mp3', undefined, 'en', undefined, true),
+        );
+        expect(fastMocks.transcribe).toHaveBeenCalledTimes(1);
+        expect(whisperMocks.transcribe).not.toHaveBeenCalled();
+
+        fastMocks.transcribe.mockClear();
+        durationMocks.getAudioDuration.mockResolvedValue(
+          SPEAKER_SEPARATION_MAX_DURATION_SECONDS + 1,
+        );
+        const over = await processor.execute(
+          audioContext('meeting.mp3', undefined, 'en', undefined, true),
+        );
+        expect(fastMocks.transcribe).not.toHaveBeenCalled();
+        expect(
+          over.processedContent?.transcripts?.[0].languageMetadata,
+        ).toEqual({
+          language: 'en',
+          officiallySupported: true,
+          speakerSeparationUnavailable: 'tooLong',
+        });
+      });
+
+      it('sends a recording that cannot finish in the stage budget to the chunked job', async () => {
+        fastMocks.transcribe.mockResolvedValue(SPEAKER_TRANSCRIPT);
+        chunkedMocks.startJob.mockResolvedValue({
+          jobId: 'job-long',
+          totalChunks: 4,
+        });
+        fsMocks.stat.mockResolvedValue({ size: 80 * 1024 * 1024 });
+        const { processor } = makeProcessor();
+        const stageBudgetMs = 180_000;
+        // Half and double of what fits, so the wall clock cannot decide.
+        const fits = maxSeparableDurationSeconds(stageBudgetMs);
+        const withDeadline = (): ReturnType<typeof audioContext> => ({
+          ...audioContext('meeting.mp3', undefined, 'en', undefined, true),
+          stageDeadline: Date.now() + stageBudgetMs,
+        });
+
+        durationMocks.getAudioDuration.mockResolvedValue(fits / 2);
+        await processor.execute(withDeadline());
+        expect(fastMocks.transcribe).toHaveBeenCalledTimes(1);
+        expect(chunkedMocks.startJob).not.toHaveBeenCalled();
+
+        fastMocks.transcribe.mockClear();
+        // A 90 minute meeting: under the 2 hour limit, over the budget.
+        durationMocks.getAudioDuration.mockResolvedValue(90 * 60);
+        expect(90 * 60).toBeGreaterThan(fits);
+        expect(90 * 60).toBeLessThan(SPEAKER_SEPARATION_MAX_DURATION_SECONDS);
+        const long = await processor.execute(withDeadline());
+        expect(fastMocks.transcribe).not.toHaveBeenCalled();
+        expect(chunkedMocks.startJob).toHaveBeenCalledTimes(1);
+        expect(
+          long.processedContent?.pendingTranscriptions?.[0].languageMetadata,
+        ).toEqual({
+          language: 'en',
+          officiallySupported: true,
+          speakerSeparationUnavailable: 'tooLong',
+        });
+      });
+
+      it('still separates speakers when the recording cannot be measured', async () => {
+        fastMocks.transcribe.mockResolvedValue(SPEAKER_TRANSCRIPT);
+        durationMocks.getAudioDuration.mockRejectedValue(
+          new Error('FFprobe is not available. Required for audio splitting.'),
+        );
+        const { processor } = makeProcessor();
+        const result = await processor.execute(
+          audioContext('meeting.mp3', undefined, 'en', undefined, true),
+        );
+        expect(fastMocks.transcribe).toHaveBeenCalledTimes(1);
+        expect(result.processedContent?.transcripts?.[0].transcript).toBe(
+          SPEAKER_TRANSCRIPT,
+        );
+      });
+
+      it('falls back to the selected Azure Speech engine, with the notice', async () => {
+        fastMocks.transcribe.mockResolvedValue('plain azure transcript');
+        durationMocks.getAudioDuration.mockResolvedValue(
+          SPEAKER_SEPARATION_MAX_DURATION_SECONDS + 1,
+        );
+        const { processor } = makeProcessor();
+        const result = await processor.execute(
+          audioContext('meeting.mp3', undefined, 'en', 'azureSpeech', true),
+        );
+        // The user's own engine choice is honoured, without diarization.
+        expect(fastMocks.transcribe).toHaveBeenCalledTimes(1);
+        expect(fastMocks.transcribe.mock.calls[0][1]).not.toHaveProperty(
+          'separateSpeakers',
+        );
+        expect(
+          result.processedContent?.transcripts?.[0].languageMetadata,
+        ).toEqual({
+          language: 'en',
+          officiallySupported: true,
+          engine: 'azureSpeech',
+          speakerSeparationUnavailable: 'tooLong',
+        });
+      });
+    });
+
+    describe('a request the service fails', () => {
+      const rejection = (): Error =>
+        Object.assign(
+          new Error(
+            'Error transcribing with Azure Speech: Audio transcription rejected (400): AudioLengthLimitExceeded',
+          ),
+          { errorClass: 'permanent' },
+        );
+
+      it('falls back to Whisper with the notice instead of failing the turn', async () => {
+        fastMocks.transcribe.mockRejectedValue(rejection());
+        whisperMocks.transcribe.mockResolvedValue('plain transcript');
+        const { processor } = makeProcessor();
+        const result = await processor.execute(
+          audioContext('meeting.mp3', undefined, 'en', undefined, true),
+        );
+        expect(result.errors ?? []).toHaveLength(0);
+        expect(result.processedContent?.transcripts).toEqual([
+          {
+            filename: 'meeting.mp3',
+            transcript: 'plain transcript',
+            languageMetadata: {
+              language: 'en',
+              officiallySupported: true,
+              speakerSeparationUnavailable: 'serviceFailed',
+            },
+          },
+        ]);
+      });
+
+      it('falls back to the chunked job for a recording over the Whisper size', async () => {
+        fastMocks.transcribe.mockRejectedValue(rejection());
+        fsMocks.stat.mockResolvedValue({ size: 30 * 1024 * 1024 });
+        chunkedMocks.startJob.mockResolvedValue({
+          jobId: 'job-789',
+          totalChunks: 2,
+        });
+        const { processor } = makeProcessor();
+        const result = await processor.execute(
+          audioContext('meeting.mp3', undefined, 'en', undefined, true),
+        );
+        expect(result.errors ?? []).toHaveLength(0);
+        expect(
+          result.processedContent?.pendingTranscriptions?.[0],
+        ).toMatchObject({
+          jobId: 'job-789',
+          languageMetadata: { speakerSeparationUnavailable: 'serviceFailed' },
+        });
+      });
+
+      it('retries the chosen Azure Speech engine without separation before Whisper', async () => {
+        fastMocks.transcribe
+          .mockRejectedValueOnce(rejection())
+          .mockResolvedValueOnce('azure plain transcript');
+        whisperMocks.transcribe.mockResolvedValue('plain transcript');
+        const { processor } = makeProcessor();
+        const result = await processor.execute(
+          audioContext('meeting.mp3', undefined, 'en', 'azureSpeech', true),
+        );
+        expect(result.errors ?? []).toHaveLength(0);
+        expect(whisperMocks.transcribe).not.toHaveBeenCalled();
+        expect(fastMocks.transcribe).toHaveBeenCalledTimes(2);
+        expect(fastMocks.transcribe.mock.calls[0][1]).toMatchObject({
+          separateSpeakers: true,
+        });
+        expect(fastMocks.transcribe.mock.calls[1][1]).not.toHaveProperty(
+          'separateSpeakers',
+        );
+        expect(result.processedContent?.transcripts?.[0]).toMatchObject({
+          transcript: 'azure plain transcript',
+          languageMetadata: {
+            engine: 'azureSpeech',
+            speakerSeparationUnavailable: 'serviceFailed',
+          },
+        });
+      });
+
+      it('fails the turn when the chosen engine also fails without separation', async () => {
+        fastMocks.transcribe.mockRejectedValue(rejection());
+        whisperMocks.transcribe.mockResolvedValue('plain transcript');
+        const { processor } = makeProcessor();
+        const result = await processor.execute(
+          audioContext('meeting.mp3', undefined, 'en', 'azureSpeech', true),
+        );
+        expect(fastMocks.transcribe).toHaveBeenCalledTimes(2);
+        expect(whisperMocks.transcribe).not.toHaveBeenCalled();
+        expect(result.errors?.[0].message).toContain(
+          'AudioLengthLimitExceeded',
+        );
+      });
+
+      it('still fails a plain Azure Speech request, which has no fallback', async () => {
+        fastMocks.transcribe.mockRejectedValue(rejection());
+        whisperMocks.transcribe.mockResolvedValue('plain transcript');
+        const { processor } = makeProcessor();
+        const result = await processor.execute(
+          audioContext('audio.mp3', undefined, 'en', 'azureSpeech', false),
+        );
+        expect(whisperMocks.transcribe).not.toHaveBeenCalled();
+        expect(result.errors?.[0].message).toContain(
+          'AudioLengthLimitExceeded',
+        );
+        expect(result.processedContent?.transcripts ?? []).toHaveLength(0);
+      });
+
+      it('does not fall back when the stage itself was cancelled', async () => {
+        const stageAbort = new AbortController();
+        fastMocks.transcribe.mockImplementation(async () => {
+          stageAbort.abort();
+          throw new Error(
+            'Azure Speech transcription was cancelled before it finished.',
+          );
+        });
+        const { processor } = makeProcessor();
+        const result = await processor.execute({
+          ...audioContext('meeting.mp3', undefined, 'en', undefined, true),
+          stageSignal: stageAbort.signal,
+        });
+        // The request was given the signal that cancels it.
+        expect(fastMocks.transcribe.mock.calls[0][1].signal).toBe(
+          stageAbort.signal,
+        );
+        expect(whisperMocks.transcribe).not.toHaveBeenCalled();
+        expect(chunkedMocks.startJob).not.toHaveBeenCalled();
+        expect(result.errors?.[0].message).toContain('cancelled');
+      });
+    });
+  });
+
+  describe('reserved transcription minutes', () => {
+    const release = vi.fn(async () => {});
+
+    beforeEach(() => {
+      release.mockClear();
+      validationMocks.validateBufferSignature.mockReturnValue({
+        isValid: true,
+        detectedType: 'audio',
+        detectedFormat: 'mp3',
+      });
+      fastMocks.isAvailable.mockReturnValue(true);
+      budgetMocks.guardTranscriptionMinutes.mockResolvedValue({
+        allowed: true,
+        release,
+      });
+    });
+
+    it('keeps the minutes of a recording that was transcribed', async () => {
+      whisperMocks.transcribe.mockResolvedValue('spoken content');
+      const { processor } = makeProcessor();
+      await processor.execute(audioContext('audio.mp3', undefined, 'en'));
+      expect(budgetMocks.guardTranscriptionMinutes).toHaveBeenCalledTimes(1);
+      expect(release).not.toHaveBeenCalled();
+    });
+
+    it('keeps the minutes once a chunked job has started', async () => {
+      fsMocks.stat.mockResolvedValue({ size: 30 * 1024 * 1024 });
+      chunkedMocks.startJob.mockResolvedValue({
+        jobId: 'job-1',
+        totalChunks: 2,
+      });
+      const { processor } = makeProcessor();
+      await processor.execute(audioContext('audio.mp3', undefined, 'en'));
+      expect(release).not.toHaveBeenCalled();
+    });
+
+    it('keeps them, once, when a failed separation falls back to Whisper', async () => {
+      fastMocks.transcribe.mockRejectedValue(new Error('rejected (400)'));
+      whisperMocks.transcribe.mockResolvedValue('plain transcript');
+      const { processor } = makeProcessor();
+      await processor.execute(
+        audioContext('meeting.mp3', undefined, 'en', undefined, true),
+      );
+      expect(budgetMocks.guardTranscriptionMinutes).toHaveBeenCalledTimes(1);
+      expect(release).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ['Whisper', undefined],
+      ['Azure Speech', 'azureSpeech' as const],
+    ])('gives them back when %s fails', async (_name, engine) => {
+      const failure = new Error('transcription service unavailable');
+      whisperMocks.transcribe.mockRejectedValue(failure);
+      fastMocks.transcribe.mockRejectedValue(failure);
+      const { processor } = makeProcessor();
+      const result = await processor.execute(
+        audioContext('audio.mp3', undefined, 'en', engine),
+      );
+      expect(result.errors?.length).toBeGreaterThan(0);
+      expect(release).toHaveBeenCalledTimes(1);
+    });
+
+    it('gives them back when the chunked job cannot start', async () => {
+      fsMocks.stat.mockResolvedValue({ size: 30 * 1024 * 1024 });
+      chunkedMocks.startJob.mockRejectedValue(new Error('split failed'));
+      const { processor } = makeProcessor();
+      await processor.execute(audioContext('audio.mp3', undefined, 'en'));
+      expect(release).toHaveBeenCalledTimes(1);
+    });
+
+    it('gives them back when the stage timed out while transcribing', async () => {
+      const stageAbort = new AbortController();
+      // The transcript arrives after the pipeline gave up on the stage, so
+      // nobody receives it.
+      whisperMocks.transcribe.mockImplementation(async () => {
+        stageAbort.abort();
+        return 'spoken content';
+      });
+      const { processor } = makeProcessor();
+      await processor.execute({
+        ...audioContext('audio.mp3', undefined, 'en'),
+        stageSignal: stageAbort.signal,
+      });
+      expect(release).toHaveBeenCalledTimes(1);
+    });
+
+    it('has nothing to give back when the limit denied the recording', async () => {
+      budgetMocks.guardTranscriptionMinutes.mockResolvedValue({
+        allowed: false,
+        message: 'Daily transcription limit reached (60/60 minutes used).',
+      });
+      const { processor } = makeProcessor();
+      const result = await processor.execute(
+        audioContext('audio.mp3', undefined, 'en'),
+      );
+      expect(result.errors?.[0].message).toContain(
+        'Daily transcription limit reached',
+      );
+      expect(whisperMocks.transcribe).not.toHaveBeenCalled();
+      expect(release).not.toHaveBeenCalled();
     });
   });
 

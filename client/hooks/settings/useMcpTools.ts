@@ -2,6 +2,8 @@ import { useQuery } from '@tanstack/react-query';
 
 import { ensureFreshOauthToken } from '@/client/services/mcp/mcpOauth';
 
+import { mcpServerLocator } from '@/lib/utils/shared/mcp/serverLocator';
+
 import { McpToolSummary } from '@/types/mcp';
 
 import { McpServerConfig } from '@/client/stores/settingsStore';
@@ -32,6 +34,8 @@ export function useMcpTools(server: McpServerConfig | undefined) {
       'mcp-tools',
       server?.id,
       server?.catalogKey ?? server?.url,
+      // A template instance has no stored URL: its reference is its address.
+      server?.template ? JSON.stringify(server.template) : undefined,
       server?.authMode === 'oauth'
         ? (server.oauth?.accessToken?.length ?? 0)
         : server?.authToken
@@ -56,11 +60,7 @@ export function useMcpTools(server: McpServerConfig | undefined) {
           server: {
             id: server.id,
             name: server.name,
-            ...(server.catalogKey
-              ? { catalogKey: server.catalogKey }
-              : server.connectorId
-                ? { connectorId: server.connectorId }
-                : { url: server.url }),
+            ...mcpServerLocator(server),
             ...(effectiveToken ? { authToken: effectiveToken } : {}),
           },
         }),

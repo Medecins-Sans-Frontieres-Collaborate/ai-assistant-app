@@ -126,6 +126,89 @@ describe('StandardChatService.completeStructuredDecision', () => {
     expect(JSON.parse(result.text)).toEqual({ needsCodeExecution: true });
   });
 
+  describe('Claude models that reject a forced tool call', () => {
+    const unforced = {
+      id: 'claude-opus-5-5',
+      sdk: 'anthropic-foundry',
+      supportsForcedToolChoice: false,
+    } as never;
+    const usage = { input_tokens: 12, output_tokens: 3 };
+
+    it('offers the tool under auto and asks for the call in the prompt', async () => {
+      const { instance, anthropic } = service();
+      anthropic.messages.create.mockResolvedValue({
+        content: [
+          { type: 'thinking', thinking: '' },
+          {
+            type: 'tool_use',
+            name: 'tool_router_response',
+            input: { needsCodeExecution: false },
+          },
+        ],
+        usage,
+      });
+      const result = await instance.completeStructuredDecision(
+        { model: unforced },
+        params,
+      );
+      const [request] = anthropic.messages.create.mock.calls[0];
+      expect(request.tool_choice).toEqual({
+        type: 'auto',
+        disable_parallel_tool_use: true,
+      });
+      expect(request.system).toContain('Decide the tools.');
+      expect(request.system).toContain('tool_router_response tool');
+      expect(JSON.parse(result.text)).toEqual({ needsCodeExecution: false });
+    });
+
+    it('accepts a decision the model wrote as text instead of calling the tool', async () => {
+      const { instance, anthropic } = service();
+      anthropic.messages.create.mockResolvedValue({
+        content: [{ type: 'text', text: 'Here: {"needsCodeExecution":true}' }],
+        usage,
+      });
+      const result = await instance.completeStructuredDecision(
+        { model: unforced },
+        params,
+      );
+      expect(result.text).toBe('{"needsCodeExecution":true}');
+    });
+
+    it('fails when the reply holds neither the tool call nor a JSON object', async () => {
+      const { instance, anthropic } = service();
+      anthropic.messages.create.mockResolvedValue({
+        content: [{ type: 'text', text: 'No tools are needed.' }],
+        usage,
+      });
+      await expect(
+        instance.completeStructuredDecision({ model: unforced }, params),
+      ).rejects.toThrow(/claude-opus-5-5 returned no decision/);
+    });
+
+    it('leaves the system prompt untouched for a model that accepts forcing', async () => {
+      const { instance, anthropic } = service();
+      anthropic.messages.create.mockResolvedValue({
+        content: [
+          { type: 'tool_use', name: 'tool_router_response', input: {} },
+        ],
+        usage,
+      });
+      await instance.completeStructuredDecision(
+        {
+          model: {
+            id: 'claude-opus-5',
+            sdk: 'anthropic-foundry',
+            supportsForcedToolChoice: true,
+          } as never,
+        },
+        params,
+      );
+      const [request] = anthropic.messages.create.mock.calls[0];
+      expect(request.system).toBe('Decide the tools.');
+      expect(request.tool_choice.type).toBe('tool');
+    });
+  });
+
   it('refuses an EU caller when the EU region has no client for the model', async () => {
     const { instance, openai } = service({});
     await expect(

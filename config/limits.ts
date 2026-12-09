@@ -289,7 +289,8 @@ export const LIMIT_DEFINITIONS: readonly LimitDefinition[] = [
     perModel: false,
     defaultValue: null,
     category: 'documents',
-    enforcedAt: 'app/api/document-translation/translate/route.ts POST',
+    enforcedAt:
+      'lib/services/documentTranslation/startDocumentTranslation.ts startDocumentTranslation',
     labelKey: 'translationJobsPerDay',
   },
   {
@@ -300,7 +301,8 @@ export const LIMIT_DEFINITIONS: readonly LimitDefinition[] = [
     perModel: false,
     defaultValue: null,
     category: 'documents',
-    enforcedAt: 'app/api/document-translation/translate/route.ts POST',
+    enforcedAt:
+      'lib/services/documentTranslation/startDocumentTranslation.ts startDocumentTranslation',
     labelKey: 'translationPagesPerDay',
   },
   {
@@ -325,6 +327,27 @@ export const LIMIT_DEFINITIONS: readonly LimitDefinition[] = [
     enforcedAt:
       'lib/services/chat/enrichers/ToolRouterEnricher.ts executeWebSearch',
     labelKey: 'webSearchCallsPerDay',
+  },
+  {
+    key: 'feature.mcp.toolCallsPerDay',
+    kind: 'counter',
+    unit: 'calls',
+    window: 'day',
+    perModel: false,
+    // Calls to remote connectors, across all of them; Microsoft 365 has its
+    // own keys below. Unlimited until an admin sets a figure, unlike those:
+    // the key meters every remote connector, and people already use curated
+    // and admin connectors (the mcpConnectors flag only hides the settings
+    // section, and is on in beta), so a compiled cap would refuse calls
+    // that ran before the key existed. An admin who wants a stop on a
+    // runaway standing approval sets one on the limits page; the Microsoft
+    // 365 keys use 200.
+    defaultValue: null,
+    category: 'tools',
+    // The key literal lives in the loop; the handler binds the hook to the
+    // request's limits. A start call followed by its polls counts once.
+    enforcedAt: 'lib/services/mcp/toolLoopCore.ts runToolLoopCore',
+    labelKey: 'mcpToolCallsPerDay',
   },
   {
     key: 'feature.m365.toolCallsPerDay',

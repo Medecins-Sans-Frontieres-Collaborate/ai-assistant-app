@@ -765,7 +765,8 @@
       "retryingModel": "মডেল ব্যস্ত — {seconds} সেকেন্ডে আবার চেষ্টা করা হচ্ছে (চেষ্টা {attempt})…",
       "resumingResponse": "মডেলের সংযোগ বিচ্ছিন্ন হয়েছে — আগের অবস্থান থেকে পুনরায় শুরু করা হচ্ছে…",
       "continuingResponse": "উত্তরটি দৈর্ঘ্যের সীমা অতিক্রম করেছে — চালিয়ে যাচ্ছে…",
-      "trimmingContext": "আলোচনাটি মডেলের জন্য খুব বড় — পুরনো ইতিহাস ছেঁটে আবার চেষ্টা করা হচ্ছে…"
+      "trimmingContext": "আলোচনাটি মডেলের জন্য খুব বড় — পুরনো ইতিহাস ছেঁটে আবার চেষ্টা করা হচ্ছে…",
+      "waitingForToolResult": "{service}-এ {tool}-এর জন্য অপেক্ষা করা হচ্ছে ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "{count, plural, one {#টি টুল ব্যবহৃত} other {#টি টুল ব্যবহৃত}}",
@@ -833,7 +834,13 @@
       "approveAllButton": "সব অনুমোদন করুন",
       "denyAllButton": "সব প্রত্যাখ্যান করুন",
       "applySkillTitle": "“{skill}” স্কিলটি প্রয়োগ করবেন?",
-      "skillConsentNote": "একজন অ্যাডমিন এই স্কিলটি প্রয়োগের আগে অনুমতি চাওয়ার জন্য সেট করেছেন। অনুমোদন দিলে কেবল এই উত্তরের জন্য এর নির্দেশনা লোড হবে।"
+      "skillConsentNote": "একজন অ্যাডমিন এই স্কিলটি প্রয়োগের আগে অনুমতি চাওয়ার জন্য সেট করেছেন। অনুমোদন দিলে কেবল এই উত্তরের জন্য এর নির্দেশনা লোড হবে।",
+      "translateDocumentTitle": "{file} কি {language}-এ অনুবাদ করবেন?",
+      "translateDocumentTitleNumbered": "সংযুক্ত ফাইল {number} কি {language}-এ অনুবাদ করবেন?",
+      "translateDocumentGeneric": "এই ফাইলটি অনুবাদ করবেন?",
+      "translateDocumentNote": "একটি PDF বা presentation অনুবাদ করলে আপনার দৈনিক অনুবাদ বরাদ্দ থেকে পেজ ব্যবহার হবে। অনুবাদ করা ফাইল প্রস্তুত হলে উত্তরটির নিচে দেখা যাবে।",
+      "translateDocumentNoteNoPages": "অনুবাদ করা ফাইল প্রস্তুত হলে উত্তরটির নিচে দেখা যাবে।",
+      "fullArgumentLabel": "{argument}-এর সম্পূর্ণ পাঠ্য"
     },
     "openImage": "ছবি খুলুন",
     "copyMessage": "বার্তা কপি করুন",
@@ -1914,6 +1921,51 @@
       "name": "GPT-6.1 Sol",
       "description": "কোড, ডকুমেন্ট এবং অ্যাপ্লিকেশন জুড়ে চাহিদাপূর্ণ কাজের জন্য GPT-6 Sol-এর একটি উন্নত সংস্করণ। টোকেন মূল্যের একটি অংশের বিনিময়ে Astra-র দক্ষতার কাছাকাছি।",
       "tagline": "Astra-র কাছাকাছি সামর্থ্য, অনেক কম খরচে"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "OpenAI-এর GPT-6 প্রজন্মের হালকা ও দ্রুত স্তর। দ্রুত প্রশ্ন ও সহজ কাজের জন্য সেরা, GPT-5.6 Luna-এর প্রায় অর্ধেক খরচে।",
+      "tagline": "হালকা, দ্রুত GPT-6"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "OpenAI-এর GPT-6 প্রজন্মের ভারসাম্যপূর্ণ স্তর। GPT-6.1 Sol-এর অর্ধেক খরচে দৈনন্দিন লেখা, বিশ্লেষণ এবং কোডিংয়ের জন্য ভালো।",
+      "tagline": "ভারসাম্যপূর্ণ দৈনন্দিন GPT-6"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "সবচেয়ে নতুন Sol, একই দামে GPT-6.1 Sol-এর চেয়ে আরও সাম্প্রতিক জ্ঞানসহ। কোড, ডকুমেন্ট এবং অ্যাপ্লিকেশন জুড়ে চাহিদাপূর্ণ কাজের জন্য।",
+      "tagline": "সবচেয়ে নতুন Sol, একই দাম"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "OpenAI-এর সবচেয়ে নতুন ফ্ল্যাগশিপ। চাহিদাপূর্ণ end-to-end কাজের জন্য তৈরি: গভীর গবেষণা, জটিল বিশ্লেষণ, সফটওয়্যার ইঞ্জিনিয়ারিং এবং দীর্ঘ বহু-ধাপের কাজ। GPT-6 Astra-এর চেয়ে কম খরচ।",
+      "tagline": "সবচেয়ে নতুন GPT ফ্ল্যাগশিপ, কম খরচ"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Anthropic-এর সবচেয়ে নতুন Opus। দীর্ঘ লেখা, গবেষণা, কোডিং এবং সতর্ক বিশ্লেষণের জন্য চমৎকার, Opus 5-এর তুলনায় কম খরচে। Thinking সবসময় চালু থাকে।",
+      "tagline": "সবচেয়ে নতুন Opus, কম খরচ"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "সবচেয়ে নতুন ভারসাম্যপূর্ণ Claude। দ্রুত প্রতিক্রিয়াসহ দৈনন্দিন লেখা, বিশ্লেষণ এবং কোডিংয়ে শক্তিশালী।",
+      "tagline": "সবচেয়ে নতুন ভারসাম্যপূর্ণ Claude"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "সবচেয়ে দ্রুত Claude, Haiku 4.5-এর খরচের এক-দশমাংশে। দ্রুততা যেখানে গভীরতার চেয়ে বেশি গুরুত্বপূর্ণ, সেই দ্রুত কাজগুলোর জন্য ভালো।",
+      "tagline": "দ্রুত, কম-খরচের Claude"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Anthropic-এর সবচেয়ে সক্ষম মডেল, সবচেয়ে কঠিন reasoning, গবেষণা এবং কোডিং কাজের জন্য, Fable 5.1-এর তুলনায় কম খরচে। Thinking সবসময় চালু থাকে, তাই প্রতিটি turn-এর খরচ Opus-এর চেয়ে বেশি।",
+      "tagline": "Anthropic-এর frontier model"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Moonshot AI-এর বড় মডেল, আরও কঠিন agentic কাজ, কোডিং এবং দীর্ঘ ডকুমেন্টের জন্য। Kimi K2.6-এর তুলনায় প্রায় আড়াই গুণ বেশি খরচ।",
+      "tagline": "কঠিন কাজের জন্য বড় Kimi"
     }
   },
   "searchMode": {
@@ -2183,7 +2235,8 @@
     "savingToOneDrive": "OneDrive-এ সংরক্ষণ করা হচ্ছে…",
     "savedToOneDrive": "{name} OneDrive-এ সংরক্ষণ হয়েছে।",
     "saveForbidden": "আপনার ঐ ফোল্ডারে লেখার অনুমতি নেই।",
-    "saveToOneDriveFailed": "OneDrive-এ সংরক্ষণ করা যায়নি — আবার চেষ্টা করুন।"
+    "saveToOneDriveFailed": "OneDrive-এ সংরক্ষণ করা যায়নি — আবার চেষ্টা করুন।",
+    "speakerLabel": "বক্তা {number}"
   },
   "userMessage": {
     "open": "খুলুন",
@@ -2428,7 +2481,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (পরীক্ষামূলক)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (নেটিভ সাপোর্ট)"
+    "engineAzureSpeechNative": "Azure Speech (নেটিভ সাপোর্ট)",
+    "separateSpeakersLabel": "বক্তাদের আলাদা করুন",
+    "separateSpeakersLanguageHint": "উপরে রেকর্ডিংয়ের ভাষা নির্বাচন করুন। এটি সেট করা থাকলেই কেবল বক্তাদের আলাদা করা যাবে।",
+    "speakersNotSeparatedTitle": "বক্তাদের আলাদা করা হয়নি",
+    "speakersNotSeparatedWarning": "বক্তাদের আলাদা করা যায়নি, তাই এই রেকর্ডিংটি বক্তার লেবেল ছাড়া প্রতিলিপি করা হয়েছে।",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "এই রেকর্ডিংটি বক্তার লেবেল ছাড়া প্রতিলিপি করা হয়েছে, কারণ কোনো রেকর্ডিং ভাষা নির্বাচন করা হয়নি। বক্তার লেবেল পেতে ভাষা নির্বাচন করে রেকর্ডিংটি আবার পাঠান। আবার পাঠালে আপনার প্রতিলিপি বরাদ্দ থেকে দ্বিতীয়বার গণনা হবে।",
+      "unsupportedLanguage": "এই রেকর্ডিংটি বক্তার লেবেল ছাড়া প্রতিলিপি করা হয়েছে, কারণ এর ভাষার জন্য speaker separation উপলভ্য নয়। আবার পাঠালেও এটি পরিবর্তন হবে না।",
+      "notConfigured": "এই রেকর্ডিংটি বক্তার লেবেল ছাড়া প্রতিলিপি করা হয়েছে, কারণ এই server-এ speaker separation সেট আপ করা নেই। আবার পাঠালেও এটি পরিবর্তন হবে না।",
+      "tooLarge": "এই রেকর্ডিংটি বক্তার লেবেল ছাড়া প্রতিলিপি করা হয়েছে, কারণ ফাইলটি speaker separation-এর আকারসীমার চেয়ে বড়। বক্তার লেবেল পেতে রেকর্ডিংয়ের ছোট একটি অংশ পাঠান। এতে আপনার প্রতিলিপি বরাদ্দ থেকে আবার গণনা হবে।",
+      "tooLong": "এই রেকর্ডিংটি বক্তার লেবেল ছাড়া প্রতিলিপি করা হয়েছে, কারণ এটি speaker separation-এর জন্য অতিরিক্ত দীর্ঘ। বক্তার লেবেল পেতে রেকর্ডিংয়ের ছোট একটি অংশ পাঠান। এতে আপনার প্রতিলিপি বরাদ্দ থেকে আবার গণনা হবে।",
+      "serviceFailed": "এই রেকর্ডিংটি বক্তার লেবেল ছাড়া প্রতিলিপি করা হয়েছে, কারণ speaker separation service এটি প্রক্রিয়া করতে পারেনি। পরে আবার পাঠালে কাজ হতে পারে, এবং এতে আপনার প্রতিলিপি বরাদ্দ থেকে দ্বিতীয়বার গণনা হবে।"
+    }
   },
   "Add your personal instructions to customize how the AI responds_ These are combined with core behavior guidelines that ensure helpful, accurate, and safe responses_": "AI কিভাবে প্রতিক্রিয়া জানাবে তা কাস্টমাইজ করতে আপনার ব্যক্তিগত নির্দেশনা যোগ করুন। এগুলো মূল আচরণ নির্দেশিকার সঙ্গে একত্রিত হয়, যা সহায়ক, সঠিক ও নিরাপদ প্রতিক্রিয়া নিশ্চিত করে।",
   "Tip: Type \"/\" to select from saved prompt templates_": "টিপ: সংরক্ষিত প্রম্পট টেমপ্লেট থেকে নির্বাচন করতে \"/\" লিখুন।",
@@ -2545,7 +2610,7 @@
     "unofficialLanguageWarning": "এই ভাষাটি আনুষ্ঠানিকভাবে সমর্থিত নয়। অনুবাদের মান যাচাই করা হয়নি। অনুগ্রহ করে ফলাফল শেয়ার করার পূর্বে একজন দক্ষ বা স্থানীয় বক্তার দ্বারা এটি পর্যালোচনা করান।",
     "translationSubmitted": "অনুবাদ শুরু হয়েছে — PDF গুলো ব্যাকগ্রাউন্ডে প্রসেস করা হচ্ছে।",
     "pendingTitle": "{filename} অনুবাদ করা হচ্ছে...",
-    "pendingHint": "PDF অনুবাদ ব্যাকগ্রাউন্ডে চলে এবং কয়েক মিনিট সময় নিতে পারে। আপনি কাজ চালিয়ে যেতে পারেন — ডকুমেন্ট প্রস্তুত হলে এই কার্ড আপডেট হবে, এমনকি রিলোডের পরও।",
+    "pendingHint": "এই অনুবাদটি ব্যাকগ্রাউন্ডে চলে এবং কয়েক মিনিট লাগতে পারে। আপনি কাজ চালিয়ে যেতে পারেন। ফাইল প্রস্তুত হলে এই কার্ডটি আপডেট হবে, reload-এর পরেও।",
     "asyncFailed": "নথি অনুবাদ ব্যর্থ হয়েছে: {error}",
     "jobNotFound": "অনুবাদ কাজটি আর পাওয়া যাচ্ছে না। অনুগ্রহ করে আবার চেষ্টা করুন।",
     "retryPolling": "পুনরায় পরীক্ষা করুন",
@@ -2561,7 +2626,15 @@
     "saveForbidden": "আপনার ঐ ফোল্ডারে লেখার অনুমতি নেই — “OneDrive-এ সংরক্ষণ করুন” দিয়ে অন্য ফোল্ডার বাছাই করুন।",
     "saveToOneDriveFailed": "OneDrive-এ সংরক্ষণ করা যায়নি — আবার চেষ্টা করুন।",
     "textVersion": "টেক্সট ভার্সন (DOCX)",
-    "textVersionHint": "অনুবাদিত টেক্সটসহ একটি সম্পাদনযোগ্য Word ফাইল, প্রতি উত্স পৃষ্ঠার জন্য একটি পৃষ্ঠা। অনুবাদিত ফাইলটি মূল বিন্যাস বজায় রাখে।"
+    "textVersionHint": "অনুবাদিত টেক্সটসহ একটি সম্পাদনযোগ্য Word ফাইল, প্রতি উত্স পৃষ্ঠার জন্য একটি পৃষ্ঠা। অনুবাদিত ফাইলটি মূল বিন্যাস বজায় রাখে।",
+    "translatingInto": "{language}-এ অনুবাদ করা হচ্ছে",
+    "cardLabel": "{filename}-এর অনুবাদ",
+    "statusPending": "{filename} {language}-এ অনুবাদ করা হচ্ছে। এতে কয়েক মিনিট লাগতে পারে।",
+    "statusReady": "{filename}-এর অনুবাদ ডাউনলোডের জন্য প্রস্তুত।",
+    "statusFailed": "{filename}-এর অনুবাদ ব্যর্থ হয়েছে।",
+    "failedTitle": "{filename} অনুবাদ করা যায়নি",
+    "failedJobNotFound": "অনুবাদের কাজটি আর উপলভ্য নেই। আবার অনুবাদ করতে বলুন।",
+    "failedNoDetail": "অনুবাদ সেবাটি কোনো কারণ জানায়নি। আপনি আবার অনুবাদ করতে বলতে পারেন।"
   },
   "terms": {
     "officialLanguages": "সরকারি সংস্করণ:",
@@ -2645,7 +2718,7 @@
     "contactUs": "গোপনীয়তার উদ্বেগ থাকলে অবিলম্বে আমাদের সাথে যোগাযোগ করুন:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (ডিফল্ট)",
+    "default": "ডিফল্ট:",
     "cancel": "বাতিল",
     "optionalSuffix": "(ঐচ্ছিক)",
     "missing": "প্রম্পটটি ব্যবহার করতে এটি পূরণ করুন।",
@@ -5179,7 +5252,84 @@
     "filterPlaceholder": "কানেক্টর খুঁজুন",
     "noMatches": "“{query}” নামে কোনো কানেক্টর পাওয়া যায়নি।",
     "enabledLabel": "সক্রিয়",
-    "enabledToggle": "{name} সক্রিয় করুন"
+    "enabledToggle": "{name} সক্রিয় করুন",
+    "templateSelectLabel": "কানেক্টরের ধরন",
+    "templateCustomOption": "কাস্টম MCP সার্ভার (একটি ঠিকানা লিখুন)",
+    "templateSurfaceLabel": "কি সংযুক্ত করবেন",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "সাধারণভাবে উপলভ্য",
+      "preview": "প্রিভিউ",
+      "beta": "বেটা"
+    },
+    "templateFieldRequired": "{field} আবশ্যক",
+    "templateFieldInvalid": "{field} প্রত্যাশিত ফরম্যাটে নেই",
+    "templateFieldTooLong": "{field} খুব দীর্ঘ",
+    "templateRejected": "এই মানগুলোকে একটি বৈধ ঠিকানায় রূপান্তর করা যায়নি। এগুলো পরীক্ষা করে আবার চেষ্টা করুন।",
+    "templateAddressPreview": "{url}-এর সাথে সংযুক্ত হয়",
+    "templateScopesHint": "এই বিকল্পটির জন্য প্রয়োজনীয় অ্যাক্সেস scopes: {scopes}",
+    "templateAcknowledgementRequired": "এগিয়ে যাওয়ার আগে নিশ্চিত করতে বাক্সে টিক দিন।",
+    "templateFieldHostNotAllowed": "{field} অবশ্যই এগুলোর যেকোনো একটিতে শেষ হতে হবে: {endings}",
+    "templateFieldReserved": "{field} হলো “{surface}”-এর ঠিকানা। এর বদলে “কি সংযুক্ত করবেন” থেকে সেটি বেছে নিন।",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "{name} সম্পাদনা করুন",
+    "disconnectNamed": "{name} সংযোগ বিচ্ছিন্ন করুন",
+    "tokenReenterNote": "সংরক্ষিত টোকেনটি আগের ঠিকানার জন্য এবং এটি এই ঠিকানার জন্য ব্যবহৃত হচ্ছে না। এই ঠিকানার জন্য টোকেন লিখুন।",
+    "oauthClientIdRequired": "এই কানেক্টরের জন্য provider-এ নিবন্ধিত একটি app থেকে client ID প্রয়োজন। নিচে আপনার নিজস্ব OAuth app লিখুন, অথবা আপনার administrator-কে একটি সেট আপ করতে বলুন।",
+    "ownAppRequiredHint": "এই provider স্বয়ংক্রিয়ভাবে app নিবন্ধন করে না, তাই sign-in করার জন্য provider-এ নিবন্ধিত একটি app-এর client ID প্রয়োজন।",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "NetSuite account ID",
+        "accountIdHelp": "আপনার NetSuite ঠিকানায় যেমন দেখা যায়, উদাহরণস্বরূপ 1234567, বা sandbox-এর জন্য 1234567-sb1।",
+        "surfaceAll": "সব NetSuite টুল",
+        "description": "NetSuite রেকর্ড অনুসন্ধান ও আপডেট করুন।",
+        "setupHint": "NetSuite-এ OAuth 2.0 সক্রিয় করে এবং এই app-এর callback address (এই সাইটের ঠিকানার পরে /mcp-oauth-callback) redirect URI হিসেবে দিয়ে একটি integration record তৈরি করুন। NetSuite-এ একদম হুবহু মিল থাকতে হবে, trailing slash-সহ। নিচে record-এর client ID এবং secret পেস্ট করুন। ব্যবহারকারীদের non-Administrator role দিয়ে sign in করতে হবে।"
+      },
+      "matomo": {
+        "hostLabel": "Matomo host",
+        "hostHelp": "https:// ছাড়া আপনার Matomo সাইটের host name।",
+        "surfaceReports": "অ্যানালিটিক্স রিপোর্ট",
+        "description": "Matomo analytics report অনুসন্ধান করুন।",
+        "setupHint": "Matomo-তে McpServer plugin সক্রিয় করুন (Matomo Cloud-এ অন্তর্ভুক্ত, on-premise-এ হাতে ইনস্টল করতে হয়)। প্রতিটি ব্যবহারকারী তাদের নিজস্ব auth token পেস্ট করে।"
+      },
+      "databricks": {
+        "description": "আপনার Databricks ডেটা সম্পর্কে Genie-কে জিজ্ঞাসা করুন, SQL চালান, একটি index অনুসন্ধান করুন বা একটি function কল করুন।",
+        "setupHint": "কেউ sign in করার আগে, একটি Databricks account admin-কে account console-এ (Settings, App connections) একটি OAuth app connection যোগ করতে হবে। এর জন্য এই app-এর callback address প্রয়োজন, অর্থাৎ এই সাইটের ঠিকানার পরে /mcp-oauth-callback, এবং আপনি যা সংযুক্ত করছেন তার জন্য নিচে দেখানো access scopes। console-এ সব scope নাও দেখা যেতে পারে; যে scope-টি সেখানে তালিকাভুক্ত নেই, সেটি Databricks account API-এর মাধ্যমে connection-এ সেট করতে হবে। Databricks স্বয়ংক্রিয়ভাবে app নিবন্ধন করে না, তাই sign-in করার জন্য ওই connection-এর client ID প্রয়োজন। একটি নতুন connection কাজ করতে 30 মিনিট পর্যন্ত সময় লাগতে পারে।",
+        "notePermissions": "প্রত্যেকে নিজের হিসেবে sign in করে, তাই তারা কী দেখতে ও পরিবর্তন করতে পারবে তা তাদের নিজস্ব Unity Catalog permission নির্ধারণ করে।",
+        "notePreviews": "Preview বা Beta চিহ্নিত বিকল্পগুলো শুধুমাত্র তখনই কাজ করবে, যখন কোনো admin সেগুলো Databricks-এ চালু করেছেন।",
+        "dataNotice": "workspace থেকে ফেরত আসা ফলাফল chat model-এ পাঠানো হয়।",
+        "bearerNote": "Databricks personal access token দীর্ঘমেয়াদি: এটি মেয়াদ শেষ হওয়া বা বাতিল না হওয়া পর্যন্ত কাজ করে। Sign in করা বেশি নিরাপদ। আপনি যদি token পেস্ট করেন, তবে এর মেয়াদ কম দিন।",
+        "workspaceHostLabel": "Workspace host",
+        "workspaceHostHelp": "আপনার workspace-এর ঠিকানায় থাকা host name। আপনি পুরো ঠিকানাটি পেস্ট করতে পারেন: host name ছাড়া বাকি সবকিছু সরিয়ে দেওয়া হবে। Azure, AWS এবং Google Cloud workspace গ্রহণযোগ্য।",
+        "workspaceIdLabel": "Workspace ID",
+        "workspaceIdHelp": "ঐচ্ছিক। আপনার workspace-এর ঠিকানায় o=-এর পরের সংখ্যা; Azure-এ এটি host name-এ adb--এর পরের সংখ্যাও। ঠিকানায় o= না থাকলে এটি ফাঁকা রাখুন।",
+        "genieAgentIdLabel": "Genie agent ID",
+        "genieAgentIdHelp": "Databricks-এ Genie agent খুলুন এবং তার Settings tab থেকে ID কপি করুন (আগে এটি space ID ছিল)।",
+        "catalogLabel": "Catalog",
+        "catalogHelp": "পূর্ণ নামের প্রথম অংশ, যেমন main.tools.lookup_customer-এ main।",
+        "schemaLabel": "Schema",
+        "indexLabel": "ইনডেক্সের নাম",
+        "functionLabel": "ফাংশনের নাম",
+        "serverPathLabel": "সার্ভার পাথ",
+        "serverPathHelp": "ওয়ার্কস্পেস হোস্টের পরে সার্ভারের ঠিকানার অংশ, শুরুতে slash ছাড়া। Unity Gateway-এ নিবন্ধিত কোনো সার্ভিসের জন্য: ai-gateway/mcp-services/ এর পরে তার তিন-অংশের নাম। Genie, SQL এবং তালিকাভুক্ত অন্যান্য বিকল্পের জন্য What to connect-এর অধীনে তাদের নিজস্ব নির্বাচন আছে।",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "ওয়ার্কস্পেস জুড়ে সাধারণ ভাষায় প্রশ্ন করুন। এর জন্য system.ai.genie_one_mcp-এ EXECUTE অনুমতি প্রয়োজন।",
+        "surfaceGenieAgent": "একটি Genie এজেন্ট",
+        "surfaceGenieAgentHelp": "একটি বাছাই করা Genie এজেন্টকে প্রশ্ন করুন। এটি ডেটা পড়ে এবং তা পরিবর্তন করে না। ওয়ার্কস্পেসের Previews পেজে Managed MCP Servers ওয়ার্কস্পেস অ্যাডমিনকে চালু করতে হবে।",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "একটি SQL warehouse-এ SQL statement চালায়। অ্যাকাউন্ট কনসোলে Enhanced Unity Gateway preview অ্যাকাউন্ট অ্যাডমিনকে চালু করতে হবে।",
+        "surfaceAiSearch": "AI Search ইনডেক্স",
+        "surfaceAiSearchHelp": "একটি AI Search ইনডেক্সে (আগে Vector Search) অনুসন্ধান করে। ওয়ার্কস্পেসের Previews পেজে Managed MCP Servers ওয়ার্কস্পেস অ্যাডমিনকে চালু করতে হবে।",
+        "surfaceFunction": "Unity Catalog ফাংশন",
+        "surfaceFunctionHelp": "Unity Catalog-এ নিবন্ধিত একটি ফাংশন কল করে। ওয়ার্কস্পেসের Previews পেজে Managed MCP Servers ওয়ার্কস্পেস অ্যাডমিনকে চালু করতে হবে।",
+        "surfaceCustom": "ওয়ার্কস্পেসে আরেকটি MCP সার্ভার",
+        "surfaceCustomHelp": "ওয়ার্কস্পেস হোস্টের একটি ঠিকানায় আপনার নিজস্ব MCP সার্ভার, যেমন Unity Gateway-এ নিবন্ধিত কোনো সার্ভিস। সাইন-ইনের জন্য ai-gateway scope চাওয়া হয়। Databricks Apps হিসেবে হোস্ট করা সার্ভারগুলোর নিজস্ব ঠিকানা থাকে এবং এখানে সংযুক্ত করা যায় না।",
+        "sqlWarning": "ওয়ার্কস্পেস write ব্লক না করলে SQL statement ডেটা পরিবর্তন বা মুছে দিতে পারে। এগুলো ওয়ার্কস্পেসের SQL warehouse-এ, ওয়ার্কস্পেসের খরচে চলে। আপনি যদি টুলটিকে সবসময় অনুমোদন করার বিকল্প না বেছে নেন, তবে প্রতিটি statement-এর আগে আপনার অনুমোদন চাওয়া হবে এবং সেটি সম্পূর্ণভাবে দেখানো হবে।",
+        "sqlAcknowledgement": "আমি বুঝি যে statement ডেটা পরিবর্তন করতে পারে এবং এগুলো ওয়ার্কস্পেসের SQL warehouse ব্যবহার করে।"
+      }
+    },
+    "ownAppHintRequired": "নিচের callback URL ব্যবহার করে আপনার {name} অ্যাকাউন্টে একটি OAuth app রেজিস্টার করুন, তারপর এর client ID এখানে পেস্ট করুন। এই ঘরগুলো খালি রাখুন শুধুমাত্র যদি আপনার administrator ইতিমধ্যে সবার জন্য একটি সেট আপ করে থাকেন।"
   },
   "modelSources": {
     "connectButtonShort": "মডেল উৎস সংযোগ করুন",
@@ -6430,7 +6580,8 @@
       "m365MailDeepScansPerDay": "প্রতিদিন মেইল ডিপ স্ক্যান",
       "m365DigestRunsPerDay": "প্রতিদিন ডাইজেস্ট রান",
       "translationPagesPerDay": "প্রতিদিন ডকুমেন্ট অনুবাদের পৃষ্ঠা",
-      "ocrPagesPerDay": "প্রতিদিনের OCR পৃষ্ঠা"
+      "ocrPagesPerDay": "প্রতিদিনের OCR পৃষ্ঠা",
+      "mcpToolCallsPerDay": "প্রতিদিন কানেক্টর টুল কল"
     },
     "valueModeLabel": "লিমিট ধরণ",
     "valueAmountLabel": "লিমিট পরিমাণ",
@@ -6514,7 +6665,8 @@
       "m365MailDeepScansPerDay": "প্রতিদিন কম্পোজিট মেইল বিশ্লেষণ (ডাইজেস্ট, গভীর অনুসন্ধান, কমিটমেন্ট)। প্রত্যেকটি স্ক্যান একটি বাজেট ইউনিট, তার ভিতরের রিড সংখ্যা বিবেচ্য নয়।",
       "m365DigestRunsPerDay": "Microsoft 365 প্রতিদিনের ডাইজেস্ট রান। একটি রান মানে ডজনের বেশি Graph পড়া ও দুইটি analysis-model কল; পিরিয়ড পিকার পুনরায় রান অনুরোধকে সহজ করে, তাই ডিফল্ট সীমিত।",
       "translationPagesPerDay": "প্রতিদিন ডকুমেন্ট অনুবাদের জন্য জমা দেয়া PDF পৃষ্ঠা।",
-      "ocrPagesPerDay": "প্রতিদিন যতগুলো PDF পৃষ্ঠা OCR (স্ক্যান করা ডকুমেন্টের জন্য টেক্সট শনাক্তকরণ) দ্বারা পড়া হয়েছে।"
+      "ocrPagesPerDay": "প্রতিদিন যতগুলো PDF পৃষ্ঠা OCR (স্ক্যান করা ডকুমেন্টের জন্য টেক্সট শনাক্তকরণ) দ্বারা পড়া হয়েছে।",
+      "mcpToolCallsPerDay": "সব কানেক্টর মিলিয়ে প্রতিদিন কানেক্টর টুলে কলের সংখ্যা। কোনো কল নিজের ফলাফলের জন্য অপেক্ষা করলে সেটি একবারই গণনা হয়। সীমা অতিক্রম করলে, চ্যাট ব্যর্থ করার বদলে টুলগুলো “আগামীকাল আবার চেষ্টা করুন” ফলাফল দেয়।"
     },
     "scopeFamily": "পরিবার",
     "scopeModel": "মডেল",

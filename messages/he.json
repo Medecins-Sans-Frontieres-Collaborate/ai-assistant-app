@@ -795,7 +795,8 @@
       "retryingModel": "המודל עסוק — מנסה שוב בעוד {seconds} שניות (ניסיון {attempt})…",
       "resumingResponse": "החיבור למודל נותק — ממשיכים מהנקודה בה הופסק…",
       "continuingResponse": "התשובה הגיעה למגבלת האורך — ממשיכים…",
-      "trimmingContext": "השיחה ארוכה מדי עבור המודל — מקצרים היסטוריה ישנה ומנסים שוב…"
+      "trimmingContext": "השיחה ארוכה מדי עבור המודל — מקצרים היסטוריה ישנה ומנסים שוב…",
+      "waitingForToolResult": "ממתין ל-{tool} ב-{service} ({seconds} שנ׳)…"
     },
     "toolSummary": {
       "usedTools": "השתמש ב־{count, plural, one {# כלי} other {# כלים}}",
@@ -863,7 +864,13 @@
       "approveAllButton": "אשר הכל",
       "denyAllButton": "סרב להכל",
       "applySkillTitle": "להחיל את המיומנות \"{skill}\"?",
-      "skillConsentNote": "מנהל מערכת הגדיר שמיומנות זו תדרוש אישור לפני הפעלה. אישור יחיל את ההכוונה שלה עבור תשובה זו בלבד."
+      "skillConsentNote": "מנהל מערכת הגדיר שמיומנות זו תדרוש אישור לפני הפעלה. אישור יחיל את ההכוונה שלה עבור תשובה זו בלבד.",
+      "translateDocumentTitle": "לתרגם את {file} ל-{language}?",
+      "translateDocumentTitleNumbered": "לתרגם את הקובץ המצורף {number} ל-{language}?",
+      "translateDocumentGeneric": "לתרגם את הקובץ הזה?",
+      "translateDocumentNote": "תרגום של PDF או מצגת משתמש בעמודים ממכסת התרגום היומית שלך. הקובץ המתורגם יופיע מתחת לתשובה כשהוא יהיה מוכן.",
+      "translateDocumentNoteNoPages": "הקובץ המתורגם יופיע מתחת לתשובה כשהוא יהיה מוכן.",
+      "fullArgumentLabel": "הטקסט המלא של {argument}"
     },
     "openImage": "פתח תמונה",
     "copyMessage": "העתק הודעה",
@@ -1544,7 +1551,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (ניסיוני)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (תמיכה מקורית)"
+    "engineAzureSpeechNative": "Azure Speech (תמיכה מקורית)",
+    "separateSpeakersLabel": "הפרדת דוברים",
+    "separateSpeakersLanguageHint": "יש לבחור את שפת ההקלטה למעלה. ניתן להפריד בין דוברים רק כשהיא מוגדרת.",
+    "speakersNotSeparatedTitle": "הדוברים לא הופרדו",
+    "speakersNotSeparatedWarning": "לא ניתן היה להפריד בין הדוברים, לכן ההקלטה הזו תומללה ללא תוויות דוברים.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "הקלטה זו תומללה ללא תוויות דוברים מכיוון שלא נבחרה שפת הקלטה. כדי לקבל תוויות דוברים, יש לבחור את השפה ולשלוח את ההקלטה שוב. שליחה חוזרת תיחשב פעם נוספת במכסת התמלול שלך.",
+      "unsupportedLanguage": "הקלטה זו תומללה ללא תוויות דוברים מכיוון שהפרדת דוברים אינה זמינה עבור השפה שלה. שליחה חוזרת לא תשנה זאת.",
+      "notConfigured": "הקלטה זו תומללה ללא תוויות דוברים מכיוון שהפרדת דוברים אינה מוגדרת בשרת זה. שליחה חוזרת לא תשנה זאת.",
+      "tooLarge": "הקלטה זו תומללה ללא תוויות דוברים מכיוון שהקובץ חורג ממגבלת הגודל להפרדת דוברים. כדי לקבל תוויות דוברים, יש לשלוח חלק קצר יותר מההקלטה. הדבר ייחשב שוב במכסת התמלול שלך.",
+      "tooLong": "הקלטה זו תומללה ללא תוויות דוברים מכיוון שהיא ארוכה מדי להפרדת דוברים. כדי לקבל תוויות דוברים, יש לשלוח חלק קצר יותר מההקלטה. הדבר ייחשב שוב במכסת התמלול שלך.",
+      "serviceFailed": "הקלטה זו תומללה ללא תוויות דוברים מכיוון ששירות הפרדת הדוברים לא הצליח לעבד אותה. ייתכן ששליחה חוזרת מאוחר יותר תעבוד, והיא תיחשב פעם נוספת במכסת התמלול שלך."
+    }
   },
   "transcriptionComplete": "התעתוק הושלם! הטקסט התווסף לשדה השיחה.",
   "No prompts found": "לא נמצאו הנחיות",
@@ -2066,6 +2085,51 @@
       "name": "GPT-6.1 Sol",
       "description": "שדרוג ל-GPT-6 Sol לעבודה תובענית בקוד, מסמכים ויישומים. ברמת ביצועים דומה ל-Astra אך במחיר אסימונים נמוך משמעותית.",
       "tagline": "יכולת דומה ל-Astra, בעלות נמוכה בהרבה"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "הרמה הקלה והמהירה של דור GPT-6 של OpenAI. מתאימה במיוחד לשאלות מהירות ולמשימות פשוטות, בעלות של בערך חצי מ-GPT-5.6 Luna.",
+      "tagline": "GPT-6 קל ומהיר"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "הרמה המאוזנת של דור GPT-6 של OpenAI. טובה לכתיבה יומיומית, ניתוח וקידוד בעלות של חצי מ-GPT-6.1 Sol.",
+      "tagline": "GPT-6 מאוזן לשימוש יומיומי"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "ה-Sol החדש ביותר, עם ידע עדכני יותר מ-GPT-6.1 Sol באותו המחיר. מתאים לעבודה תובענית בקוד, מסמכים ויישומים.",
+      "tagline": "ה-Sol החדש ביותר, אותו מחיר"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "מודל הדגל החדש ביותר של OpenAI. נבנה לעבודה תובענית מקצה לקצה: מחקר מעמיק, ניתוח מורכב, הנדסת תוכנה ומשימות ארוכות מרובות שלבים. עולה פחות מ-GPT-6 Astra.",
+      "tagline": "מודל הדגל החדש ביותר של GPT, בעלות נמוכה יותר"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "ה-Opus החדש ביותר של Anthropic. מצוין לכתיבה ארוכה, מחקר, קידוד וניתוח קפדני, בעלות נמוכה יותר מ-Opus 5. החשיבה תמיד פעילה.",
+      "tagline": "ה-Opus החדש ביותר, בעלות נמוכה יותר"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "ה-Claude המאוזן החדש ביותר. חזק בכתיבה יומיומית, ניתוח וקידוד עם תגובות מהירות.",
+      "tagline": "ה-Claude המאוזן החדש ביותר"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "ה-Claude המהיר ביותר, בעלות של עשירית מ-Haiku 4.5. טוב למשימות מהירות שבהן המהירות חשובה יותר מעומק.",
+      "tagline": "Claude מהיר ובעלות נמוכה"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "המודל בעל היכולות הגבוהות ביותר של Anthropic, למשימות ההסקה, המחקר והקידוד הקשות ביותר, בעלות נמוכה יותר מ-Fable 5.1. החשיבה תמיד פעילה, ולכן כל סבב עולה יותר מ-Opus.",
+      "tagline": "מודל החזית של Anthropic"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "המודל הגדול יותר של Moonshot AI, למשימות סוכניות מורכבות יותר, קידוד ומסמכים ארוכים. עולה בערך פי שניים וחצי מ-Kimi K2.6.",
+      "tagline": "Kimi גדול יותר לעבודה מורכבת יותר"
     }
   },
   "searchMode": {
@@ -2335,7 +2399,8 @@
     "savingToOneDrive": "שומר ל-OneDrive…",
     "savedToOneDrive": "נשמר {name} ל-OneDrive.",
     "saveForbidden": "אין לך הרשאה לכתוב לתיקייה הזו.",
-    "saveToOneDriveFailed": "לא ניתן היה לשמור ל-OneDrive — נסה שוב."
+    "saveToOneDriveFailed": "לא ניתן היה לשמור ל-OneDrive — נסה שוב.",
+    "speakerLabel": "דובר {number}"
   },
   "userMessage": {
     "open": "פתח",
@@ -2545,7 +2610,7 @@
     "unofficialLanguageWarning": "שפה זו אינה נתמכת רשמית. איכות התרגום לא אומתה. מומלץ שמי ששולט בשפה או דובר שפת אם יעבור על התוצאה לפני שיתוף.",
     "translationSubmitted": "התרגום התחיל — קבצי PDF מעובדים ברקע.",
     "pendingTitle": "מתרגם את {filename}…",
-    "pendingHint": "תרגום PDF מתבצע ברקע ועשוי להימשך מספר דקות. ניתן להמשיך לעבוד — הכרטיס יתעדכן כשתהיה מוכן, גם לאחר רענון.",
+    "pendingHint": "התרגום הזה פועל ברקע ויכול להימשך כמה דקות. אפשר להמשיך לעבוד. הכרטיס הזה יתעדכן כשהקובץ יהיה מוכן, גם לאחר רענון.",
     "asyncFailed": "התרגום נכשל: {error}",
     "jobNotFound": "משרת התרגום אינה זמינה עוד. נא לנסות שוב.",
     "retryPolling": "בדוק שוב",
@@ -2561,7 +2626,15 @@
     "saveForbidden": "אין לך הרשאה לכתוב לתיקייה הזו — בחר תיקייה אחרת באמצעות 'שמור ל-OneDrive'.",
     "saveToOneDriveFailed": "לא ניתן היה לשמור ל-OneDrive — נסה שוב.",
     "textVersion": "גרסת טקסט (DOCX)",
-    "textVersionHint": "קובץ Word ניתן לעריכה עם הטקסט המתורגם, עמוד אחד לכל עמוד מקור. הקובץ המתורגם שומר על העימוד המקורי."
+    "textVersionHint": "קובץ Word ניתן לעריכה עם הטקסט המתורגם, עמוד אחד לכל עמוד מקור. הקובץ המתורגם שומר על העימוד המקורי.",
+    "translatingInto": "מתרגם ל-{language}",
+    "cardLabel": "תרגום של {filename}",
+    "statusPending": "מתרגם את {filename} ל-{language}. התהליך עשוי להימשך כמה דקות.",
+    "statusReady": "התרגום של {filename} מוכן להורדה.",
+    "statusFailed": "התרגום של {filename} נכשל.",
+    "failedTitle": "לא ניתן היה לתרגם את {filename}",
+    "failedJobNotFound": "משימת התרגום אינה זמינה עוד. יש לבקש את התרגום שוב.",
+    "failedNoDetail": "שירות התרגום לא סיפק סיבה. אפשר לבקש את התרגום שוב."
   },
   "terms": {
     "officialLanguages": "גרסה רשמית:",
@@ -2645,7 +2718,7 @@
     "contactUs": "צור איתנו קשר מיד אם יש לך חששות בנוגע לפרטיות:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (ברירת מחדל)",
+    "default": "ברירת מחדל:",
     "cancel": "ביטול",
     "optionalSuffix": "(אופציונלי)",
     "missing": "יש למלא כדי להשתמש בהנחיה.",
@@ -5179,7 +5252,84 @@
     "filterPlaceholder": "חפש מחברים",
     "noMatches": "אין מחברים התואמים ל-“{query}”.",
     "enabledLabel": "פעיל",
-    "enabledToggle": "הפעל את {name}"
+    "enabledToggle": "הפעל את {name}",
+    "templateSelectLabel": "סוג מחבר",
+    "templateCustomOption": "שרת MCP מותאם אישית (הזן כתובת)",
+    "templateSurfaceLabel": "למה להתחבר",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "זמין באופן כללי",
+      "preview": "תצוגה מקדימה",
+      "beta": "בטא"
+    },
+    "templateFieldRequired": "{field} הוא שדה חובה",
+    "templateFieldInvalid": "{field} אינו בפורמט הצפוי",
+    "templateFieldTooLong": "{field} ארוך מדי",
+    "templateRejected": "לא ניתן היה להפוך את הערכים האלה לכתובת חוקית. בדוק אותם ונסה שוב.",
+    "templateAddressPreview": "מתחבר אל {url}",
+    "templateScopesHint": "היקפי הגישה שאפשרות זו דורשת: {scopes}",
+    "templateAcknowledgementRequired": "סמן את התיבה כדי לאשר לפני שתמשיך.",
+    "templateFieldHostNotAllowed": "על {field} להסתיים באחד מאלה: {endings}",
+    "templateFieldReserved": "{field} היא הכתובת של “{surface}”. בחר זאת תחת “למה להתחבר” במקום זאת.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "ערוך את {name}",
+    "disconnectNamed": "נתק את {name}",
+    "tokenReenterNote": "הטוקן השמור שייך לכתובת הקודמת ואינו משמש עבור כתובת זו. הזן את הטוקן עבור כתובת זו.",
+    "oauthClientIdRequired": "מחבר זה דורש client ID מאפליקציה הרשומה אצל הספק. הזן למטה את אפליקציית ה-OAuth שלך, או בקש מהמנהל שלך להגדיר אחת.",
+    "ownAppRequiredHint": "ספק זה אינו רושם אפליקציות באופן אוטומטי, ולכן הכניסה דורשת את ה-client ID של אפליקציה הרשומה אצל הספק.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "מזהה חשבון NetSuite",
+        "accountIdHelp": "כפי שהוא מופיע בכתובת NetSuite שלך, לדוגמה 1234567, או 1234567-sb1 עבור sandbox.",
+        "surfaceAll": "כל כלי NetSuite",
+        "description": "בצע שאילתות ועדכן רשומות של NetSuite.",
+        "setupHint": "צור רשומת אינטגרציה ב-NetSuite עם OAuth 2.0 מופעל ועם כתובת ה-callback של אפליקציה זו (כתובת האתר הזה ואחריה /mcp-oauth-callback) בתור redirect URI שלה. NetSuite דורש התאמה מדויקת, כולל לוכסן מסיים. הדבק למטה את ה-client ID וה-secret של הרשומה. משתמשים חייבים להיכנס עם תפקיד שאינו Administrator."
+      },
+      "matomo": {
+        "hostLabel": "מארח Matomo",
+        "hostHelp": "שם המארח של אתר ה-Matomo שלך, ללא https://.",
+        "surfaceReports": "דוחות אנליטיקה",
+        "description": "בצע שאילתות על דוחות האנליטיקה של Matomo.",
+        "setupHint": "הפעל את התוסף McpServer ב-Matomo (מובנה ב-Matomo Cloud, מותקן ידנית בהתקנה מקומית). כל משתמש מדביק את טוקן האימות שלו."
+      },
+      "databricks": {
+        "description": "שאל את Genie על נתוני Databricks שלך, הרץ SQL, חפש אינדקס או קרא לפונקציה.",
+        "setupHint": "לפני שמישהו יוכל להיכנס, מנהל חשבון Databricks חייב להוסיף חיבור אפליקציית OAuth ב-account console (Settings, App connections). הוא צריך את כתובת ה-callback של אפליקציה זו, שהיא כתובת האתר הזה ואחריה /mcp-oauth-callback, ואת היקפי הגישה שמוצגים למטה עבור מה שאתה מחבר. ייתכן שה-console לא יציג כל היקף גישה; היקף אחד שאינו מופיע בו צריך להיות מוגדר בחיבור דרך Databricks account API. Databricks אינו רושם אפליקציות באופן אוטומטי, ולכן הכניסה דורשת את ה-client ID של אותו חיבור. חיבור חדש עשוי לקחת עד 30 דקות עד שיעבוד.",
+        "notePermissions": "כל אדם נכנס כעצמו, ולכן הרשאות Unity Catalog האישיות שלו קובעות מה הוא יכול לראות ולשנות.",
+        "notePreviews": "אפשרויות המסומנות כתצוגה מקדימה או בטא יעבדו רק לאחר שמנהל הפעיל אותן ב-Databricks.",
+        "dataNotice": "התוצאות שמוחזרות על ידי סביבת העבודה נשלחות למודל הצ'אט.",
+        "bearerNote": "טוקן גישה אישי של Databricks הוא ארוך-טווח: הוא ממשיך לעבוד עד שפג תוקפו או עד שהוא נשלל. כניסה בטוחה יותר. אם אתה מדביק טוקן, תן לו משך חיים קצר.",
+        "workspaceHostLabel": "מארח סביבת העבודה",
+        "workspaceHostHelp": "שם המארח בכתובת של סביבת העבודה שלך. אפשר להדביק את כל הכתובת: כל מה שאינו שם המארח יוסר. סביבות עבודה של Azure, AWS ו-Google Cloud נתמכות.",
+        "workspaceIdLabel": "מזהה סביבת העבודה",
+        "workspaceIdHelp": "אופציונלי. המספר שאחרי o= בכתובת סביבת העבודה שלך; ב-Azure זה גם המספר שאחרי adb- בשם המארח. השאר ריק אם בכתובת אין o=.",
+        "genieAgentIdLabel": "מזהה סוכן Genie",
+        "genieAgentIdHelp": "פתח את סוכן Genie ב-Databricks והעתק את המזהה מהכרטיסייה Settings שלו (לשעבר מזהה המרחב).",
+        "catalogLabel": "קטלוג",
+        "catalogHelp": "החלק הראשון של השם המלא, לדוגמה main בתוך main.tools.lookup_customer.",
+        "schemaLabel": "סכמה",
+        "indexLabel": "שם אינדקס",
+        "functionLabel": "שם פונקציה",
+        "serverPathLabel": "נתיב השרת",
+        "serverPathHelp": "החלק של כתובת השרת שמופיע אחרי מארח סביבת העבודה, ללא לוכסן מוביל. עבור שירות הרשום ב-Unity Gateway: ‏ai-gateway/mcp-services/ ואחריו השם התלת-חלקי שלו. ל-Genie, ‏SQL ולאפשרויות האחרות המפורטות יש בחירה משלהן תחת \"למה להתחבר\".",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "שאלו שאלות בשפה טבעית ברחבי סביבת העבודה. נדרשת הרשאת EXECUTE על system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "סוכן Genie אחד",
+        "surfaceGenieAgentHelp": "שאלו סוכן Genie אחד שנבחר בקפידה. הוא קורא נתונים ואינו משנה אותם. מנהל סביבת עבודה חייב להפעיל את Managed MCP Servers בדף ה-Previews של סביבת העבודה.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "מריץ פקודות SQL על מחסן SQL. מנהל חשבון חייב להפעיל את תצוגת ה-Enhanced Unity Gateway המוקדמת במסוף החשבון.",
+        "surfaceAiSearch": "אינדקס AI Search",
+        "surfaceAiSearchHelp": "מחפש באינדקס AI Search אחד (לשעבר Vector Search). מנהל סביבת עבודה חייב להפעיל את Managed MCP Servers בדף ה-Previews של סביבת העבודה.",
+        "surfaceFunction": "פונקציית Unity Catalog",
+        "surfaceFunctionHelp": "קורא לפונקציה אחת הרשומה ב-Unity Catalog. מנהל סביבת עבודה חייב להפעיל את Managed MCP Servers בדף ה-Previews של סביבת העבודה.",
+        "surfaceCustom": "שרת MCP אחר בסביבת העבודה",
+        "surfaceCustomHelp": "שרת MCP משלכם בכתובת על מארח סביבת העבודה, כגון שירות הרשום ב-Unity Gateway. ההתחברות מבקשת את ההרשאה ai-gateway scope. לשרתים שמתארחים כ-Databricks Apps יש כתובת משלהם ולא ניתן להתחבר אליהם כאן.",
+        "sqlWarning": "פקודות SQL יכולות לשנות או למחוק נתונים, אלא אם סביבת העבודה חוסמת כתיבה. הן רצות על מחסן ה-SQL של סביבת העבודה, ועל חשבון סביבת העבודה. כל פקודה מבקשת את אישורך ומוצגת תחילה במלואה, אלא אם תבחרו לאשר תמיד את הכלי.",
+        "sqlAcknowledgement": "אני מבין/ה שפקודות יכולות לשנות נתונים ושהן משתמשות במחסן ה-SQL של סביבת העבודה."
+      }
+    },
+    "ownAppHintRequired": "רשמו אפליקציית OAuth בחשבון {name} שלכם עם כתובת ה-URL לחזרה שמופיעה למטה, ואז הדביקו כאן את מזהה הלקוח שלה. השאירו את השדות האלה ריקים רק אם מנהל המערכת שלכם כבר הגדיר אפליקציה כזו לכולם."
   },
   "modelSources": {
     "connectButtonShort": "חבר מקור מודל",
@@ -6430,7 +6580,8 @@
       "m365MailDeepScansPerDay": "סריקות מעמיקות לדואר ביום",
       "m365DigestRunsPerDay": "הרצות תקציר יומי ליום",
       "translationPagesPerDay": "עמודים לתרגום מסמכים ביום",
-      "ocrPagesPerDay": "עמודי OCR ליום"
+      "ocrPagesPerDay": "עמודי OCR ליום",
+      "mcpToolCallsPerDay": "קריאות לכלי מחבר ליום"
     },
     "valueModeLabel": "סוג הגבלה",
     "valueAmountLabel": "כמות הגבלה",
@@ -6514,7 +6665,8 @@
       "m365MailDeepScansPerDay": "ניתוחי דואר מורכבים (סיכומים, חיפוש מעמיק, התחייבויות) ביום. כל סריקה נחשבת כיחידת תקציב אחת ללא קשר למספר הקריאות הפנימיות.",
       "m365DigestRunsPerDay": "הרצות תקציר יומי של Microsoft 365 ליום. כל הרצה כוללת עשרות קריאות ל-Graph ושתי קריאות למודלים של ניתוח; בורר התקופה הופך הרצות חוזרות לקלות לביצוע, לכן ההגבלה הדיפולטיבית הדוקה.",
       "translationPagesPerDay": "עמודי PDF שנשלחו לתרגום מסמכים ביום.",
-      "ocrPagesPerDay": "כמות עמודי PDF הנקראים עם OCR (זיהוי טקסט במסמכים סרוקים) ליום."
+      "ocrPagesPerDay": "כמות עמודי PDF הנקראים עם OCR (זיהוי טקסט במסמכים סרוקים) ליום.",
+      "mcpToolCallsPerDay": "קריאות לכלי מחבר ליום, בכל המחברים. קריאה שממתינה לתוצאה של עצמה נספרת פעם אחת. מעל המגבלה, הכלים מחזירים תוצאה של “נסו שוב מחר” במקום לגרום לכשל בצ'אט."
     },
     "scopeFamily": "משפחה",
     "scopeModel": "מודל",

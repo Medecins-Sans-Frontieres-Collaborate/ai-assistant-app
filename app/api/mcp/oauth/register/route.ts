@@ -3,9 +3,11 @@ import { NextRequest } from 'next/server';
 import { createConnectorResolver } from '@/lib/services/mcp/connectorResolution';
 import {
   McpOauthError,
+  assertDynamicRegistrationAllowed,
   getOauthClientCredentials,
   getOauthRedirectUri,
   resolveOauthContext,
+  resolveOauthServer,
 } from '@/lib/services/mcp/mcpOauthDiscovery';
 import { guardedFetch } from '@/lib/services/mcp/mcpUrlGuard';
 import { RateLimiter } from '@/lib/services/shared/RateLimiter';
@@ -16,6 +18,7 @@ import {
   successResponse,
   unauthorizedResponse,
 } from '@/lib/utils/server/api/apiResponse';
+import { mcpTemplateReferenceSchema } from '@/lib/utils/shared/mcp/templateReferenceSchema';
 
 import { auth } from '@/auth';
 import type { AuthorizationServerMetadata } from '@modelcontextprotocol/sdk/shared/auth.js';
@@ -40,6 +43,9 @@ const requestSchema = z
         catalogKey: z.string().max(64).optional(),
         connectorId: z.string().max(64).optional(),
         url: z.string().max(2048).optional(),
+        // Template instance: keys and field values only; the server derives
+        // the URL, the OAuth endpoints and the scopes.
+        template: mcpTemplateReferenceSchema.optional(),
       })
       .strict(),
   })
@@ -73,13 +79,25 @@ export async function POST(request: NextRequest) {
     // origins (its DCR only allows loopback redirect URIs). Only the
     // clientId goes to the browser; the secret stays in env and is injected
     // by the token route.
+    const resolveConnector = await createConnectorResolver(session);
+    // A template instance is validated BEFORE its template key is used to
+    // look a client up, so rejected field values never yield a client id.
+    const templateInstance = parsed.data.server.template
+      ? resolveOauthServer(parsed.data.server, { resolveConnector })
+      : null;
+
     const staticClient = await getOauthClientCredentials(parsed.data.server);
     if (staticClient) {
       return successResponse({ clientId: staticClient.clientId });
     }
 
+    // No client id anywhere, and the template forbids registering one on the
+    // fly: refuse here, before any request to the provider, with a reason
+    // the form can show.
+    if (templateInstance) assertDynamicRegistrationAllowed(templateInstance);
+
     const context = await resolveOauthContext(parsed.data.server, {
-      resolveConnector: await createConnectorResolver(session),
+      resolveConnector,
     });
     if (!context.metadata.registration_endpoint) {
       return errorResponse(

@@ -19,7 +19,13 @@ import { useUserSkills } from '@/client/hooks/settings/useUserSkills';
 
 import { M365_BUILTIN_SERVER_ID } from '@/lib/services/m365/tools/toolCatalog';
 
-import { formatToolArguments } from '@/lib/utils/shared/chat/formatToolArguments';
+import {
+  isFilesTranslateCall,
+  isTranslateDocumentCall,
+  parseFilesTranslateArguments,
+  parseTranslateDocumentArguments,
+} from '@/lib/utils/shared/chat/documentTranslationToolCalls';
+import { splitLongTextArguments } from '@/lib/utils/shared/chat/formatToolArguments';
 import { SKILL_TOOL_SERVER_ID } from '@/lib/utils/shared/chat/skillToolCalls';
 import {
   isAlwaysConfirmTool,
@@ -27,12 +33,32 @@ import {
 } from '@/lib/utils/shared/chat/toolApprovalRules';
 import { highlightJsonTokens } from '@/lib/utils/shared/jsonHighlight';
 import { usePlatformModifier } from '@/lib/utils/shared/platform';
+import { resolveDocumentTranslationLanguage } from '@/lib/utils/shared/translation/resolveDocumentTranslationLanguage';
+
+import { requiresAsyncTranslation } from '@/types/documentTranslation';
 
 import type { ConsentRequest } from './ConsentCard';
 
 import { useChatStore } from '@/client/stores/chatStore';
 import { useConversationStore } from '@/client/stores/conversationStore';
 import { useSettingsStore } from '@/client/stores/settingsStore';
+
+/**
+ * The language a translation call names, as the person reads it: the name
+ * of the catalog language the label resolves to, the same name the card of
+ * the finished translation shows (`targetLanguageName`). The model's own
+ * label (a code such as `fr`, or a misspelling) is shown only when it
+ * resolves to nothing, so the card never hides what was asked.
+ *
+ * @param label - The call's `language` argument, as the model wrote it.
+ * @returns The name to show. Never throws.
+ */
+function translationLanguageName(label: string): string {
+  const resolution = resolveDocumentTranslationLanguage(label);
+  return resolution.status === 'resolved'
+    ? resolution.language.englishName
+    : label;
+}
 
 interface ApprovalConsentCardProps {
   request: ConsentRequest & { kind: 'approval' };
@@ -685,7 +711,11 @@ export const ApprovalConsentCard: FC<ApprovalConsentCardProps> = ({
     (autoApproveMatch && approvalState !== 'denied');
   if (isAutoApproved) return null;
 
-  const prettyArgs = formatToolArguments(request.tool_arguments);
+  // Long or multi-line text arguments (a SQL statement, a prompt) are shown
+  // whole in their own block; the other arguments stay as JSON.
+  const { longTexts: longTextArgs, rest: prettyArgs } = splitLongTextArguments(
+    request.tool_arguments,
+  );
   // Mail writes get a dedicated payload view (recipients, external badges,
   // full body) instead of raw JSON; unparseable arguments fall back to the
   // generic rendering below so nothing is ever silently hidden.
@@ -695,8 +725,48 @@ export const ApprovalConsentCard: FC<ApprovalConsentCardProps> = ({
       ? parseMailToolArguments(request.tool_arguments)
       : null;
 
+  // A whole-file translation that pauses (a PDF or a presentation, charged
+  // against the daily page allowance) is named in plain words: the file and
+  // the language, not a function call with JSON arguments.
+  // The same goes for a OneDrive or SharePoint file (files_translate),
+  // which asks for every format. That call says which file by an opaque
+  // id, so it gets the plain card only when it also names the file (the
+  // server refuses the call when that name is not the file's real one);
+  // without a name the default card shows the arguments as they are.
+  const filesTranslation = isFilesTranslateCall(request.server_id, toolName)
+    ? parseFilesTranslateArguments(request.tool_arguments)
+    : null;
+  const translation = isTranslateDocumentCall(request.server_id, toolName)
+    ? parseTranslateDocumentArguments(request.tool_arguments)
+    : filesTranslation?.filename
+      ? filesTranslation
+      : null;
+  const translationLanguage = translation?.language
+    ? translationLanguageName(translation.language)
+    : null;
+  const translationTitle = !translation
+    ? null
+    : translationLanguage && translation.filename
+      ? t('translateDocumentTitle', {
+          file: translation.filename,
+          language: translationLanguage,
+        })
+      : translationLanguage && translation.fileNumber !== undefined
+        ? t('translateDocumentTitleNumbered', {
+            number: translation.fileNumber,
+            language: translationLanguage,
+          })
+        : t('translateDocumentGeneric');
+  // Only a PDF or a presentation is charged by the page. A file whose
+  // format is not known (named by number) is one of those: nothing else
+  // makes translate_document ask.
+  const translationUsesPages =
+    !translation?.filename || requiresAsyncTranslation(translation.filename);
+
   const titleNode = skillLoad ? (
     <SkillLoadSummary skillId={skillId} part="title" />
+  ) : translationTitle ? (
+    translationTitle
   ) : toolName ? (
     t.rich('runToolTitle', {
       tool: toolName,
@@ -720,7 +790,7 @@ export const ApprovalConsentCard: FC<ApprovalConsentCardProps> = ({
       <div className="min-w-0 flex-1">
         <p className="text-sm leading-snug text-gray-900 dark:text-white">
           {titleNode}
-          {serverLabel && (
+          {serverLabel && !translation && (
             <span className="ms-1.5 text-xs text-gray-500 dark:text-gray-400">
               {t('viaService', { service: serverLabel })}
             </span>
@@ -729,6 +799,12 @@ export const ApprovalConsentCard: FC<ApprovalConsentCardProps> = ({
 
         {skillLoad ? (
           <SkillLoadSummary skillId={skillId} part="description" />
+        ) : translation ? (
+          <p className="mt-1 text-xs text-gray-600 dark:text-gray-400">
+            {translationUsesPages
+              ? t('translateDocumentNote')
+              : t('translateDocumentNoteNoPages')}
+          </p>
         ) : mailArgs && toolName ? (
           <MailToolPayload args={mailArgs} />
         ) : batch && toolName ? (
@@ -740,18 +816,41 @@ export const ApprovalConsentCard: FC<ApprovalConsentCardProps> = ({
             disabled={buttonsDisabled}
           />
         ) : (
-          prettyArgs &&
           toolName && (
-            <pre className="mt-1.5 max-h-40 max-w-full overflow-auto rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-xs leading-snug text-gray-700 dark:border-gray-700/60 dark:bg-gray-900/60 dark:text-gray-300">
-              <code className="font-mono">
-                <span className="text-amber-700 dark:text-amber-300">
-                  {toolName}
-                </span>
-                {'('}
-                {highlightJsonTokens(prettyArgs)}
-                {')'}
-              </code>
-            </pre>
+            <>
+              {prettyArgs && (
+                <pre className="mt-1.5 max-h-40 max-w-full overflow-auto whitespace-pre-wrap break-words rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-xs leading-snug text-gray-700 dark:border-gray-700/60 dark:bg-gray-900/60 dark:text-gray-300">
+                  <code className="font-mono">
+                    <span className="text-amber-700 dark:text-amber-300">
+                      {toolName}
+                    </span>
+                    {'('}
+                    {highlightJsonTokens(prettyArgs)}
+                    {')'}
+                  </code>
+                </pre>
+              )}
+              {longTextArgs.map((argument) => (
+                // The full text, wrapped and scrollable, never elided: the
+                // card is what the person approves, so it must show all of
+                // it. Focusable so it can be scrolled from the keyboard.
+                <div key={argument.name} className="mt-1.5">
+                  <p className="font-mono text-[11px] text-sky-700 dark:text-sky-300">
+                    {argument.name}
+                  </p>
+                  <pre
+                    tabIndex={0}
+                    role="group"
+                    aria-label={t('fullArgumentLabel', {
+                      argument: argument.name,
+                    })}
+                    className="mt-0.5 max-h-64 max-w-full overflow-y-auto whitespace-pre-wrap break-words rounded-md border border-gray-200 bg-gray-50 px-3 py-2 font-mono text-xs leading-snug text-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 dark:border-gray-700/60 dark:bg-gray-900/60 dark:text-gray-300"
+                  >
+                    {argument.value}
+                  </pre>
+                </div>
+              ))}
+            </>
           )
         )}
 

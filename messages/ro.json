@@ -817,7 +817,8 @@
       "retryingModel": "Modelul este ocupat — se retry în {seconds}s (încercarea {attempt})…",
       "resumingResponse": "Conexiunea cu modelul s-a întrerupt — reluăm de unde a rămas…",
       "continuingResponse": "Răspunsul a atins limita de lungime — continuăm…",
-      "trimmingContext": "Conversația este prea lungă pentru model — se elimină istoricul mai vechi și se retry…"
+      "trimmingContext": "Conversația este prea lungă pentru model — se elimină istoricul mai vechi și se retry…",
+      "waitingForToolResult": "Se așteaptă {tool} pe {service} ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "Folosit {count, plural, one {# instrument} other {# instrumente}}",
@@ -885,7 +886,13 @@
       "approveAllButton": "Aprobă tot",
       "denyAllButton": "Respinge tot",
       "applySkillTitle": "Aplică abilitatea „{skill}”?",
-      "skillConsentNote": "Un administrator a setat această abilitate să solicite permisiunea înainte de aplicare. Aprobarea va încărca ghidul său doar pentru acest răspuns."
+      "skillConsentNote": "Un administrator a setat această abilitate să solicite permisiunea înainte de aplicare. Aprobarea va încărca ghidul său doar pentru acest răspuns.",
+      "translateDocumentTitle": "Traduceți {file} în {language}?",
+      "translateDocumentTitleNumbered": "Traduceți fișierul atașat {number} în {language}?",
+      "translateDocumentGeneric": "Traduceți acest fișier?",
+      "translateDocumentNote": "Traducerea unui PDF sau a unei prezentări consumă pagini din alocarea zilnică de traducere. Fișierul tradus apare sub răspuns când este gata.",
+      "translateDocumentNoteNoPages": "Fișierul tradus apare sub răspuns când este gata.",
+      "fullArgumentLabel": "Textul complet al {argument}"
     },
     "openImage": "Deschide imaginea",
     "copyMessage": "Copiază mesajul",
@@ -1548,7 +1555,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (experimental)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (suport nativ)"
+    "engineAzureSpeechNative": "Azure Speech (suport nativ)",
+    "separateSpeakersLabel": "Separă vorbitorii",
+    "separateSpeakersLanguageHint": "Alegeți mai sus limba înregistrării. Vorbitorii pot fi separați doar când aceasta este setată.",
+    "speakersNotSeparatedTitle": "Vorbitorii nu au fost separați",
+    "speakersNotSeparatedWarning": "Vorbitorii nu au putut fi separați, așa că această înregistrare a fost transcrisă fără etichete de vorbitor.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "Această înregistrare a fost transcrisă fără etichete de vorbitor deoarece nu a fost aleasă nicio limbă a înregistrării. Pentru a obține etichete de vorbitor, alegeți limba și trimiteți din nou înregistrarea. Retrimiterea se va scădea din alocarea dumneavoastră de transcriere încă o dată.",
+      "unsupportedLanguage": "Această înregistrare a fost transcrisă fără etichete de vorbitor deoarece separarea vorbitorilor nu este disponibilă pentru limba sa. Retrimiterea nu va schimba acest lucru.",
+      "notConfigured": "Această înregistrare a fost transcrisă fără etichete de vorbitor deoarece separarea vorbitorilor nu este configurată pe acest server. Retrimiterea nu va schimba acest lucru.",
+      "tooLarge": "Această înregistrare a fost transcrisă fără etichete de vorbitor deoarece fișierul depășește limita de dimensiune pentru separarea vorbitorilor. Pentru a obține etichete de vorbitor, trimiteți o parte mai scurtă a înregistrării. Acest lucru se va scădea din nou din alocarea dumneavoastră de transcriere.",
+      "tooLong": "Această înregistrare a fost transcrisă fără etichete de vorbitor deoarece este prea lungă pentru separarea vorbitorilor. Pentru a obține etichete de vorbitor, trimiteți o parte mai scurtă a înregistrării. Acest lucru se va scădea din nou din alocarea dumneavoastră de transcriere.",
+      "serviceFailed": "Această înregistrare a fost transcrisă fără etichete de vorbitor deoarece serviciul de separare a vorbitorilor nu a putut să o proceseze. Este posibil ca retrimiterea ulterioară să funcționeze și se va scădea din alocarea dumneavoastră de transcriere a doua oară."
+    }
   },
   "importBackupParseError": "Nu s-a putut analiza fișierul de backup. Asigurați-vă că este un fișier JSON valid.",
   "emptyState": {
@@ -2066,6 +2085,51 @@
       "name": "GPT-6.1 Sol",
       "description": "Un upgrade la GPT-6 Sol pentru sarcini complexe pe cod, documente și aplicații. Aproape la nivelul Astra, la un preț mult mai mic per token.",
       "tagline": "Aproape de capabilitatea Astra, cost mult mai mic"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "Nivelul ușor și rapid al generației GPT-6 de la OpenAI. Cel mai potrivit pentru întrebări rapide și sarcini simple, la aproximativ jumătate din costul GPT-5.6 Luna.",
+      "tagline": "GPT-6 ușor și rapid"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "Nivelul echilibrat al generației GPT-6 de la OpenAI. Bun pentru scriere de zi cu zi, analiză și programare, la jumătate din costul GPT-6.1 Sol.",
+      "tagline": "GPT-6 echilibrat pentru utilizarea de zi cu zi"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "Cel mai nou Sol, cu cunoștințe mai recente decât GPT-6.1 Sol la același preț. Pentru muncă solicitantă în cod, documente și aplicații.",
+      "tagline": "Cel mai nou Sol, același preț"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "Cel mai nou model emblematic OpenAI. Conceput pentru muncă solicitantă cap-coadă: cercetare aprofundată, analiză complexă, inginerie software și sarcini lungi în mai mulți pași. Costă mai puțin decât GPT-6 Astra.",
+      "tagline": "Cel mai nou model emblematic GPT, cost mai mic"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Cel mai nou Opus de la Anthropic. Excelent pentru texte lungi, cercetare, programare și analiză atentă, la un cost mai mic decât Opus 5. Gândirea este întotdeauna activă.",
+      "tagline": "Cel mai nou Opus, cost mai mic"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "Cel mai nou Claude echilibrat. Foarte bun pentru scriere de zi cu zi, analiză și programare, cu răspunsuri rapide.",
+      "tagline": "Cel mai nou Claude echilibrat"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "Cel mai rapid Claude, la o zecime din costul Haiku 4.5. Bun pentru sarcini rapide în care viteza contează mai mult decât profunzimea.",
+      "tagline": "Claude rapid, cu cost redus"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Cel mai capabil model de la Anthropic, pentru cele mai dificile sarcini de raționament, cercetare și programare, la un cost mai mic decât Fable 5.1. Gândirea este întotdeauna activă, astfel că fiecare interacțiune costă mai mult decât Opus.",
+      "tagline": "Modelul de frontieră al Anthropic"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Modelul mai mare de la Moonshot AI, pentru sarcini agentice mai dificile, programare și documente lungi. Costă de aproximativ două ori și jumătate mai mult decât Kimi K2.6.",
+      "tagline": "Kimi mai mare pentru muncă mai dificilă"
     }
   },
   "searchMode": {
@@ -2335,7 +2399,8 @@
     "savingToOneDrive": "Se salvează în OneDrive…",
     "savedToOneDrive": "{name} a fost salvat în OneDrive.",
     "saveForbidden": "Nu aveți permisiunea de a scrie în acest folder.",
-    "saveToOneDriveFailed": "Nu s-a putut salva în OneDrive — vă rugăm încercați din nou."
+    "saveToOneDriveFailed": "Nu s-a putut salva în OneDrive — vă rugăm încercați din nou.",
+    "speakerLabel": "Vorbitor {number}"
   },
   "userMessage": {
     "open": "Deschide",
@@ -2545,7 +2610,7 @@
     "unofficialLanguageWarning": "Această limbă nu este suportată oficial. Calitatea traducerii nu a fost verificată. Vă rugăm să aveți rezultatul revizuit de un vorbitor fluent sau nativ înainte de a-l distribui.",
     "translationSubmitted": "Traducerea a început — PDF-urile sunt procesate în fundal.",
     "pendingTitle": "Se traduce {filename}...",
-    "pendingHint": "Traducerile PDF rulează în fundal și pot dura câteva minute. Puteți continua lucrul — această cartelă se actualizează când documentul este gata, chiar și după reîncărcare.",
+    "pendingHint": "Această traducere rulează în fundal și poate dura câteva minute. Puteți continua să lucrați. Acest card se actualizează când fișierul este gata, chiar și după reîncărcare.",
     "asyncFailed": "Traducerea documentului a eșuat: {error}",
     "jobNotFound": "lucrarea de traducere nu mai este disponibilă. Vă rugăm să încercați din nou.",
     "retryPolling": "Verifică din nou",
@@ -2561,7 +2626,15 @@
     "saveForbidden": "Nu aveți permisiunea de a scrie în acel folder — alegeți altul cu „Salvează în OneDrive”.",
     "saveToOneDriveFailed": "Nu s-a putut salva în OneDrive — vă rugăm încercați din nou.",
     "textVersion": "Versiune text (DOCX)",
-    "textVersionHint": "Un fișier Word editabil cu textul tradus, o pagină pentru fiecare pagină sursă. Fișierul tradus păstrează layout-ul original."
+    "textVersionHint": "Un fișier Word editabil cu textul tradus, o pagină pentru fiecare pagină sursă. Fișierul tradus păstrează layout-ul original.",
+    "translatingInto": "Se traduce în {language}",
+    "cardLabel": "Traducerea fișierului {filename}",
+    "statusPending": "Se traduce {filename} în {language}. Acest lucru poate dura câteva minute.",
+    "statusReady": "Traducerea fișierului {filename} este gata de descărcare.",
+    "statusFailed": "Traducerea fișierului {filename} a eșuat.",
+    "failedTitle": "{filename} nu a putut fi tradus",
+    "failedJobNotFound": "Sarcina de traducere nu mai este disponibilă. Solicitați din nou traducerea.",
+    "failedNoDetail": "Serviciul de traducere nu a oferit niciun motiv. Puteți solicita din nou traducerea."
   },
   "terms": {
     "officialLanguages": "Versiune oficială:",
@@ -2645,7 +2718,7 @@
     "contactUs": "Contactați-ne imediat dacă aveți preocupări legate de confidențialitate:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (implicit)",
+    "default": "Implicit:",
     "cancel": "Anulează",
     "optionalSuffix": "(opțional)",
     "missing": "Completați pentru a folosi promptul.",
@@ -5179,7 +5252,84 @@
     "filterPlaceholder": "Căutați conectori",
     "noMatches": "Niciun conector nu corespunde cu „{query}”.",
     "enabledLabel": "Activat",
-    "enabledToggle": "Activează {name}"
+    "enabledToggle": "Activează {name}",
+    "templateSelectLabel": "Tip de conector",
+    "templateCustomOption": "Server MCP personalizat (introduceți o adresă)",
+    "templateSurfaceLabel": "Ce să conectați",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "Disponibil în general",
+      "preview": "Previzualizare",
+      "beta": "Beta"
+    },
+    "templateFieldRequired": "{field} este obligatoriu",
+    "templateFieldInvalid": "{field} nu este în formatul așteptat",
+    "templateFieldTooLong": "{field} este prea lung",
+    "templateRejected": "Aceste valori nu au putut fi transformate într-o adresă validă. Verificați-le și încercați din nou.",
+    "templateAddressPreview": "Se conectează la {url}",
+    "templateScopesHint": "Domenii de acces necesare pentru această opțiune: {scopes}",
+    "templateAcknowledgementRequired": "Bifați căsuța pentru a confirma înainte de a continua.",
+    "templateFieldHostNotAllowed": "{field} trebuie să se termine cu una dintre: {endings}",
+    "templateFieldReserved": "{field} este adresa pentru „{surface}”. Alegeți-o în schimb la „Ce să conectați”.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "Editați {name}",
+    "disconnectNamed": "Deconectați {name}",
+    "tokenReenterNote": "Tokenul salvat aparține adresei anterioare și nu este folosit pentru aceasta. Introduceți tokenul pentru această adresă.",
+    "oauthClientIdRequired": "Acest conector are nevoie de un client ID dintr-o aplicație înregistrată la furnizor. Introduceți mai jos propria aplicație OAuth sau cereți administratorului să configureze una.",
+    "ownAppRequiredHint": "Acest furnizor nu înregistrează automat aplicații, așadar autentificarea necesită client ID-ul unei aplicații înregistrate la furnizor.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "ID cont NetSuite",
+        "accountIdHelp": "Așa cum apare în adresa dvs. NetSuite, de exemplu 1234567 sau 1234567-sb1 pentru un sandbox.",
+        "surfaceAll": "Toate instrumentele NetSuite",
+        "description": "Interogați și actualizați înregistrări NetSuite.",
+        "setupHint": "Creați o înregistrare de integrare în NetSuite cu OAuth 2.0 activat și adresa de callback a acestei aplicații (adresa acestui site urmată de /mcp-oauth-callback) ca URI de redirecționare. NetSuite cere o potrivire exactă, inclusiv bara oblică finală. Lipiți mai jos client ID-ul și secretul înregistrării. Utilizatorii trebuie să se autentifice cu un rol diferit de Administrator."
+      },
+      "matomo": {
+        "hostLabel": "Gazdă Matomo",
+        "hostHelp": "Numele gazdei site-ului dvs. Matomo, fără https://.",
+        "surfaceReports": "Rapoarte de analiză",
+        "description": "Interogați rapoarte de analiză Matomo.",
+        "setupHint": "Activați pluginul McpServer în Matomo (inclus în Matomo Cloud, instalat manual on-premise). Fiecare utilizator își lipește propriul token de autentificare."
+      },
+      "databricks": {
+        "description": "Întrebați-l pe Genie despre datele dvs. Databricks, rulați SQL, căutați într-un index sau apelați o funcție.",
+        "setupHint": "Înainte ca cineva să se poată autentifica, un administrator al contului Databricks trebuie să adauge o conexiune de aplicație OAuth în consola contului (Settings, App connections). Aceasta are nevoie de adresa de callback a acestei aplicații, adică adresa acestui site urmată de /mcp-oauth-callback, și de domeniile de acces afișate mai jos pentru ceea ce conectați. Este posibil ca consola să nu afișeze toate domeniile; unul dintre cele pe care nu le afișează trebuie setat pe conexiune prin API-ul contului Databricks. Databricks nu înregistrează automat aplicații, așadar autentificarea necesită client ID-ul acelei conexiuni. O conexiune nouă poate dura până la 30 de minute până să funcționeze.",
+        "notePermissions": "Fiecare persoană se autentifică în nume propriu, astfel încât propriile sale permisiuni Unity Catalog stabilesc ce poate vedea și modifica.",
+        "notePreviews": "Opțiunile marcate ca Previzualizare sau Beta funcționează numai după ce un administrator le-a activat în Databricks.",
+        "dataNotice": "Rezultatele returnate de workspace sunt trimise către modelul de chat.",
+        "bearerNote": "Un token de acces personal Databricks este valabil pe termen lung: continuă să funcționeze până expiră sau este revocat. Autentificarea este mai sigură. Dacă lipiți un token, oferiți-i o durată de viață scurtă.",
+        "workspaceHostLabel": "Gazdă workspace",
+        "workspaceHostHelp": "Numele gazdei din adresa workspace-ului dvs. Puteți lipi adresa completă: tot ce nu este numele gazdei este eliminat. Sunt acceptate workspace-uri Azure, AWS și Google Cloud.",
+        "workspaceIdLabel": "ID workspace",
+        "workspaceIdHelp": "Opțional. Numărul de după o= din adresa workspace-ului dvs.; în Azure este și numărul de după adb- din numele gazdei. Lăsați necompletat dacă adresa nu are o=.",
+        "genieAgentIdLabel": "ID agent Genie",
+        "genieAgentIdHelp": "Deschideți agentul Genie în Databricks și copiați ID-ul din fila sa Settings (fostul ID al spațiului).",
+        "catalogLabel": "Catalog",
+        "catalogHelp": "Prima parte a numelui complet, de exemplu main în main.tools.lookup_customer.",
+        "schemaLabel": "Schemă",
+        "indexLabel": "Numele indexului",
+        "functionLabel": "Numele funcției",
+        "serverPathLabel": "Calea serverului",
+        "serverPathHelp": "Partea din adresa serverului de după gazda workspace-ului, fără slash la început. Pentru un serviciu înregistrat în Unity Gateway: ai-gateway/mcp-services/ urmat de numele său în trei părți. Genie, SQL și celelalte opțiuni listate au propria alegere la Ce se conectează.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Pune întrebări în limbaj natural în întregul workspace. Utilizatorii au nevoie de EXECUTE pe system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "Un agent Genie",
+        "surfaceGenieAgentHelp": "Pune întrebări unui singur agent Genie configurat. Acesta citește datele și nu le modifică. Un administrator al workspace-ului trebuie să activeze Managed MCP Servers în pagina Previews a workspace-ului.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "Execută instrucțiuni SQL pe un depozit SQL. Un administrator de cont trebuie să activeze previzualizarea Enhanced Unity Gateway în consola contului.",
+        "surfaceAiSearch": "Index AI Search",
+        "surfaceAiSearchHelp": "Caută într-un singur index AI Search (anterior Vector Search). Un administrator al workspace-ului trebuie să activeze Managed MCP Servers în pagina Previews a workspace-ului.",
+        "surfaceFunction": "Funcție Unity Catalog",
+        "surfaceFunctionHelp": "Apelează o funcție înregistrată în Unity Catalog. Un administrator al workspace-ului trebuie să activeze Managed MCP Servers în pagina Previews a workspace-ului.",
+        "surfaceCustom": "Alt server MCP din workspace",
+        "surfaceCustomHelp": "Propriul tău server MCP la o adresă de pe gazda workspace-ului, cum ar fi un serviciu înregistrat în Unity Gateway. Autentificarea solicită domeniul ai-gateway. Serverele găzduite ca Databricks Apps au propria adresă și nu pot fi conectate aici.",
+        "sqlWarning": "Instrucțiunile SQL pot modifica sau șterge date, cu excepția cazului în care workspace-ul blochează scrierile. Ele rulează pe depozitul SQL al workspace-ului, pe costul workspace-ului. Fiecare instrucțiune îți cere aprobarea și este afișată mai întâi în întregime, cu excepția cazului în care alegi să aprobi întotdeauna instrumentul.",
+        "sqlAcknowledgement": "Înțeleg că instrucțiunile pot modifica date și că folosesc depozitul SQL al workspace-ului."
+      }
+    },
+    "ownAppHintRequired": "Înregistrează o aplicație OAuth în contul tău {name} cu URL-ul de callback de mai jos, apoi lipește aici ID-ul de client. Lasă aceste câmpuri goale doar dacă administratorul tău a configurat deja una pentru toată lumea."
   },
   "modelSources": {
     "connectButtonShort": "Conectați o sursă de modele",
@@ -6430,7 +6580,8 @@
       "m365MailDeepScansPerDay": "Scanări detaliate e-mail pe zi",
       "m365DigestRunsPerDay": "Raport zilnic pe zi",
       "translationPagesPerDay": "Pagini de traducere a documentelor pe zi",
-      "ocrPagesPerDay": "Pagini OCR pe zi"
+      "ocrPagesPerDay": "Pagini OCR pe zi",
+      "mcpToolCallsPerDay": "Apeluri ale instrumentelor conectorului pe zi"
     },
     "valueModeLabel": "Tip limită",
     "valueAmountLabel": "Valoare limită",
@@ -6514,7 +6665,8 @@
       "m365MailDeepScansPerDay": "Analize compuse de e-mail (sumare, căutare detaliată, angajamente) pe zi. Fiecare scanare reprezintă o unitate din buget, indiferent de numărul de citiri interne.",
       "m365DigestRunsPerDay": "Rapoartele zilnice Microsoft 365 pe zi. Un raport implică zeci de citiri Graph și două apeluri pentru analiza modelului; selectorul de perioadă permite reexecutări ușor de cerut, astfel că limita implicită este strictă.",
       "translationPagesPerDay": "Pagini PDF trimise pentru traducerea documentelor pe zi.",
-      "ocrPagesPerDay": "Pagini PDF citite cu OCR (recunoașterea textului pentru documente scanate) pe zi."
+      "ocrPagesPerDay": "Pagini PDF citite cu OCR (recunoașterea textului pentru documente scanate) pe zi.",
+      "mcpToolCallsPerDay": "Apeluri către instrumentele conectorului pe zi, în toate conectorarele. Un apel care așteaptă propriul rezultat este contorizat o singură dată. Peste limită, instrumentele returnează un rezultat de tip „încearcă din nou mâine” în loc să ducă la eșecul chatului."
     },
     "scopeFamily": "Familie",
     "scopeModel": "Model",

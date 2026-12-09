@@ -97,7 +97,7 @@ const mockMessages = {
   remove: 'Remove',
   imageContent: 'Image Content',
   variableModal: {
-    defaultPlaceholder: '{defaultValue} (default)',
+    default: 'Default:',
     cancel: 'Cancel',
     optionalSuffix: '(optional)',
     missing: 'Fill this in to use the prompt.',

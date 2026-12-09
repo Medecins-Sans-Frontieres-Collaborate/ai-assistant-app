@@ -877,7 +877,8 @@
       "retryingModel": "Àwọ̀nṣàpẹẹrẹ n ṣiṣẹ́ — yóò tún gbìyànjú ní {seconds}s (ààyè ìdánwò keji {attempt})…",
       "resumingResponse": "Àṣàpẹẹrẹ ti dá àjọsọpọ̀ dúró — ń bọ̀ síbi tí ó dá lẹ́kunrẹ́rẹ́…",
       "continuingResponse": "Idáhùn ti pé ipò ààrí rẹ̀ — ń tẹ̀síwájú…",
-      "trimmingContext": "Ìbáṣepọ̀ pẹ̀ ju àwọ̀nṣàpẹẹrẹ lọ — ń yọ ìtàn atijọ̀ kúrò, yóò tún gbìyànjú…"
+      "trimmingContext": "Ìbáṣepọ̀ pẹ̀ ju àwọ̀nṣàpẹẹrẹ lọ — ń yọ ìtàn atijọ̀ kúrò, yóò tún gbìyànjú…",
+      "waitingForToolResult": "Ń dúró de {tool} lórí {service} ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "Lo {count, plural, one {# ohun ìṣàkóso} other {# àwọn ohun ìṣàkóso}}",
@@ -945,7 +946,13 @@
       "approveAllButton": "Fọwọsi gbogbo",
       "denyAllButton": "Deni gbogbo",
       "applySkillTitle": "Ṣe lo ọgbọn “{skill}”?",
-      "skillConsentNote": "Alakoso kan ṣeto ọgbọn yii lati beere ṣaaju ki o to lo. Gbigba yoo fa itọsọna rẹ fun idahun yii nikan."
+      "skillConsentNote": "Alakoso kan ṣeto ọgbọn yii lati beere ṣaaju ki o to lo. Gbigba yoo fa itọsọna rẹ fun idahun yii nikan.",
+      "translateDocumentTitle": "Ṣe o fẹ tumọ {file} sí {language}?",
+      "translateDocumentTitleNumbered": "Ṣe o fẹ tumọ fáìlì tí a so mọ́ {number} sí {language}?",
+      "translateDocumentGeneric": "Ṣe o fẹ tumọ fáìlì yìí?",
+      "translateDocumentNote": "Títúmọ̀ PDF tàbí ìfihàn kan máa lo àwọn ojú-ìwé nínú àyè títúmọ̀ ojoojúmọ́ rẹ. Fáìlì tí a ti túmọ̀ yóò hàn lábẹ́ ìdáhùn náà nígbà tí ó bá ti ṣetán.",
+      "translateDocumentNoteNoPages": "Fáìlì tí a ti túmọ̀ yóò hàn lábẹ́ ìdáhùn náà nígbà tí ó bá ti ṣetán.",
+      "fullArgumentLabel": "Gbogbo ọ̀rọ̀ {argument}"
     },
     "openImage": "Ṣí aworan",
     "copyMessage": "Daakọ ifiranṣẹ",
@@ -1063,7 +1070,8 @@
     "savingToOneDrive": "Nfipamọ́ sí OneDrive…",
     "savedToOneDrive": "A ti fipamọ́ {name} sí OneDrive.",
     "saveForbidden": "O kò ní àṣẹ láti kọ sínú àpamọ́ yìí.",
-    "saveToOneDriveFailed": "A kò lè fipamọ́ sí OneDrive — jọ̀wọ́ gbìyànjú lẹ́ẹ̀kansi."
+    "saveToOneDriveFailed": "A kò lè fipamọ́ sí OneDrive — jọ̀wọ́ gbìyànjú lẹ́ẹ̀kansi.",
+    "speakerLabel": "Agbọrọ̀sọ {number}"
   },
   "sidebar": {
     "collapseSidebar": "Pa ẹ̀gbẹ́-ojú jọ",
@@ -2068,6 +2076,51 @@
       "name": "GPT-6.1 Sol",
       "description": "Ìmúdójúìwàdà rẹ̀ sí GPT-6 Sol fún iṣẹ́ tó ní eléèmẹta ní kóòdù, àwọn iròyìn àti àwọn ohun elo. Ó sunmó agbára Astra pẹ̀lú owó tó kéré sí.",
       "tagline": "Agbára nitosi Astra, owó kéré púpọ̀"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "Ìpele fẹ́ẹ̀rẹ́, tó yára nínú ìran GPT-6 ti OpenAI. Ó dára jù lọ fún àwọn ìbéèrè kíákíá àti àwọn iṣẹ́ tó rọrùn, ní ìnáwó tó fẹrẹ̀ jẹ́ ìdajì ti GPT-5.6 Luna.",
+      "tagline": "GPT-6 fẹ́ẹ̀rẹ́, tó yára"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "Ìpele tó ní ìwòntúnwonsì ti ìran GPT-6 ti OpenAI. Ó dára fún kíkọ ojoojúmọ́, ìtúpalẹ̀, àti coding ní ìnáwó ìdajì ti GPT-6.1 Sol.",
+      "tagline": "GPT-6 ojoojúmọ́ tó ní ìwòntúnwonsì"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "Sol tuntun jù lọ, pẹ̀lú ìmọ̀ tuntun síi ju GPT-6.1 Sol lọ ní iye owó kan náà. Fún iṣẹ́ tó nílò akitiyan púpọ̀ kọjá code, àwọn ìwé, àti àwọn ohun èlò.",
+      "tagline": "Sol tuntun jù lọ, iye owó kan náà"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "Flagship tuntun jù lọ ti OpenAI. A kọ́ ọ́ fún iṣẹ́ end-to-end tó nílò akitiyan púpọ̀: ìwádìí jinlẹ̀, ìtúpalẹ̀ tó díjú, software engineering, àti àwọn iṣẹ́ gígùn tó ní ọ̀pọ̀ ìgbésẹ̀. Ó ná owó kéré ju GPT-6 Astra lọ.",
+      "tagline": "Flagship GPT tuntun jù lọ, owó kéré"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Opus tuntun jù lọ ti Anthropic. Ó tayọ fún kíkọ gígùn, ìwádìí, coding, àti ìtúpalẹ̀ pẹ̀lú ìṣọ́ra, ní owó kéré ju Opus 5 lọ. Thinking máa ń ṣiṣẹ́ nígbà gbogbo.",
+      "tagline": "Opus tuntun jù lọ, owó kéré"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "Claude tó ní ìwòntúnwonsì tuntun jù lọ. Kíkọ ojoojúmọ́, ìtúpalẹ̀, àti coding tó lágbára pẹ̀lú àwọn ìdáhùn kíákíá.",
+      "tagline": "Claude tuntun tó ní ìwòntúnwonsì"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "Claude tó yára jù lọ, ní ìnáwó ìdámẹ́wàá ti Haiku 4.5. Ó dára fún àwọn iṣẹ́ kíákíá níbi tí iyára ti ṣe pàtàkì ju ìjinlẹ̀ lọ.",
+      "tagline": "Claude tó yára, owó kéré"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Àwòránṣe tó lágbára jù lọ ti Anthropic, fún àwọn iṣẹ́ ìronú jinlẹ̀, ìwádìí, àti coding tó nira jù lọ, ní owó kéré ju Fable 5.1 lọ. Thinking máa ń ṣiṣẹ́ nígbà gbogbo, nítorí náà gbogbo ìyípo máa ń ná ju Opus lọ.",
+      "tagline": "Àwòránṣe frontier ti Anthropic"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Àwòránṣe Moonshot AI tó tóbi síi, fún àwọn iṣẹ́ agentic tó nira síi, coding, àti àwọn ìwé gígùn. Ó ná owó tó fẹrẹ̀ jẹ́ ìgbà méjì àtààbọ̀ ju Kimi K2.6 lọ.",
+      "tagline": "Kimi tó tóbi síi fún iṣẹ́ tó nira síi"
     }
   },
   "searchMode": {
@@ -2502,7 +2555,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (ìdánwò)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (àmúlọpọ́nà)"
+    "engineAzureSpeechNative": "Azure Speech (àmúlọpọ́nà)",
+    "separateSpeakersLabel": "Yà àwọn agbọrọ̀sọ sọ́tọ̀",
+    "separateSpeakersLanguageHint": "Yan èdè ìgbàkọsílẹ̀ lókè. A lè yà àwọn agbọrọ̀sọ sọ́tọ̀ nìkan nígbà tí a bá ti ṣètò ó.",
+    "speakersNotSeparatedTitle": "A kò yà àwọn agbọrọ̀sọ sọ́tọ̀",
+    "speakersNotSeparatedWarning": "A kò lè yà àwọn agbọrọ̀sọ sọ́tọ̀, nítorí náà a ṣe àkọọlẹ̀ ìgbàkọsílẹ̀ yìí láìsí ààmì agbọrọ̀sọ.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "A ṣe àkọọlẹ̀ ìgbàkọsílẹ̀ yìí láìsí ààmì agbọrọ̀sọ nítorí pé a kò yan èdè ìgbàkọsílẹ̀. Láti gba ààmì agbọrọ̀sọ, yan èdè náà kí o sì fi ìgbàkọsílẹ̀ náà ránṣẹ́ lẹ́ẹ̀kansi. Fífiranṣẹ́ rẹ lẹ́ẹ̀kansi máa kà sí àyè àkọọlẹ̀ rẹ lẹ́ẹ̀keji.",
+      "unsupportedLanguage": "A ṣe àkọọlẹ̀ ìgbàkọsílẹ̀ yìí láìsí ààmì agbọrọ̀sọ nítorí pé ìyapa agbọrọ̀sọ kò wà fún èdè rẹ. Fífiranṣẹ́ rẹ lẹ́ẹ̀kansi kò ní yí èyí padà.",
+      "notConfigured": "A ṣe àkọọlẹ̀ ìgbàkọsílẹ̀ yìí láìsí ààmì agbọrọ̀sọ nítorí pé a kò tíì ṣètò ìyapa agbọrọ̀sọ sórí server yìí. Fífiranṣẹ́ rẹ lẹ́ẹ̀kansi kò ní yí èyí padà.",
+      "tooLarge": "A ṣe àkọọlẹ̀ ìgbàkọsílẹ̀ yìí láìsí ààmì agbọrọ̀sọ nítorí pé fáìlì náà pọ̀ ju ìwọ̀n tó peye fún ìyapa agbọrọ̀sọ lọ. Láti gba ààmì agbọrọ̀sọ, fi apá kúkúrú kan ti ìgbàkọsílẹ̀ náà ránṣẹ́. Èyí máa tún kà sí àyè àkọọlẹ̀ rẹ.",
+      "tooLong": "A ṣe àkọọlẹ̀ ìgbàkọsílẹ̀ yìí láìsí ààmì agbọrọ̀sọ nítorí pé ó gùn ju fún ìyapa agbọrọ̀sọ lọ. Láti gba ààmì agbọrọ̀sọ, fi apá kúkúrú kan ti ìgbàkọsílẹ̀ náà ránṣẹ́. Èyí máa tún kà sí àyè àkọọlẹ̀ rẹ.",
+      "serviceFailed": "A ṣe àkọọlẹ̀ ìgbàkọsílẹ̀ yìí láìsí ààmì agbọrọ̀sọ nítorí pé iṣẹ́ ìyapa agbọrọ̀sọ kò lè ṣiṣẹ́ lórí rẹ. Fífiranṣẹ́ rẹ lẹ́ẹ̀kansi nígbà míì lè ṣiṣẹ́, ó sì máa kà sí àyè àkọọlẹ̀ rẹ lẹ́ẹ̀keji."
+    }
   },
   "documentTranslation": {
     "title": "Ìtúmọ̀ Ìwé",
@@ -2543,7 +2608,7 @@
     "unofficialLanguageWarning": "Ede yi kò ní ìtẹwọgba lásìkò. Didarí itumọ naa kò tii ni idaniloju. Jọ̀wọ̀, jẹ́ kí amoye tabi ẹni to mọ ede yi dájú kí o tó pin.",
     "translationSubmitted": "Ìtumọ̀ bẹ̀rẹ̀ — a n ṣiṣẹ́ PDF lónìí kúrò ní kẹ̀hìn.",
     "pendingTitle": "Ìtumọ̀ {filename}…",
-    "pendingHint": "Ìtumọ̀ PDF ń lọ lẹ́hìn iṣẹ́, ó lè gba ìsẹjú díẹ. O lè bá iṣẹ́ rẹ lọ — kaadi yìí máa yípadà nígbàtí iwe naa bá ti ṣetan, paápàá lẹ́yìn títún gbé.",
+    "pendingHint": "Ìtúmọ̀ yìí ń ṣiṣẹ́ ní abẹ́lẹ̀, ó sì lè gba ìṣẹ́jú díẹ̀. O lè máa bá iṣẹ́ rẹ lọ. Káàdì yìí máa ṣe àtúnṣe nígbà tí fáìlì náà bá ti ṣetán, àní lẹ́yìn títún ojú-ìwé náà ṣe.",
     "asyncFailed": "Ìtumọ̀ iwe kùnà: {error}",
     "jobNotFound": "ọ̀pẹ̀ iṣẹ́ ìtumọ̀ kò sí mọ́. Jọwọ tún gbìyànjú.",
     "retryPolling": "Ṣàyẹ̀wò lẹẹkansi",
@@ -2559,7 +2624,15 @@
     "saveForbidden": "O kò ní àṣẹ láti kọ sínú àpamọ́ yìí — yan omiran pẹ̀lú “Fipamọ́ sí OneDrive”.",
     "saveToOneDriveFailed": "A kò lè fipamọ́ sí OneDrive — jọ̀wọ́ gbìyànjú lẹ́ẹ̀kansi.",
     "textVersion": "Èdà ọrọ̀ (DOCX)",
-    "textVersionHint": "Fáìlì Word tí èèyàn lè ṣàtúnṣe pẹ̀lú itumọ̀ ọrọ̀, oju-iwe kọọkan fún orísun akọwé kọọkan. Fáìlì tó túmọ̀ náà máa pa ipa àtẹ̀jáde."
+    "textVersionHint": "Fáìlì Word tí èèyàn lè ṣàtúnṣe pẹ̀lú itumọ̀ ọrọ̀, oju-iwe kọọkan fún orísun akọwé kọọkan. Fáìlì tó túmọ̀ náà máa pa ipa àtẹ̀jáde.",
+    "translatingInto": "Ń túmọ̀ sí {language}",
+    "cardLabel": "Ìtúmọ̀ {filename}",
+    "statusPending": "Ń túmọ̀ {filename} sí {language}. Èyí lè gba ìṣẹ́jú díẹ̀.",
+    "statusReady": "Ìtúmọ̀ {filename} ti ṣetán fún gbigba-sílẹ̀.",
+    "statusFailed": "Ìtúmọ̀ {filename} kùnà.",
+    "failedTitle": "A kò lè túmọ̀ {filename}",
+    "failedJobNotFound": "Iṣẹ́ ìtúmọ̀ náà kò sí mọ́. Béèrè fún ìtúmọ̀ náà lẹ́ẹ̀kansi.",
+    "failedNoDetail": "Iṣẹ́ ìtúmọ̀ náà kò sọ ìdí kankan. O lè béèrè fún ìtúmọ̀ náà lẹ́ẹ̀kansi."
   },
   "agentsTab": {
     "organizationAgents": {
@@ -2629,7 +2702,7 @@
     "contactUs": "Kàn sí wa lẹ́sẹ̀kẹsẹ̀ tí o bá ní àwọn àníyàn àṣírí:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (ìbẹ̀rẹ̀)",
+    "default": "Ìbẹ̀rẹ̀:",
     "cancel": "Fagilé",
     "optionalSuffix": "(àṣàyàn)",
     "missing": "Fọwọ́ sí èyí láti lo ìtọ́ni náà.",
@@ -5163,7 +5236,84 @@
     "filterPlaceholder": "Ṣawari asopo",
     "noMatches": "Ko si asopo tó ba “{query}” mu.",
     "enabledLabel": "Ìṣiṣẹ́",
-    "enabledToggle": "Mú {name} ṣiṣẹ́"
+    "enabledToggle": "Mú {name} ṣiṣẹ́",
+    "templateSelectLabel": "Irú connector",
+    "templateCustomOption": "Custom MCP server (tẹ àdírẹ́sì kan wọlé)",
+    "templateSurfaceLabel": "Ohun tí a máa so pọ̀",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "Wà ní gbogbogbò",
+      "preview": "Àwòkọ́ṣe",
+      "beta": "Beta"
+    },
+    "templateFieldRequired": "{field} jẹ́ dandan",
+    "templateFieldInvalid": "{field} kò sí ní ìtòlẹ́sẹẹsẹ tí a retí",
+    "templateFieldTooLong": "{field} gùn jù",
+    "templateRejected": "A kò lè yí àwọn iye wọ̀nyí padà sí àdírẹ́sì tó bófin mu. Ṣàyẹ̀wò wọn kí o sì tún gbìyànjú.",
+    "templateAddressPreview": "Ó máa so pọ̀ mọ́ {url}",
+    "templateScopesHint": "Àwọn access scope tí aṣayan yìí nílò: {scopes}",
+    "templateAcknowledgementRequired": "Samisi àpótí náà láti jẹ́rìí kí o tó tẹ̀síwájú.",
+    "templateFieldHostNotAllowed": "{field} gbọdọ̀ parí pẹ̀lú ọ̀kan lára: {endings}",
+    "templateFieldReserved": "{field} ni àdírẹ́sì “{surface}”. Yàn èyí lábẹ́ “Ohun tí a máa so pọ̀” dípò rẹ̀.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "Ṣàtúnṣe {name}",
+    "disconnectNamed": "Ge {name} kúrò",
+    "tokenReenterNote": "Token tí a fipamọ́ jẹ́ ti àdírẹ́sì tó kọjá, a kò sì lò ó fún èyí. Tẹ token fún àdírẹ́sì yìí wọlé.",
+    "oauthClientIdRequired": "Connector yìí nílò client ID láti inú app kan tí a forúkọsílẹ̀ pẹ̀lú provider náà. Tẹ OAuth app tirẹ sílẹ̀ ní ìsàlẹ̀, tàbí béèrè pé kí alábòójútó rẹ ṣètò ọ̀kan.",
+    "ownAppRequiredHint": "Provider yìí kò forúkọsílẹ̀ app laifọwọ́yi, nítorí náà ìwọlé nílò client ID ti app kan tí a forúkọsílẹ̀ pẹ̀lú provider náà.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "NetSuite account ID",
+        "accountIdHelp": "Gẹ́gẹ́ bí ó ṣe hàn nínú àdírẹ́sì NetSuite rẹ, àpẹẹrẹ 1234567, tàbí 1234567-sb1 fún sandbox kan.",
+        "surfaceAll": "Gbogbo irinṣẹ́ NetSuite",
+        "description": "Ṣe ìbéèrè àti àtúnṣe àwọn àkọọlẹ̀ NetSuite.",
+        "setupHint": "Ṣẹda integration record kan nínú NetSuite pẹ̀lú OAuth 2.0 tí a ti mu ṣiṣẹ́ àti callback address app yìí (àdírẹ́sì site yìí tí a fi /mcp-oauth-callback kún un) gẹ́gẹ́ bí redirect URI rẹ. NetSuite nílò ìbámu pátápátá, pẹ̀lú trailing slash. Lẹ client ID àti secret record náà sí ìsàlẹ̀. Àwọn olumulo gbọdọ̀ wọlé pẹ̀lú role tí kì í ṣe Administrator."
+      },
+      "matomo": {
+        "hostLabel": "Matomo host",
+        "hostHelp": "Orúkọ host ti site Matomo rẹ, láìsí https://.",
+        "surfaceReports": "Àwọn ìròyìn analytics",
+        "description": "Ṣe ìbéèrè àwọn ìròyìn analytics Matomo.",
+        "setupHint": "Mú plugin McpServer ṣiṣẹ́ nínú Matomo (ó wà pẹ̀lú Matomo Cloud, a sì máa fi í sílẹ̀ lọ́wọ́ nínú on-premise). Olumúlò kọ̀ọ̀kan máa lẹ auth token tirẹ̀."
+      },
+      "databricks": {
+        "description": "Bi Genie léèrè nípa data Databricks rẹ, ṣiṣẹ SQL, wá index kan tàbí pe function kan.",
+        "setupHint": "Kí ẹnikẹ́ni tó lè wọlé, account admin Databricks gbọ́dọ̀ fi OAuth app connection kan kún account console (Settings, App connections). Ó nílò callback address app yìí, èyí tí ó jẹ́ àdírẹ́sì site yìí pẹ̀lú /mcp-oauth-callback, àti àwọn access scope tí a fi hàn ní ìsàlẹ̀ fún ohun tí o so pọ̀. Console lè má ṣe fi gbogbo scope hàn; ọ̀kan tí kò bá hàn gbọ́dọ̀ jẹ́ ṣètò lórí connection náà nípasẹ̀ Databricks account API. Databricks kò forúkọsílẹ̀ app laifọwọ́yi, nítorí náà ìwọlé nílò client ID ti connection náà. Connection tuntun lè gba tó ìṣẹ́jú 30 kí ó tó ṣiṣẹ́.",
+        "notePermissions": "Olúkúlùkù máa wọlé gẹ́gẹ́ bí ara wọn, nítorí náà àwọn àṣẹ Unity Catalog tiwọn ni yóò pinnu ohun tí wọ́n lè rí àti yí padà.",
+        "notePreviews": "Àwọn aṣayan tí a samisi Preview tàbí Beta máa ṣiṣẹ́ nìkan lẹ́yìn tí admin bá ti tan wọ́n nínú Databricks.",
+        "dataNotice": "Àwọn àbájáde tí workspace bá dá padà ni a máa fi ránṣẹ́ sí chat model.",
+        "bearerNote": "Databricks personal access token máa pẹ́: yóò máa ṣiṣẹ́ títí yóò fi parí àkókò rẹ tàbí kí a fagilé e. Ìwọlé ní ààbò ju. Tí o bá lẹ token kan, fún un ní àkókò kúkúrú.",
+        "workspaceHostLabel": "Workspace host",
+        "workspaceHostHelp": "Orúkọ host nínú àdírẹ́sì workspace rẹ. O lè lẹ gbogbo àdírẹ́sì náà: gbogbo ohun yòókù yàtọ̀ sí orúkọ host ni a máa yọ kúrò. A gba àwọn workspace Azure, AWS àti Google Cloud.",
+        "workspaceIdLabel": "Workspace ID",
+        "workspaceIdHelp": "Kì í ṣe dandan. Nọ́ńbà tó wà lẹ́yìn o= nínú àdírẹ́sì workspace rẹ; lórí Azure ó tún jẹ́ nọ́ńbà tó wà lẹ́yìn adb- nínú orúkọ host. Fi sí òfo bí àdírẹ́sì náà kò bá ní o=.",
+        "genieAgentIdLabel": "Genie agent ID",
+        "genieAgentIdHelp": "Ṣí Genie agent nínú Databricks, kí o sì da ID náà kó láti inú taabu Settings rẹ (tẹ́lẹ̀ ni space ID).",
+        "catalogLabel": "Catalog",
+        "catalogHelp": "Apá àkọ́kọ́ nínú orúkọ pipe, àpẹẹrẹ main nínú main.tools.lookup_customer.",
+        "schemaLabel": "Schema",
+        "indexLabel": "Orúkọ atọka",
+        "functionLabel": "Orúkọ iṣẹ́",
+        "serverPathLabel": "Ọ̀nà olupin",
+        "serverPathHelp": "Apá àdírẹ́sì olupin lẹ́yìn workspace host, láìsí slash ìbẹ̀rẹ̀. Fún iṣẹ́ kan tí a forúkọsílẹ̀ sínú Unity Gateway: ai-gateway/mcp-services/ lẹ́yìn náà orúkọ apá-mẹ́ta rẹ̀. Genie, SQL àti àwọn àṣàyàn míì tí a ṣe àkójọ ní yíyan tirẹ̀ lábẹ́ What to connect.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Bi ìbéèrè ní èdè rọrùn káàkiri workspace. Àwọn ènìyàn nílò EXECUTE lórí system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "Aṣojú Genie kan",
+        "surfaceGenieAgentHelp": "Bi aṣojú Genie kan tí a ti ṣètò dáadáa ní ìbéèrè. Ó máa ka data, kò sì ní yí i padà. Alákóso workspace gbọdọ̀ tan Managed MCP Servers sílẹ̀ lórí ojú-ìwé Previews workspace.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "Ó ń ṣiṣẹ́ àwọn àṣẹ SQL lórí SQL warehouse. Alákóso account gbọdọ̀ tan Enhanced Unity Gateway preview sílẹ̀ nínú account console.",
+        "surfaceAiSearch": "Atọka AI Search",
+        "surfaceAiSearchHelp": "Ó ń wá nínú atọka AI Search kan (tẹ́lẹ̀ jẹ́ Vector Search). Alákóso workspace gbọdọ̀ tan Managed MCP Servers sílẹ̀ lórí ojú-ìwé Previews workspace.",
+        "surfaceFunction": "Iṣẹ́ Unity Catalog",
+        "surfaceFunctionHelp": "Ó ń pe iṣẹ́ kan tí a forúkọsílẹ̀ sínú Unity Catalog. Alákóso workspace gbọdọ̀ tan Managed MCP Servers sílẹ̀ lórí ojú-ìwé Previews workspace.",
+        "surfaceCustom": "Olupin MCP míì lórí workspace",
+        "surfaceCustomHelp": "Olupin MCP tirẹ ní àdírẹ́sì kan lórí workspace host, bí iṣẹ́ kan tí a forúkọsílẹ̀ sínú Unity Gateway. Ìwọlé béèrè fún ai-gateway scope. Àwọn olupin tí a gbàlejò gẹ́gẹ́ bí Databricks Apps ní àdírẹ́sì tirẹ̀, a kò sì lè so wọ́n pọ̀ níbí.",
+        "sqlWarning": "Àwọn àṣẹ SQL lè yí data padà tàbí pa á rẹ́ ayafi bí workspace bá dènà àwọn write. Wọ́n ń ṣiṣẹ́ lórí SQL warehouse workspace, ní ináwó workspace. Àṣẹ kọ̀ọ̀kan máa béèrè fún ìfọwọ́si rẹ, a ó sì fi hàn ní kíkún kọ́kọ́, ayafi bí o bá yàn láti máa fọwọ́si irinṣẹ́ náà nígbà gbogbo.",
+        "sqlAcknowledgement": "Mo mọ̀ pé àwọn àṣẹ lè yí data padà àti pé wọ́n máa ń lo SQL warehouse workspace."
+      }
+    },
+    "ownAppHintRequired": "Forúkọsílẹ̀ app OAuth kan nínú àkọọ́lẹ̀ {name} rẹ pẹ̀lú callback URL tó wà ní isàlẹ̀, lẹ́yìn náà lẹ̀ ID oníbàárà rẹ̀ síbí. Fi àwọn àpótí wọ̀nyí sílẹ̀ ní òfo nìkan bí adarí rẹ bá ti ṣètò ọ̀kan fún gbogbo ènìyàn tẹ́lẹ̀."
   },
   "modelSources": {
     "connectButtonShort": "Sopọ́ orisun àwòrán kan",
@@ -6414,7 +6564,8 @@
       "m365MailDeepScansPerDay": "Ìṣáyẹlẹkun imeeli lojoojumọ",
       "m365DigestRunsPerDay": "Iṣiṣẹ ajọpọ ojoojúmọ̀ lóde ọjọ́ kọọkan",
       "translationPagesPerDay": "Oju-iwe itumọ̀ àwọn dìpọ̀kùméńtì lẹ́ ọjọ́ kan",
-      "ocrPagesPerDay": "Ojúewé OCR lọ́jọ́ kan"
+      "ocrPagesPerDay": "Ojúewé OCR lọ́jọ́ kan",
+      "mcpToolCallsPerDay": "Ìpè irinṣẹ́ connector fún ọjọ́ kan"
     },
     "valueModeLabel": "Iru ààlà",
     "valueAmountLabel": "Ìye ààlà",
@@ -6498,7 +6649,8 @@
       "m365MailDeepScansPerDay": "Itupalẹ imeeli to pọ (digest, wiwa jinlẹ, ileri) fun ọjọ kan. Kọọkan jẹ ẹgbẹ kan ni isuna, laibikita iye kika inu rẹ.",
       "m365DigestRunsPerDay": "Microsoft 365 ṣiṣe ajọpọ ojoojúmọ̀ lóde ọjọ́ kọọkan. Iṣiṣẹ kan jẹ́ ọpọlọpọ ka Graph pọ̀ síi pẹ̀lú ipe awoṣe ìtúpalẹ̀ méjì; asayan àkókò fàájì fun ṣiṣe tútù, nítorí náà a fi ọna tó kù han gẹ́gẹ́ bí aṣàyàn àtajọ.",
       "translationPagesPerDay": "Oju-iwe PDF tí a fi ranṣẹ́ fún itumọ̀ dìpọ̀kùméńtì lẹ́ ọjọ́ kan.",
-      "ocrPagesPerDay": "Ojúewé PDF tí a kà pẹ̀lú OCR (ìdánimọ̀ ọrọ̀ fún ìwé tí a ti ṣàwárí) lọ́jọ́ kan."
+      "ocrPagesPerDay": "Ojúewé PDF tí a kà pẹ̀lú OCR (ìdánimọ̀ ọrọ̀ fún ìwé tí a ti ṣàwárí) lọ́jọ́ kan.",
+      "mcpToolCallsPerDay": "Àwọn ìpè sí àwọn irinṣẹ́ connector fún ọjọ́ kan, kọjá gbogbo connector. Ìpè kan tí ó dúró de àbájáde tirẹ̀ ni a ka lẹ́ẹ̀kan. Tí ó bá ju ààlà lọ, àwọn irinṣẹ́ yóò da àbájáde “gbìyànjú lẹ́ẹ̀kansi lọ́la” padà dípò kí chat náà bàjẹ́."
     },
     "scopeFamily": "Ìdílé",
     "scopeModel": "Àpẹẹrẹ",

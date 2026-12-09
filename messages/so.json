@@ -877,7 +877,8 @@
       "retryingModel": "Qaabka wuu mashquulsan yahay — dib ayaa loo isku dayayaa {seconds}s (iskudayga {attempt})…",
       "resumingResponse": "Xiriirka qaabka ayaa go'ay — dib ayaa looga sii wadayaa halkii uu ka joogay…",
       "continuingResponse": "Jawaabtu waxay gaartay xadka dhererka — waa la sii wadayaa…",
-      "trimmingContext": "Wadahadalku aad buu u dheer yahay qaabka — taariikhda hore waa la tirtirayaa dibna waa loo isku dayayaa…"
+      "trimmingContext": "Wadahadalku aad buu u dheer yahay qaabka — taariikhda hore waa la tirtirayaa dibna waa loo isku dayayaa…",
+      "waitingForToolResult": "Waxaa la sugayaa {tool} ee {service} ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "Waxaa la isticmaalay {count, plural, one {# qalab} other {# qalabyo}}",
@@ -945,7 +946,13 @@
       "approveAllButton": "Ogolow dhammaan",
       "denyAllButton": "Diid dhammaan",
       "applySkillTitle": "Ma doonaysaa in la adeegsado xirfadda “{skill}”?",
-      "skillConsentNote": "Maamuluhu wuxuu jeclaystay in xirfaddan la xaqiijiyo kahor intaan la adeegsan. Ogolaanshaha wuxuu kaliya furaa tilmaamaha su’aashan."
+      "skillConsentNote": "Maamuluhu wuxuu jeclaystay in xirfaddan la xaqiijiyo kahor intaan la adeegsan. Ogolaanshaha wuxuu kaliya furaa tilmaamaha su’aashan.",
+      "translateDocumentTitle": "Ma u turjunto {file} luqadda {language}?",
+      "translateDocumentTitleNumbered": "Ma u turjunto faylka ku lifaaqan {number} luqadda {language}?",
+      "translateDocumentGeneric": "Ma la turjumaa faylkan?",
+      "translateDocumentNote": "Turjumaadda PDF ama bandhig waxay isticmaashaa bogag ka mid ah qoondadaada turjumaadda ee maalinlaha ah. Faylka la turjumay wuxuu ka muuqanayaa jawaabta hoosteeda marka uu diyaar noqdo.",
+      "translateDocumentNoteNoPages": "Faylka la turjumay wuxuu ka muuqanayaa jawaabta hoosteeda marka uu diyaar noqdo.",
+      "fullArgumentLabel": "Qoraalka buuxa ee {argument}"
     },
     "openImage": "Fur sawirka",
     "copyMessage": "Nuqul fariinta",
@@ -1063,7 +1070,8 @@
     "savingToOneDrive": "Waxaa lagu keydinayaa OneDrive…",
     "savedToOneDrive": "{name} waa lagu kaydiyay OneDrive.",
     "saveForbidden": "Ma haysid ogolaansho in aad ku qorto galkaas.",
-    "saveToOneDriveFailed": "Lama kaydin karo OneDrive — fadlan isku day mar kale."
+    "saveToOneDriveFailed": "Lama kaydin karo OneDrive — fadlan isku day mar kale.",
+    "speakerLabel": "Hadaleyaha {number}"
   },
   "sidebar": {
     "collapseSidebar": "Laab dhinaca bar-ka",
@@ -2068,6 +2076,51 @@
       "name": "GPT-6.1 Sol",
       "description": "Cusbooneysiin loo sameeyay GPT-6 Sol si loo qabto shaqo adag oo ku saabsan code, dukumeenti, iyo apps. Waxay la ekaysiinaysaa awoodda Astra iyadoo qiimaha token-ku uu aad u hooseeyo.",
       "tagline": "Awood la mid ah Astra, qiimo hoose badan"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "Heerka fudud ee degdegga ah ee jiilka GPT-6 ee OpenAI. Ugu habboon su'aalaha degdegga ah iyo hawlaha fudud, qiimihiisuna ku dhowaad waa kala badh kan GPT-5.6 Luna.",
+      "tagline": "GPT-6 fudud oo degdeg ah"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "Heerka dheellitiran ee jiilka GPT-6 ee OpenAI. Ku habboon qoraal-maalmeedka, falanqayn, iyo coding qiime ahaan kala badh GPT-6.1 Sol.",
+      "tagline": "GPT-6 maalinle ah oo dheellitiran"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "Sol-kii ugu dambeeyay, oo leh aqoon ka cusub GPT-6.1 Sol isla qiimahaas. Loogu talagalay shaqooyin adag oo ku baahsan code, dukumiintiyo, iyo codsiyo.",
+      "tagline": "Sol-kii ugu dambeeyay, isla qiimaha"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "Calan-sidayaasha ugu dambeeya ee OpenAI. Waxaa loo dhisay shaqooyin adag oo dhammaad-ilaa-dhammaad ah: cilmi-baaris qoto dheer, falanqayn adag, software engineering, iyo hawlo dhaadheer oo tallaabooyin badan leh. Qiimihiisu wuu ka hooseeyaa GPT-6 Astra.",
+      "tagline": "Calan-sidaha GPT ee ugu dambeeya, qiime hoose"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Opus-kii ugu dambeeyay ee Anthropic. Aad ugu fiican qoraal dheer, cilmi-baaris, coding, iyo falanqayn taxaddar leh, qiimihiisuna wuu ka hooseeyaa Opus 5. Thinking mar walba waa shidan yahay.",
+      "tagline": "Opus-kii ugu dambeeyay, qiime hoose"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "Claude-kii dheellitiran ee ugu dambeeyay. Aad ugu fiican qoraal-maalmeedka, falanqayn, iyo coding oo leh jawaabo degdeg ah.",
+      "tagline": "Claude dheellitiran ee ugu dambeeya"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "Claude-ka ugu dhaqsaha badan, qiimihiisuna waa toban meelood meel kan Haiku 4.5. Ku habboon hawlaha degdegga ah ee xawaaruhu ka muhiimsan yahay qoto-dheeraanta.",
+      "tagline": "Claude degdeg ah oo qiime jaban"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Nooca ugu awoodda badan ee Anthropic, looguna talagalay sababaynta ugu adag, cilmi-baarista, iyo hawlaha coding, qiimihiisuna wuu ka hooseeyaa Fable 5.1. Thinking mar walba waa shidan yahay, sidaas darteed is-dhaafsi kasta wuxuu ka qaalisan yahay Opus.",
+      "tagline": "Nooca frontier-ka ee Anthropic"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Nooca weyn ee Moonshot AI, looguna talagalay hawlo agentic ah oo adag, coding, iyo dukumiintiyo dhaadheer. Qiimihiisu ku dhowaad waa laba iyo badh jeer kan Kimi K2.6.",
+      "tagline": "Kimi weyn oo loogu talagalay shaqo adag"
     }
   },
   "searchMode": {
@@ -2502,7 +2555,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (tijaabo)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (taageero hoose)"
+    "engineAzureSpeechNative": "Azure Speech (taageero hoose)",
+    "separateSpeakersLabel": "Kala saar hadaleyayaasha",
+    "separateSpeakersLanguageHint": "Kor ka dooro luqadda duubista. Hadaleyayaasha waxaa la kala saari karaa oo keliya marka la dejiyo.",
+    "speakersNotSeparatedTitle": "Hadaleyayaasha lama kala saarin",
+    "speakersNotSeparatedWarning": "Hadaleyayaasha lama kala saari karin, sidaas darteed duubistan waxaa loo qoraal beddelay iyada oo aan lahayn summado hadale.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "Duubistan waxaa loo qoraal beddelay iyada oo aan lahayn summado hadale sababtoo ah lama dooran luqadda duubista. Si aad u hesho summadaha hadalka, dooro luqadda oo mar kale soo dir duubista. Mar kale diristeedu waxay mar labaad ka jaraysaa qoondadaada qoraal-beddelka.",
+      "unsupportedLanguage": "Duubistan waxaa loo qoraal beddelay iyada oo aan lahayn summado hadale sababtoo ah kala saarista hadaleyayaashu uma bannaana luqaddeeda. Mar kale diristeedu tan ma beddeli doonto.",
+      "notConfigured": "Duubistan waxaa loo qoraal beddelay iyada oo aan lahayn summado hadale sababtoo ah kala saarista hadaleyayaashu laguma diyaarin server-kan. Mar kale diristeedu tan ma beddeli doonto.",
+      "tooLarge": "Duubistan waxaa loo qoraal beddelay iyada oo aan lahayn summado hadale sababtoo ah faylku wuu ka weyn yahay xadka cabbirka ee kala saarista hadaleyayaasha. Si aad u hesho summadaha hadalka, soo dir qayb ka gaaban oo duubista ah. Taasi mar kale ayay ka jaraysaa qoondadaada qoraal-beddelka.",
+      "tooLong": "Duubistan waxaa loo qoraal beddelay iyada oo aan lahayn summado hadale sababtoo ah aad bay ugu dheer tahay kala saarista hadaleyayaasha. Si aad u hesho summadaha hadalka, soo dir qayb ka gaaban oo duubista ah. Taasi mar kale ayay ka jaraysaa qoondadaada qoraal-beddelka.",
+      "serviceFailed": "Duubistan waxaa loo qoraal beddelay iyada oo aan lahayn summado hadale sababtoo ah adeegga kala saarista hadaleyayaashu ma farsamayn karin. Mar kale diristeedu goor dambe way shaqayn kartaa, waxayna mar labaad ka jaraysaa qoondadaada qoraal-beddelka."
+    }
   },
   "documentTranslation": {
     "title": "Turjumaadda Dukumentiga",
@@ -2543,7 +2608,7 @@
     "unofficialLanguageWarning": "Luuqaddan si rasmi ah looma taageero. Tayada tarjumaadda lama xaqiijin. Fadlan hubi in natiijada uu dib u eego qof si fiican ama u dhashay luuqaddan ka hor intaadan la wadaagin.",
     "translationSubmitted": "Turjumaaddu way bilaabatay — PDF-yada si dambe ah ayaa loo habaynayaa.",
     "pendingTitle": "Waxaa lagu turjumayaa {filename}…",
-    "pendingHint": "Turjumaada PDF-yada waxay ku socotaa asalka (background) waxayna qaadan kartaa dhowr daqiiqo. Waxaad sii wadikartaa shaqadaada — warqaddan ayaa si otomaatig ah u cusbooneysiin doonta marka dokumentigu diyaar noqdo, xitaa reload kadib.",
+    "pendingHint": "Turjumaaddan waxay ku socotaa asalka waxayna qaadan kartaa dhowr daqiiqo. Waad sii wadan kartaa shaqada. Kaadhkan wuu cusboonaanayaa marka faylku diyaar noqdo, xitaa dib u rarid ka dib.",
     "asyncFailed": "Turjumaadda dokumentiga way fashilantay: {error}",
     "jobNotFound": "Shaqada turjumaadda lama heli karo. Fadlan dib isku day.",
     "retryPolling": "Mar kale hubi",
@@ -2559,7 +2624,15 @@
     "saveForbidden": "Ma haysid ogolaansho galkaas — dooro mid kale oo “Kaydi OneDrive”.",
     "saveToOneDriveFailed": "Lama kaydin karo OneDrive — fadlan isku day mar kale.",
     "textVersion": "Nooca qoraalka (DOCX)",
-    "textVersionHint": "Waa fayl Word ah oo la qori karo oo leh qoraalka la tarjumay, hal bog boggiiba. Faylka la tarjumay waxa uu hayaa habayntii asalka ahayd."
+    "textVersionHint": "Waa fayl Word ah oo la qori karo oo leh qoraalka la tarjumay, hal bog boggiiba. Faylka la tarjumay waxa uu hayaa habayntii asalka ahayd.",
+    "translatingInto": "Waxaa loo turjumayaa {language}",
+    "cardLabel": "Turjumaadda {filename}",
+    "statusPending": "Waxaa {filename} loo turjumayaa {language}. Tani waxay qaadan kartaa dhowr daqiiqo.",
+    "statusReady": "Turjumaadda {filename} waxay diyaar u tahay in la soo dejisto.",
+    "statusFailed": "Turjumaadda {filename} way fashilantay.",
+    "failedTitle": "{filename} lama turjumi karin",
+    "failedJobNotFound": "Hawsha turjumaaddu hadda lama heli karo. Mar kale codso turjumaadda.",
+    "failedNoDetail": "Adeegga turjumaaddu ma bixin sabab. Waxaad mar kale codsan kartaa turjumaadda."
   },
   "agentsTab": {
     "organizationAgents": {
@@ -2629,7 +2702,7 @@
     "contactUs": "Nala soo xidhiidh isla markiiba haddii aad leedahay walaacyo asturnaanta:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (caadiga ah)",
+    "default": "Caadiga ah:",
     "cancel": "Ka noqo",
     "optionalSuffix": "(ikhtiyaari)",
     "missing": "Buuxi tan si aad u isticmaasho tilmaanta.",
@@ -5163,7 +5236,84 @@
     "filterPlaceholder": "Raadi isku xireyaasha",
     "noMatches": "Isku xire lama helin: “{query}”.",
     "enabledLabel": "La Daaray",
-    "enabledToggle": "Daar {name}"
+    "enabledToggle": "Daar {name}",
+    "templateSelectLabel": "Nooca connector-ka",
+    "templateCustomOption": "Server MCP gaar ah (geli cinwaan)",
+    "templateSurfaceLabel": "Waxa la isku xidhayo",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "Si guud loo heli karo",
+      "preview": "Hordhac",
+      "beta": "Beta"
+    },
+    "templateFieldRequired": "{field} waa waajib",
+    "templateFieldInvalid": "{field} kuma jiro qaabka la filayo",
+    "templateFieldTooLong": "{field} aad buu u dheer yahay",
+    "templateRejected": "Qiimayaashan looma beddeli karin cinwaan sax ah. Hubi oo mar kale isku day.",
+    "templateAddressPreview": "Waxay ku xidhmaysaa {url}",
+    "templateScopesHint": "Baaxadaha gelitaanka ee doorashadani u baahan tahay: {scopes}",
+    "templateAcknowledgementRequired": "Calaamadee sanduuqa si aad u xaqiijiso ka hor inta aadan sii wadin.",
+    "templateFieldHostNotAllowed": "{field} waa inuu ku dhammaadaa mid ka mid ah: {endings}",
+    "templateFieldReserved": "{field} waa cinwaanka “{surface}”. Halkii, ka dooro taas “Waxa la isku xidhayo”.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "Tafatir {name}",
+    "disconnectNamed": "Ka gooy {name}",
+    "tokenReenterNote": "Token-ka la kaydiyey waxa uu leeyahay cinwaankii hore, loomana isticmaalo kan. Geli token-ka cinwaankan.",
+    "oauthClientIdRequired": "Connector-kan wuxuu u baahan yahay client ID ka yimid app bixiyaha ka diiwaangashan. Hoos ku geli app-kaaga OAuth, ama weydii maamulahaaga inuu kuu diyaariyo.",
+    "ownAppRequiredHint": "Bixiyahani si toos ah uma diiwaangaliyo apps, sidaas darteed gelitaanku wuxuu u baahan yahay client ID ee app bixiyaha ka diiwaangashan.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "NetSuite account ID",
+        "accountIdHelp": "Sida uu uga muuqdo cinwaankaaga NetSuite, tusaale ahaan 1234567, ama 1234567-sb1 ee sandbox.",
+        "surfaceAll": "Dhammaan qalabka NetSuite",
+        "description": "Weydii oo cusboonaysii diiwaannada NetSuite.",
+        "setupHint": "Ka samee diiwaanka integration-ka NetSuite iyadoo OAuth 2.0 shidan yahay iyo cinwaanka callback-ka app-kan (cinwaanka boggan oo ay ku xigto /mcp-oauth-callback) sidii redirect URI. NetSuite wuxuu u baahan yahay isku ekaansho sax ah, oo ay ku jirto slash-ka dhammaadka. Hoos ku dheji client ID-ga iyo secret-ka diiwaanka. Isticmaalayaashu waa inay ku soo galaan door aan ahayn Administrator."
+      },
+      "matomo": {
+        "hostLabel": "Matomo host",
+        "hostHelp": "Magaca host-ka ee boggaaga Matomo, adigoon ku darin https://.",
+        "surfaceReports": "Warbixinno falanqayn",
+        "description": "Weydii warbixinaha falanqaynta Matomo.",
+        "setupHint": "Daar plugin-ka McpServer gudaha Matomo (wuxuu ku dhex jiraa Matomo Cloud, gacantana waxaa loogu rakibaa on-premise). Isticmaale kastaa ha ku dhejiyo auth token-kiisa."
+      },
+      "databricks": {
+        "description": "Weydii Genie xogtaada Databricks, socodsii SQL, raadi index ama wac function.",
+        "setupHint": "Ka hor inta aanu qofna gelin, maamulaha account-ka Databricks waa inuu ku daraa isku xidhka app OAuth gudaha account console-ka (Settings, App connections). Waxay u baahan tahay cinwaanka callback-ka app-kan, kaas oo ah cinwaanka boggan oo ay ku xigto /mcp-oauth-callback, iyo baaxadaha gelitaanka ee hoos lagu muujiyey iyadoo ku xiran waxa aad isku xidhayso. Console-ku laga yaabee inuusan muujin baaxad kasta; mid aanu muujin waa in lagu dejiyaa isku xidhka iyadoo la adeegsanayo Databricks account API. Databricks si toos ah uma diiwaangaliyo apps, sidaas darteed gelitaanku wuxuu u baahan yahay client ID ee isku xidhkaas. Isku xidh cusub wuxuu qaadan karaa ilaa 30 daqiiqo inuu shaqeeyo.",
+        "notePermissions": "Qof kastaa wuxuu ku soo galaa naftiisa, sidaas darteed rukhsadaha Unity Catalog ee u gaarka ah ayaa go'aamiya waxa uu arki karo iyo waxa uu beddeli karo.",
+        "notePreviews": "Doorashooyinka lagu calaamadeeyey Preview ama Beta waxay shaqaynayaan oo keliya marka maamule ka shido Databricks.",
+        "dataNotice": "Natiijooyinka ay soo celiso workspace-ka waxaa loo diraa chat model-ka.",
+        "bearerNote": "Databricks personal access token wuxuu shaqeeyaa muddo dheer: wuu sii shaqaynayaa ilaa uu dhacayo ama laga noqdo. Ku soo galiddu way ka ammaan badan tahay. Haddii aad ku dhejiso token, sii muddo gaaban.",
+        "workspaceHostLabel": "Workspace host",
+        "workspaceHostHelp": "Magaca host-ka ee cinwaanka workspace-kaaga. Waxaad ku dhejin kartaa cinwaanka oo dhan: wax kasta oo aan ahayn magaca host-ka waa laga saarayaa. Azure, AWS iyo Google Cloud workspaces waa la aqbalayaa.",
+        "workspaceIdLabel": "Workspace ID",
+        "workspaceIdHelp": "Ikhtiyaari. Lambarka ka dambeeya o= ee cinwaanka workspace-kaaga; Azure-na sidoo kale waa lambarka ka dambeeya adb- ee magaca host-ka. Ka tag bannaan haddii cinwaanku aanu lahayn o=.",
+        "genieAgentIdLabel": "Genie agent ID",
+        "genieAgentIdHelp": "Ka fur Genie agent gudaha Databricks oo ka guuri ID-ga tab-ka Settings (hore waxaa loo oran jiray space ID).",
+        "catalogLabel": "Catalog",
+        "catalogHelp": "Qaybta koowaad ee magaca buuxa, tusaale ahaan main ee main.tools.lookup_customer.",
+        "schemaLabel": "Schema",
+        "indexLabel": "Magaca index-ka",
+        "functionLabel": "Magaca function-ka",
+        "serverPathLabel": "Jidka server-ka",
+        "serverPathHelp": "Qaybta cinwaanka server-ka ee ka dambaysa workspace host-ka, adigoon ku bilaabin slash. Adeeg ka diiwaangashan Unity Gateway: ai-gateway/mcp-services/ oo ay ku xigto magaciisa saddexda qaybood ka kooban. Genie, SQL iyo xulashooyinka kale ee la taxay waxay leeyihiin doorashadooda gaarka ah ee hoos timaada Waxa la isku xidhayo.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Ku weydii su'aalo luqad fudud oo ka dhan ah workspace-ka oo dhan. Dadku waxay u baahan yihiin EXECUTE ee system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "Hal Genie agent",
+        "surfaceGenieAgentHelp": "Weydii hal Genie agent oo la diyaariyey. Wuxuu akhriyaa xogta mana beddelo. Maamulaha workspace-ka waa inuu shido Managed MCP Servers bogga Previews ee workspace-ka.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "Wuxuu ku socodsiiyaa weedho SQL ah SQL warehouse. Maamulaha akoonka waa inuu shido muuqaalka tijaabada ah ee Enhanced Unity Gateway ee account console-ka.",
+        "surfaceAiSearch": "AI Search index",
+        "surfaceAiSearchHelp": "Wuxuu ka raadiyaa hal AI Search index (hore loo oran jiray Vector Search). Maamulaha workspace-ka waa inuu shido Managed MCP Servers bogga Previews ee workspace-ka.",
+        "surfaceFunction": "Unity Catalog function",
+        "surfaceFunctionHelp": "Wuxuu wacaa hal function oo ka diiwaangashan Unity Catalog. Maamulaha workspace-ka waa inuu shido Managed MCP Servers bogga Previews ee workspace-ka.",
+        "surfaceCustom": "MCP server kale oo ku jira workspace-ka",
+        "surfaceCustomHelp": "MCP server-kaaga gaarka ah ee ku yaal cinwaan ku jira workspace host-ka, sida adeeg ka diiwaangashan Unity Gateway. Gelitaanku wuxuu codsadaa scope-ka ai-gateway. Server-rada lagu martigeliyo Databricks Apps waxay leeyihiin cinwaankooda gaarka ah mana lagu xidhi karo halkan.",
+        "sqlWarning": "Weedhaha SQL waxay beddeli karaan ama tirtiri karaan xogta haddii workspace-ku aanu xannibin qorista. Waxay ku socdaan SQL warehouse-ka workspace-ka, kharashkana workspace-ka ayaa bixinaya. Weedh kasta waxay ku weydiinaysaa oggolaanshahaaga waxaana marka hore lagu soo bandhigayaa si buuxda, ilaa aad doorato inaad mar walba oggolaato qalabka.",
+        "sqlAcknowledgement": "Waxaan fahamsanahay in weedhuhu beddeli karaan xogta iyo inay isticmaalaan SQL warehouse-ka workspace-ka."
+      }
+    },
+    "ownAppHintRequired": "Ka diiwaangeli app OAuth ah akoonkaaga {name} adigoo adeegsanaya callback URL-ka hoose, ka dibna halkan ku dheji client ID-giisa. Sanduuqyadan madhan uga tag oo keliya haddii maamulahaagu uu hore mid ugu diyaariyey qof walba."
   },
   "modelSources": {
     "connectButtonShort": "Ku xidh il model",
@@ -6414,7 +6564,8 @@
       "m365MailDeepScansPerDay": "Baaritaannada qoto-dheer ee iimayl maalintii",
       "m365DigestRunsPerDay": "Tirada maalinlaha ah ee digest-ka Microsoft 365",
       "translationPagesPerDay": "Bogagga turjumaadda dukumeenti maalintii",
-      "ocrPagesPerDay": "Bogagga OCR ee maalintii"
+      "ocrPagesPerDay": "Bogagga OCR ee maalintii",
+      "mcpToolCallsPerDay": "Wicitaannada qalabka connector-ka maalintii"
     },
     "valueModeLabel": "Nooca xadka",
     "valueAmountLabel": "Tirada xadka",
@@ -6498,7 +6649,8 @@
       "m365MailDeepScansPerDay": "Falanqaynta wadajirka ah ee iimaylada (warbixino, baadhis qoto dheer, ballanqaadyo) maalintii. Baadhis walba waa hal unug xisaabeed, si kasta oo faahfaahin ah oo ay leedahay.",
       "m365DigestRunsPerDay": "Digest-ka maalinlaha Microsoft 365 ee la ordo maalintii. Hal orod waxay tahay akhrisyo faro badan oo Graph ah iyo wacitaan laba jeer oo analysis-model ah; xulashada muddada waxay ka dhigtaa in la codsado orod cusub mid fudud, sidaas darteed xadka caadiga ah waa xaddidan yahay.",
       "translationPagesPerDay": "Bogagga PDF-ga ee loo gudbiyay turjumaadda dukumeenti maalintii.",
-      "ocrPagesPerDay": "Bogagga PDF-ga ee maalintii lagu akhriyo OCR (aqoonsiga qoraalka ee dukumentiyada la sawiray)."
+      "ocrPagesPerDay": "Bogagga PDF-ga ee maalintii lagu akhriyo OCR (aqoonsiga qoraalka ee dukumentiyada la sawiray).",
+      "mcpToolCallsPerDay": "Wicitaannada qalabka connector-ka maalintii, dhammaan connectors-ka oo dhan. Wicitaan sugaya natiijadiisa gaarka ah hal mar ayaa la tirinayaa. Marka xadka la dhaafo, qalabku wuxuu soo celiyaa natiijo ah “beri mar kale isku day” halkii uu chat-ka ka fashilmi lahaa."
     },
     "scopeFamily": "Qoys",
     "scopeModel": "Moodel",

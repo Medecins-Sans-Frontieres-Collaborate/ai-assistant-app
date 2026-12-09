@@ -172,15 +172,15 @@ describe('GET /api/models', () => {
   });
 
   it('returns discovered ∩ metadata, dropping undeployed-but-hardcoded models (EU drift fix)', async () => {
-    // EU: gpt-5.2 + o3 deployed; claude-* NOT deployed.
+    // EU: gpt-5.2 + o3-mini deployed; claude-* NOT deployed.
     mockListDeployedModels.mockResolvedValue([
       deployed('gpt-5.2', 'OpenAI'),
-      deployed('o3', 'OpenAI'),
+      deployed('o3-mini', 'OpenAI'),
     ]);
     const { data } = await body(await GET(req()));
     expect(data.source).toBe('discovery');
     const ids = data.models.map((m) => m.id);
-    expect(ids.sort()).toEqual(['gpt-5.2', 'o3']);
+    expect(ids.sort()).toEqual(['gpt-5.2', 'o3-mini']);
     expect(ids).not.toContain('claude-opus-4-6');
     // Single-region user: every model is tagged with that region.
     expect(data.models.every((m) => m.hostedIn?.join() === 'EU')).toBe(true);
@@ -192,7 +192,7 @@ describe('GET /api/models', () => {
       { region: 'EU', path: EU_PATH },
     ]);
     deployByPath({
-      [US_PATH]: [deployed('gpt-5.2', 'OpenAI'), deployed('o3', 'OpenAI')],
+      [US_PATH]: [deployed('gpt-5.2', 'OpenAI'), deployed('o3-mini', 'OpenAI')],
       [EU_PATH]: [
         deployed('gpt-5.2', 'OpenAI'),
         deployed('Mistral-Large-3', 'Mistral AI'),
@@ -202,7 +202,7 @@ describe('GET /api/models', () => {
     expect(data.source).toBe('discovery');
     const byId = Object.fromEntries(data.models.map((m) => [m.id, m]));
     expect(byId['gpt-5.2'].hostedIn).toEqual(['US', 'EU']);
-    expect(byId['o3'].hostedIn).toEqual(['US']);
+    expect(byId['o3-mini'].hostedIn).toEqual(['US']);
     expect(byId['Mistral-Large-3'].hostedIn).toEqual(['EU']);
   });
 
@@ -274,10 +274,10 @@ describe('GET /api/models', () => {
   it('applies the ring gate server-side (prod-hidden model never reaches client)', async () => {
     mockListDeployedModels.mockResolvedValue([
       deployed('gpt-5.2', 'OpenAI'),
-      deployed('o3', 'OpenAI'),
+      deployed('o3-mini', 'OpenAI'),
     ]);
-    // Simulate o3 being disabled for the current ring (e.g. prod).
-    mockIsModelDisabled.mockImplementation((id) => id === 'o3');
+    // Simulate o3-mini being disabled for the current ring (e.g. prod).
+    mockIsModelDisabled.mockImplementation((id) => id === 'o3-mini');
     const { data } = await body(await GET(req()));
     expect(data.models.map((m) => m.id)).toEqual(['gpt-5.2']);
   });
@@ -355,12 +355,12 @@ describe('GET /api/models', () => {
     }
 
     beforeEach(() => {
-      // gpt-5.2 (Foundational) and o3/o4-mini (o-series) are all variants
+      // gpt-5.2 (Foundational) and o3-mini/o4-mini (o-series) are all variants
       // of the ONE consolidated `gpt` family, so a family block must reach
       // across variants; claude-sonnet-5 is the other-family control.
       mockListDeployedModels.mockResolvedValue([
         deployed('gpt-5.2', 'OpenAI'),
-        deployed('o3', 'OpenAI'),
+        deployed('o3-mini', 'OpenAI'),
         deployed('o4-mini', 'OpenAI'),
         deployed('claude-sonnet-5', 'Anthropic'),
       ]);
@@ -379,11 +379,11 @@ describe('GET /api/models', () => {
     it('a model-level allow overrides a family block for that model only (inheritance, like the send)', async () => {
       limitsState.policy = policyWith([
         { limitKey: 'model.allowed', series: 'gpt', value: false },
-        { limitKey: 'model.allowed', modelId: 'o3', value: true },
+        { limitKey: 'model.allowed', modelId: 'o3-mini', value: true },
       ]);
       const { data } = await body(await GET(req()));
       const ids = data.models.map((m) => m.id);
-      expect(ids).toContain('o3');
+      expect(ids).toContain('o3-mini');
       expect(ids).not.toContain('o4-mini');
       expect(ids).not.toContain('gpt-5.2');
     });
@@ -394,13 +394,13 @@ describe('GET /api/models', () => {
         modelAccess: [
           { series: 'claude', defaultAccess: null, ...list },
           { series: 'gpt', defaultAccess: false, ...list },
-          { modelId: 'o3', defaultAccess: null, ...list },
+          { modelId: 'o3-mini', defaultAccess: null, ...list },
         ],
       });
       const { data } = await body(await GET(req()));
       expect(data.models.map((m) => m.id).sort()).toEqual([
         'claude-sonnet-5',
-        'o3',
+        'o3-mini',
       ]);
     });
 
@@ -413,7 +413,7 @@ describe('GET /api/models', () => {
       expect(data.models.map((m) => m.id).sort()).toEqual([
         'claude-sonnet-5',
         'gpt-5.2',
-        'o3',
+        'o3-mini',
         'o4-mini',
       ]);
       // Observe mode never needs the principal at all.
@@ -433,7 +433,7 @@ describe('GET /api/models', () => {
               targets: ['g-restricted'],
               priority: 0,
               entries: [
-                { limitKey: 'model.allowed', modelId: 'o3', value: false },
+                { limitKey: 'model.allowed', modelId: 'o3-mini', value: false },
               ],
               createdBy: 'admin',
               createdAt: '2026-01-01T00:00:00.000Z',
@@ -465,7 +465,7 @@ describe('GET /api/models', () => {
       const { data } = await body(await GET(req()));
       expect(data.source).toBe('fallback');
       expect(data.models.map((m) => m.id)).not.toContain('gpt-5.2');
-      expect(data.models.map((m) => m.id)).toContain('o3');
+      expect(data.models.map((m) => m.id)).toContain('o3-mini');
     });
 
     it('fails open when the policy cannot be resolved', async () => {
@@ -479,7 +479,7 @@ describe('GET /api/models', () => {
       expect(data.models.map((m) => m.id).sort()).toEqual([
         'claude-sonnet-5',
         'gpt-5.2',
-        'o3',
+        'o3-mini',
         'o4-mini',
       ]);
     });

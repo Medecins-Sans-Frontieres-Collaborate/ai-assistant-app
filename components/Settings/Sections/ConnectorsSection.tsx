@@ -28,7 +28,9 @@ import { MCP_CATALOG } from '@/config/mcpCatalog';
 /**
  * "Connectors" settings section: curated MCP catalog (GitHub, Asana) plus —
  * behind the LaunchDarkly `mcpArbitraryServers` flag AND a user opt-in
- * toggle — arbitrary MCP servers.
+ * toggle — user-added MCP servers: a free https address, or an instance of
+ * a connector template (config/mcpConnectorPresets.ts). Both kinds share the
+ * gate and the list, because both are servers the user chose to trust.
  */
 export const ConnectorsSection: FC = () => {
   const t = useTranslations('connectors');
@@ -266,6 +268,7 @@ export const ConnectorsSection: FC = () => {
             setShowForm(false);
           }}
           existingServer={editingServer}
+          isOauthAppAvailable={isOauthAppAvailable}
         />
       )}
     </div>

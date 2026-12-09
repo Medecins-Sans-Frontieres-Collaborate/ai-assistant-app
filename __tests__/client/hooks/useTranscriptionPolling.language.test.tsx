@@ -113,4 +113,92 @@ describe('polling preserves transcript language caution', () => {
       unmount();
     },
   );
+
+  describe('speakers-not-separated notice of a chunked fallback job', () => {
+    /** What FileProcessor records with the pending job (never on the placeholder). */
+    const requested = {
+      language: 'en',
+      officiallySupported: true,
+      speakerSeparationUnavailable: 'tooLong',
+    };
+
+    const stubStatus = (data: Record<string, unknown>): void => {
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(
+          async (url: string) =>
+            new Response(
+              JSON.stringify({ data: url.includes('/status/') ? data : {} }),
+              { status: 200 },
+            ),
+        ),
+      );
+    };
+
+    beforeEach(() => {
+      stores.chat.pendingConversationTranscription.languageMetadata = requested;
+      stores.chat.pendingConversationTranscription.filename =
+        'Weekly sync (2026-11-30).mp4';
+    });
+
+    it.each([
+      [
+        'the job reports its own metadata',
+        { language: 'en', officiallySupported: true, engine: 'whisper' },
+        {
+          language: 'en',
+          officiallySupported: true,
+          engine: 'whisper',
+          speakerSeparationUnavailable: 'tooLong',
+        },
+      ],
+      ['the job reports none', undefined, requested],
+    ])(
+      'reaches the finished transcript when %s',
+      async (_name, serverMetadata, expected) => {
+        stubStatus({
+          status: 'Succeeded',
+          transcript: 'Good afternoon. Shall we start?',
+          jobType: 'chunked',
+          languageMetadata: serverMetadata,
+        });
+        const { unmount } = renderHook(() => useTranscriptionPolling());
+        await waitFor(() => expect(stores.updateMessage).toHaveBeenCalled());
+        // The server knows the language only; the reason comes from the
+        // request and must survive onto the message.
+        expect(stores.updateMessage).toHaveBeenCalledWith(
+          'conv',
+          0,
+          '[Transcript: Weekly sync (2026-11-30).mp4]\nGood afternoon. Shall we start?',
+          'Weekly sync (2026-11-30).mp4',
+          'job-1',
+          expected,
+        );
+        expect(
+          stores.activateFile.mock.calls[0][1].processedContent
+            .languageMetadata,
+        ).toEqual(expected);
+        unmount();
+      },
+    );
+
+    it('is not written onto a job that failed', async () => {
+      stubStatus({
+        status: 'Failed',
+        error: 'Chunk 3 failed after 3 attempts',
+        errorClass: 'permanent',
+        jobType: 'chunked',
+      });
+      const { unmount } = renderHook(() => useTranscriptionPolling());
+      await waitFor(() => expect(stores.updateMessage).toHaveBeenCalled());
+      // No metadata argument: "transcribed without speaker labels" would be
+      // untrue of a recording that was not transcribed.
+      expect(stores.updateMessage.mock.calls[0]).toHaveLength(5);
+      expect(JSON.stringify(stores.updateMessage.mock.calls[0])).not.toContain(
+        'speakerSeparationUnavailable',
+      );
+      expect(stores.activateFile).not.toHaveBeenCalled();
+      unmount();
+    });
+  });
 });

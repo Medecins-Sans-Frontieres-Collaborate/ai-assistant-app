@@ -900,6 +900,7 @@
       "callingService": "Calling external service…",
       "usingNamedTool": "Using {tool}…",
       "usingNamedToolWithService": "Using {tool} on {service}…",
+      "waitingForToolResult": "Waiting for {tool} on {service} ({seconds} s)…",
       "knowledgeSearchFailed": "Knowledge-base search failed — the answer will not use the agent's documents",
       "searchingWeb": "Searching the web…",
       "searchingWebFor": "Searching: “{query}”…",
@@ -1012,7 +1013,13 @@
       "approvalDescriptionGeneric": "The agent wants to run a tool that requires your approval before continuing.",
       "approvalDescriptionWithTool": "The agent wants to run the {tool} tool, which requires your approval before continuing.",
       "runToolTitle": "Run <code>{tool}</code>?",
+      "fullArgumentLabel": "Full text of {argument}",
       "runToolGeneric": "Run this tool?",
+      "translateDocumentTitle": "Translate {file} into {language}?",
+      "translateDocumentTitleNumbered": "Translate attached file {number} into {language}?",
+      "translateDocumentGeneric": "Translate this file?",
+      "translateDocumentNote": "Translating a PDF or a presentation uses pages from your daily translation allowance. The translated file appears under the reply when it is ready.",
+      "translateDocumentNoteNoPages": "The translated file appears under the reply when it is ready.",
       "viaService": "via {service}",
       "approveButton": "Approve",
       "approveOptionsLabel": "Approve options",
@@ -1065,6 +1072,7 @@
   },
   "transcript": {
     "originalTranscript": "Original Transcript",
+    "speakerLabel": "Speaker {number}",
     "transcript": "Transcript",
     "transcriptionOf": "Transcription of",
     "translating": "Translating...",
@@ -4333,6 +4341,51 @@
       "name": "Kimi K2.6",
       "description": "Moonshot AI's open-weight model. Strong at agentic tasks, coding, and long documents.",
       "tagline": "Agentic open-weight model"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "The light, fast tier of OpenAI's GPT-6 generation. Best for quick questions and simple tasks, at about half the cost of GPT-5.6 Luna.",
+      "tagline": "Light, fast GPT-6"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "The balanced tier of OpenAI's GPT-6 generation. Good for everyday writing, analysis, and coding at half the cost of GPT-6.1 Sol.",
+      "tagline": "Balanced everyday GPT-6"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "The newest Sol, with more recent knowledge than GPT-6.1 Sol at the same price. For demanding work across code, documents, and applications.",
+      "tagline": "Newest Sol, same price"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "OpenAI's newest flagship. Built for demanding end-to-end work: deep research, complex analysis, software engineering, and long multi-step tasks. Costs less than GPT-6 Astra.",
+      "tagline": "Newest GPT flagship, lower cost"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Anthropic's newest Opus. Excellent for long writing, research, coding, and careful analysis, at a lower cost than Opus 5. Thinking is always on.",
+      "tagline": "Newest Opus, lower cost"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "The newest balanced Claude. Strong everyday writing, analysis, and coding with quick responses.",
+      "tagline": "Newest balanced Claude"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "The fastest Claude, at a tenth of the cost of Haiku 4.5. Good for quick tasks where speed matters more than depth.",
+      "tagline": "Fast, low-cost Claude"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Anthropic's most capable model, for the hardest reasoning, research, and coding tasks, at a lower cost than Fable 5.1. Thinking is always on, so every turn costs more than Opus.",
+      "tagline": "Anthropic's frontier model"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Moonshot AI's larger model, for harder agentic tasks, coding, and long documents. Costs about two and a half times as much as Kimi K2.6.",
+      "tagline": "Larger Kimi for harder work"
     }
   },
   "searchMode": {
@@ -4640,6 +4693,18 @@
     "unsupportedLanguageTitle": "Not officially supported",
     "unsupportedLanguageWarning": "{language} is not officially supported by Azure OpenAI Whisper, which does not accept it as a recording-language setting. The recording is transcribed with automatic language detection and a {language} cue instead, so the transcript may come back in the wrong language or contain substantial errors, omissions, or invented speech. Have a fluent speaker check it carefully against the original recording before relying on it, especially names, numbers, and medical terms.",
     "experimentalTranscriptTitle": "Experimental language: review carefully",
+    "separateSpeakersLabel": "Separate speakers",
+    "separateSpeakersLanguageHint": "Choose the recording language above. Speakers can only be separated when it is set.",
+    "speakersNotSeparatedTitle": "Speakers not separated",
+    "speakersNotSeparatedWarning": "Speakers could not be separated, so this recording was transcribed without speaker labels.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "This recording was transcribed without speaker labels because no recording language was chosen. To get speaker labels, choose the language and send the recording again. Sending it again counts against your transcription allowance a second time.",
+      "unsupportedLanguage": "This recording was transcribed without speaker labels because speaker separation is not available for its language. Sending it again will not change this.",
+      "notConfigured": "This recording was transcribed without speaker labels because speaker separation is not set up on this server. Sending it again will not change this.",
+      "tooLarge": "This recording was transcribed without speaker labels because the file is over the size limit for speaker separation. To get speaker labels, send a shorter part of the recording. That counts against your transcription allowance again.",
+      "tooLong": "This recording was transcribed without speaker labels because it is too long for speaker separation. To get speaker labels, send a shorter part of the recording. That counts against your transcription allowance again.",
+      "serviceFailed": "This recording was transcribed without speaker labels because the speaker separation service could not process it. Sending it again later may work, and counts against your transcription allowance a second time."
+    },
     "transcribesOnSend": "Transcribes on send",
     "addInstructions": "Add instructions",
     "instructionsPlaceholder": "Context to improve accuracy (e.g., names, terms)",
@@ -4820,11 +4885,19 @@
     "unofficialLanguageWarning": "This language is not officially supported. Translation quality has not been verified. Please have the result reviewed by a fluent or native speaker before sharing.",
     "translationSubmitted": "Translation started — PDFs are processed in the background.",
     "pendingTitle": "Translating {filename}…",
-    "pendingHint": "PDF translations run in the background and can take a few minutes. You can keep working — this card updates when the document is ready, even after a reload.",
+    "pendingHint": "This translation runs in the background and can take a few minutes. You can keep working. This card updates when the file is ready, even after a reload.",
+    "translatingInto": "Translating into {language}",
     "asyncFailed": "Document translation failed: {error}",
     "jobNotFound": "the translation job is no longer available. Please try again.",
     "retryPolling": "Check again",
     "pollingStalled": "We couldn't reach the server to check progress. The translation may still be running.",
+    "cardLabel": "Translation of {filename}",
+    "statusPending": "Translating {filename} into {language}. This can take a few minutes.",
+    "statusReady": "The translation of {filename} is ready to download.",
+    "statusFailed": "The translation of {filename} failed.",
+    "failedTitle": "{filename} could not be translated",
+    "failedJobNotFound": "The translation job is no longer available. Ask for the translation again.",
+    "failedNoDetail": "The translation service gave no reason. You can ask for the translation again.",
     "pickFromOneDrive": "Choose a file from OneDrive / SharePoint",
     "changeM365File": "Change",
     "saveToOneDrive": "Save to OneDrive",
@@ -4954,7 +5027,7 @@
     "contactUs": "Contact us immediately if you have privacy concerns:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (default)",
+    "default": "Default:",
     "cancel": "Cancel",
     "optionalSuffix": "(optional)",
     "missing": "Fill this in to use the prompt.",
@@ -5366,7 +5439,84 @@
     "filterPlaceholder": "Search connectors",
     "noMatches": "No connectors match “{query}”.",
     "enabledLabel": "Enabled",
-    "enabledToggle": "Enable {name}"
+    "enabledToggle": "Enable {name}",
+    "templateSelectLabel": "Connector type",
+    "templateCustomOption": "Custom MCP server (enter an address)",
+    "templateSurfaceLabel": "What to connect",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "Generally available",
+      "preview": "Preview",
+      "beta": "Beta"
+    },
+    "templateFieldRequired": "{field} is required",
+    "templateFieldInvalid": "{field} is not in the expected format",
+    "templateFieldTooLong": "{field} is too long",
+    "templateRejected": "These values could not be turned into a valid address. Check them and try again.",
+    "templateAddressPreview": "Connects to {url}",
+    "templateScopesHint": "Access scopes this option needs: {scopes}",
+    "templateAcknowledgementRequired": "Tick the box to confirm before you continue.",
+    "templateFieldHostNotAllowed": "{field} must end in one of: {endings}",
+    "templateFieldReserved": "{field} is the address of “{surface}”. Choose that under “What to connect” instead.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "Edit {name}",
+    "disconnectNamed": "Disconnect {name}",
+    "tokenReenterNote": "The saved token belongs to the previous address and is not used for this one. Enter the token for this address.",
+    "oauthClientIdRequired": "This connector needs a client ID from an app registered with the provider. Enter your own OAuth app below, or ask your administrator to set one up.",
+    "ownAppHintRequired": "Register an OAuth app in your {name} account with the callback URL below, then paste its client ID here. Leave these boxes empty only if your administrator has already set one up for everyone.",
+    "ownAppRequiredHint": "This provider does not register apps automatically, so sign-in needs the client ID of an app registered with the provider.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "NetSuite account ID",
+        "accountIdHelp": "As it appears in your NetSuite address, for example 1234567, or 1234567-sb1 for a sandbox.",
+        "surfaceAll": "All NetSuite tools",
+        "description": "Query and update NetSuite records.",
+        "setupHint": "Create an integration record in NetSuite with OAuth 2.0 enabled and this app's callback address (this site's address followed by /mcp-oauth-callback) as its redirect URI. NetSuite requires an exact match, trailing slash included. Paste the record's client ID and secret below. Users must sign in with a non-Administrator role."
+      },
+      "matomo": {
+        "hostLabel": "Matomo host",
+        "hostHelp": "The host name of your Matomo site, without https://.",
+        "surfaceReports": "Analytics reports",
+        "description": "Query Matomo analytics reports.",
+        "setupHint": "Enable the McpServer plugin in Matomo (bundled on Matomo Cloud, installed manually on-premise). Each user pastes their own auth token."
+      },
+      "databricks": {
+        "description": "Ask Genie about your Databricks data, run SQL, search an index or call a function.",
+        "setupHint": "Before anyone can sign in, a Databricks account admin must add an OAuth app connection in the account console (Settings, App connections). It needs this app's callback address, which is this site's address followed by /mcp-oauth-callback, and the access scopes shown below for what you connect. The console may not list every scope; one it does not list has to be set on the connection through the Databricks account API. Databricks does not register apps automatically, so sign-in needs the client ID of that connection. A new connection can take up to 30 minutes to work.",
+        "notePermissions": "Each person signs in as themselves, so their own Unity Catalog permissions decide what they can see and change.",
+        "notePreviews": "Options marked Preview or Beta only work once an admin has turned them on in Databricks.",
+        "dataNotice": "Results returned by the workspace are sent to the chat model.",
+        "bearerNote": "A Databricks personal access token is long-lived: it keeps working until it expires or is revoked. Signing in is safer. If you paste a token, give it a short lifetime.",
+        "workspaceHostLabel": "Workspace host",
+        "workspaceHostHelp": "The host name in your workspace's address. You can paste the whole address: everything but the host name is removed. Azure, AWS and Google Cloud workspaces are accepted.",
+        "workspaceIdLabel": "Workspace ID",
+        "workspaceIdHelp": "Optional. The number after o= in your workspace's address; on Azure it is also the number after adb- in the host name. Leave it blank if the address has no o=.",
+        "genieAgentIdLabel": "Genie agent ID",
+        "genieAgentIdHelp": "Open the Genie agent in Databricks and copy the ID from its Settings tab (formerly the space ID).",
+        "catalogLabel": "Catalog",
+        "catalogHelp": "The first part of the full name, for example main in main.tools.lookup_customer.",
+        "schemaLabel": "Schema",
+        "indexLabel": "Index name",
+        "functionLabel": "Function name",
+        "serverPathLabel": "Server path",
+        "serverPathHelp": "The part of the server's address after the workspace host, without a leading slash. For a service registered in Unity Gateway: ai-gateway/mcp-services/ followed by its three-part name. Genie, SQL and the other listed options have their own choice under What to connect.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Ask questions in plain language across the workspace. People need EXECUTE on system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "One Genie agent",
+        "surfaceGenieAgentHelp": "Ask one curated Genie agent. It reads data and does not change it. A workspace admin must turn on Managed MCP Servers on the workspace Previews page.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "Runs SQL statements on a SQL warehouse. An account admin must turn on the Enhanced Unity Gateway preview in the account console.",
+        "surfaceAiSearch": "AI Search index",
+        "surfaceAiSearchHelp": "Searches one AI Search index (formerly Vector Search). A workspace admin must turn on Managed MCP Servers on the workspace Previews page.",
+        "surfaceFunction": "Unity Catalog function",
+        "surfaceFunctionHelp": "Calls one function registered in Unity Catalog. A workspace admin must turn on Managed MCP Servers on the workspace Previews page.",
+        "surfaceCustom": "Another MCP server on the workspace",
+        "surfaceCustomHelp": "Your own MCP server at an address on the workspace host, such as a service registered in Unity Gateway. Sign-in asks for the ai-gateway scope. Servers hosted as Databricks Apps have their own address and cannot be connected here.",
+        "sqlWarning": "SQL statements can change or delete data unless the workspace blocks writes. They run on the workspace's SQL warehouse, at the workspace's cost. Each statement asks for your approval and is shown in full first, unless you choose to always approve the tool.",
+        "sqlAcknowledgement": "I understand that statements can change data and that they use the workspace's SQL warehouse."
+      }
+    }
   },
   "backup": {
     "intro": {
@@ -6854,6 +7004,7 @@
       "translationPagesPerDay": "Document translation pages per day",
       "ocrPagesPerDay": "OCR pages per day",
       "webSearchCallsPerDay": "Web searches per day",
+      "mcpToolCallsPerDay": "Connector tool calls per day",
       "m365ToolCallsPerDay": "Microsoft 365 tool calls per day",
       "m365MailReadsPerDay": "Mail reads per day",
       "m365MailDraftsPerDay": "Mail drafts per day",
@@ -6970,6 +7121,7 @@
       "translationPagesPerDay": "PDF pages submitted for document translation per day.",
       "ocrPagesPerDay": "PDF pages read with OCR (text recognition for scanned documents) per day.",
       "webSearchCallsPerDay": "Web searches per day. Over the limit, messages are answered without searching rather than failing.",
+      "mcpToolCallsPerDay": "Calls to connector tools per day, across all connectors. A call that waits for its own result counts once. Over the limit, tools return a “try again tomorrow” result instead of failing the chat.",
       "m365ToolCallsPerDay": "Microsoft 365 tool calls (calendar, people, tasks, Teams) per day. Over the limit, tools return a friendly “try again tomorrow” result instead of failing the chat.",
       "m365MailReadsPerDay": "Mail searches and message/thread reads per day. Over the limit, mail tools return a “try again tomorrow” result.",
       "m365MailDraftsPerDay": "Email drafts the assistant may create per day — each one individually confirmed. Deliberately tight.",

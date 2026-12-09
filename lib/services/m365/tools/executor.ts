@@ -45,7 +45,10 @@ import {
   personLookup,
   personResolve,
 } from '@/lib/services/m365/tools/peopleTools';
-import { probeGrantedScopes } from '@/lib/services/m365/tools/scopeProbe';
+import {
+  type ScopeProbeResult,
+  probeScopes,
+} from '@/lib/services/m365/tools/scopeProbe';
 import {
   M365ToolInputError,
   asRecord,
@@ -65,10 +68,14 @@ import {
 } from '@/lib/services/m365/tools/toolCatalog';
 import {
   type M365Group,
+  M365_GROUPS,
   groupOfTool,
 } from '@/lib/services/m365/tools/toolGroups';
 
 import { sanitizeForLog } from '@/lib/utils/server/log/logSanitization';
+import { describeStartedTranslation } from '@/lib/utils/shared/chat/documentTranslationToolCalls';
+
+import type { DocumentTranslationResultReference } from '@/types/documentTranslation';
 
 export interface M365ToolDefinitionLike {
   name: string;
@@ -92,6 +99,23 @@ export interface M365ToolCallResult {
   /** Rendered result text (the tool loop truncates and records it). */
   resultText: string;
   isError: boolean;
+  /**
+   * A whole-file translation the call started or finished (files_translate).
+   * Never shown to the model: the loop copies it onto the browser's
+   * TOOL_CALL_RECORD, where the chat renders its card. Only on success.
+   */
+  documentTranslation?: DocumentTranslationResultReference;
+}
+
+/**
+ * What a tool implementation may return instead of plain text, when the
+ * browser needs more than the model does.
+ */
+export interface M365ToolOutput {
+  /** The result text, exactly as a plain-string return would give it. */
+  text: string;
+  /** See {@link M365ToolCallResult.documentTranslation}. */
+  documentTranslation?: DocumentTranslationResultReference;
 }
 
 export interface M365BuiltinExecutor {
@@ -109,6 +133,20 @@ export interface M365BuiltinExecutor {
   readonly dynamicTools?: boolean;
   /** Every tool the user's consent allows, whichever groups are open. */
   listAvailableTools?(): Promise<M365ToolDefinitionLike[]>;
+  /**
+   * The groups that have no usable tool only because a permission could
+   * not be verified just now (see {@link classifyToolAvailability}).
+   */
+  listUncheckedGroups?(): Promise<M365Group[]>;
+  /**
+   * The line the browser's tool summary shows for a result, when it should
+   * differ from the model's text (same hook as BuiltinExecutor.recordOutput).
+   */
+  recordOutput?(
+    toolName: string,
+    args: unknown,
+    result: M365ToolCallResult,
+  ): string;
 }
 
 export interface CreateM365ToolExecutorOptions {
@@ -147,7 +185,7 @@ type ToolImplementation = (
   session: Session,
   args: Record<string, unknown>,
   ctx: M365ToolExecutionContext,
-) => Promise<string>;
+) => Promise<string | M365ToolOutput>;
 
 const TOOL_IMPLEMENTATIONS: Record<string, ToolImplementation> = {
   calendar_list_events: calendarListEvents,
@@ -172,6 +210,8 @@ const TOOL_IMPLEMENTATIONS: Record<string, ToolImplementation> = {
   mail_awaiting_my_reply: mailAwaitingMyReply,
   mail_awaiting_their_reply: mailAwaitingTheirReply,
   mail_digest: mailDigest,
+  mail_thread_brief: mailThreadBrief,
+  mail_commitments: mailCommitments,
   // Loaded on first use: these reach the Graph client, the digest
   // collectors and the document text extractors, none of which a chat
   // turn that never calls them should have to load.
@@ -191,7 +231,32 @@ const TOOL_IMPLEMENTATIONS: Record<string, ToolImplementation> = {
       session,
       args,
     ),
+  // Also loads the document translation service.
+  files_translate: async (req, session, args) =>
+    (
+      await import('@/lib/services/m365/tools/filesTranslateTool')
+    ).filesTranslate(req, session, args),
+  meetings_find: async (req, session, args) =>
+    (await import('@/lib/services/m365/tools/meetingTools')).meetingsFind(
+      req,
+      session,
+      args,
+    ),
+  meetings_transcript: async (req, session, args) =>
+    (await import('@/lib/services/m365/tools/meetingTools')).meetingsTranscript(
+      req,
+      session,
+      args,
+    ),
 };
+
+/**
+ * The names that have an implementation. Exposed so a test can hold the
+ * catalog and this map to each other: a catalog tool without an
+ * implementation is listed to the model and then fails when called.
+ */
+export const M365_IMPLEMENTED_TOOL_NAMES: readonly string[] =
+  Object.keys(TOOL_IMPLEMENTATIONS);
 
 const BUDGET_MESSAGE =
   'Daily Microsoft 365 tool limit reached — try again tomorrow.';
@@ -272,34 +337,108 @@ function mapFailureToText(error: unknown): string {
     : 'Microsoft 365 request failed — please try again.';
 }
 
+/** Which catalog tools a user can use, and which could not be settled. */
+export interface M365ToolAvailability {
+  /** Tools whose every scope is granted (and whose `needsTool` is too). */
+  available: M365ToolSpec[];
+  /**
+   * Groups without any available tool, of which at least one tool is held
+   * back only by scopes that could not be verified: no scope it needs was
+   * refused. Such a group may well be usable; "not granted" would be a
+   * guess.
+   */
+  uncheckedGroups: M365Group[];
+}
+
+/**
+ * Sorts the catalog by what a consent probe learned. This is the one place
+ * that decides whether a tool is listed.
+ *
+ * A tool is available when every scope it needs is granted and the tool it
+ * names in `needsTool`, if any, is available. It is unchecked when it is
+ * not available but nothing it needs was refused: every scope is granted
+ * or unverified, and so is its `needsTool`.
+ *
+ * @param specs - The catalog (a `needsTool` must name an earlier or later
+ *   entry; one level of dependency is resolved).
+ * @param probe - The granted and the unverified scopes.
+ * @returns The available tools in catalog order, and the unchecked groups
+ *   in list order.
+ */
+export function classifyToolAvailability(
+  specs: readonly M365ToolSpec[],
+  probe: ScopeProbeResult,
+): M365ToolAvailability {
+  const byName = new Map(specs.map((spec) => [spec.name, spec]));
+  const scopesGranted = (spec: M365ToolSpec): boolean =>
+    spec.scopes.every((scope) => probe.granted.has(scope));
+  const nothingRefused = (spec: M365ToolSpec): boolean =>
+    spec.scopes.every(
+      (scope) => probe.granted.has(scope) || probe.unverified.has(scope),
+    );
+  /** `check` holds for the tool and for the tool it cannot do without. */
+  const withNeededTool = (
+    spec: M365ToolSpec,
+    check: (candidate: M365ToolSpec) => boolean,
+  ): boolean => {
+    if (!check(spec)) return false;
+    if (!spec.needsTool) return true;
+    const needed = byName.get(spec.needsTool);
+    return needed !== undefined && check(needed);
+  };
+
+  const available = specs.filter((spec) => withNeededTool(spec, scopesGranted));
+  const usableGroups = new Set(available.map((spec) => groupOfTool(spec.name)));
+  const uncheckedGroups = new Set(
+    specs
+      .filter((spec) => withNeededTool(spec, nothingRefused))
+      .map((spec) => groupOfTool(spec.name))
+      .filter((group) => !usableGroups.has(group)),
+  );
+  return {
+    available,
+    uncheckedGroups: M365_GROUPS.filter((group) => uncheckedGroups.has(group)),
+  };
+}
+
 export function createM365ToolExecutor(
   req: NextRequest,
   session: Session,
   options: CreateM365ToolExecutorOptions = {},
 ): M365BuiltinExecutor {
   const { openedGroups } = options;
-  const listAvailableTools = async (): Promise<M365ToolDefinitionLike[]> => {
-    let granted: Set<string>;
+  const availability = async (): Promise<M365ToolAvailability> => {
     try {
-      granted = await probeGrantedScopes(req, session);
+      return classifyToolAvailability(
+        M365_TOOL_SPECS,
+        await probeScopes(req, session),
+      );
     } catch {
       // Probe failure ⇒ empty listing; the loop reports the server label
       // unavailable rather than exposing tools that can only fail.
-      return [];
+      return { available: [], uncheckedGroups: [] };
     }
-    return M365_TOOL_SPECS.filter((spec) =>
-      spec.scopes.every((scope) => granted.has(scope)),
-    ).map((spec) => ({
+  };
+  const listAvailableTools = async (): Promise<M365ToolDefinitionLike[]> =>
+    (await availability()).available.map((spec) => ({
       name: spec.name,
       description: spec.description,
       inputSchema: spec.inputSchema,
     }));
-  };
 
   return {
     instructions: openedGroups ? '' : M365_TOOLSET_INSTRUCTIONS,
     ...(openedGroups && { dynamicTools: true }),
     listAvailableTools,
+    listUncheckedGroups: async () => (await availability()).uncheckedGroups,
+
+    // A started translation is summarised in plain words for the person;
+    // the model's text also tells it how to word its reply.
+    recordOutput(_toolName, _args, result): string {
+      return result.isError || !result.documentTranslation
+        ? result.resultText
+        : describeStartedTranslation(result.documentTranslation);
+    },
 
     async listTools(): Promise<M365ToolDefinitionLike[]> {
       if (openedGroups?.size === 0) return [];
@@ -349,13 +488,24 @@ export function createM365ToolExecutor(
           screenOverrideIds: new Set(options.screenOverrideIds ?? []),
           sharedMailboxes: options.sharedMailboxes ?? [],
         };
-        const resultText = await TOOL_IMPLEMENTATIONS[toolName](
+        const output = await TOOL_IMPLEMENTATIONS[toolName](
           req,
           session,
           record,
           ctx,
         );
-        return { resultText, isError: false };
+        // Most tools return their text; a few return what the browser
+        // needs beside it (M365ToolOutput).
+        if (typeof output === 'string') {
+          return { resultText: output, isError: false };
+        }
+        return {
+          resultText: output.text,
+          isError: false,
+          ...(output.documentTranslation && {
+            documentTranslation: output.documentTranslation,
+          }),
+        };
       } catch (error) {
         // A wrong argument is the model's to fix and is reported to it; any
         // other failure is ours to see. Tool name, error kind and a short

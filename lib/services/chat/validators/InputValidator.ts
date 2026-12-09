@@ -11,6 +11,7 @@ import {
 
 import { VALIDATION_LIMITS } from '@/lib/utils/app/const';
 import { isBlobNotFoundError } from '@/lib/utils/server/blob/storageErrors';
+import { mcpTemplateReferenceSchema } from '@/lib/utils/shared/mcp/templateReferenceSchema';
 import { SEARCH_STATE_RECORD_NAME } from '@/lib/utils/shared/searchState';
 
 import { ChatBody, Message } from '@/types/chat';
@@ -124,6 +125,8 @@ const MessageContentSchema = z.union([
           .enum(['whisper', 'azureSpeech'])
           .optional()
           .catch(undefined),
+        // Speaker separation; anything but a real boolean is dropped (off).
+        separateSpeakers: z.boolean().optional().catch(undefined),
       }),
       z.object({
         type: z.literal('thinking'),
@@ -147,6 +150,53 @@ const GeneratedFileRefSchema = z.object({
   size_bytes: z.number().int().nonnegative().optional(),
 });
 
+/** Longest file name a translation reference may carry. */
+const TRANSLATION_FILENAME_MAX_CHARS = 255;
+/** Longest address or storage path a translation reference may carry. */
+const TRANSLATION_PATH_MAX_CHARS = 2048;
+/** Longest id, code, label or timestamp a translation reference may carry. */
+const TRANSLATION_LABEL_MAX_CHARS = 128;
+/** Longest Microsoft Graph id (they run to about 150 characters). */
+const TRANSLATION_GRAPH_ID_MAX_CHARS = 512;
+
+/** The fields a finished and a pending translation reference share. */
+const translationReferenceFields = {
+  jobId: z.string().max(TRANSLATION_LABEL_MAX_CHARS),
+  originalFilename: z.string().max(TRANSLATION_FILENAME_MAX_CHARS),
+  originalFileUrl: z.string().max(TRANSLATION_PATH_MAX_CHARS),
+  translatedFilename: z.string().max(TRANSLATION_FILENAME_MAX_CHARS),
+  targetLanguage: z.string().max(TRANSLATION_LABEL_MAX_CHARS),
+  targetLanguageName: z.string().max(TRANSLATION_LABEL_MAX_CHARS),
+  fileExtension: z.string().max(TRANSLATION_LABEL_MAX_CHARS),
+};
+
+/**
+ * The translation a `translate_document` tool call started or finished
+ * (DocumentTranslationResultReference). Display data for the card under
+ * the reply: the server never reads a file through it, so it is only
+ * bounded here. The pending shape is tried first; it alone has `async`.
+ */
+const DocumentTranslationResultSchema = z.union([
+  z.object({
+    ...translationReferenceFields,
+    async: z.literal(true),
+    submittedAt: z.string().max(TRANSLATION_LABEL_MAX_CHARS),
+  }),
+  // No `blobPath`: the storage path is the server's alone and is no longer
+  // put on a record. One still stored on an older record is dropped here
+  // like any unknown key, not rejected.
+  z.object({
+    ...translationReferenceFields,
+    expiresAt: z.string().max(TRANSLATION_LABEL_MAX_CHARS),
+    m365Source: z
+      .object({
+        driveId: z.string().max(TRANSLATION_GRAPH_ID_MAX_CHARS),
+        parentItemId: z.string().max(TRANSLATION_GRAPH_ID_MAX_CHARS),
+      })
+      .optional(),
+  }),
+]);
+
 /**
  * Persisted tool-call record on an assistant message. Kept to the fields
  * later turns act on (which files exist); tool arguments/output are display
@@ -166,6 +216,10 @@ const ToolCallRecordSchema = z
       .enum(['completed', 'failed', 'incomplete', 'in_progress'])
       .optional(),
     generated_files: z.array(GeneratedFileRefSchema).max(50).optional(),
+    // A malformed reference is dropped on its own: it must not cost the
+    // message its other records (the generated-file list above).
+    document_translation:
+      DocumentTranslationResultSchema.optional().catch(undefined),
   })
   .transform((record) =>
     record.name === SEARCH_STATE_RECORD_NAME
@@ -332,22 +386,104 @@ const ExtractionRequestSchema = z
     message: 'extraction must include at least one recipe or set autoMode=true',
   });
 
-const ActiveFileSchema = z.object({
-  id: z.string(),
-  url: urlOrDataUrl('Invalid file URL'),
-  originalFilename: z.string(),
-  addedAt: z.string(),
-  sourceMessageId: z.string(),
-  status: z.enum(['idle', 'processing', 'ready', 'error']),
-  lastUsedAt: z.string().optional(),
-  errorMessage: z.string().optional(),
-  pinned: z.boolean().optional(),
-  autoPinned: z.boolean().optional(),
-  processedContent: ActiveFileProcessedContentSchema.optional(),
-  mimeType: z.string().optional(),
-  sizeBytes: z.number().int().nonnegative().optional(),
-  sha256: z.string().optional(),
-});
+/** Longest file name kept from a client-sent file entry. */
+const MAX_FILENAME_CHARS = 255;
+
+/** Longest extension kept when a long name is cut (".docx", ".xliff"). */
+const MAX_KEPT_EXTENSION_CHARS = 16;
+
+/** The name used when nothing of a file's own name or address is usable. */
+const UNNAMED_FILE = 'file';
+
+/**
+ * Cuts a name to MAX_FILENAME_CHARS without losing its extension: the stem
+ * is shortened and the extension kept, because the extension is what
+ * decides how a file is treated (whether it can be translated, how it is
+ * read). Cut on whole characters, so no surrogate pair is split.
+ */
+const cutFilename = (name: string): string => {
+  if (name.length <= MAX_FILENAME_CHARS) return name;
+  const dot = name.lastIndexOf('.');
+  const extension =
+    dot > 0 && name.length - dot <= MAX_KEPT_EXTENSION_CHARS
+      ? name.slice(dot)
+      : '';
+  let stem = '';
+  for (const character of extension ? name.slice(0, dot) : name) {
+    if (stem.length + character.length + extension.length > MAX_FILENAME_CHARS)
+      break;
+    stem += character;
+  }
+  return stem + extension;
+};
+
+/**
+ * A client-sent file name brought within the bounds a message attachment's
+ * name must meet (isSafeFilename, MAX_FILENAME_CHARS): control characters
+ * and path separators are removed and the rest is cut to length, keeping
+ * the extension.
+ *
+ * Used where the name is required, so an odd one cannot be dropped the way
+ * the optional message field drops it, and rejecting it would refuse the
+ * whole chat request over a stored file's name.
+ *
+ * @returns The safe name; empty when no character of it could be kept.
+ */
+const toSafeFilename = (name: string): string =>
+  cutFilename(
+    Array.from(name)
+      .filter((character) => isSafeFilename(character))
+      .join(''),
+  );
+
+/**
+ * The name a file has at its address: the last path segment of its URL,
+ * made safe. For an active file whose own name had nothing usable in it.
+ *
+ * @returns The name, or UNNAMED_FILE when the URL gives none (a data URL,
+ *   an address without a path segment).
+ */
+const filenameFromUrl = (url: string): string => {
+  if (url.startsWith('data:')) return UNNAMED_FILE;
+  // Read from the text: stored files have app-relative addresses
+  // (/api/file/<name>), which the URL parser refuses without a base.
+  const path = url.split(/[?#]/, 1)[0];
+  let segment = path.split('/').filter(Boolean).pop() ?? '';
+  try {
+    segment = decodeURIComponent(segment);
+  } catch {
+    // A malformed escape: the segment is used as it is written.
+  }
+  return toSafeFilename(segment) || UNNAMED_FILE;
+};
+
+const ActiveFileSchema = z
+  .object({
+    id: z.string(),
+    url: urlOrDataUrl('Invalid file URL'),
+    // The name is repeated to the model (the active-file context, the
+    // translation tool's file list), so it gets the same bounds as a message
+    // attachment's name.
+    originalFilename: z.string().transform(toSafeFilename),
+    addedAt: z.string(),
+    sourceMessageId: z.string(),
+    status: z.enum(['idle', 'processing', 'ready', 'error']),
+    lastUsedAt: z.string().optional(),
+    errorMessage: z.string().optional(),
+    pinned: z.boolean().optional(),
+    autoPinned: z.boolean().optional(),
+    processedContent: ActiveFileProcessedContentSchema.optional(),
+    mimeType: z.string().optional(),
+    sizeBytes: z.number().int().nonnegative().optional(),
+    sha256: z.string().optional(),
+  })
+  // A name with nothing usable in it is replaced by the one at the file's
+  // address: the pipeline never sees an active file without a name.
+  .transform((file) =>
+    file.originalFilename
+      ? file
+      : { ...file, originalFilename: filenameFromUrl(file.url) },
+  );
 
 /**
  * Zod schema for the main chat request body.
@@ -567,6 +703,9 @@ const ChatBodySchema = z
                 { message: 'MCP server url must be https' },
               )
               .optional(),
+            // Template instance: keys and field values only; the server
+            // derives the URL (resolveTemplateInstance).
+            template: mcpTemplateReferenceSchema.optional(),
             authToken: z.string().max(8192).optional(), // OAuth access tokens (JWTs) can exceed 4KB
           })
           .strict(),

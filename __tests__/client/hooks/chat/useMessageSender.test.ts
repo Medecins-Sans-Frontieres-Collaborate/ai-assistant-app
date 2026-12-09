@@ -1,5 +1,7 @@
 import { useMessageSender } from '@/client/hooks/chat/useMessageSender';
 
+import { buildMessageContent } from '@/lib/utils/shared/chat/contentBuilder';
+
 import { Message, MessageType } from '@/types/chat';
 import { SearchMode } from '@/types/searchMode';
 
@@ -287,6 +289,76 @@ describe('useMessageSender', () => {
       await handleSend();
 
       expect(onSend).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('transcription options from the file tile', () => {
+    const recording = {
+      type: 'file_url' as const,
+      url: '/api/file/3f2c9a7e1b5d4c8fa6e0b1d2c3f4a5b6.mp4',
+      originalFilename: 'Weekly sync (2026-11-30).mp4',
+    };
+    const tile = {
+      name: 'Weekly sync (2026-11-30).mp4',
+      type: 'video/mp4',
+      previewUrl: '',
+      status: 'completed' as const,
+    };
+
+    it('sends separateSpeakers with the engine and language chosen on the tile', async () => {
+      const props = createDefaultProps({
+        submitType: 'FILE',
+        fileFieldValue: [recording],
+        filePreviews: [
+          {
+            ...tile,
+            transcriptionLanguage: 'en',
+            transcriptionEngine: 'azureSpeech',
+            separateSpeakers: true,
+          },
+        ],
+      });
+      await useMessageSender(props).handleSend();
+      expect(vi.mocked(buildMessageContent).mock.lastCall?.[3]).toEqual({
+        ...recording,
+        transcriptionLanguage: 'en',
+        transcriptionPrompt: undefined,
+        transcriptionEngine: 'azureSpeech',
+        separateSpeakers: true,
+      });
+    });
+
+    it('sends neither the option nor an engine for a suggestion the user did not act on', async () => {
+      // A Teams recording sent without opening the language select.
+      const props = createDefaultProps({
+        submitType: 'FILE',
+        fileFieldValue: [recording],
+        filePreviews: [{ ...tile, speakerSeparationSuggested: true }],
+      });
+      await useMessageSender(props).handleSend();
+      expect(vi.mocked(buildMessageContent).mock.lastCall?.[3]).toEqual({
+        ...recording,
+        transcriptionLanguage: undefined,
+        transcriptionPrompt: undefined,
+        transcriptionEngine: undefined,
+        separateSpeakers: undefined,
+      });
+      expect(
+        vi.mocked(buildMessageContent).mock.lastCall?.[3],
+      ).not.toHaveProperty('speakerSeparationSuggested');
+    });
+
+    it('sends no separateSpeakers when the tile has none', async () => {
+      const props = createDefaultProps({
+        submitType: 'FILE',
+        fileFieldValue: [recording],
+        filePreviews: [tile],
+      });
+      await useMessageSender(props).handleSend();
+      const sent = vi.mocked(buildMessageContent).mock.lastCall?.[3] as {
+        separateSpeakers?: boolean;
+      };
+      expect(sent.separateSpeakers).toBeUndefined();
     });
   });
 

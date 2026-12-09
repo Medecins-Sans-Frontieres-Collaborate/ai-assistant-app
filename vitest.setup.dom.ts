@@ -175,7 +175,16 @@ const mockMessages: Record<string, unknown> = {
       approveAllButton: 'Approve all',
       denyAllButton: 'Deny all',
       runToolTitle: 'Run <code>{tool}</code>?',
+      fullArgumentLabel: 'Full text of {argument}',
       runToolGeneric: 'Run this tool?',
+      translateDocumentTitle: 'Translate {file} into {language}?',
+      translateDocumentTitleNumbered:
+        'Translate attached file {number} into {language}?',
+      translateDocumentGeneric: 'Translate this file?',
+      translateDocumentNote:
+        'Translating a PDF or a presentation uses pages from your daily translation allowance. The translated file appears under the reply when it is ready.',
+      translateDocumentNoteNoPages:
+        'The translated file appears under the reply when it is ready.',
       viaService: 'via {service}',
       approveButton: 'Approve',
       approveOptionsLabel: 'Approve options',
@@ -821,7 +830,8 @@ const mockMessages: Record<string, unknown> = {
     invalidReference: 'Invalid document translation reference',
     pendingTitle: 'Translating {filename}…',
     pendingHint:
-      'PDF translations run in the background and can take a few minutes. You can keep working — this card updates when the document is ready, even after a reload.',
+      'This translation runs in the background and can take a few minutes. You can keep working. This card updates when the file is ready, even after a reload.',
+    translatingInto: 'Translating into {language}',
     asyncFailed: 'Document translation failed: {error}',
     jobNotFound:
       'the translation job is no longer available. Please try again.',
@@ -835,6 +845,20 @@ const mockMessages: Record<string, unknown> = {
     download: 'Download',
     downloading: 'Downloading…',
     expires: 'Available for {days} days',
+    preview: 'Preview',
+    textVersion: 'Text version (DOCX)',
+    saveToOneDrive: 'Save to OneDrive',
+    saveNextToOriginal: 'Save next to original',
+    cardLabel: 'Translation of {filename}',
+    statusPending:
+      'Translating {filename} into {language}. This can take a few minutes.',
+    statusReady: 'The translation of {filename} is ready to download.',
+    statusFailed: 'The translation of {filename} failed.',
+    failedTitle: '{filename} could not be translated',
+    failedJobNotFound:
+      'The translation job is no longer available. Ask for the translation again.',
+    failedNoDetail:
+      'The translation service gave no reason. You can ask for the translation again.',
   },
   connectors: {
     title: 'Connectors',
@@ -914,6 +938,8 @@ const mockMessages: Record<string, unknown> = {
     ownAppToggle: 'Use your own OAuth app',
     ownAppHint:
       'Register an OAuth app in your {name} account (your organization, workspace, or enterprise instance) with the callback URL below, then paste its credentials here. Leave this closed to use the built-in app.',
+    ownAppHintRequired:
+      'Register an OAuth app in your {name} account with the callback URL below, then paste its client ID here. Leave these boxes empty only if your administrator has already set one up for everyone.',
     ownAppCustomHint:
       'Optionally provide your own OAuth app credentials below; leave them blank to register automatically with the server.',
     ownAppInUse: 'Connected with your own OAuth app.',
@@ -931,6 +957,111 @@ const mockMessages: Record<string, unknown> = {
     oauthCustomHint:
       "You'll sign in with the server's provider in a pop-up window after saving.",
     saveAndSignIn: 'Save & sign in',
+    // Connector templates. Mirrors messages/en.json.
+    templateSelectLabel: 'Connector type',
+    templateCustomOption: 'Custom MCP server (enter an address)',
+    templateSurfaceLabel: 'What to connect',
+    templateSurfaceOption: '{surface} ({maturity})',
+    templateMaturity: {
+      ga: 'Generally available',
+      preview: 'Preview',
+      beta: 'Beta',
+    },
+    templateFieldRequired: '{field} is required',
+    templateFieldInvalid: '{field} is not in the expected format',
+    templateFieldTooLong: '{field} is too long',
+    templateRejected:
+      'These values could not be turned into a valid address. Check them and try again.',
+    templateAddressPreview: 'Connects to {url}',
+    templateScopesHint: 'Access scopes this option needs: {scopes}',
+    templateAcknowledgementRequired:
+      'Tick the box to confirm before you continue.',
+    templateFieldHostNotAllowed: '{field} must end in one of: {endings}',
+    templateFieldReserved:
+      '{field} is the address of “{surface}”. Choose that under “What to connect” instead.',
+    templateInstanceName: '{template} {surface}',
+    templateRowKind: '{template}: {surface}',
+    editServerNamed: 'Edit {name}',
+    disconnectNamed: 'Disconnect {name}',
+    tokenReenterNote:
+      'The saved token belongs to the previous address and is not used for this one. Enter the token for this address.',
+    oauthClientIdRequired:
+      'This connector needs a client ID from an app registered with the provider. Enter your own OAuth app below, or ask your administrator to set one up.',
+    ownAppRequiredHint:
+      'This provider does not register apps automatically, so sign-in needs the client ID of an app registered with the provider.',
+    templates: {
+      netsuite: {
+        accountIdLabel: 'NetSuite account ID',
+        accountIdHelp:
+          'As it appears in your NetSuite address, for example 1234567, or 1234567-sb1 for a sandbox.',
+        surfaceAll: 'All NetSuite tools',
+        description: 'Query and update NetSuite records.',
+        setupHint:
+          "Create an integration record in NetSuite with OAuth 2.0 enabled and this app's callback address (this site's address followed by /mcp-oauth-callback) as its redirect URI. NetSuite requires an exact match, trailing slash included. Paste the record's client ID and secret below. Users must sign in with a non-Administrator role.",
+      },
+      matomo: {
+        hostLabel: 'Matomo host',
+        hostHelp: 'The host name of your Matomo site, without https://.',
+        surfaceReports: 'Analytics reports',
+        description: 'Query Matomo analytics reports.',
+        setupHint:
+          'Enable the McpServer plugin in Matomo (bundled on Matomo Cloud, installed manually on-premise). Each user pastes their own auth token.',
+      },
+      databricks: {
+        description:
+          'Ask Genie about your Databricks data, run SQL, search an index or call a function.',
+        setupHint:
+          "Before anyone can sign in, a Databricks account admin must add an OAuth app connection in the account console (Settings, App connections). It needs this app's callback address, which is this site's address followed by /mcp-oauth-callback, and the access scopes shown below for what you connect. The console may not list every scope; one it does not list has to be set on the connection through the Databricks account API. Databricks does not register apps automatically, so sign-in needs the client ID of that connection. A new connection can take up to 30 minutes to work.",
+        notePermissions:
+          'Each person signs in as themselves, so their own Unity Catalog permissions decide what they can see and change.',
+        notePreviews:
+          'Options marked Preview or Beta only work once an admin has turned them on in Databricks.',
+        dataNotice:
+          'Results returned by the workspace are sent to the chat model.',
+        bearerNote:
+          'A Databricks personal access token is long-lived: it keeps working until it expires or is revoked. Signing in is safer. If you paste a token, give it a short lifetime.',
+        workspaceHostLabel: 'Workspace host',
+        workspaceHostHelp:
+          "The host name in your workspace's address. You can paste the whole address: everything but the host name is removed. Azure, AWS and Google Cloud workspaces are accepted.",
+        workspaceIdLabel: 'Workspace ID',
+        workspaceIdHelp:
+          "Optional. The number after o= in your workspace's address; on Azure it is also the number after adb- in the host name. Leave it blank if the address has no o=.",
+        genieAgentIdLabel: 'Genie agent ID',
+        genieAgentIdHelp:
+          'Open the Genie agent in Databricks and copy the ID from its Settings tab (formerly the space ID).',
+        catalogLabel: 'Catalog',
+        catalogHelp:
+          'The first part of the full name, for example main in main.tools.lookup_customer.',
+        schemaLabel: 'Schema',
+        indexLabel: 'Index name',
+        functionLabel: 'Function name',
+        serverPathLabel: 'Server path',
+        serverPathHelp:
+          "The part of the server's address after the workspace host, without a leading slash. For a service registered in Unity Gateway: ai-gateway/mcp-services/ followed by its three-part name. Genie, SQL and the other listed options have their own choice under What to connect.",
+        surfaceGenie: 'Genie',
+        surfaceGenieHelp:
+          'Ask questions in plain language across the workspace. People need EXECUTE on system.ai.genie_one_mcp.',
+        surfaceGenieAgent: 'One Genie agent',
+        surfaceGenieAgentHelp:
+          'Ask one curated Genie agent. It reads data and does not change it. A workspace admin must turn on Managed MCP Servers on the workspace Previews page.',
+        surfaceSql: 'SQL',
+        surfaceSqlHelp:
+          'Runs SQL statements on a SQL warehouse. An account admin must turn on the Enhanced Unity Gateway preview in the account console.',
+        surfaceAiSearch: 'AI Search index',
+        surfaceAiSearchHelp:
+          'Searches one AI Search index (formerly Vector Search). A workspace admin must turn on Managed MCP Servers on the workspace Previews page.',
+        surfaceFunction: 'Unity Catalog function',
+        surfaceFunctionHelp:
+          'Calls one function registered in Unity Catalog. A workspace admin must turn on Managed MCP Servers on the workspace Previews page.',
+        surfaceCustom: 'Another MCP server on the workspace',
+        surfaceCustomHelp:
+          'Your own MCP server at an address on the workspace host, such as a service registered in Unity Gateway. Sign-in asks for the ai-gateway scope. Servers hosted as Databricks Apps have their own address and cannot be connected here.',
+        sqlWarning:
+          "SQL statements can change or delete data unless the workspace blocks writes. They run on the workspace's SQL warehouse, at the workspace's cost. Each statement asks for your approval and is shown in full first, unless you choose to always approve the tool.",
+        sqlAcknowledgement:
+          "I understand that statements can change data and that they use the workspace's SQL warehouse.",
+      },
+    },
     oauthCallback: {
       title: 'Authorization complete',
       missingState: 'Nothing to authorize',
@@ -1284,7 +1415,7 @@ const mockMessages: Record<string, unknown> = {
     changePlaybackSpeed: 'Change playback speed',
   },
   variableModal: {
-    defaultPlaceholder: '{defaultValue} (default)',
+    default: 'Default:',
     cancel: 'Cancel',
     optionalSuffix: '(optional)',
     missing: 'Fill this in to use the prompt.',

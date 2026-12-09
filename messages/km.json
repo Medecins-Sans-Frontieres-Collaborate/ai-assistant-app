@@ -877,7 +877,8 @@
       "retryingModel": "ម៉ូដែលកំពុងរវល់ — កំពុងព្យាយាមម្តងទៀតក្នុងរយៈពេល {seconds} វិនាទី (ព្យាយាមលើកទី {attempt})…",
       "resumingResponse": "ការតភ្ជាប់ទៅម៉ូដែលបានផុត — កំពុងបន្តពីកន្លែងដែលបោះបង់…",
       "continuingResponse": "ចម្លើយឈានដល់កំណត់ប្រវែង — កំពុងបន្ត…",
-      "trimmingContext": "សំណេះសំណាលវែងពេកសម្រាប់ម៉ូដែល — កំពុងបកប្រែប្រវត្តិចាស់ចេញ និងព្យាយាមម្តងទៀត…"
+      "trimmingContext": "សំណេះសំណាលវែងពេកសម្រាប់ម៉ូដែល — កំពុងបកប្រែប្រវត្តិចាស់ចេញ និងព្យាយាមម្តងទៀត…",
+      "waitingForToolResult": "កំពុងរង់ចាំ {tool} លើ {service} ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "បានប្រើ {count, plural, one {# ឧបករណ៍} other {# ឧបករណ៍}}",
@@ -945,7 +946,13 @@
       "approveAllButton": "អនុញ្ញាតទាំងអស់",
       "denyAllButton": "បដិសេធទាំងអស់",
       "applySkillTitle": "អនុវត្តជំនាញ “{skill}”?",
-      "skillConsentNote": "អ្នកគ្រប់គ្រងបានកំណត់ឲ្យជំនាញនេះសួរដល់អ្នកមុនពាក់ព័ន្ធ។ ការអនុម័តនឹងផ្ទុកសេចក្តីណែនាំសម្រាប់ចម្លើយនេះតែមួយគត់។"
+      "skillConsentNote": "អ្នកគ្រប់គ្រងបានកំណត់ឲ្យជំនាញនេះសួរដល់អ្នកមុនពាក់ព័ន្ធ។ ការអនុម័តនឹងផ្ទុកសេចក្តីណែនាំសម្រាប់ចម្លើយនេះតែមួយគត់។",
+      "translateDocumentTitle": "បកប្រែ {file} ទៅជា {language}?",
+      "translateDocumentTitleNumbered": "បកប្រែឯកសារភ្ជាប់ {number} ទៅជា {language}?",
+      "translateDocumentGeneric": "បកប្រែឯកសារនេះ?",
+      "translateDocumentNote": "ការបកប្រែ PDF ឬឯកសារបង្ហាញ នឹងប្រើទំព័រពីកូតាការបកប្រែប្រចាំថ្ងៃរបស់អ្នក។ ឯកសារដែលបានបកប្រែនឹងបង្ហាញនៅក្រោមការឆ្លើយតប នៅពេលវារួចរាល់។",
+      "translateDocumentNoteNoPages": "ឯកសារដែលបានបកប្រែនឹងបង្ហាញនៅក្រោមការឆ្លើយតប នៅពេលវារួចរាល់។",
+      "fullArgumentLabel": "អត្ថបទពេញលេញនៃ {argument}"
     },
     "openImage": "បើក​រូបភាព",
     "copyMessage": "ចម្លង​សារ",
@@ -1063,7 +1070,8 @@
     "savingToOneDrive": "កំពុងរក្សាទុកទៅ OneDrive…",
     "savedToOneDrive": "បានរក្សាទុក {name} ទៅ OneDrive។",
     "saveForbidden": "អ្នកមិនមានសិទ្ធិក្នុងការសរសេរទៅថតនោះទេ។",
-    "saveToOneDriveFailed": "មិនអាចរក្សាទុកទៅ OneDrive បានទេ — សូមសាកល្បងម្តងទៀត។"
+    "saveToOneDriveFailed": "មិនអាចរក្សាទុកទៅ OneDrive បានទេ — សូមសាកល្បងម្តងទៀត។",
+    "speakerLabel": "អ្នកនិយាយ {number}"
   },
   "sidebar": {
     "collapseSidebar": "បង្រួមរបារចំហៀង",
@@ -2068,6 +2076,51 @@
       "name": "GPT-6.1 Sol",
       "description": "ជាការកើនឡើងពី GPT-6 Sol សម្រាប់ការងារដែលត្រូវការខ្ពស់លើកូដ ឯកសារ និងកម្មវិធី។ សមត្ថភាពប្រហាក់ Astra តែតម្លៃ tokens ទាបជាងច្រើន។",
       "tagline": "សមត្ថភាពជិត Astra តែថ្លៃទាប"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "កម្រិតស្រាល និងលឿននៃជំនាន់ GPT-6 របស់ OpenAI។ ល្អបំផុតសម្រាប់សំណួររហ័ស និងកិច្ចការសាមញ្ញៗ ដោយមានតម្លៃប្រហែលពាក់កណ្តាលនៃ GPT-5.6 Luna។",
+      "tagline": "GPT-6 ស្រាល និងលឿន"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "កម្រិតមានតុល្យភាពនៃជំនាន់ GPT-6 របស់ OpenAI។ ល្អសម្រាប់ការសរសេរ ការវិភាគ និងការសរសេរកូដប្រចាំថ្ងៃ ដោយមានតម្លៃពាក់កណ្តាលនៃ GPT-6.1 Sol។",
+      "tagline": "GPT-6 ប្រចាំថ្ងៃដែលមានតុល្យភាព"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "Sol ថ្មីបំផុត ដែលមានចំណេះដឹងទាន់សម័យជាង GPT-6.1 Sol ក្នុងតម្លៃដូចគ្នា។ សម្រាប់ការងារដែលត្រូវការខ្ពស់លើកូដ ឯកសារ និងកម្មវិធី។",
+      "tagline": "Sol ថ្មីបំផុត តម្លៃដដែល"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "ម៉ូដែលឈានមុខថ្មីបំផុតរបស់ OpenAI។ បង្កើតឡើងសម្រាប់ការងារពេញលេញពីដើមដល់ចប់ដែលត្រូវការខ្ពស់៖ ស្រាវជ្រាវស៊ីជម្រៅ ការវិភាគស្មុគស្មាញ វិស្វកម្មសូហ្វវែរ និងកិច្ចការវែងៗច្រើនជំហាន។ មានតម្លៃទាបជាង GPT-6 Astra។",
+      "tagline": "ម៉ូដែល GPT ឈានមុខថ្មីបំផុត តម្លៃទាបជាង"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Opus ថ្មីបំផុតរបស់ Anthropic។ ល្អឥតខ្ចោះសម្រាប់ការសរសេរវែងៗ ការស្រាវជ្រាវ ការសរសេរកូដ និងការវិភាគដោយប្រុងប្រយ័ត្ន ក្នុងតម្លៃទាបជាង Opus 5។ Thinking តែងតែបើកជានិច្ច។",
+      "tagline": "Opus ថ្មីបំផុត តម្លៃទាបជាង"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "Claude ដែលមានតុល្យភាពថ្មីបំផុត។ ខ្លាំងសម្រាប់ការសរសេរ ការវិភាគ និងការសរសេរកូដប្រចាំថ្ងៃ ជាមួយការឆ្លើយតបរហ័ស។",
+      "tagline": "Claude ដែលមានតុល្យភាពថ្មីបំផុត"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "Claude ដែលលឿនបំផុត ដោយមានតម្លៃត្រឹមមួយភាគដប់នៃ Haiku 4.5។ ល្អសម្រាប់កិច្ចការរហ័សៗ ដែលល្បឿនសំខាន់ជាងជម្រៅ។",
+      "tagline": "Claude លឿន និងតម្លៃទាប"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "ម៉ូដែលដែលមានសមត្ថភាពខ្លាំងបំផុតរបស់ Anthropic សម្រាប់កិច្ចការវែកញែក ការស្រាវជ្រាវ និងការសរសេរកូដដែលពិបាកបំផុត ដោយមានតម្លៃទាបជាង Fable 5.1។ Thinking តែងតែបើកជានិច្ច ដូច្នេះរាល់ការប្រាស្រ័យនីមួយៗមានតម្លៃថ្លៃជាង Opus។",
+      "tagline": "ម៉ូដែល frontier របស់ Anthropic"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "ម៉ូដែលធំជាងរបស់ Moonshot AI សម្រាប់កិច្ចការបែប agentic ដែលពិបាកជាង ការសរសេរកូដ និងឯកសារវែងៗ។ មានតម្លៃប្រហែលពីរដងកន្លះនៃ Kimi K2.6។",
+      "tagline": "Kimi ធំជាងសម្រាប់ការងារពិបាកជាង"
     }
   },
   "searchMode": {
@@ -2502,7 +2555,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (សាកល្បង)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (គាំទ្រ​ដោយផ្ទាល់)"
+    "engineAzureSpeechNative": "Azure Speech (គាំទ្រ​ដោយផ្ទាល់)",
+    "separateSpeakersLabel": "បំបែកអ្នកនិយាយ",
+    "separateSpeakersLanguageHint": "សូមជ្រើសរើសភាសានៃការថតខាងលើ។ អាចបំបែកអ្នកនិយាយបាន លុះត្រាតែបានកំណត់វា។",
+    "speakersNotSeparatedTitle": "មិនបានបំបែកអ្នកនិយាយ",
+    "speakersNotSeparatedWarning": "មិនអាចបំបែកអ្នកនិយាយបានទេ ដូច្នេះការថតនេះត្រូវបានបម្លែងជាអត្ថបទដោយគ្មានស្លាកអ្នកនិយាយ។",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "ការថតនេះត្រូវបានបម្លែងជាអត្ថបទដោយគ្មានស្លាកអ្នកនិយាយ ព្រោះមិនបានជ្រើសរើសភាសានៃការថត។ ដើម្បីទទួលបានស្លាកអ្នកនិយាយ សូមជ្រើសរើសភាសា ហើយផ្ញើការថតម្តងទៀត។ ការផ្ញើម្តងទៀតនឹងរាប់បញ្ចូលក្នុងកូតាការបម្លែងជាអត្ថបទរបស់អ្នកជាលើកទីពីរ។",
+      "unsupportedLanguage": "ការថតនេះត្រូវបានបម្លែងជាអត្ថបទដោយគ្មានស្លាកអ្នកនិយាយ ព្រោះមុខងារបំបែកអ្នកនិយាយមិនមានសម្រាប់ភាសានេះទេ។ ការផ្ញើម្តងទៀតនឹងមិនផ្លាស់ប្តូរអ្វីទេ។",
+      "notConfigured": "ការថតនេះត្រូវបានបម្លែងជាអត្ថបទដោយគ្មានស្លាកអ្នកនិយាយ ព្រោះមុខងារបំបែកអ្នកនិយាយមិនទាន់បានកំណត់នៅលើ server នេះទេ។ ការផ្ញើម្តងទៀតនឹងមិនផ្លាស់ប្តូរអ្វីទេ។",
+      "tooLarge": "ការថតនេះត្រូវបានបម្លែងជាអត្ថបទដោយគ្មានស្លាកអ្នកនិយាយ ព្រោះឯកសារធំពេកលើសដែនកំណត់ទំហំសម្រាប់ការបំបែកអ្នកនិយាយ។ ដើម្បីទទួលបានស្លាកអ្នកនិយាយ សូមផ្ញើផ្នែកខ្លីជាងនៃការថត។ វានឹងរាប់បញ្ចូលក្នុងកូតាការបម្លែងជាអត្ថបទរបស់អ្នកម្តងទៀត។",
+      "tooLong": "ការថតនេះត្រូវបានបម្លែងជាអត្ថបទដោយគ្មានស្លាកអ្នកនិយាយ ព្រោះវាវែងពេកសម្រាប់ការបំបែកអ្នកនិយាយ។ ដើម្បីទទួលបានស្លាកអ្នកនិយាយ សូមផ្ញើផ្នែកខ្លីជាងនៃការថត។ វានឹងរាប់បញ្ចូលក្នុងកូតាការបម្លែងជាអត្ថបទរបស់អ្នកម្តងទៀត។",
+      "serviceFailed": "ការថតនេះត្រូវបានបម្លែងជាអត្ថបទដោយគ្មានស្លាកអ្នកនិយាយ ព្រោះសេវាបំបែកអ្នកនិយាយមិនអាចដំណើរការវាបាន។ ការផ្ញើម្តងទៀតនៅពេលក្រោយអាចដំណើរការបាន ហើយនឹងរាប់បញ្ចូលក្នុងកូតាការបម្លែងជាអត្ថបទរបស់អ្នកជាលើកទីពីរ។"
+    }
   },
   "documentTranslation": {
     "title": "បកប្បភាសាឯកសារ",
@@ -2543,7 +2608,7 @@
     "unofficialLanguageWarning": "ភាសានេះមិនត្រូវបានគាំទ្រផ្លូវការទេ។ គុណភាពការប្រែមិនទាន់ធានា។ សូមឲ្យអ្នកស្ទាត់ភាសា ឬអ្នកដើមជាតិពិនិត្យមើលលទ្ធផលមុននឹងចែករំលែក។",
     "translationSubmitted": "បានចាប់ផ្ដើមបកប្រែ—ឯកសារ PDF នឹងដំណើរការក្រោយប​ង្រែ។",
     "pendingTitle": "កំពុងបកប្រែ {filename}…",
-    "pendingHint": "ការបកប្រែ PDF កំពុងដំណើរការក្រោយខ្នង ហើយអាចចំណាយពេលបន្តិច។ អ្នកអាចបន្តធ្វើការបាន សន្លឹកនេះនឹងបច្ចុប្បន្នភាពនៅពេលឯកសារច្បាស់រួច—even បន្ទាប់ពី Reload។",
+    "pendingHint": "ការបកប្រែនេះដំណើរការនៅផ្ទៃខាងក្រោយ ហើយអាចចំណាយពេលពីរបីនាទី។ អ្នកអាចបន្តការងាររបស់អ្នកបាន។ កាតនេះនឹងធ្វើបច្ចុប្បន្នភាពនៅពេលឯកសាររួចរាល់ សូម្បីតែបន្ទាប់ពីផ្ទុកឡើងវិញក៏ដោយ។",
     "asyncFailed": "បកប្រែឯកសារប្រាក់ខាត: {error}",
     "jobNotFound": "ការងារបកប្រែមិនមានទៀតទេ។ សូមសាកល្បងម្តងទៀត។",
     "retryPolling": "ពិនិត្យឡើងវិញ",
@@ -2559,7 +2624,15 @@
     "saveForbidden": "អ្នកមិនមានសិទ្ធិក្នុងការសរសេរទៅថតនោះទេ — សូមជ្រើសថតផ្សេងទៀតជាមួយ “រក្សាទុកទៅ OneDrive”។",
     "saveToOneDriveFailed": "មិនអាចរក្សាទុកទៅ OneDrive បានទេ — សូមសាកល្បងម្តងទៀត។",
     "textVersion": "ជាប្រភេទអត្ថបទ (DOCX)",
-    "textVersionHint": "ឯកសារ Word ដែលេខងាយកែប្រែបាន មានអត្ថបទបកប្រែ ទំព័រដើមមួយមានមួយទំព័រ។ ផែនការដើមនៃឯកសារបកប្រែត្រូវបានរក្សាទុកដដែល។"
+    "textVersionHint": "ឯកសារ Word ដែលេខងាយកែប្រែបាន មានអត្ថបទបកប្រែ ទំព័រដើមមួយមានមួយទំព័រ។ ផែនការដើមនៃឯកសារបកប្រែត្រូវបានរក្សាទុកដដែល។",
+    "translatingInto": "កំពុងបកប្រែទៅជា {language}",
+    "cardLabel": "ការបកប្រែរបស់ {filename}",
+    "statusPending": "កំពុងបកប្រែ {filename} ទៅជា {language}។ វាអាចចំណាយពេលពីរបីនាទី។",
+    "statusReady": "ការបកប្រែរបស់ {filename} រួចរាល់សម្រាប់ទាញយក។",
+    "statusFailed": "ការបកប្រែរបស់ {filename} បានបរាជ័យ។",
+    "failedTitle": "មិនអាចបកប្រែ {filename} បានទេ",
+    "failedJobNotFound": "ការងារបកប្រែលែងមានទៀតហើយ។ សូមស្នើសុំការបកប្រែម្តងទៀត។",
+    "failedNoDetail": "សេវាបកប្រែមិនបានផ្តល់មូលហេតុទេ។ អ្នកអាចស្នើសុំការបកប្រែម្តងទៀត។"
   },
   "agentsTab": {
     "organizationAgents": {
@@ -2629,7 +2702,7 @@
     "contactUs": "សូមទាក់ទងយើងភ្លាមៗ ប្រសិនបើអ្នកកំពុងមានបញ្ហាភាពឯកជន៖"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (លំនាំដើម)",
+    "default": "លំនាំដើម៖",
     "cancel": "បោះបង់",
     "optionalSuffix": "(ស្រេចចិត្ត)",
     "missing": "បំពេញវាដើម្បីប្រើប្រអប់បញ្ចូលនេះ។",
@@ -5163,7 +5236,84 @@
     "filterPlaceholder": "ស្វែងរក connectors",
     "noMatches": "គ្មាន connectors ដែលត្រូវនឹង “{query}”។",
     "enabledLabel": "បានបើក",
-    "enabledToggle": "បើក {name}"
+    "enabledToggle": "បើក {name}",
+    "templateSelectLabel": "ប្រភេទ Connector",
+    "templateCustomOption": "MCP server ផ្ទាល់ខ្លួន (បញ្ចូលអាសយដ្ឋាន)",
+    "templateSurfaceLabel": "អ្វីដែលត្រូវតភ្ជាប់",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "អាចប្រើបានជាទូទៅ",
+      "preview": "មើលជាមុន",
+      "beta": "បេតា"
+    },
+    "templateFieldRequired": "ត្រូវបំពេញ {field}",
+    "templateFieldInvalid": "{field} មិនស្ថិតក្នុងទម្រង់ដែលរំពឹងទុកទេ",
+    "templateFieldTooLong": "{field} វែងពេក",
+    "templateRejected": "មិនអាចបម្លែងតម្លៃទាំងនេះទៅជាអាសយដ្ឋានត្រឹមត្រូវបានទេ។ សូមពិនិត្យវា ហើយសាកល្បងម្តងទៀត។",
+    "templateAddressPreview": "តភ្ជាប់ទៅ {url}",
+    "templateScopesHint": "Access scopes ដែលជម្រើសនេះត្រូវការ៖ {scopes}",
+    "templateAcknowledgementRequired": "សូមធីកប្រអប់ដើម្បីបញ្ជាក់ មុនពេលបន្ត។",
+    "templateFieldHostNotAllowed": "{field} ត្រូវតែបញ្ចប់ដោយមួយក្នុងចំណោម៖ {endings}",
+    "templateFieldReserved": "{field} គឺជាអាសយដ្ឋានរបស់ “{surface}”។ សូមជ្រើសរើសវានៅក្រោម “អ្វីដែលត្រូវតភ្ជាប់” ជំនួសវិញ។",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "កែសម្រួល {name}",
+    "disconnectNamed": "ផ្តាច់ការតភ្ជាប់ {name}",
+    "tokenReenterNote": "token ដែលបានរក្សាទុកជាកម្មសិទ្ធិរបស់អាសយដ្ឋានមុន ហើយមិនត្រូវបានប្រើសម្រាប់អាសយដ្ឋាននេះទេ។ សូមបញ្ចូល token សម្រាប់អាសយដ្ឋាននេះ។",
+    "oauthClientIdRequired": "Connector នេះត្រូវការ client ID ពី app មួយដែលបានចុះឈ្មោះជាមួយអ្នកផ្តល់សេវា។ សូមបញ្ចូល OAuth app របស់អ្នកខាងក្រោម ឬស្នើឱ្យអ្នកគ្រប់គ្រងរបស់អ្នករៀបចំមួយ។",
+    "ownAppRequiredHint": "អ្នកផ្តល់សេវានេះមិនចុះឈ្មោះ app ដោយស្វ័យប្រវត្តិទេ ដូច្នេះការចូលត្រូវការ client ID របស់ app មួយដែលបានចុះឈ្មោះជាមួយអ្នកផ្តល់សេវា។",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "NetSuite account ID",
+        "accountIdHelp": "ដូចដែលវាបង្ហាញក្នុងអាសយដ្ឋាន NetSuite របស់អ្នក ឧទាហរណ៍ 1234567 ឬ 1234567-sb1 សម្រាប់ sandbox។",
+        "surfaceAll": "ឧបករណ៍ NetSuite ទាំងអស់",
+        "description": "សាកសួរ និងធ្វើបច្ចុប្បន្នភាពកំណត់ត្រា NetSuite។",
+        "setupHint": "បង្កើត integration record មួយក្នុង NetSuite ដោយបើក OAuth 2.0 ហើយកំណត់ callback address របស់ app នេះ (អាសយដ្ឋានរបស់ site នេះ បន្តដោយ /mcp-oauth-callback) ជា redirect URI របស់វា។ NetSuite ទាមទារឱ្យត្រូវគ្នាពិតប្រាកដ រួមទាំងសញ្ញា slash នៅខាងចុងផងដែរ។ បិទភ្ជាប់ client ID និង secret របស់ record នោះនៅខាងក្រោម។ អ្នកប្រើត្រូវចូលដោយប្រើតួនាទីដែលមិនមែនជា Administrator។"
+      },
+      "matomo": {
+        "hostLabel": "Matomo host",
+        "hostHelp": "ឈ្មោះ host នៃ site Matomo របស់អ្នក ដោយគ្មាន https://។",
+        "surfaceReports": "របាយការណ៍វិភាគ",
+        "description": "សាកសួររបាយការណ៍វិភាគ Matomo។",
+        "setupHint": "បើក plugin McpServer ក្នុង Matomo (មានរួចជាស្រេចនៅលើ Matomo Cloud ហើយត្រូវដំឡើងដោយដៃសម្រាប់ on-premise)។ អ្នកប្រើម្នាក់ៗបិទភ្ជាប់ auth token របស់ខ្លួនឯង។"
+      },
+      "databricks": {
+        "description": "សួរ Genie អំពីទិន្នន័យ Databricks របស់អ្នក ដំណើរការ SQL ស្វែងរក index ឬហៅ function មួយ។",
+        "setupHint": "មុនពេលនរណាម្នាក់អាចចូលបាន អ្នកគ្រប់គ្រងគណនី Databricks ត្រូវបន្ថែម OAuth app connection មួយនៅក្នុង account console (Settings, App connections)។ វាត្រូវការ callback address របស់ app នេះ គឺអាសយដ្ឋានរបស់ site នេះ បន្តដោយ /mcp-oauth-callback និង access scopes ដែលបង្ហាញខាងក្រោមសម្រាប់អ្វីដែលអ្នកតភ្ជាប់។ console ប្រហែលជាមិនបង្ហាញគ្រប់ scope ទាំងអស់ទេ; scope មួយដែលវាមិនបង្ហាញ ត្រូវកំណត់លើ connection តាមរយៈ Databricks account API។ Databricks មិនចុះឈ្មោះ app ដោយស្វ័យប្រវត្តិទេ ដូច្នេះការចូលត្រូវការ client ID របស់ connection នោះ។ connection ថ្មីមួយអាចចំណាយពេលរហូតដល់ 30 នាទីដើម្បីដំណើរការ។",
+        "notePermissions": "មនុស្សម្នាក់ៗចូលដោយគណនីរបស់ខ្លួន ដូច្នេះសិទ្ធិ Unity Catalog ផ្ទាល់ខ្លួនរបស់ពួកគេជាអ្នកកំណត់ថាពួកគេអាចមើល និងកែប្រែអ្វីបានខ្លះ។",
+        "notePreviews": "ជម្រើសដែលបានសម្គាល់ថា Preview ឬ Beta នឹងដំណើរការបានតែបន្ទាប់ពីអ្នកគ្រប់គ្រងបានបើកវានៅក្នុង Databricks ប៉ុណ្ណោះ។",
+        "dataNotice": "លទ្ធផលដែល workspace ត្រឡប់មកវិញ នឹងត្រូវផ្ញើទៅម៉ូដែលជជែក។",
+        "bearerNote": "Databricks personal access token មានសុពលភាពយូរ៖ វានៅតែដំណើរការរហូតដល់វាផុតកំណត់ ឬត្រូវបានដកហូត។ ការចូលមានសុវត្ថិភាពជាង។ ប្រសិនបើអ្នកបិទភ្ជាប់ token សូមកំណត់អាយុកាលឱ្យខ្លី។",
+        "workspaceHostLabel": "Workspace host",
+        "workspaceHostHelp": "ឈ្មោះ host នៅក្នុងអាសយដ្ឋាន workspace របស់អ្នក។ អ្នកអាចបិទភ្ជាប់អាសយដ្ឋានទាំងមូលបាន៖ អ្វីៗទាំងអស់ក្រៅពីឈ្មោះ host នឹងត្រូវបានដកចេញ។ Azure, AWS និង Google Cloud workspaces ត្រូវបានគាំទ្រ។",
+        "workspaceIdLabel": "Workspace ID",
+        "workspaceIdHelp": "ស្រេចចិត្ត។ លេខបន្ទាប់ពី o= ក្នុងអាសយដ្ឋាន workspace របស់អ្នក; នៅលើ Azure វាក៏ជាលេខបន្ទាប់ពី adb- ក្នុងឈ្មោះ host ផងដែរ។ ទុកវាទទេ ប្រសិនបើអាសយដ្ឋានមិនមាន o=។",
+        "genieAgentIdLabel": "Genie agent ID",
+        "genieAgentIdHelp": "បើក Genie agent ក្នុង Databricks ហើយចម្លង ID ពីផ្ទាំង Settings របស់វា (ពីមុនហៅថា space ID)។",
+        "catalogLabel": "Catalog",
+        "catalogHelp": "ផ្នែកដំបូងនៃឈ្មោះពេញ ឧទាហរណ៍ main ក្នុង main.tools.lookup_customer។",
+        "schemaLabel": "Schema",
+        "indexLabel": "ឈ្មោះលិបិក្រម",
+        "functionLabel": "ឈ្មោះមុខងារ",
+        "serverPathLabel": "ផ្លូវម៉ាស៊ីនមេ",
+        "serverPathHelp": "ផ្នែកនៃអាសយដ្ឋានម៉ាស៊ីនមេបន្ទាប់ពី workspace host ដោយមិនមានសញ្ញា slash នៅខាងមុខ។ សម្រាប់សេវាកម្មដែលបានចុះឈ្មោះក្នុង Unity Gateway: ai-gateway/mcp-services/ បន្ទាប់ដោយឈ្មោះបីផ្នែករបស់វា។ Genie, SQL និងជម្រើសផ្សេងទៀតដែលបានរាយបញ្ជី មានជម្រើសផ្ទាល់ខ្លួនរបស់វាក្រោម What to connect។",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "សួរសំណួរជាភាសាធម្មតាទូទាំង workspace។ អ្នកប្រើត្រូវមានសិទ្ធិ EXECUTE លើ system.ai.genie_one_mcp។",
+        "surfaceGenieAgent": "ភ្នាក់ងារ Genie មួយ",
+        "surfaceGenieAgentHelp": "សួរភ្នាក់ងារ Genie ដែលបានរៀបចំជាមុនមួយ។ វាអានទិន្នន័យ ហើយមិនកែប្រែវាទេ។ អ្នកគ្រប់គ្រង workspace ត្រូវបើក Managed MCP Servers នៅលើទំព័រ Previews របស់ workspace។",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "ដំណើរការសេចក្តីថ្លែង SQL លើ SQL warehouse មួយ។ អ្នកគ្រប់គ្រងគណនីត្រូវបើក Enhanced Unity Gateway preview ក្នុង account console។",
+        "surfaceAiSearch": "លិបិក្រម AI Search",
+        "surfaceAiSearchHelp": "ស្វែងរកលិបិក្រម AI Search មួយ (ពីមុនហៅថា Vector Search)។ អ្នកគ្រប់គ្រង workspace ត្រូវបើក Managed MCP Servers នៅលើទំព័រ Previews របស់ workspace។",
+        "surfaceFunction": "មុខងារ Unity Catalog",
+        "surfaceFunctionHelp": "ហៅមុខងារមួយដែលបានចុះឈ្មោះក្នុង Unity Catalog។ អ្នកគ្រប់គ្រង workspace ត្រូវបើក Managed MCP Servers នៅលើទំព័រ Previews របស់ workspace។",
+        "surfaceCustom": "ម៉ាស៊ីនមេ MCP ផ្សេងទៀតនៅលើ workspace",
+        "surfaceCustomHelp": "ម៉ាស៊ីនមេ MCP ផ្ទាល់ខ្លួនរបស់អ្នកនៅអាសយដ្ឋានមួយលើ workspace host ដូចជាសេវាកម្មដែលបានចុះឈ្មោះក្នុង Unity Gateway។ ការចូលប្រើស្នើឱ្យមាន scope ai-gateway។ ម៉ាស៊ីនមេដែលបង្ហោះជា Databricks Apps មានអាសយដ្ឋានផ្ទាល់ខ្លួនរបស់វា ហើយមិនអាចតភ្ជាប់នៅទីនេះបានទេ។",
+        "sqlWarning": "សេចក្តីថ្លែង SQL អាចកែប្រែ ឬលុបទិន្នន័យបាន លុះត្រាតែ workspace ទប់ស្កាត់ការសរសេរ។ វាដំណើរការលើ SQL warehouse របស់ workspace ដោយចំណាយរបស់ workspace។ សេចក្តីថ្លែងនីមួយៗស្នើការយល់ព្រមពីអ្នក ហើយត្រូវបានបង្ហាញពេញលេញជាមុន លុះត្រាតែអ្នកជ្រើសរើសឱ្យយល់ព្រមឧបករណ៍នេះជានិច្ច។",
+        "sqlAcknowledgement": "ខ្ញុំយល់ថា សេចក្តីថ្លែងអាចកែប្រែទិន្នន័យបាន ហើយវាប្រើ SQL warehouse របស់ workspace។"
+      }
+    },
+    "ownAppHintRequired": "ចុះឈ្មោះ OAuth app មួយនៅក្នុងគណនី {name} របស់អ្នកដោយប្រើ callback URL ខាងក្រោម បន្ទាប់មកបិទភ្ជាប់ client ID របស់វានៅទីនេះ។ ទុកប្រអប់ទាំងនេះឲ្យទទេបានតែប៉ុណ្ណោះ ប្រសិនបើអ្នកគ្រប់គ្រងរបស់អ្នកបានកំណត់វារួចហើយសម្រាប់អ្នកទាំងអស់គ្នា។"
   },
   "modelSources": {
     "connectButtonShort": "ភ្ជាប់ប្រភពម៉ូឌែល",
@@ -6414,7 +6564,8 @@
       "m365MailDeepScansPerDay": "ស្កេនដ៏ជ្រៅអ៊ីមែលក្នុងមួយថ្ងៃ",
       "m365DigestRunsPerDay": "ចំនួនដើររបាយការណ៍ប្រចាំថ្ងៃក្នុងមួយថ្ងៃ",
       "translationPagesPerDay": "ចំនួនទំព័របកប្រែឯកសារក្នុងមួយថ្ងៃ",
-      "ocrPagesPerDay": "ចំនួនទំព័រ OCR ក្នុងមួយថ្ងៃ"
+      "ocrPagesPerDay": "ចំនួនទំព័រ OCR ក្នុងមួយថ្ងៃ",
+      "mcpToolCallsPerDay": "ការហៅឧបករណ៍តភ្ជាប់ក្នុងមួយថ្ងៃ"
     },
     "valueModeLabel": "ប្រភេទដែនកំណត់",
     "valueAmountLabel": "ចំនួនដែនកំណត់",
@@ -6498,7 +6649,8 @@
       "m365MailDeepScansPerDay": "ការវិភាគសំបុត្រសរុប (digest, deep search, commitments) ប្រចាំថ្ងៃ។ ស្វែងរកម្តង គិតជា១ថវិកា។",
       "m365DigestRunsPerDay": "Microsoft 365 ដំណើរការរបាយការណ៍ប្រចាំថ្ងៃក្នុងមួយថ្ងៃ។ ដំណើរការមួយមានការអានជាច្រើនលើ Graph និងក៏មានការហៅ analysis-model ពីរដងផងដែរ។ មុខងារជ្រើសរយៈពេលអាចស្នើប្រើឡើងវិញបានសមស្រួល ដូចនេះតម្លៃលំនាំដើមសល់តិច។",
       "translationPagesPerDay": "ចំនួនទំព័រ PDF ដែលដាក់ស្នើសុំបកប្រែឯកសារនៅក្នុងមួយថ្ងៃ។",
-      "ocrPagesPerDay": "ចំនួនទំព័រ PDF អានដោយពន្លែ OCR (ទទួលស្គាល់អត្ថបទសម្រាប់ឯកសារស្កែន) ក្នុងមួយថ្ងៃ។"
+      "ocrPagesPerDay": "ចំនួនទំព័រ PDF អានដោយពន្លែ OCR (ទទួលស្គាល់អត្ថបទសម្រាប់ឯកសារស្កែន) ក្នុងមួយថ្ងៃ។",
+      "mcpToolCallsPerDay": "ការហៅទៅឧបករណ៍តភ្ជាប់ក្នុងមួយថ្ងៃ នៅទូទាំងឧបករណ៍តភ្ជាប់ទាំងអស់។ ការហៅដែលរង់ចាំលទ្ធផលរបស់ខ្លួនត្រូវរាប់ម្តង។ លើសកំណត់ ឧបករណ៍នឹងត្រឡប់លទ្ធផល “សូមព្យាយាមម្តងទៀតនៅថ្ងៃស្អែក” ជំនួសឱ្យការធ្វើឱ្យការជជែកបរាជ័យ។"
     },
     "scopeFamily": "គ្រួសារ",
     "scopeModel": "ម៉ូដែល",

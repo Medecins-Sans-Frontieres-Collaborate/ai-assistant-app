@@ -816,7 +816,8 @@
       "retryingModel": "Model zajęty — ponowna próba za {seconds}s (podejście {attempt})…",
       "resumingResponse": "Połączenie z modelem zostało przerwane — wznawiam odpowiedź…",
       "continuingResponse": "Odpowiedź przekroczyła limit długości — kontynuuję…",
-      "trimmingContext": "Rozmowa jest zbyt długa dla modelu — usuwam starszą historię i ponawiam próbę…"
+      "trimmingContext": "Rozmowa jest zbyt długa dla modelu — usuwam starszą historię i ponawiam próbę…",
+      "waitingForToolResult": "Oczekiwanie na {tool} w {service} ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "Użyto {count, plural, one {# narzędzie} few {# narzędzia} many {# narzędzi} other {# narzędzi}}",
@@ -884,7 +885,13 @@
       "approveAllButton": "Zatwierdź wszystkie",
       "denyAllButton": "Odmów wszystkim",
       "applySkillTitle": "Zastosować umiejętność „{skill}”?",
-      "skillConsentNote": "Administrator ustawił tę umiejętność tak, by wymagała zgody przed użyciem. Zatwierdzenie załaduje jej wskazówki tylko dla tej odpowiedzi."
+      "skillConsentNote": "Administrator ustawił tę umiejętność tak, by wymagała zgody przed użyciem. Zatwierdzenie załaduje jej wskazówki tylko dla tej odpowiedzi.",
+      "translateDocumentTitle": "Przetłumaczyć {file} na {language}?",
+      "translateDocumentTitleNumbered": "Przetłumaczyć załączony plik {number} na {language}?",
+      "translateDocumentGeneric": "Przetłumaczyć ten plik?",
+      "translateDocumentNote": "Tłumaczenie pliku PDF lub prezentacji wykorzystuje strony z Twojego dziennego limitu tłumaczeń. Przetłumaczony plik pojawi się pod odpowiedzią, gdy będzie gotowy.",
+      "translateDocumentNoteNoPages": "Przetłumaczony plik pojawi się pod odpowiedzią, gdy będzie gotowy.",
+      "fullArgumentLabel": "Pełny tekst {argument}"
     },
     "openImage": "Otwórz obraz",
     "copyMessage": "Kopiuj wiadomość",
@@ -1548,7 +1555,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (eksperymentalne)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (natywna obsługa)"
+    "engineAzureSpeechNative": "Azure Speech (natywna obsługa)",
+    "separateSpeakersLabel": "Rozdziel mówców",
+    "separateSpeakersLanguageHint": "Wybierz powyżej język nagrania. Rozdzielenie mówców jest możliwe tylko wtedy, gdy jest ustawiony.",
+    "speakersNotSeparatedTitle": "Mówcy nie zostali rozdzieleni",
+    "speakersNotSeparatedWarning": "Nie udało się rozdzielić mówców, więc to nagranie zostało przepisane bez etykiet mówców.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "To nagranie zostało przepisane bez etykiet mówców, ponieważ nie wybrano języka nagrania. Aby otrzymać etykiety mówców, wybierz język i wyślij nagranie ponownie. Ponowne wysłanie ponownie wykorzysta Twój limit transkrypcji.",
+      "unsupportedLanguage": "To nagranie zostało przepisane bez etykiet mówców, ponieważ rozdzielanie mówców nie jest dostępne dla tego języka. Ponowne wysłanie niczego nie zmieni.",
+      "notConfigured": "To nagranie zostało przepisane bez etykiet mówców, ponieważ rozdzielanie mówców nie jest skonfigurowane na tym serwerze. Ponowne wysłanie niczego nie zmieni.",
+      "tooLarge": "To nagranie zostało przepisane bez etykiet mówców, ponieważ plik przekracza limit rozmiaru dla rozdzielania mówców. Aby otrzymać etykiety mówców, wyślij krótszy fragment nagrania. To ponownie wykorzysta Twój limit transkrypcji.",
+      "tooLong": "To nagranie zostało przepisane bez etykiet mówców, ponieważ jest zbyt długie do rozdzielania mówców. Aby otrzymać etykiety mówców, wyślij krótszy fragment nagrania. To ponownie wykorzysta Twój limit transkrypcji.",
+      "serviceFailed": "To nagranie zostało przepisane bez etykiet mówców, ponieważ usługa rozdzielania mówców nie mogła go przetworzyć. Ponowne wysłanie później może zadziałać, ale ponownie wykorzysta Twój limit transkrypcji."
+    }
   },
   "importBackupParseError": "Nie udało się przetworzyć pliku kopii zapasowej. Upewnij się, że jest to poprawny plik JSON.",
   "emptyState": {
@@ -2066,6 +2085,51 @@
       "name": "GPT-6.1 Sol",
       "description": "Ulepszona wersja GPT-6 Sol do wymagających zadań z kodem, dokumentami i aplikacjami. Zbliżona wydajność do Astra za ułamek ceny tokenów.",
       "tagline": "Wydajność zbliżona do Astra, znacznie niższy koszt"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "Lekka, szybka wersja modeli GPT-6 od OpenAI. Najlepsza do szybkich pytań i prostych zadań, za około połowę kosztu GPT-5.6 Luna.",
+      "tagline": "Lekki, szybki GPT-6"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "Zrównoważona wersja modeli GPT-6 od OpenAI. Dobra do codziennego pisania, analizy i programowania przy koszcie o połowę niższym niż GPT-6.1 Sol.",
+      "tagline": "Zrównoważony GPT-6 do codziennych zadań"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "Najnowszy Sol, z bardziej aktualną wiedzą niż GPT-6.1 Sol w tej samej cenie. Do wymagającej pracy z kodem, dokumentami i aplikacjami.",
+      "tagline": "Najnowszy Sol, ta sama cena"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "Najnowszy flagowy model OpenAI. Stworzony do wymagającej pracy end-to-end: pogłębionych badań, złożonej analizy, inżynierii oprogramowania i długich, wieloetapowych zadań. Kosztuje mniej niż GPT-6 Astra.",
+      "tagline": "Najnowszy flagowy GPT, niższy koszt"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Najnowszy Opus od Anthropic. Doskonały do długiego pisania, badań, programowania i uważnej analizy, przy niższym koszcie niż Opus 5. Myślenie jest zawsze włączone.",
+      "tagline": "Najnowszy Opus, niższy koszt"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "Najnowszy zrównoważony Claude. Świetnie sprawdza się w codziennym pisaniu, analizie i programowaniu, zapewniając szybkie odpowiedzi.",
+      "tagline": "Najnowszy zrównoważony Claude"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "Najszybszy Claude, za jedną dziesiątą kosztu Haiku 4.5. Dobry do szybkich zadań, w których szybkość ma większe znaczenie niż głębia.",
+      "tagline": "Szybki Claude w niskiej cenie"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Najbardziej zaawansowany model Anthropic, do najtrudniejszych zadań z zakresu rozumowania, badań i programowania, przy niższym koszcie niż Fable 5.1. Myślenie jest zawsze włączone, więc każda tura kosztuje więcej niż w Opus.",
+      "tagline": "Model frontier od Anthropic"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Większy model od Moonshot AI, do trudniejszych zadań agentowych, programowania i długich dokumentów. Kosztuje około dwa i pół raza więcej niż Kimi K2.6.",
+      "tagline": "Większy Kimi do trudniejszych zadań"
     }
   },
   "searchMode": {
@@ -2335,7 +2399,8 @@
     "savingToOneDrive": "Zapisywanie na OneDrive…",
     "savedToOneDrive": "Zapisano {name} na OneDrive.",
     "saveForbidden": "Nie masz uprawnień do zapisu w tym folderze.",
-    "saveToOneDriveFailed": "Nie udało się zapisać na OneDrive — spróbuj ponownie."
+    "saveToOneDriveFailed": "Nie udało się zapisać na OneDrive — spróbuj ponownie.",
+    "speakerLabel": "Mówca {number}"
   },
   "userMessage": {
     "open": "Otwórz",
@@ -2545,7 +2610,7 @@
     "unofficialLanguageWarning": "Ten język nie jest oficjalnie wspierany. Jakość tłumaczenia nie została zweryfikowana. Przed udostępnieniem prosimy o weryfikację wyniku przez osobę biegłą lub native speakera.",
     "translationSubmitted": "Tłumaczenie rozpoczęte — pliki PDF są przetwarzane w tle.",
     "pendingTitle": "Tłumaczenie {filename}…",
-    "pendingHint": "Tłumaczenia PDF są uruchamiane w tle i mogą potrwać kilka minut. Możesz pracować dalej — ta karta zaktualizuje się, gdy dokument będzie gotowy, nawet po odświeżeniu strony.",
+    "pendingHint": "To tłumaczenie działa w tle i może potrwać kilka minut. Możesz kontynuować pracę. Ta karta zaktualizuje się, gdy plik będzie gotowy, nawet po odświeżeniu.",
     "asyncFailed": "Błąd tłumaczenia dokumentu: {error}",
     "jobNotFound": "zadanie tłumaczenia nie jest już dostępne. Proszę spróbować ponownie.",
     "retryPolling": "Sprawdź ponownie",
@@ -2561,7 +2626,15 @@
     "saveForbidden": "Nie masz uprawnień do zapisu w tym folderze — wybierz inny przy użyciu „Zapisz na OneDrive”.",
     "saveToOneDriveFailed": "Nie udało się zapisać na OneDrive — spróbuj ponownie.",
     "textVersion": "Wersja tekstowa (DOCX)",
-    "textVersionHint": "Edytowalny plik Word z przetłumaczonym tekstem, jedna strona na stronę źródłową. Sam przetłumaczony plik zachowuje oryginalny układ."
+    "textVersionHint": "Edytowalny plik Word z przetłumaczonym tekstem, jedna strona na stronę źródłową. Sam przetłumaczony plik zachowuje oryginalny układ.",
+    "translatingInto": "Tłumaczenie na {language}",
+    "cardLabel": "Tłumaczenie pliku {filename}",
+    "statusPending": "Trwa tłumaczenie pliku {filename} na {language}. To może potrwać kilka minut.",
+    "statusReady": "Tłumaczenie pliku {filename} jest gotowe do pobrania.",
+    "statusFailed": "Tłumaczenie pliku {filename} nie powiodło się.",
+    "failedTitle": "Nie udało się przetłumaczyć pliku {filename}",
+    "failedJobNotFound": "Zadanie tłumaczenia nie jest już dostępne. Poproś o tłumaczenie ponownie.",
+    "failedNoDetail": "Usługa tłumaczenia nie podała przyczyny. Możesz poprosić o tłumaczenie ponownie."
   },
   "terms": {
     "officialLanguages": "Wersja oficjalna:",
@@ -2645,7 +2718,7 @@
     "contactUs": "Skontaktuj się z nami natychmiast, jeśli masz obawy dotyczące prywatności:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (domyślne)",
+    "default": "Domyślne:",
     "cancel": "Anuluj",
     "optionalSuffix": "(opcjonalne)",
     "missing": "Wypełnij to, aby użyć promptu.",
@@ -5179,7 +5252,84 @@
     "filterPlaceholder": "Wyszukaj konektory",
     "noMatches": "Brak konektorów pasujących do „{query}”.",
     "enabledLabel": "Włączone",
-    "enabledToggle": "Włącz {name}"
+    "enabledToggle": "Włącz {name}",
+    "templateSelectLabel": "Typ konektora",
+    "templateCustomOption": "Niestandardowy serwer MCP (wprowadź adres)",
+    "templateSurfaceLabel": "Co połączyć",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "Ogólnie dostępne",
+      "preview": "Wersja zapoznawcza",
+      "beta": "Beta"
+    },
+    "templateFieldRequired": "Pole {field} jest wymagane",
+    "templateFieldInvalid": "Pole {field} ma nieprawidłowy format",
+    "templateFieldTooLong": "Pole {field} jest za długie",
+    "templateRejected": "Nie udało się przekształcić tych wartości w prawidłowy adres. Sprawdź je i spróbuj ponownie.",
+    "templateAddressPreview": "Łączy z {url}",
+    "templateScopesHint": "Zakresy dostępu wymagane przez tę opcję: {scopes}",
+    "templateAcknowledgementRequired": "Zaznacz pole, aby potwierdzić przed kontynuowaniem.",
+    "templateFieldHostNotAllowed": "Pole {field} musi kończyć się jednym z: {endings}",
+    "templateFieldReserved": "Pole {field} to adres „{surface}”. Zamiast tego wybierz go w sekcji „Co połączyć”.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "Edytuj {name}",
+    "disconnectNamed": "Odłącz {name}",
+    "tokenReenterNote": "Zapisany token należy do poprzedniego adresu i nie jest używany dla tego adresu. Wprowadź token dla tego adresu.",
+    "oauthClientIdRequired": "Ten konektor wymaga client ID z aplikacji zarejestrowanej u dostawcy. Wprowadź poniżej własną aplikację OAuth lub poproś administratora o jej skonfigurowanie.",
+    "ownAppRequiredHint": "Ten dostawca nie rejestruje aplikacji automatycznie, więc logowanie wymaga client ID aplikacji zarejestrowanej u dostawcy.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "ID konta NetSuite",
+        "accountIdHelp": "Tak jak widnieje w adresie NetSuite, na przykład 1234567 lub 1234567-sb1 dla środowiska sandbox.",
+        "surfaceAll": "Wszystkie narzędzia NetSuite",
+        "description": "Wyszukuj i aktualizuj rekordy NetSuite.",
+        "setupHint": "Utwórz rekord integracji w NetSuite z włączonym OAuth 2.0 i adresem callback tej aplikacji (adres tej witryny z dopiskiem /mcp-oauth-callback) jako redirect URI. NetSuite wymaga dokładnego dopasowania, łącznie z ukośnikiem na końcu. Wklej poniżej client ID i secret rekordu. Użytkownicy muszą logować się rolą inną niż Administrator."
+      },
+      "matomo": {
+        "hostLabel": "Host Matomo",
+        "hostHelp": "Nazwa hosta Twojej witryny Matomo, bez https://.",
+        "surfaceReports": "Raporty analityczne",
+        "description": "Wyszukuj raporty analityczne Matomo.",
+        "setupHint": "Włącz w Matomo wtyczkę McpServer (w pakiecie w Matomo Cloud, instalowana ręcznie on-premise). Każdy użytkownik wkleja własny token uwierzytelniający."
+      },
+      "databricks": {
+        "description": "Pytaj Genie o dane Databricks, uruchamiaj SQL, przeszukuj indeks lub wywołuj funkcję.",
+        "setupHint": "Zanim ktokolwiek będzie mógł się zalogować, administrator konta Databricks musi dodać połączenie aplikacji OAuth w konsoli konta (Settings, App connections). Musi ono zawierać adres callback tej aplikacji, czyli adres tej witryny z dopiskiem /mcp-oauth-callback, oraz zakresy dostępu pokazane poniżej dla wybranego połączenia. Konsola może nie wyświetlać wszystkich zakresów; jeden z niewyświetlanych trzeba ustawić w połączeniu przez Databricks account API. Databricks nie rejestruje aplikacji automatycznie, więc logowanie wymaga client ID tego połączenia. Nowe połączenie może zacząć działać dopiero po upływie do 30 minut.",
+        "notePermissions": "Każda osoba loguje się jako ona sama, więc o tym, co może zobaczyć i zmienić, decydują jej własne uprawnienia Unity Catalog.",
+        "notePreviews": "Opcje oznaczone jako Wersja zapoznawcza lub Beta działają dopiero wtedy, gdy administrator włączy je w Databricks.",
+        "dataNotice": "Wyniki zwrócone przez workspace są wysyłane do modelu czatu.",
+        "bearerNote": "Token dostępu osobistego Databricks jest długotrwały: działa, dopóki nie wygaśnie lub nie zostanie unieważniony. Logowanie jest bezpieczniejsze. Jeśli wklejasz token, ustaw mu krótki czas ważności.",
+        "workspaceHostLabel": "Host workspace",
+        "workspaceHostHelp": "Nazwa hosta w adresie workspace. Możesz wkleić cały adres: wszystko poza nazwą hosta zostanie usunięte. Obsługiwane są workspace w Azure, AWS i Google Cloud.",
+        "workspaceIdLabel": "ID workspace",
+        "workspaceIdHelp": "Opcjonalne. Numer po o= w adresie workspace; w Azure jest to także numer po adb- w nazwie hosta. Pozostaw puste, jeśli adres nie zawiera o=.",
+        "genieAgentIdLabel": "ID agenta Genie",
+        "genieAgentIdHelp": "Otwórz agenta Genie w Databricks i skopiuj ID z karty Settings (dawniej space ID).",
+        "catalogLabel": "Katalog",
+        "catalogHelp": "Pierwsza część pełnej nazwy, na przykład main w main.tools.lookup_customer.",
+        "schemaLabel": "Schemat",
+        "indexLabel": "Nazwa indeksu",
+        "functionLabel": "Nazwa funkcji",
+        "serverPathLabel": "Ścieżka serwera",
+        "serverPathHelp": "Część adresu serwera po hoście workspace, bez początkowego ukośnika. Dla usługi zarejestrowanej w Unity Gateway: ai-gateway/mcp-services/ i dalej jej trzyczęściowa nazwa. Genie, SQL i pozostałe wymienione opcje mają własny wybór w sekcji Co połączyć.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Zadawaj pytania w prostym języku w całym workspace. Użytkownicy muszą mieć uprawnienie EXECUTE do system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "Jeden agent Genie",
+        "surfaceGenieAgentHelp": "Zadawaj pytania jednemu wyselekcjonowanemu agentowi Genie. Odczytuje dane i ich nie zmienia. Administrator workspace musi włączyć Managed MCP Servers na stronie Previews workspace.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "Uruchamia instrukcje SQL w hurtowni SQL. Administrator konta musi włączyć podgląd Enhanced Unity Gateway w konsoli konta.",
+        "surfaceAiSearch": "Indeks AI Search",
+        "surfaceAiSearchHelp": "Przeszukuje jeden indeks AI Search (dawniej Vector Search). Administrator workspace musi włączyć Managed MCP Servers na stronie Previews workspace.",
+        "surfaceFunction": "Funkcja Unity Catalog",
+        "surfaceFunctionHelp": "Wywołuje jedną funkcję zarejestrowaną w Unity Catalog. Administrator workspace musi włączyć Managed MCP Servers na stronie Previews workspace.",
+        "surfaceCustom": "Inny serwer MCP w workspace",
+        "surfaceCustomHelp": "Twój własny serwer MCP pod adresem na hoście workspace, na przykład usługa zarejestrowana w Unity Gateway. Logowanie wymaga zakresu ai-gateway. Serwery hostowane jako Databricks Apps mają własny adres i nie można ich tutaj podłączyć.",
+        "sqlWarning": "Instrukcje SQL mogą zmieniać lub usuwać dane, chyba że workspace blokuje zapisy. Są uruchamiane w hurtowni SQL workspace, na koszt workspace. Każda instrukcja wymaga Twojej akceptacji i jest najpierw wyświetlana w całości, chyba że wybierzesz zawsze zatwierdzanie narzędzia.",
+        "sqlAcknowledgement": "Rozumiem, że instrukcje mogą zmieniać dane i że korzystają z hurtowni SQL workspace."
+      }
+    },
+    "ownAppHintRequired": "Zarejestruj aplikację OAuth na swoim koncie {name}, używając poniższego adresu URL wywołania zwrotnego, a następnie wklej tutaj jej client ID. Pozostaw te pola puste tylko wtedy, gdy administrator już skonfigurował je dla wszystkich."
   },
   "modelSources": {
     "connectButtonShort": "Połącz źródło modelu",
@@ -6430,7 +6580,8 @@
       "m365MailDeepScansPerDay": "Głębokie skanowanie wiadomości dziennie",
       "m365DigestRunsPerDay": "Dzienne uruchomienia podsumowań",
       "translationPagesPerDay": "Strony tłumaczenia dokumentów na dzień",
-      "ocrPagesPerDay": "Strony OCR na dzień"
+      "ocrPagesPerDay": "Strony OCR na dzień",
+      "mcpToolCallsPerDay": "Wywołania narzędzi konektorów na dzień"
     },
     "valueModeLabel": "Typ limitu",
     "valueAmountLabel": "Wartość limitu",
@@ -6514,7 +6665,8 @@
       "m365MailDeepScansPerDay": "Złożone analizy poczty (streszczenia, głębokie wyszukiwanie, zobowiązania) dziennie. Każde skanowanie to jedna jednostka budżetowa bez względu na liczbę wewnętrznych odczytów.",
       "m365DigestRunsPerDay": "Liczba dziennych uruchomień podsumowania Microsoft 365. Jedno uruchomienie to kilkadziesiąt odczytów Graph oraz dwa wywołania modeli analitycznych; wybór okresu pozwala łatwo ponawiać zadania, dlatego domyślny limit jest niski.",
       "translationPagesPerDay": "Strony PDF przesłane do tłumaczenia dokumentów dziennie.",
-      "ocrPagesPerDay": "Strony PDF odczytane za pomocą OCR (rozpoznawanie tekstu w zeskanowanych dokumentach) na dzień."
+      "ocrPagesPerDay": "Strony PDF odczytane za pomocą OCR (rozpoznawanie tekstu w zeskanowanych dokumentach) na dzień.",
+      "mcpToolCallsPerDay": "Wywołania narzędzi konektorów na dzień we wszystkich konektorach. Wywołanie, które czeka na własny wynik, liczy się raz. Po przekroczeniu limitu narzędzia zwracają wynik „spróbuj ponownie jutro” zamiast przerywać czat."
     },
     "scopeFamily": "Rodzina",
     "scopeModel": "Model",

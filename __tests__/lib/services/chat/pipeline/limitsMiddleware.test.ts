@@ -177,6 +177,94 @@ describe('createLimitsMiddleware — continuation metering', () => {
     expect(checkTokenBudget).not.toHaveBeenCalled();
   });
 
+  /**
+   * Whole-file translation and skills are servers the SERVER adds; the
+   * browser never lists them. Approving a PDF translation with no connector
+   * switched on used to be metered as a second message, because only the
+   * client-sent list was counted.
+   */
+  describe('a resume served only by a server-derived built-in', () => {
+    const translationCall = (id: string) => ({
+      id,
+      serverId: 'builtin-translation',
+      toolName: 'translate_document',
+      argumentsJson: '{"file":"Contract.pdf","language":"French"}',
+    });
+
+    it.each([
+      ['no connector list at all', undefined],
+      ['an empty connector list', []],
+    ])(
+      'does not meter an approved translation with %s',
+      async (_label, mcpServers) => {
+        const call = translationCall('toolu_01TranslateContract');
+        await createLimitsMiddleware(
+          context({
+            mcpLoopRound: 1,
+            mcpServers,
+            mcpPendingToolCalls: [
+              {
+                ...call,
+                continuationToken: mintContinuationToken('oid-1', call.id)!,
+              },
+            ],
+          }),
+        );
+        expect(reserve).not.toHaveBeenCalled();
+        expect(checkTokenBudget).not.toHaveBeenCalled();
+        expect(recordModelUsage).not.toHaveBeenCalled();
+      },
+    );
+
+    it('does not meter an approved skill load with no connector', async () => {
+      const id = 'toolu_01LoadSkill';
+      await createLimitsMiddleware(
+        context({
+          mcpLoopRound: 1,
+          mcpPendingToolCalls: [
+            {
+              id,
+              serverId: 'builtin-skills',
+              toolName: 'load_skill',
+              argumentsJson: '{"id":"brand-voice"}',
+              continuationToken: mintContinuationToken('oid-1', id)!,
+            },
+          ],
+        }),
+      );
+      expect(reserve).not.toHaveBeenCalled();
+    });
+
+    it('still meters it when the token is missing', async () => {
+      await createLimitsMiddleware(
+        context({
+          mcpLoopRound: 1,
+          mcpPendingToolCalls: [translationCall('toolu_01TranslateContract')],
+        }),
+      );
+      expect(reserve).toHaveBeenCalledTimes(1);
+    });
+
+    it('still meters a signed call that names a server nobody serves', async () => {
+      const id = 'toolu_01Unknown';
+      await createLimitsMiddleware(
+        context({
+          mcpLoopRound: 1,
+          mcpPendingToolCalls: [
+            {
+              id,
+              serverId: 'github',
+              toolName: 'search',
+              argumentsJson: '{}',
+              continuationToken: mintContinuationToken('oid-1', id)!,
+            },
+          ],
+        }),
+      );
+      expect(reserve).toHaveBeenCalledTimes(1);
+    });
+  });
+
   it('always meters round 0', async () => {
     await createLimitsMiddleware(context({ mcpLoopRound: 0 }));
     expect(reserve).toHaveBeenCalledTimes(1);

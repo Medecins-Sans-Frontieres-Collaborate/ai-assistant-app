@@ -93,6 +93,16 @@ export interface ToolCallRecordPayload {
    * the existing file route serves. Additive; other tool records lack it.
    */
   generated_files?: GeneratedFileRef[];
+  /**
+   * The translation a `translate_document` call started or finished: the
+   * finished reference (download ready) or the pending one (`async: true`,
+   * polled through /api/document-translation/status/{jobId}). The chat
+   * renders its card from this. Additive; other tool records lack it, and
+   * so does a failed call. The browser replaces a pending reference in its
+   * stored record with the finished one, or with the failure it observed
+   * (`failed: true`), once the job ends.
+   */
+  document_translation?: import('@/types/documentTranslation').DocumentTranslationCardReference;
 }
 
 /**

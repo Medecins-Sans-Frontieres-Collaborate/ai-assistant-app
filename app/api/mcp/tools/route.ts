@@ -17,6 +17,7 @@ import {
   successResponse,
   unauthorizedResponse,
 } from '@/lib/utils/server/api/apiResponse';
+import { mcpTemplateReferenceSchema } from '@/lib/utils/shared/mcp/templateReferenceSchema';
 
 import { auth } from '@/auth';
 import { env } from '@/config/environment';
@@ -46,6 +47,9 @@ const requestSchema = z
         catalogKey: z.string().max(64).optional(),
         connectorId: z.string().max(64).optional(),
         url: z.string().max(2048).optional(),
+        // Template instance: keys and field values only; the server derives
+        // the URL, the OAuth endpoints and the scopes.
+        template: mcpTemplateReferenceSchema.optional(),
         authToken: z.string().max(8192).optional(), // OAuth access tokens (JWTs) can exceed 4KB
       })
       .strict(),
@@ -102,7 +106,9 @@ export async function POST(request: NextRequest) {
     return badRequestResponse(
       'MCP server config was rejected',
       isCustom
-        ? 'The URL must be a public https address'
+        ? server.template !== undefined
+          ? 'The values entered are not valid for this connector'
+          : 'The URL must be a public https address'
         : server.connectorId !== undefined
           ? // Deliberately not distinguished from "unknown": telling a user
             // which connector ids exist but are barred from them leaks the

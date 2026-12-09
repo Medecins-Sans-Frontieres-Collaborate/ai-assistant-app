@@ -819,7 +819,8 @@
       "retryingModel": "Modellen är upptagen — försöker igen om {seconds}s (försök {attempt})…",
       "resumingResponse": "Anslutningen till modellen bröts — återupptar där det slutade…",
       "continuingResponse": "Svaret nådde längdgränsen — fortsätter…",
-      "trimmingContext": "Konversationen är för lång för modellen — klipper äldre historik och försöker igen…"
+      "trimmingContext": "Konversationen är för lång för modellen — klipper äldre historik och försöker igen…",
+      "waitingForToolResult": "Väntar på {tool} på {service} ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "Använt {count, plural, one {# verktyg} other {# verktyg}}",
@@ -887,7 +888,13 @@
       "approveAllButton": "Godkänn alla",
       "denyAllButton": "Avvisa alla",
       "applySkillTitle": "Använd färdigheten ”{skill}”?",
-      "skillConsentNote": "En administratör har ställt in att denna färdighet ska fråga innan den används. Godkännande laddar dess vägledning endast för detta svar."
+      "skillConsentNote": "En administratör har ställt in att denna färdighet ska fråga innan den används. Godkännande laddar dess vägledning endast för detta svar.",
+      "translateDocumentTitle": "Översätt {file} till {language}?",
+      "translateDocumentTitleNumbered": "Översätt bifogad fil {number} till {language}?",
+      "translateDocumentGeneric": "Översätt den här filen?",
+      "translateDocumentNote": "Att översätta en PDF eller en presentation använder sidor från din dagliga översättningskvot. Den översatta filen visas under svaret när den är klar.",
+      "translateDocumentNoteNoPages": "Den översatta filen visas under svaret när den är klar.",
+      "fullArgumentLabel": "Fullständig text för {argument}"
     },
     "openImage": "Öppna bild",
     "copyMessage": "Kopiera meddelande",
@@ -1914,6 +1921,51 @@
       "name": "GPT-6.1 Sol",
       "description": "En uppgradering till GPT-6 Sol för krävande arbete inom kod, dokument och applikationer. Närmar sig Astras kapacitet till en bråkdel av tokenpriset.",
       "tagline": "Nästan Astra-kapacitet, mycket lägre kostnad"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "Det lätta, snabba alternativet i OpenAI:s GPT-6-generation. Bäst för snabba frågor och enkla uppgifter, till ungefär halva kostnaden jämfört med GPT-5.6 Luna.",
+      "tagline": "Lätt, snabb GPT-6"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "Det balanserade alternativet i OpenAI:s GPT-6-generation. Bra för vardagligt skrivande, analys och kodning till halva kostnaden jämfört med GPT-6.1 Sol.",
+      "tagline": "Balanserad GPT-6 för vardagen"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "Den nyaste Sol, med nyare kunskap än GPT-6.1 Sol till samma pris. För krävande arbete inom kod, dokument och applikationer.",
+      "tagline": "Nyaste Sol, samma pris"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "OpenAI:s nyaste flaggskeppsmodell. Byggd för krävande arbete från början till slut: djup research, komplex analys, mjukvaruutveckling och långa uppgifter i flera steg. Kostar mindre än GPT-6 Astra.",
+      "tagline": "Nyaste GPT-flaggskeppet, lägre kostnad"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Anthropics nyaste Opus. Utmärkt för långt skrivande, research, kodning och noggrann analys, till en lägre kostnad än Opus 5. Tänkande är alltid aktiverat.",
+      "tagline": "Nyaste Opus, lägre kostnad"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "Den nyaste balanserade Claude. Stark för vardagligt skrivande, analys och kodning med snabba svar.",
+      "tagline": "Nyaste balanserade Claude"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "Den snabbaste Claude, till en tiondel av kostnaden jämfört med Haiku 4.5. Bra för snabba uppgifter där hastighet är viktigare än djup.",
+      "tagline": "Snabb Claude till låg kostnad"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Anthropics mest kapabla modell, för de svåraste uppgifterna inom resonemang, research och kodning, till en lägre kostnad än Fable 5.1. Tänkande är alltid aktiverat, så varje tur kostar mer än Opus.",
+      "tagline": "Anthropics frontier-modell"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Moonshot AI:s större modell, för svårare agentiska uppgifter, kodning och långa dokument. Kostar ungefär två och en halv gånger så mycket som Kimi K2.6.",
+      "tagline": "Större Kimi för svårare arbete"
     }
   },
   "searchMode": {
@@ -2107,7 +2159,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (experimentell)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (inbyggt stöd)"
+    "engineAzureSpeechNative": "Azure Speech (inbyggt stöd)",
+    "separateSpeakersLabel": "Separera talare",
+    "separateSpeakersLanguageHint": "Välj inspelningsspråk ovan. Talare kan bara separeras när det är inställt.",
+    "speakersNotSeparatedTitle": "Talare inte separerade",
+    "speakersNotSeparatedWarning": "Talarna kunde inte separeras, så den här inspelningen transkriberades utan talaretiketter.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "Den här inspelningen transkriberades utan talaretiketter eftersom inget inspelningsspråk valdes. För att få talaretiketter väljer du språk och skickar inspelningen igen. Att skicka den igen räknas mot din transkriberingskvot en andra gång.",
+      "unsupportedLanguage": "Den här inspelningen transkriberades utan talaretiketter eftersom talarseparering inte är tillgänglig för dess språk. Att skicka den igen kommer inte att ändra detta.",
+      "notConfigured": "Den här inspelningen transkriberades utan talaretiketter eftersom talarseparering inte är konfigurerad på den här servern. Att skicka den igen kommer inte att ändra detta.",
+      "tooLarge": "Den här inspelningen transkriberades utan talaretiketter eftersom filen överskrider storleksgränsen för talarseparering. För att få talaretiketter skickar du en kortare del av inspelningen. Det räknas mot din transkriberingskvot igen.",
+      "tooLong": "Den här inspelningen transkriberades utan talaretiketter eftersom den är för lång för talarseparering. För att få talaretiketter skickar du en kortare del av inspelningen. Det räknas mot din transkriberingskvot igen.",
+      "serviceFailed": "Den här inspelningen transkriberades utan talaretiketter eftersom tjänsten för talarseparering inte kunde bearbeta den. Att skicka den igen senare kan fungera och räknas mot din transkriberingskvot en andra gång."
+    }
   },
   "migration": {
     "status": {
@@ -2335,7 +2399,8 @@
     "savingToOneDrive": "Sparar till OneDrive…",
     "savedToOneDrive": "Sparade {name} till OneDrive.",
     "saveForbidden": "Du har inte behörighet att skriva till den mappen.",
-    "saveToOneDriveFailed": "Det gick inte att spara till OneDrive — försök igen."
+    "saveToOneDriveFailed": "Det gick inte att spara till OneDrive — försök igen.",
+    "speakerLabel": "Talare {number}"
   },
   "userMessage": {
     "open": "Öppna",
@@ -2545,7 +2610,7 @@
     "unofficialLanguageWarning": "Detta språk stöds inte officiellt. Kvaliteten på översättningen har inte verifierats. Låt resultatet granskas av en flytande eller infödd talare innan det delas.",
     "translationSubmitted": "Översättning påbörjad — PDF:er behandlas i bakgrunden.",
     "pendingTitle": "Översätter {filename}…",
-    "pendingHint": "PDF-översättningar körs i bakgrunden och kan ta några minuter. Du kan fortsätta arbeta — kortet uppdateras när dokumentet är klart, även efter att du uppdaterat sidan.",
+    "pendingHint": "Den här översättningen körs i bakgrunden och kan ta några minuter. Du kan fortsätta arbeta. Det här kortet uppdateras när filen är klar, även efter att sidan har laddats om.",
     "asyncFailed": "Dokumentöversättningen misslyckades: {error}",
     "jobNotFound": "översättningsjobbet är inte längre tillgängligt. Försök igen.",
     "retryPolling": "Kontrollera igen",
@@ -2561,7 +2626,15 @@
     "saveForbidden": "Du har inte behörighet att skriva till den mappen — välj en annan med ”Spara till OneDrive”.",
     "saveToOneDriveFailed": "Det gick inte att spara till OneDrive — försök igen.",
     "textVersion": "Textversion (DOCX)",
-    "textVersionHint": "En redigerbar Word-fil med den översatta texten, en sida per källsida. Den översatta filen behåller ursprungslayouten."
+    "textVersionHint": "En redigerbar Word-fil med den översatta texten, en sida per källsida. Den översatta filen behåller ursprungslayouten.",
+    "translatingInto": "Översätter till {language}",
+    "cardLabel": "Översättning av {filename}",
+    "statusPending": "Översätter {filename} till {language}. Det kan ta några minuter.",
+    "statusReady": "Översättningen av {filename} är klar att ladda ner.",
+    "statusFailed": "Översättningen av {filename} misslyckades.",
+    "failedTitle": "{filename} kunde inte översättas",
+    "failedJobNotFound": "Översättningsjobbet är inte längre tillgängligt. Be om översättningen igen.",
+    "failedNoDetail": "Översättningstjänsten angav ingen orsak. Du kan be om översättningen igen."
   },
   "terms": {
     "officialLanguages": "Officiell version:",
@@ -2645,7 +2718,7 @@
     "contactUs": "Kontakta oss omedelbart om du har integritetsfrågor:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (standard)",
+    "default": "Standard:",
     "cancel": "Avbryt",
     "optionalSuffix": "(valfritt)",
     "missing": "Fyll i detta för att använda prompten.",
@@ -5179,7 +5252,84 @@
     "filterPlaceholder": "Sök connectorer",
     "noMatches": "Inga connectorer matchar “{query}”.",
     "enabledLabel": "Aktiverad",
-    "enabledToggle": "Aktivera {name}"
+    "enabledToggle": "Aktivera {name}",
+    "templateSelectLabel": "Anslutningstyp",
+    "templateCustomOption": "Anpassad MCP-server (ange en adress)",
+    "templateSurfaceLabel": "Vad som ska anslutas",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "Allmänt tillgänglig",
+      "preview": "Förhandsvisning",
+      "beta": "Beta"
+    },
+    "templateFieldRequired": "{field} krävs",
+    "templateFieldInvalid": "{field} har inte det förväntade formatet",
+    "templateFieldTooLong": "{field} är för långt",
+    "templateRejected": "Dessa värden kunde inte omvandlas till en giltig adress. Kontrollera dem och försök igen.",
+    "templateAddressPreview": "Ansluter till {url}",
+    "templateScopesHint": "Åtkomstomfång som det här alternativet behöver: {scopes}",
+    "templateAcknowledgementRequired": "Kryssa i rutan för att bekräfta innan du fortsätter.",
+    "templateFieldHostNotAllowed": "{field} måste sluta med något av följande: {endings}",
+    "templateFieldReserved": "{field} är adressen till “{surface}”. Välj det under “Vad som ska anslutas” i stället.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "Redigera {name}",
+    "disconnectNamed": "Koppla från {name}",
+    "tokenReenterNote": "Den sparade tokenen hör till den tidigare adressen och används inte för den här. Ange tokenen för den här adressen.",
+    "oauthClientIdRequired": "Den här anslutningen behöver ett client ID från en app som är registrerad hos leverantören. Ange din egen OAuth-app nedan, eller be din administratör att konfigurera en.",
+    "ownAppRequiredHint": "Den här leverantören registrerar inte appar automatiskt, så inloggning kräver client ID för en app som är registrerad hos leverantören.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "NetSuite-konto-ID",
+        "accountIdHelp": "Som det visas i din NetSuite-adress, till exempel 1234567, eller 1234567-sb1 för en sandbox.",
+        "surfaceAll": "Alla NetSuite-verktyg",
+        "description": "Fråga efter och uppdatera NetSuite-poster.",
+        "setupHint": "Skapa en integrationspost i NetSuite med OAuth 2.0 aktiverat och den här appens callback-adress (den här webbplatsens adress följd av /mcp-oauth-callback) som redirect URI. NetSuite kräver en exakt matchning, inklusive avslutande snedstreck. Klistra in postens client ID och secret nedan. Användare måste logga in med en roll som inte är Administrator."
+      },
+      "matomo": {
+        "hostLabel": "Matomo-värd",
+        "hostHelp": "Värdnamnet för din Matomo-webbplats, utan https://.",
+        "surfaceReports": "Analysrapporter",
+        "description": "Fråga efter Matomo-analysrapporter.",
+        "setupHint": "Aktivera plugin-programmet McpServer i Matomo (ingår i Matomo Cloud, installeras manuellt on-premise). Varje användare klistrar in sin egen auth token."
+      },
+      "databricks": {
+        "description": "Fråga Genie om dina Databricks-data, kör SQL, sök i ett index eller anropa en funktion.",
+        "setupHint": "Innan någon kan logga in måste en Databricks-kontoadministratör lägga till en OAuth-appanslutning i kontokonsolen (Settings, App connections). Den behöver den här appens callback-adress, vilket är den här webbplatsens adress följd av /mcp-oauth-callback, samt de åtkomstomfång som visas nedan för det du ansluter. Konsolen kanske inte listar alla omfång; ett som den inte listar måste ställas in på anslutningen via Databricks account API. Databricks registrerar inte appar automatiskt, så inloggning kräver client ID för den anslutningen. Det kan ta upp till 30 minuter innan en ny anslutning fungerar.",
+        "notePermissions": "Varje person loggar in som sig själv, så deras egna Unity Catalog-behörigheter avgör vad de kan se och ändra.",
+        "notePreviews": "Alternativ markerade som Förhandsvisning eller Beta fungerar bara när en administratör har aktiverat dem i Databricks.",
+        "dataNotice": "Resultat som returneras av arbetsytan skickas till chattmodellen.",
+        "bearerNote": "En personlig åtkomsttoken för Databricks är långlivad: den fortsätter att fungera tills den går ut eller återkallas. Det är säkrare att logga in. Om du klistrar in en token, ge den kort giltighetstid.",
+        "workspaceHostLabel": "Värd för arbetsyta",
+        "workspaceHostHelp": "Värdnamnet i adressen till din arbetsyta. Du kan klistra in hela adressen: allt utom värdnamnet tas bort. Arbetsytor på Azure, AWS och Google Cloud accepteras.",
+        "workspaceIdLabel": "Arbetsyte-ID",
+        "workspaceIdHelp": "Valfritt. Numret efter o= i adressen till din arbetsyta; på Azure är det också numret efter adb- i värdnamnet. Lämna tomt om adressen inte har något o=.",
+        "genieAgentIdLabel": "ID för Genie-agent",
+        "genieAgentIdHelp": "Öppna Genie-agenten i Databricks och kopiera ID:t från fliken Settings (tidigare space ID).",
+        "catalogLabel": "Katalog",
+        "catalogHelp": "Den första delen av det fullständiga namnet, till exempel main i main.tools.lookup_customer.",
+        "schemaLabel": "Schema",
+        "indexLabel": "Indexnamn",
+        "functionLabel": "Funktionsnamn",
+        "serverPathLabel": "Serversökväg",
+        "serverPathHelp": "Den del av serverns adress som kommer efter arbetsytans värd, utan inledande snedstreck. För en tjänst som är registrerad i Unity Gateway: ai-gateway/mcp-services/ följt av dess tredelade namn. Genie, SQL och de andra angivna alternativen har egna val under Vad du vill ansluta.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Ställ frågor på naturligt språk i hela arbetsytan. Användare behöver EXECUTE på system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "En Genie-agent",
+        "surfaceGenieAgentHelp": "Ställ frågor till en utvald Genie-agent. Den läser data och ändrar dem inte. En arbetsyteadministratör måste aktivera Managed MCP Servers på arbetsytans sida för Previews.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "Kör SQL-satser på ett SQL warehouse. En kontoadministratör måste aktivera förhandsversionen Enhanced Unity Gateway i kontokonsolen.",
+        "surfaceAiSearch": "AI Search-index",
+        "surfaceAiSearchHelp": "Söker i ett AI Search-index (tidigare Vector Search). En arbetsyteadministratör måste aktivera Managed MCP Servers på arbetsytans sida för Previews.",
+        "surfaceFunction": "Unity Catalog-funktion",
+        "surfaceFunctionHelp": "Anropar en funktion som är registrerad i Unity Catalog. En arbetsyteadministratör måste aktivera Managed MCP Servers på arbetsytans sida för Previews.",
+        "surfaceCustom": "En annan MCP-server på arbetsytan",
+        "surfaceCustomHelp": "Din egen MCP-server på en adress på arbetsytans värd, till exempel en tjänst som är registrerad i Unity Gateway. Inloggning begär scopet ai-gateway. Servrar som körs som Databricks Apps har en egen adress och kan inte anslutas här.",
+        "sqlWarning": "SQL-satser kan ändra eller radera data om inte arbetsytan blockerar skrivningar. De körs på arbetsytans SQL warehouse, på arbetsytans bekostnad. Varje sats kräver ditt godkännande och visas först i sin helhet, om du inte väljer att alltid godkänna verktyget.",
+        "sqlAcknowledgement": "Jag förstår att satser kan ändra data och att de använder arbetsytans SQL warehouse."
+      }
+    },
+    "ownAppHintRequired": "Registrera en OAuth-app i ditt {name}-konto med callback-URL:en nedan och klistra sedan in dess klient-ID här. Lämna dessa fält tomma endast om din administratör redan har konfigurerat en för alla."
   },
   "modelSources": {
     "connectButtonShort": "Anslut en modellkälla",
@@ -6430,7 +6580,8 @@
       "m365MailDeepScansPerDay": "Mail-djupanalyser per dag",
       "m365DigestRunsPerDay": "Dagliga digest-körningar per dag",
       "translationPagesPerDay": "Sidor för dokumentöversättning per dag",
-      "ocrPagesPerDay": "OCR-sidor per dag"
+      "ocrPagesPerDay": "OCR-sidor per dag",
+      "mcpToolCallsPerDay": "Anrop till anslutningsverktyg per dag"
     },
     "valueModeLabel": "Begränsningstyp",
     "valueAmountLabel": "Begränsningsvärde",
@@ -6514,7 +6665,8 @@
       "m365MailDeepScansPerDay": "Sammansatta e-postanalyser (sammandrag, djupsök, åtaganden) per dag. Varje skanning räknas som en budgetenhet oavsett antal interna läsningar.",
       "m365DigestRunsPerDay": "Microsoft 365 dagliga digest-körningar per dag. En körning innebär dussintals Graph-läsningar plus två analysmodellsanrop; periodväljaren gör det billigt att köra om, därför är standardvärdet stramt.",
       "translationPagesPerDay": "PDF-sidor inskickade för dokumentöversättning per dag.",
-      "ocrPagesPerDay": "PDF-sidor som lästs med OCR (textigenkänning för inskannade dokument) per dag."
+      "ocrPagesPerDay": "PDF-sidor som lästs med OCR (textigenkänning för inskannade dokument) per dag.",
+      "mcpToolCallsPerDay": "Anrop till anslutningsverktyg per dag, för alla anslutningar tillsammans. Ett anrop som väntar på sitt eget resultat räknas en gång. Över gränsen returnerar verktygen resultatet ”försök igen i morgon” i stället för att chatten misslyckas."
     },
     "scopeFamily": "Familj",
     "scopeModel": "Modell",

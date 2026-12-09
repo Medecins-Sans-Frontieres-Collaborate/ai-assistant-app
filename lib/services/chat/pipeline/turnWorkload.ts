@@ -4,6 +4,10 @@ import {
 } from '@/lib/services/chat/enrichers/interpreterCapability';
 import { searchRequested } from '@/lib/services/chat/enrichers/searchRequest';
 import { selectInterpreterInputRefs } from '@/lib/services/chat/tools/interpreterInputRefs';
+import {
+  TOOL_CALL_BUDGET_MS,
+  TOOL_CALL_CONCURRENCY,
+} from '@/lib/services/mcp/toolLoopCore';
 
 import type { ChatContext } from './ChatContext';
 import {
@@ -12,6 +16,20 @@ import {
   TurnWorkload,
   planTurnBudget,
 } from './turnBudget';
+
+/**
+ * The longest the tool calls a turn resumes may run: the tool loop runs
+ * them TOOL_CALL_CONCURRENCY at a time and gives each TOOL_CALL_BUDGET_MS.
+ * Every held call is counted, approved or not: a denied one costs no time,
+ * and a longer timer costs nothing unless the work runs that long.
+ *
+ * @param pendingToolCalls - How many calls the request resumes.
+ * @returns Milliseconds; 0 when the turn resumes nothing.
+ */
+export function resumedToolBudgetMs(pendingToolCalls: number): number {
+  const calls = Math.max(0, Math.floor(pendingToolCalls));
+  return Math.ceil(calls / TOOL_CALL_CONCURRENCY) * TOOL_CALL_BUDGET_MS;
+}
 
 /**
  * Reads a turn's workload from its context, with the SAME predicates the
@@ -40,6 +58,9 @@ export function turnWorkloadFromContext(
     nativeInterpreter: native,
     webSearch: searchRequested(context),
     modelTimeoutMs,
+    resumedToolMs: resumedToolBudgetMs(
+      context.mcpPendingToolCalls?.length ?? 0,
+    ),
   };
 }
 

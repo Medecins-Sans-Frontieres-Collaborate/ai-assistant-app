@@ -27,6 +27,10 @@ import { translateText } from '@/lib/services/translation/translationService';
 
 import { getAutonym } from '@/lib/utils/app/locales';
 import { generateAudioFilename } from '@/lib/utils/shared/string/slugify';
+import {
+  localizeGenericSpeakerLabels,
+  parseSpeakerParagraphs,
+} from '@/lib/utils/shared/transcription/speakerParagraphs';
 
 import type { M365SaveDestination } from '@/types/m365';
 import { TRANSCRIPT_EXPIRY_DAYS } from '@/types/transcription';
@@ -255,8 +259,14 @@ export const TranscriptViewer: React.FC<TranscriptViewerProps> = ({
       return translations[currentLocale].translatedText;
     }
     // If this is a blob reference, use loaded content; otherwise use prop directly
-    return loadedTranscript ?? (blobRef ? '' : transcript);
-  }, [transcript, translationState, loadedTranscript, blobRef]);
+    const original = loadedTranscript ?? (blobRef ? '' : transcript);
+    // Unnamed speakers are stored as "Speaker 1"; show, copy, download, read
+    // aloud and translate them in the interface language. A translation is
+    // already in its own language and is left alone.
+    return localizeGenericSpeakerLabels(original, (speakerNumber) =>
+      t('transcript.speakerLabel', { number: speakerNumber }),
+    );
+  }, [transcript, translationState, loadedTranscript, blobRef, t]);
 
   // Get current view label (Original or language name)
   const currentViewLabel = useMemo(() => {
@@ -487,7 +497,13 @@ export const TranscriptViewer: React.FC<TranscriptViewerProps> = ({
     ],
   );
 
-  // Format transcript with line breaks at sentence boundaries
+  // A transcript with speakers ("Speaker 1: ..." or "Ada Lovelace: ...")
+  // keeps each speaker's paragraph whole. Anything else is ordinary prose and
+  // gets a line break at every sentence end, as before.
+  const speakerParagraphs = useMemo(
+    () => parseSpeakerParagraphs(displayedTranscript),
+    [displayedTranscript],
+  );
   const formattedTranscript = displayedTranscript
     .replace(/([.!?])\s+/g, '$1\n\n')
     .trim();
@@ -743,7 +759,24 @@ export const TranscriptViewer: React.FC<TranscriptViewerProps> = ({
                 processedContent ? 'max-h-96' : 'max-h-[600px]'
               }`}
             >
-              {formattedTranscript}
+              {speakerParagraphs
+                ? speakerParagraphs.map((paragraph, index) => (
+                    // One element per paragraph, label and speech inline in
+                    // reading order: the visible, selected, copied and
+                    // announced text are the same plain text. The label is set
+                    // apart by weight, not colour.
+                    <p
+                      key={index}
+                      className={index > 0 ? 'mt-4' : undefined}
+                      data-testid="transcript-speaker-paragraph"
+                    >
+                      {paragraph.label && (
+                        <strong className="font-bold">{paragraph.label}</strong>
+                      )}
+                      {paragraph.body}
+                    </p>
+                  ))
+                : formattedTranscript}
             </div>
           )}
 

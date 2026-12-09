@@ -60,6 +60,7 @@ import {
   StreamInterruptedError,
   StreamParser,
 } from '@/lib/utils/shared/chat/streamParser';
+import { mcpServerLocator } from '@/lib/utils/shared/mcp/serverLocator';
 import { isModelSelectableInRegion } from '@/lib/utils/shared/modelRegion';
 
 import { AgentType } from '@/types/agent';
@@ -1606,12 +1607,10 @@ export const useChatStore = create<ChatStore>((set, get) => ({
           return {
             id: s.id,
             name: s.name,
-            // The server resolves curated and connector URLs itself; sending
-            // one would be ignored anyway (spoof-proofing).
-            url: s.catalogKey || s.connectorId ? undefined : s.url,
+            // The server resolves curated, connector and template URLs
+            // itself; sending one would be ignored anyway (spoof-proofing).
+            ...mcpServerLocator(s),
             authToken: effectiveToken,
-            catalogKey: s.catalogKey,
-            connectorId: s.connectorId,
           };
         }),
       )

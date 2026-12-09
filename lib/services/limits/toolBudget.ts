@@ -16,9 +16,24 @@ import { ChatContext } from '@/lib/services/chat/pipeline/ChatContext';
 import { applyMode, meteredCells } from '@/lib/services/limits/enforcement';
 import { capOf } from '@/lib/services/limits/recordedCap';
 import { ResolvedLimit } from '@/lib/services/limits/resolver';
-import { reserve } from '@/lib/services/limits/usageStore';
+import { release, reserve } from '@/lib/services/limits/usageStore';
 
 import { sanitizeForLog } from '@/lib/utils/server/log/logSanitization';
+
+/** One unit of a tool budget, as reserved for a call. */
+export interface ToolBudgetReservation {
+  /** Whether the tool may run; false only for an enforced denial. */
+  allowed: boolean;
+  /**
+   * Gives the unit back, for a call that was then never made. Present only
+   * when a counter was actually debited (not for an unlimited caller,
+   * observe mode or a fail-open), so giving back can never lower usage that
+   * was not charged. Best-effort: it never throws.
+   */
+  refund?: () => Promise<void>;
+}
+
+const ALLOWED: ToolBudgetReservation = { allowed: true };
 
 /**
  * Reserves one unit of `limitKey` for this request.
@@ -31,13 +46,37 @@ export async function consumeToolBudget(
   context: ChatContext,
   limitKey: string,
 ): Promise<boolean> {
+  return (await reserveToolBudget(context, limitKey)).allowed;
+}
+
+/**
+ * Reserves one unit of `limitKey` like {@link consumeToolBudget}, and also
+ * hands back the means to return it. For callers that must charge before
+ * they know whether the call can be made at all (a remote connector that
+ * may turn out to be unreachable).
+ *
+ * @param context - The turn, whose resolved limits policy is reused.
+ * @param limitKey - The per-day limit to charge one unit of.
+ * @returns The reservation; `allowed` follows the rules of
+ *   consumeToolBudget. Never throws: a failure is logged and allowed.
+ *
+ * @example
+ * const unit = await reserveToolBudget(context, limitKey);
+ * if (!unit.allowed) return budgetMessage;
+ * try { await connect(); } catch (e) { await unit.refund?.(); throw e; }
+ */
+export async function reserveToolBudget(
+  context: ChatContext,
+  limitKey: string,
+): Promise<ToolBudgetReservation> {
   const limits = context.limits;
-  if (!limits) return true;
+  if (!limits) return ALLOWED;
 
   try {
     const { policy, principal, active } = limits;
     // Same posture as guardLimit: no subject id, nothing to count under.
-    if (!principal.userId) return true;
+    if (!principal.userId) return ALLOWED;
+    const userId = principal.userId;
     const cells = meteredCells(
       policy,
       principal,
@@ -47,10 +86,11 @@ export async function consumeToolBudget(
       active,
     );
     // Unlimited for this caller → zero storage operations.
-    if (cells.length === 0) return true;
+    if (cells.length === 0) return ALLOWED;
 
+    const timezone = policy?.timezone ?? 'UTC';
     const result = await reserve(
-      principal.userId,
+      userId,
       'day',
       cells.map((cell) => ({
         cell: cell.limitKey,
@@ -61,11 +101,23 @@ export async function consumeToolBudget(
         cap: capOf(cell),
       })),
       {
-        timezone: policy?.timezone ?? 'UTC',
+        timezone,
         failMode: policy?.failMode ?? 'open',
       },
     );
-    if (result.allowed || !result.denial) return true;
+    if (result.allowed || !result.denial) {
+      const debited = result.debited;
+      if (!debited?.length) return ALLOWED;
+      return {
+        allowed: true,
+        refund: () =>
+          release(userId, 'day', debited, { timezone }).catch((error) => {
+            console.error(
+              `[limits] tool budget refund failed for ${sanitizeForLog(limitKey)}: ${sanitizeForLog(error)}`,
+            );
+          }),
+      };
+    }
 
     const decision = applyMode(policy, principal, {
       limitKey: result.denial.limitKey,
@@ -78,11 +130,11 @@ export async function consumeToolBudget(
       // denial whatever override actually decided.
       source: (result.denial.source ?? 'global') as ResolvedLimit['source'],
     });
-    return decision.allowed;
+    return { allowed: decision.allowed };
   } catch (error) {
     console.error(
       `[limits] tool budget FAIL-OPEN for ${sanitizeForLog(limitKey)}: ${sanitizeForLog(error)}`,
     );
-    return true;
+    return ALLOWED;
   }
 }

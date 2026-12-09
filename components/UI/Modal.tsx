@@ -30,6 +30,18 @@ interface ModalProps {
   betaBadge?: ReactNode;
   closeWithButton?: boolean;
   verticalAlign?: 'center' | 'top';
+  /**
+   * Keeps the dialog inside the viewport: the title and footer stay in
+   * view and the content between them scrolls. For content whose height
+   * depends on data (a field per item, a long list). Without it a dialog
+   * taller than the viewport scrolls as a whole, title and footer included;
+   * the same happens with it when the viewport is too short to leave a
+   * useful scrolling area (the `tall` variant in tailwind.config.js).
+   * Leave it off when the content opens menus that must spill past the
+   * dialog's edge: a scrolling area clips them. It assumes the panel's own
+   * padding (p-6): do not combine it with a className that changes that.
+   */
+  scrollBody?: boolean;
 }
 
 /**
@@ -44,6 +56,8 @@ interface ModalProps {
  * - Optional footer section
  * - Different size options
  * - Loading overlay capability
+ * - Content taller than the viewport: the whole dialog scrolls, or with
+ *   `scrollBody` only its content does
  */
 const Modal: React.FC<ModalProps> = ({
   isOpen,
@@ -63,6 +77,7 @@ const Modal: React.FC<ModalProps> = ({
   betaBadge,
   closeWithButton = true,
   verticalAlign = 'center',
+  scrollBody = false,
 }) => {
   const t = useTranslations();
   const [mounted, setMounted] = useState(false);
@@ -122,7 +137,15 @@ const Modal: React.FC<ModalProps> = ({
 
   const modalContent = (
     <div
-      className={`fixed inset-0 ${zIndexClass} flex ${verticalAlign === 'top' ? 'items-start pt-16' : 'items-center'} justify-center overflow-y-auto`}
+      // The panel is centred by its own auto margins (see below), not by
+      // items-center: a centred flex item taller than its container
+      // overflows above the top edge, where no scrolling reaches it.
+      //
+      // --modal-inset is the gap kept between a tall panel and the viewport's
+      // top and bottom edges: none on a phone, where a dialog may fill the
+      // screen (AddToChatDialog does), 1rem from `sm` up. The overlay's
+      // padding and the panel's height limit are both derived from it.
+      className={`fixed inset-0 ${zIndexClass} flex items-start [--modal-inset:0rem] sm:[--modal-inset:1rem] ${verticalAlign === 'top' ? 'pt-16 pb-[var(--modal-inset)]' : 'py-[var(--modal-inset)]'} justify-center overflow-y-auto`}
       // Modals portal to document.body, so to the settings dialog's
       // close-on-outside-mousedown handler every click in here reads as
       // "outside" — which closed settings (unmounting this modal and its
@@ -142,7 +165,7 @@ const Modal: React.FC<ModalProps> = ({
       <div
         ref={modalContentRef}
         tabIndex={-1}
-        className={`${sizeClasses} w-full bg-white dark:bg-surface-dark-base rounded-lg shadow-lg p-6 relative z-10 animate-modal-in focus:outline-none ${className.replace(/!?z-\[?\d+\]?/, '')}`}
+        className={`${sizeClasses} w-full ${verticalAlign === 'top' ? '' : 'my-auto'} ${scrollBody ? `flex flex-col ${verticalAlign === 'top' ? 'tall:max-h-[calc(100dvh_-_4rem_-_var(--modal-inset))]' : 'tall:max-h-[calc(100dvh_-_2_*_var(--modal-inset))]'}` : ''} bg-white dark:bg-surface-dark-base rounded-lg shadow-lg p-6 relative z-10 animate-modal-in focus:outline-none ${className.replace(/!?z-\[?\d+\]?/, '')}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? 'modal-title' : undefined}
@@ -187,15 +210,15 @@ const Modal: React.FC<ModalProps> = ({
         {/* Header with title and close button - only if title or icon exists */}
         {showHeader && (
           <div
-            className={`flex justify-between items-center ${showDivider ? 'border-b dark:border-gray-700 pb-3 mb-4' : 'mb-4'} ${headerClassName}`}
+            className={`flex shrink-0 justify-between items-center gap-3 ${showDivider ? 'border-b dark:border-gray-700 pb-3 mb-4' : 'mb-4'} ${headerClassName}`}
           >
-            <div className="flex items-center">
+            <div className="flex min-w-0 items-center">
               {icon && <div className="me-2">{icon}</div>}
               {title &&
                 (typeof title === 'string' ? (
                   <h3
                     id="modal-title"
-                    className="text-xl font-semibold text-gray-800 dark:text-white"
+                    className="min-w-0 break-words text-xl font-semibold text-gray-800 dark:text-white"
                   >
                     {title}
                   </h3>
@@ -234,11 +257,20 @@ const Modal: React.FC<ModalProps> = ({
         )}
 
         {/* Modal content */}
-        <div className={`modal-content ${contentClassName}`}>{children}</div>
+        {/* With scrollBody the content scrolls edge to edge of the panel
+            (the negative margin undoes the panel's padding), so the
+            scrollbar sits at the panel's edge and focus rings are not cut. */}
+        <div
+          className={`modal-content ${scrollBody ? '-mx-6 min-h-0 flex-1 overflow-y-auto px-6' : ''} ${contentClassName}`}
+        >
+          {children}
+        </div>
 
         {/* Footer if provided */}
         {footer && (
-          <div className="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700">
+          <div
+            className={`${scrollBody ? 'shrink-0 mt-4' : 'mt-6'} pt-4 border-t border-gray-200 dark:border-gray-700`}
+          >
             {footer}
           </div>
         )}

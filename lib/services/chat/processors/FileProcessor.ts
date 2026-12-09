@@ -2,6 +2,7 @@ import { createBlobStorageClient } from '@/lib/services/blobStorageFactory';
 import { FileProcessingService } from '@/lib/services/chat';
 import { guardTranscriptionMinutes } from '@/lib/services/limits/transcriptionBudget';
 import { getAzureMonitorLogger } from '@/lib/services/observability';
+import { findSpeakerSeparationBlocker } from '@/lib/services/transcription/speakerSeparationGate';
 
 import { FILE_SIZE_LIMITS, WHISPER_MAX_SIZE } from '@/lib/utils/app/const';
 import type { TranscriptMetadata } from '@/lib/utils/app/metadata';
@@ -14,6 +15,7 @@ import {
   extractAudioFromVideo,
   isFFmpegAvailable,
 } from '@/lib/utils/server/audio/audioExtractor';
+import { getAudioDuration } from '@/lib/utils/server/audio/audioSplitter';
 import { BlobStorage, getBlobBase64String } from '@/lib/utils/server/blob/blob';
 import { isBlobNotFoundError } from '@/lib/utils/server/blob/storageErrors';
 import { loadDocument } from '@/lib/utils/server/file/fileHandling';
@@ -65,9 +67,11 @@ import {
   isWhisperNativeFormat,
 } from '@/lib/constants/fileTypes';
 import {
+  SpeakerSeparationUnavailableReason,
   TranscriptionEngine,
   getAzureSpeechLocales,
   getTranscriptionLanguageMetadata,
+  withSpeakerSeparationUnavailable,
 } from '@/lib/constants/transcriptionLanguages';
 import { SpanStatusCode, trace } from '@opentelemetry/api';
 import fs from 'fs';
@@ -230,6 +234,7 @@ export class FileProcessor extends BasePipelineStage {
             transcriptionLanguage?: string;
             transcriptionPrompt?: string;
             transcriptionEngine?: TranscriptionEngine;
+            separateSpeakers?: boolean;
           }> = [];
           const images: Array<{
             url: string;
@@ -253,6 +258,7 @@ export class FileProcessor extends BasePipelineStage {
                 transcriptionLanguage: section.transcriptionLanguage,
                 transcriptionPrompt: section.transcriptionPrompt,
                 transcriptionEngine: section.transcriptionEngine,
+                separateSpeakers: section.separateSpeakers,
               });
             } else if (section.type === 'image_url') {
               // Prior-turn images stay ImageProcessor/last-message territory.
@@ -479,6 +485,16 @@ export class FileProcessor extends BasePipelineStage {
                   }
                 }
 
+                // Gives the reserved transcription minutes back; set once
+                // minutes were debited. `minutesEarned` turns true when the
+                // recording was transcribed (or its job started), so a
+                // failed, refused or cancelled transcription is not charged.
+                let releaseTranscriptionMinutes:
+                  | (() => Promise<void>)
+                  | undefined;
+                let minutesEarned = false;
+                let transcriptionJobStarted = false;
+
                 try {
                   // Get file size to determine transcription service (extracted audio or original)
                   const stats = await fs.promises.stat(fileToTranscribe);
@@ -521,6 +537,7 @@ export class FileProcessor extends BasePipelineStage {
                         `Transcription limit reached. "${filename}" was not transcribed.`,
                     );
                   }
+                  releaseTranscriptionMinutes = transcriptionGuard.release;
 
                   let transcript: string;
 
@@ -529,17 +546,46 @@ export class FileProcessor extends BasePipelineStage {
                   // resource. When unusable, fall back to Whisper so the
                   // upload still succeeds — metadata records the engine
                   // actually used, keeping transcript cautions truthful.
+                  //
+                  // Speaker separation exists only on this engine, so asking
+                  // for it asks for the engine, whatever engine was selected.
+                  // It has its own, stricter gate (speakerSeparationGate.ts).
+                  // When it cannot run, or the service refuses it, the
+                  // recording is transcribed as plain text and the finished
+                  // transcript carries a "speakers not separated" notice with
+                  // the reason: never a silent plain transcript, and never no
+                  // transcript where a plain one was possible.
                   const fastService = getFastTranscriptionService();
-                  const wantsAzureSpeech =
+                  const wantsSpeakerSeparation = file.separateSpeakers === true;
+                  let speakerSeparationBlocker: SpeakerSeparationUnavailableReason | null =
+                    wantsSpeakerSeparation
+                      ? await FileProcessor.measureSpeakerSeparationBlocker(
+                          file.transcriptionLanguage,
+                          fileToTranscribe,
+                          audioSize,
+                          context.stageDeadline,
+                        )
+                      : null;
+                  const separatesSpeakers =
+                    wantsSpeakerSeparation && speakerSeparationBlocker === null;
+                  if (speakerSeparationBlocker) {
+                    console.warn(
+                      `[FileProcessor] Speaker separation requested but unavailable ` +
+                        `(${speakerSeparationBlocker}); transcribing without it`,
+                    );
+                  }
+
+                  // The engine as the user selected it, without separation.
+                  const choseAzureSpeech =
                     file.transcriptionEngine === 'azureSpeech';
-                  const azureSpeechUsable =
-                    wantsAzureSpeech &&
+                  const plainAzureSpeechUsable =
+                    choseAzureSpeech &&
                     !!file.transcriptionLanguage &&
                     getAzureSpeechLocales(file.transcriptionLanguage).length >
                       0 &&
                     fastService.isAvailable() &&
                     audioSize <= FAST_TRANSCRIPTION_MAX_SIZE;
-                  if (wantsAzureSpeech && !azureSpeechUsable) {
+                  if (choseAzureSpeech && !plainAzureSpeechUsable) {
                     console.warn(
                       `[FileProcessor] Azure Speech engine requested but unusable ` +
                         `(language: ${sanitizeForLog(file.transcriptionLanguage ?? 'auto')}, ` +
@@ -547,27 +593,90 @@ export class FileProcessor extends BasePipelineStage {
                     );
                   }
 
-                  if (azureSpeechUsable) {
+                  let transcribedByAzureSpeech = false;
+                  if (separatesSpeakers || plainAzureSpeechUsable) {
                     // Synchronous up to the fast-transcription cap; no
                     // chunking needed. Custom prompts are a Whisper feature
-                    // and are not sent on this path.
+                    // and are not sent on this path. The stage signal cancels
+                    // the request when the stage runs out of time.
                     console.log(
-                      `[FileProcessor] Using Azure Speech fast transcription`,
+                      `[FileProcessor] Using Azure Speech fast transcription` +
+                        (separatesSpeakers ? ' with speaker separation' : ''),
                     );
 
-                    transcript = await fastService.transcribe(
-                      fileToTranscribe,
-                      { language: file.transcriptionLanguage },
-                    );
+                    try {
+                      transcript = await fastService.transcribe(
+                        fileToTranscribe,
+                        {
+                          language: file.transcriptionLanguage,
+                          ...(separatesSpeakers && { separateSpeakers: true }),
+                          signal: context.stageSignal,
+                        },
+                      );
+                      transcribedByAzureSpeech = true;
+                    } catch (fastError) {
+                      // A separated request that the service refuses or fails
+                      // must not cost the user the transcript: fall back to
+                      // the plain path with the notice. A cancelled stage and
+                      // a plain Azure Speech request keep failing as before.
+                      if (!separatesSpeakers || context.stageSignal?.aborted) {
+                        throw fastError;
+                      }
+                      speakerSeparationBlocker = 'serviceFailed';
+                      console.warn(
+                        `[FileProcessor] Azure Speech failed a request with speaker separation; ` +
+                          `transcribing without it: ${sanitizeForLog(fastError)}`,
+                      );
+                      // The engine the user chose comes before Whisper:
+                      // the same request without separation. Its failure
+                      // is a plain Azure Speech failure and is thrown.
+                      if (plainAzureSpeechUsable) {
+                        transcript = await fastService.transcribe(
+                          fileToTranscribe,
+                          {
+                            language: file.transcriptionLanguage,
+                            signal: context.stageSignal,
+                          },
+                        );
+                        transcribedByAzureSpeech = true;
+                      }
+                    }
+                  }
 
-                    transcripts.push({
-                      filename,
-                      transcript,
-                      languageMetadata: getTranscriptionLanguageMetadata(
+                  // Metadata of a Whisper (fallback or default) transcript.
+                  // The speaker notice describes a finished transcript, so
+                  // the placeholder of a running job does not carry it.
+                  const plainWhisperLanguageMetadata =
+                    getTranscriptionLanguageMetadata(
+                      file.transcriptionLanguage,
+                    );
+                  const whisperLanguageMetadata = speakerSeparationBlocker
+                    ? withSpeakerSeparationUnavailable(
+                        plainWhisperLanguageMetadata,
+                        speakerSeparationBlocker,
+                      )
+                    : plainWhisperLanguageMetadata;
+
+                  if (transcribedByAzureSpeech) {
+                    const azureSpeechLanguageMetadata =
+                      getTranscriptionLanguageMetadata(
                         file.transcriptionLanguage,
                         'azureSpeech',
-                      ),
+                      );
+                    transcripts.push({
+                      filename,
+                      transcript: transcript!,
+                      // Plain Azure Speech standing in for a separated
+                      // request (the engine was selected and separation was
+                      // blocked) says so too.
+                      languageMetadata: speakerSeparationBlocker
+                        ? withSpeakerSeparationUnavailable(
+                            azureSpeechLanguageMetadata,
+                            speakerSeparationBlocker,
+                          )
+                        : azureSpeechLanguageMetadata,
                     });
+                    minutesEarned = true;
 
                     const logger = getAzureMonitorLogger();
                     void logger.logTranscriptionSuccess({
@@ -579,7 +688,7 @@ export class FileProcessor extends BasePipelineStage {
                     });
 
                     console.log(
-                      `[FileProcessor] Transcription complete: ${transcript.length} chars`,
+                      `[FileProcessor] Transcription complete: ${transcript!.length} chars`,
                     );
                   } else if (audioSize <= WHISPER_MAX_SIZE) {
                     // Whisper transcription (synchronous, ≤25MB)
@@ -607,10 +716,9 @@ export class FileProcessor extends BasePipelineStage {
                     transcripts.push({
                       filename,
                       transcript,
-                      languageMetadata: getTranscriptionLanguageMetadata(
-                        file.transcriptionLanguage,
-                      ),
+                      languageMetadata: whisperLanguageMetadata,
                     });
+                    minutesEarned = true;
 
                     // Log successful transcription (fire-and-forget)
                     const logger = getAzureMonitorLogger();
@@ -663,6 +771,10 @@ export class FileProcessor extends BasePipelineStage {
                     console.log(
                       `[FileProcessor] Chunked job submitted: ${jobId} (${totalChunks} chunks)`,
                     );
+                    // The job runs on its own from here, whatever happens to
+                    // this stage.
+                    minutesEarned = true;
+                    transcriptionJobStarted = true;
 
                     // Store pending transcription info (async - client will poll)
                     if (!context.processedContent) {
@@ -676,18 +788,17 @@ export class FileProcessor extends BasePipelineStage {
                       jobId,
                       totalChunks,
                       jobType: 'chunked',
-                      languageMetadata: getTranscriptionLanguageMetadata(
-                        file.transcriptionLanguage,
-                      ),
+                      languageMetadata: whisperLanguageMetadata,
                     });
 
-                    // Add placeholder transcript for UI display
+                    // Add placeholder transcript for UI display. The speaker
+                    // notice travels with the pending job only and is applied
+                    // when the job completes: it must not show on a job that
+                    // is still running or that failed.
                     transcripts.push({
                       filename,
                       transcript: `[Transcription in progress: ${filename}]`,
-                      languageMetadata: getTranscriptionLanguageMetadata(
-                        file.transcriptionLanguage,
-                      ),
+                      languageMetadata: plainWhisperLanguageMetadata,
                     });
 
                     // Log chunked transcription job queued (fire-and-forget)
@@ -707,6 +818,18 @@ export class FileProcessor extends BasePipelineStage {
                     );
                   }
                 } finally {
+                  // Nothing was transcribed (a failure), or the stage was
+                  // abandoned while a synchronous transcription ran and its
+                  // result is discarded: give the reserved minutes back.
+                  if (
+                    releaseTranscriptionMinutes &&
+                    (!minutesEarned ||
+                      (context.stageSignal?.aborted &&
+                        !transcriptionJobStarted))
+                  ) {
+                    await releaseTranscriptionMinutes();
+                  }
+
                   // Clean up extracted audio file if created
                   if (extractedAudioPath) {
                     try {
@@ -1036,6 +1159,52 @@ export class FileProcessor extends BasePipelineStage {
   }
 
   /** Keeps filenames loader-friendly: the marker renders in a one-line pill. */
+  /**
+   * Finds what stops a recording from being transcribed with speaker
+   * separation, measuring what the gate needs.
+   *
+   * The duration is probed only when the cheaper checks pass. A probe that
+   * fails (no ffprobe, an unreadable container) leaves the duration unknown,
+   * which blocks nothing by itself.
+   *
+   * @param language - The chosen recording language, if any.
+   * @param audioPath - Local path of the audio that would be sent.
+   * @param audioSize - Its size in bytes.
+   * @param stageDeadline - When the current stage is abandoned (epoch ms), if
+   *   it has a deadline.
+   * @returns The reason separation is unavailable, or null when it can run.
+   */
+  private static async measureSpeakerSeparationBlocker(
+    language: string | undefined,
+    audioPath: string,
+    audioSize: number,
+    stageDeadline: number | undefined,
+  ): Promise<SpeakerSeparationUnavailableReason | null> {
+    const known = {
+      language,
+      speechConfigured: getFastTranscriptionService().isAvailable(),
+      audioSizeBytes: audioSize,
+    };
+    const blocker = findSpeakerSeparationBlocker(known);
+    if (blocker) return blocker;
+
+    let durationSeconds: number | undefined;
+    try {
+      durationSeconds = await getAudioDuration(audioPath);
+    } catch (probeError) {
+      console.warn(
+        `[FileProcessor] Could not measure the recording for speaker separation: ${sanitizeForLog(probeError)}`,
+      );
+    }
+    return findSpeakerSeparationBlocker({
+      ...known,
+      durationSeconds,
+      // Read after the probe, which itself takes time off the budget.
+      remainingBudgetMs:
+        stageDeadline === undefined ? undefined : stageDeadline - Date.now(),
+    });
+  }
+
   private static truncateName(filename: string): string {
     const MAX = 40;
     return filename.length > MAX ? `${filename.slice(0, MAX - 1)}…` : filename;

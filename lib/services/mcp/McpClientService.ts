@@ -17,9 +17,18 @@ const CONNECT_TIMEOUT_MS = 10_000;
 const DEFAULT_CALL_TIMEOUT_MS = 30_000;
 
 export interface McpToolCallResult {
-  /** Flattened text content of the tool result. */
+  /**
+   * Flattened text content of the tool result. When the result carries no
+   * text block, its structured content rendered as compact JSON (see
+   * toolResultToText).
+   */
   text: string;
   isError: boolean;
+  /**
+   * The result's `structuredContent` object, when the server sent one. Read
+   * by the poll continuation for job handles; never shown on its own.
+   */
+  structuredContent?: Record<string, unknown>;
 }
 
 export interface McpConnection {
@@ -73,6 +82,75 @@ function contentToText(content: unknown): string {
       }
       return '';
     })
+    .filter(Boolean)
+    .join('\n');
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/** Whether any content block is a text block with something in it. */
+function hasTextBlock(content: unknown): boolean {
+  return (
+    Array.isArray(content) &&
+    content.some(
+      (block) =>
+        isPlainObject(block) &&
+        block.type === 'text' &&
+        typeof block.text === 'string' &&
+        block.text.trim() !== '',
+    )
+  );
+}
+
+/**
+ * Renders the blocks of a result that has no text block. An embedded
+ * resource that carries text (MCP `resource` content) contributes that
+ * text; every other block is described, as contentToText does.
+ */
+function nonTextContentToText(content: unknown): string {
+  if (!Array.isArray(content)) return '';
+  return content
+    .map((block) => {
+      if (!isPlainObject(block)) return '';
+      if (
+        block.type === 'resource' &&
+        isPlainObject(block.resource) &&
+        typeof block.resource.text === 'string' &&
+        block.resource.text.trim() !== ''
+      ) {
+        return block.resource.text;
+      }
+      // A text block here is a blank one: there is nothing to describe.
+      return typeof block.type === 'string' && block.type !== 'text'
+        ? `[${block.type} content]`
+        : '';
+    })
+    .filter(Boolean)
+    .join('\n');
+}
+
+/**
+ * The text of a tool result, for the model transcript and the tool record.
+ *
+ * Text first: a result with a text block reads exactly as its content
+ * blocks do. Only a result WITHOUT one falls back to its structured content
+ * as compact JSON, followed by the text of embedded resources, so a tool
+ * that answers only in `structuredContent` no longer yields an empty result.
+ * No size cap is applied here: the tool loop caps what reaches the model
+ * (capToolResultForModel) and the tool record caps what reaches the browser
+ * (truncateToolOutput), for this text like any other.
+ *
+ * @param result - The raw `tools/call` result.
+ * @returns The flattened text; empty when the result carries nothing.
+ */
+export function toolResultToText(result: Record<string, unknown>): string {
+  if (hasTextBlock(result.content)) return contentToText(result.content);
+  const structured = isPlainObject(result.structuredContent)
+    ? JSON.stringify(result.structuredContent)
+    : '';
+  return [structured, nonTextContentToText(result.content)]
     .filter(Boolean)
     .join('\n');
 }
@@ -192,8 +270,11 @@ function wrapClient(client: {
         { timeout: timeoutMs },
       )) as Record<string, unknown>;
       return {
-        text: contentToText(result.content),
+        text: toolResultToText(result),
         isError: result.isError === true,
+        ...(isPlainObject(result.structuredContent) && {
+          structuredContent: result.structuredContent,
+        }),
       };
     },
 

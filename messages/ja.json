@@ -819,7 +819,8 @@
       "retryingModel": "モデルが混雑しています — {seconds}秒後に再試行します（{attempt}回目）…",
       "resumingResponse": "モデルとの接続が切断されました — 続きから再開します…",
       "continuingResponse": "回答が上限に達しました — 続行します…",
-      "trimmingContext": "会話が長すぎるため、古い履歴を削除して再試行します…"
+      "trimmingContext": "会話が長すぎるため、古い履歴を削除して再試行します…",
+      "waitingForToolResult": "{service} 上の {tool} を待機しています ({seconds} 秒)…"
     },
     "toolSummary": {
       "usedTools": "{count, plural, one {# 件のツールを使用} other {# 件のツールを使用}}",
@@ -887,7 +888,13 @@
       "approveAllButton": "すべて許可",
       "denyAllButton": "すべて拒否",
       "applySkillTitle": "スキル「{skill}」を適用しますか？",
-      "skillConsentNote": "管理者により、このスキルは適用前に確認するよう設定されています。承認すると、この回答のみにガイダンスが適用されます。"
+      "skillConsentNote": "管理者により、このスキルは適用前に確認するよう設定されています。承認すると、この回答のみにガイダンスが適用されます。",
+      "translateDocumentTitle": "{file}を{language}に翻訳しますか？",
+      "translateDocumentTitleNumbered": "添付ファイル{number}を{language}に翻訳しますか？",
+      "translateDocumentGeneric": "このファイルを翻訳しますか？",
+      "translateDocumentNote": "PDFまたはプレゼンテーションを翻訳すると、1日の翻訳上限のページ数が消費されます。翻訳されたファイルは準備ができると返信の下に表示されます。",
+      "translateDocumentNoteNoPages": "翻訳されたファイルは準備ができると返信の下に表示されます。",
+      "fullArgumentLabel": "{argument} の全文"
     },
     "openImage": "画像を開く",
     "copyMessage": "メッセージをコピー",
@@ -1914,6 +1921,51 @@
       "name": "GPT-6.1 Sol",
       "description": "GPT-6 Solのアップグレード版で、コード、文書、アプリケーションなど幅広い業務に対応。Astraの能力に近いながら、トークン価格は大幅に低価格です。",
       "tagline": "Astraに近い性能、圧倒的低コスト"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "OpenAIのGPT-6世代の軽量で高速なモデル。GPT-5.6 Lunaの約半分のコストで、短い質問や簡単な作業に最適です。",
+      "tagline": "軽量・高速なGPT-6"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "OpenAIのGPT-6世代のバランス型モデル。GPT-6.1 Solの半分のコストで、日常的な文章作成、分析、コーディングに適しています。",
+      "tagline": "日常使いに最適なバランス型GPT-6"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "最新のSol。GPT-6.1 Solより新しい知識を持ちながら、価格は同じです。コード、文書、アプリケーションにまたがる高度な作業向けです。",
+      "tagline": "最新のSol、同じ価格"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "OpenAIの最新フラッグシップ。詳細な調査、複雑な分析、ソフトウェアエンジニアリング、長い多段階タスクなど、負荷の高いエンドツーエンドの作業向けに設計されています。GPT-6 Astraより低コストです。",
+      "tagline": "最新のGPTフラッグシップ、より低コスト"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Anthropicの最新のOpus。長文作成、調査、コーディング、慎重な分析に優れており、Opus 5より低コストです。Thinkingは常にオンです。",
+      "tagline": "最新のOpus、より低コスト"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "最新のバランス型Claude。日常的な文章作成、分析、コーディングを、素早い応答で力強くこなします。",
+      "tagline": "最新のバランス型Claude"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "最も高速なClaudeで、コストはHaiku 4.5の10分の1です。深さよりも速度が重要な素早い作業に適しています。",
+      "tagline": "高速・低コストのClaude"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Anthropicで最も高性能なモデル。最も難しい推論、調査、コーディング作業向けで、Fable 5.1より低コストです。Thinkingは常にオンのため、各ターンのコストはOpusより高くなります。",
+      "tagline": "Anthropicの最先端モデル"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Moonshot AIのより大規模なモデルで、より難しいエージェント型タスク、コーディング、長文ドキュメント向けです。コストはKimi K2.6の約2.5倍です。",
+      "tagline": "より難しい作業向けの大規模Kimi"
     }
   },
   "transcription": {
@@ -2066,7 +2118,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper（実験的）",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech（ネイティブ対応）"
+    "engineAzureSpeechNative": "Azure Speech（ネイティブ対応）",
+    "separateSpeakersLabel": "話者を分離",
+    "separateSpeakersLanguageHint": "上で録音の言語を選択してください。設定されている場合のみ、話者を分離できます。",
+    "speakersNotSeparatedTitle": "話者は分離されませんでした",
+    "speakersNotSeparatedWarning": "話者を分離できなかったため、この録音は話者ラベルなしで文字起こしされました。",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "録音の言語が選択されていなかったため、この録音は話者ラベルなしで文字起こしされました。話者ラベルを付けるには、言語を選択して録音をもう一度送信してください。再送信すると、文字起こしの利用枠がもう一度消費されます。",
+      "unsupportedLanguage": "この録音の言語では話者分離を利用できないため、この録音は話者ラベルなしで文字起こしされました。再送信しても変わりません。",
+      "notConfigured": "このサーバーでは話者分離が設定されていないため、この録音は話者ラベルなしで文字起こしされました。再送信しても変わりません。",
+      "tooLarge": "このファイルは話者分離のサイズ上限を超えているため、この録音は話者ラベルなしで文字起こしされました。話者ラベルを付けるには、録音のより短い部分を送信してください。その場合、文字起こしの利用枠が再度消費されます。",
+      "tooLong": "この録音は話者分離には長すぎるため、話者ラベルなしで文字起こしされました。話者ラベルを付けるには、録音のより短い部分を送信してください。その場合、文字起こしの利用枠が再度消費されます。",
+      "serviceFailed": "話者分離サービスで処理できなかったため、この録音は話者ラベルなしで文字起こしされました。後でもう一度送信すればうまくいく場合がありますが、文字起こしの利用枠はもう一度消費されます。"
+    }
   },
   "searchMode": {
     "backToChat": "チャットに戻る",
@@ -2335,7 +2399,8 @@
     "savingToOneDrive": "OneDriveに保存中…",
     "savedToOneDrive": "{name} をOneDriveに保存しました。",
     "saveForbidden": "そのフォルダへの書き込み権限がありません。",
-    "saveToOneDriveFailed": "OneDriveへの保存に失敗しました。再試行してください。"
+    "saveToOneDriveFailed": "OneDriveへの保存に失敗しました。再試行してください。",
+    "speakerLabel": "話者 {number}"
   },
   "userMessage": {
     "open": "開く",
@@ -2545,7 +2610,7 @@
     "unofficialLanguageWarning": "この言語は正式にサポートされていません。翻訳品質は確認されていません。共有前に流暢な話者またはネイティブスピーカーによる確認をお願いします。",
     "translationSubmitted": "翻訳を開始しました—PDFはバックグラウンドで処理されます。",
     "pendingTitle": "{filename} を翻訳中…",
-    "pendingHint": "PDF翻訳はバックグラウンドで実行され、数分かかることがあります。作業を続けることができ、ドキュメントの準備ができるとこのカードが更新されます（再読み込み後も反映されます）。",
+    "pendingHint": "この翻訳はバックグラウンドで実行され、数分かかる場合があります。そのまま作業を続けられます。ファイルの準備ができると、このカードは再読み込み後でも更新されます。",
     "asyncFailed": "ドキュメント翻訳に失敗しました: {error}",
     "jobNotFound": "翻訳ジョブは利用できなくなりました。もう一度お試しください。",
     "retryPolling": "再確認",
@@ -2561,7 +2626,15 @@
     "saveForbidden": "そのフォルダへの書き込み権限がありません — 「OneDriveに保存」で別のフォルダを選択してください。",
     "saveToOneDriveFailed": "OneDriveへの保存に失敗しました。もう一度お試しください。",
     "textVersion": "テキスト版（DOCX）",
-    "textVersionHint": "各ソースページごとに翻訳テキストを含む編集可能なWordファイルです。翻訳ファイルは元のレイアウトを保持します。"
+    "textVersionHint": "各ソースページごとに翻訳テキストを含む編集可能なWordファイルです。翻訳ファイルは元のレイアウトを保持します。",
+    "translatingInto": "{language}に翻訳中",
+    "cardLabel": "{filename}の翻訳",
+    "statusPending": "{filename}を{language}に翻訳しています。数分かかる場合があります。",
+    "statusReady": "{filename}の翻訳をダウンロードできます。",
+    "statusFailed": "{filename}の翻訳に失敗しました。",
+    "failedTitle": "{filename}を翻訳できませんでした",
+    "failedJobNotFound": "翻訳ジョブは利用できなくなりました。もう一度翻訳を依頼してください。",
+    "failedNoDetail": "翻訳サービスから理由は示されませんでした。もう一度翻訳を依頼できます。"
   },
   "terms": {
     "officialLanguages": "公式版：",
@@ -2645,7 +2718,7 @@
     "contactUs": "プライバシーに関する懸念がある場合は、すぐにご連絡ください："
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue}（デフォルト）",
+    "default": "デフォルト：",
     "cancel": "キャンセル",
     "optionalSuffix": "（任意）",
     "missing": "プロンプトを使うには入力してください。",
@@ -5179,7 +5252,84 @@
     "filterPlaceholder": "コネクタを検索",
     "noMatches": "「{query}」に一致するコネクタはありません。",
     "enabledLabel": "有効",
-    "enabledToggle": "{name} を有効化"
+    "enabledToggle": "{name} を有効化",
+    "templateSelectLabel": "コネクタの種類",
+    "templateCustomOption": "カスタム MCP サーバー（アドレスを入力）",
+    "templateSurfaceLabel": "接続先",
+    "templateSurfaceOption": "{surface}（{maturity}）",
+    "templateMaturity": {
+      "ga": "一般提供",
+      "preview": "プレビュー",
+      "beta": "ベータ"
+    },
+    "templateFieldRequired": "{field} は必須です",
+    "templateFieldInvalid": "{field} の形式が正しくありません",
+    "templateFieldTooLong": "{field} が長すぎます",
+    "templateRejected": "これらの値から有効なアドレスを作成できませんでした。内容を確認して、もう一度お試しください。",
+    "templateAddressPreview": "{url} に接続します",
+    "templateScopesHint": "このオプションに必要なアクセススコープ: {scopes}",
+    "templateAcknowledgementRequired": "続行する前に、確認のためチェックボックスにチェックを入れてください。",
+    "templateFieldHostNotAllowed": "{field} は次のいずれかで終わる必要があります: {endings}",
+    "templateFieldReserved": "{field} は「{surface}」のアドレスです。代わりに「接続先」でそれを選択してください。",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "{name} を編集",
+    "disconnectNamed": "{name} の接続を解除",
+    "tokenReenterNote": "保存済みのトークンは前のアドレスに属しており、このアドレスには使用されません。このアドレス用のトークンを入力してください。",
+    "oauthClientIdRequired": "このコネクタには、プロバイダーに登録されたアプリのクライアント ID が必要です。以下にご自身の OAuth アプリを入力するか、管理者に設定を依頼してください。",
+    "ownAppRequiredHint": "このプロバイダーはアプリを自動登録しないため、サインインにはプロバイダーに登録されたアプリのクライアント ID が必要です。",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "NetSuite アカウント ID",
+        "accountIdHelp": "NetSuite のアドレスに表示されるものです。例: 1234567、またはサンドボックスの場合は 1234567-sb1。",
+        "surfaceAll": "すべての NetSuite ツール",
+        "description": "NetSuite レコードを照会および更新します。",
+        "setupHint": "NetSuite で OAuth 2.0 を有効にした統合レコードを作成し、このアプリのコールバックアドレス（このサイトのアドレスの後に /mcp-oauth-callback を付けたもの）をリダイレクト URI として設定してください。NetSuite では、末尾のスラッシュを含めて完全一致が必要です。レコードのクライアント ID とシークレットを以下に貼り付けてください。ユーザーは Administrator 以外のロールでサインインする必要があります。"
+      },
+      "matomo": {
+        "hostLabel": "Matomo ホスト",
+        "hostHelp": "Matomo サイトのホスト名です。https:// は含めないでください。",
+        "surfaceReports": "分析レポート",
+        "description": "Matomo の分析レポートを照会します。",
+        "setupHint": "Matomo で McpServer プラグインを有効にしてください（Matomo Cloud には同梱、オンプレミスでは手動インストール）。各ユーザーが自身の認証トークンを貼り付けます。"
+      },
+      "databricks": {
+        "description": "Databricks データについて Genie に質問したり、SQL を実行したり、インデックスを検索したり、関数を呼び出したりできます。",
+        "setupHint": "誰かがサインインできるようになる前に、Databricks アカウント管理者がアカウントコンソール（Settings、App connections）で OAuth アプリ接続を追加する必要があります。これには、このアプリのコールバックアドレス（このサイトのアドレスの後に /mcp-oauth-callback を付けたもの）と、接続対象に応じて以下に表示されるアクセススコープが必要です。コンソールにはすべてのスコープが表示されない場合があり、表示されないスコープの 1 つは Databricks account API を通じて接続に設定する必要があります。Databricks はアプリを自動登録しないため、サインインにはその接続のクライアント ID が必要です。新しい接続が機能するまで最大 30 分かかることがあります。",
+        "notePermissions": "各ユーザーは自分自身としてサインインするため、表示や変更できる内容は各自の Unity Catalog 権限によって決まります。",
+        "notePreviews": "Preview または Beta と表示されたオプションは、管理者が Databricks で有効にした後にのみ動作します。",
+        "dataNotice": "ワークスペースから返された結果はチャットモデルに送信されます。",
+        "bearerNote": "Databricks の personal access token は長期間有効で、有効期限が切れるか取り消されるまで使い続けられます。サインインのほうが安全です。トークンを貼り付ける場合は、有効期間を短くしてください。",
+        "workspaceHostLabel": "ワークスペースホスト",
+        "workspaceHostHelp": "ワークスペースのアドレスに含まれるホスト名です。アドレス全体を貼り付けてもかまいません。ホスト名以外は削除されます。Azure、AWS、Google Cloud のワークスペースに対応しています。",
+        "workspaceIdLabel": "ワークスペース ID",
+        "workspaceIdHelp": "任意。ワークスペースのアドレスの o= の後の数字です。Azure ではホスト名の adb- の後の数字でもあります。アドレスに o= がない場合は空欄のままにしてください。",
+        "genieAgentIdLabel": "Genie エージェント ID",
+        "genieAgentIdHelp": "Databricks で Genie エージェントを開き、Settings タブから ID をコピーしてください（以前の space ID）。",
+        "catalogLabel": "カタログ",
+        "catalogHelp": "完全名の最初の部分です。例: main.tools.lookup_customer の main。",
+        "schemaLabel": "スキーマ",
+        "indexLabel": "インデックス名",
+        "functionLabel": "関数名",
+        "serverPathLabel": "サーバーパス",
+        "serverPathHelp": "ワークスペースホストの後ろにあるサーバーアドレスの部分です。先頭のスラッシュは含めません。Unity Gateway に登録されたサービスの場合: ai-gateway/mcp-services/ の後に、その3部構成の名前を続けます。Genie、SQL、およびその他の一覧表示されているオプションは、［接続先］でそれぞれ個別に選択できます。",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "ワークスペース全体に対して自然言語で質問できます。ユーザーには system.ai.genie_one_mcp に対する EXECUTE 権限が必要です。",
+        "surfaceGenieAgent": "単一の Genie エージェント",
+        "surfaceGenieAgentHelp": "1つのキュレーション済み Genie エージェントに質問します。データを読み取りますが、変更はしません。ワークスペース管理者が、ワークスペースの Previews ページで Managed MCP Servers を有効にする必要があります。",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "SQL ウェアハウスで SQL ステートメントを実行します。アカウント管理者が、アカウントコンソールで Enhanced Unity Gateway プレビューを有効にする必要があります。",
+        "surfaceAiSearch": "AI Search インデックス",
+        "surfaceAiSearchHelp": "1つの AI Search インデックス（旧称 Vector Search）を検索します。ワークスペース管理者が、ワークスペースの Previews ページで Managed MCP Servers を有効にする必要があります。",
+        "surfaceFunction": "Unity Catalog 関数",
+        "surfaceFunctionHelp": "Unity Catalog に登録された1つの関数を呼び出します。ワークスペース管理者が、ワークスペースの Previews ページで Managed MCP Servers を有効にする必要があります。",
+        "surfaceCustom": "ワークスペース上の別の MCP サーバー",
+        "surfaceCustomHelp": "Unity Gateway に登録されたサービスなど、ワークスペースホスト上のアドレスにある独自の MCP サーバーです。サインインでは ai-gateway スコープが要求されます。Databricks Apps としてホストされているサーバーは独自のアドレスを持つため、ここでは接続できません。",
+        "sqlWarning": "ワークスペースで書き込みがブロックされていない限り、SQL ステートメントはデータを変更または削除できる可能性があります。これらはワークスペースの SQL ウェアハウス上で、ワークスペースのコスト負担で実行されます。ツールを常に承認する設定を選ばない限り、各ステートメントは毎回承認を求められ、事前に全文が表示されます。",
+        "sqlAcknowledgement": "ステートメントがデータを変更する可能性があり、ワークスペースの SQL ウェアハウスを使用することを理解しました。"
+      }
+    },
+    "ownAppHintRequired": "以下のコールバックURLを使用して、ご利用の{name}アカウントにOAuthアプリを登録し、そのクライアントIDをここに貼り付けてください。管理者がすでに全員向けに設定している場合のみ、これらの項目を空のままにしてください。"
   },
   "modelSources": {
     "connectButtonShort": "モデルソースを接続",
@@ -6430,7 +6580,8 @@
       "m365MailDeepScansPerDay": "メールディープスキャン/日",
       "m365DigestRunsPerDay": "1日あたりのダイジェスト実行回数",
       "translationPagesPerDay": "文書翻訳ページ数／日",
-      "ocrPagesPerDay": "1日あたりのOCRページ数"
+      "ocrPagesPerDay": "1日あたりのOCRページ数",
+      "mcpToolCallsPerDay": "1日あたりのコネクターツール呼び出し回数"
     },
     "valueModeLabel": "制限タイプ",
     "valueAmountLabel": "上限値",
@@ -6514,7 +6665,8 @@
       "m365MailDeepScansPerDay": "1日にできる複合メール解析（ダイジェスト、詳細検索、コミットメント）。各解析は内部の読取回数にかかわらず1ユニットとしてカウントされます。",
       "m365DigestRunsPerDay": "Microsoft 365の1日あたりのダイジェスト実行回数です。1回の実行で多数のGraphリードと分析モデルコールを含みます。期間ピッカーで再実行が容易なため、初期設定は厳しくなっています。",
       "translationPagesPerDay": "文書翻訳のために1日に提出できるPDFページ数。",
-      "ocrPagesPerDay": "1日にOCR（スキャン文書のテキスト認識）で読み取れるPDFページ数。"
+      "ocrPagesPerDay": "1日にOCR（スキャン文書のテキスト認識）で読み取れるPDFページ数。",
+      "mcpToolCallsPerDay": "すべてのコネクターにまたがる、1日あたりのコネクターツール呼び出し回数です。自身の結果を待機する呼び出しは1回として数えられます。上限を超えると、チャットが失敗する代わりに、ツールは「明日もう一度お試しください」という結果を返します。"
     },
     "scopeFamily": "ファミリー",
     "scopeModel": "モデル",

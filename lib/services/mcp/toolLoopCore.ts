@@ -16,7 +16,13 @@ import {
   continuationActivityKey,
 } from '@/lib/services/chat/streamContinuation';
 import { mintContinuationToken } from '@/lib/services/limits/continuationToken';
+import type { ToolBudgetReservation } from '@/lib/services/limits/toolBudget';
 import type { M365BuiltinExecutor } from '@/lib/services/m365/tools/executor';
+import {
+  POLL_BUDGET_MARGIN_MS,
+  findStartPollPair,
+  runStartPollCall,
+} from '@/lib/services/mcp/pollContinuation';
 import { MetricsService } from '@/lib/services/observability/MetricsService';
 import { ToolCallTelemetry } from '@/lib/services/observability/tokenUsageRecorder';
 
@@ -31,7 +37,8 @@ import { McpPendingToolCall, McpPlan, McpPlanStep } from '@/types/mcp';
 import { Citation } from '@/types/rag';
 
 import { connectMcp, isMcpAuthError } from './McpClientService';
-import type { BuiltinExecutor } from './builtinExecutor';
+import type { McpConnection, McpToolCallResult } from './McpClientService';
+import type { BuiltinExecutor, BuiltinToolResult } from './builtinExecutor';
 import {
   deniedCallToOutcomeMarker,
   pendingCallToConsentMarker,
@@ -47,7 +54,7 @@ import {
 import { buildConnectorInstructionsAddendum } from './mcpSystemContext';
 import { AssembledToolCall } from './openaiToolCallAccumulator';
 import { parseToolArguments, partitionApprovals } from './toolLoopReducer';
-import { fromModelToolName } from './toolNameMapping';
+import { fromModelToolName, toModelToolName } from './toolNameMapping';
 import {
   McpToolDefinition,
   getCachedTools,
@@ -93,6 +100,19 @@ export const TOOL_CALL_CONCURRENCY = 4;
  * context window — a 2 MB connector payload must not blow the next round.
  */
 export const MAX_MODEL_TOOL_RESULT_CHARS = 60_000;
+/**
+ * Daily budget of remote connector tool calls (config/limits.ts). One unit
+ * per approved call that is actually sent to a connector: a start call the
+ * loop follows with polls (pollContinuation.ts) is one call. Builtin
+ * executors meter themselves (the Microsoft 365 executor has its own keys).
+ */
+export const MCP_TOOL_CALLS_PER_DAY_LIMIT_KEY = 'feature.mcp.toolCallsPerDay';
+/** What the model is told when the daily connector budget is used up. */
+export const CONNECTOR_BUDGET_MESSAGE =
+  'Daily connector tool limit reached. The call was not made. Try again tomorrow.';
+/** Loader line while the loop waits for a started job (messages/en.json). */
+export const WAITING_FOR_TOOL_RESULT_ACTIVITY_KEY =
+  'chat.activity.waitingForToolResult';
 
 /** Cap a tool result for the model, with an explicit, actionable trailer. */
 /**
@@ -104,7 +124,7 @@ function recordText(
   executor: BuiltinExecutor | undefined,
   toolName: string,
   args: unknown,
-  result: { resultText: string; isError: boolean },
+  result: BuiltinToolResult,
 ): string {
   return executor?.recordOutput
     ? executor.recordOutput(toolName, args, result)
@@ -260,6 +280,31 @@ export interface ToolLoopCoreOptions<TMessage> {
   builtinExecutors?: Record<string, BuiltinExecutor>;
   /** Internal read-only tool rounds are separate from connector approval rounds. */
   maxImmediateRounds?: number;
+  /**
+   * Daily budget hook for remote connector calls: receives
+   * MCP_TOOL_CALLS_PER_DAY_LIMIT_KEY once per approved call, before the
+   * connector is contacted. Not allowed means the budget is used up: no
+   * connection is opened, the call is not made and the model gets
+   * CONNECTOR_BUDGET_MESSAGE. Absent means unmetered.
+   *
+   * A plain boolean is the contract of the Microsoft 365 executor's
+   * `consumeBudget`. A hook that returns a ToolBudgetReservation also gets
+   * its unit back when the call is then never sent (the connector cannot
+   * be reached, or the turn is stopped first).
+   */
+  consumeBudget?: (
+    limitKey: string,
+  ) => Promise<boolean | ToolBudgetReservation>;
+  /**
+   * Epoch milliseconds by which resumed tool calls should have returned, so
+   * that the model still has its own wait before the caller's timer on the
+   * whole stage fires (that timer spans resumed tool execution AND the
+   * model's time to first byte). A start-and-poll call hands its job over
+   * to the model at this point instead of polling into the timer, which
+   * would end the turn and lose the job's handle. Absent: only the per-call
+   * budget applies.
+   */
+  toolExecutionDeadlineAt?: number;
   /**
    * Request-level cancellation (stage timeout, request guard, client gone).
    * Checked before every tool dispatch and model round so an abandoned turn
@@ -611,21 +656,87 @@ export async function runToolLoopCore<TMessage>(
                 }),
               );
             }
+            // The daily unit of a remote call, and whether the call went
+            // out: a unit whose call was never sent is given back.
+            let budgetUnit: ToolBudgetReservation | undefined;
+            let wasSent = false;
             try {
               // Builtin dispatch: in-process execution, no connection to
               // open or close. The executor never throws (failures come
               // back as isError results), so the catch below only fires
               // for network servers or executor-contract violations.
-              const connection =
+              const isBuiltin =
                 server.provenance === 'builtin' &&
-                (options.builtinExecutors?.[server.id] ??
-                  options.builtinExecutor)
-                  ? null
-                  : await connectMcp(server);
+                !!(
+                  options.builtinExecutors?.[server.id] ??
+                  options.builtinExecutor
+                );
+              // Charged here and not earlier: a call that was denied or
+              // could not be parsed costs nothing. Charged before the
+              // connection: a person at the limit must not cause one. A
+              // start call and its polls are this one unit. Builtin tools
+              // meter themselves.
+              if (!isBuiltin && options.consumeBudget) {
+                const answer = await options.consumeBudget(
+                  MCP_TOOL_CALLS_PER_DAY_LIMIT_KEY,
+                );
+                budgetUnit =
+                  typeof answer === 'boolean' ? { allowed: answer } : answer;
+              }
+              const budgetExhausted = budgetUnit?.allowed === false;
+              const connection =
+                isBuiltin || budgetExhausted ? null : await connectMcp(server);
               try {
                 checkAborted();
-                const result = connection
-                  ? await budgeted(connection.callTool(call.toolName, args))
+                // What a builtin attaches for the browser only (the card of
+                // a started translation); never part of the model's text.
+                let documentTranslation: BuiltinToolResult['documentTranslation'];
+                const startPollPair = !isBuiltin
+                  ? findStartPollPair(server, call.toolName)
+                  : undefined;
+                const callConnector = (
+                  live: McpConnection,
+                ): Promise<McpToolCallResult> =>
+                  startPollPair
+                    ? // The polls of a declared start tool are part of this
+                      // approved call (pollContinuation.ts).
+                      runStartPollCall({
+                        connection: live,
+                        pair: startPollPair,
+                        startArguments: args,
+                        // Whichever comes first: this call's own budget,
+                        // or the time the turn has for tools at all.
+                        deadlineAt:
+                          Math.min(
+                            startedAt + TOOL_CALL_BUDGET_MS,
+                            options.toolExecutionDeadlineAt ??
+                              Number.POSITIVE_INFINITY,
+                          ) - POLL_BUDGET_MARGIN_MS,
+                        pollToolModelName: toModelToolName(
+                          server.id,
+                          startPollPair.pollTool,
+                        ),
+                        signal: options.signal,
+                        onProgress: (elapsedSeconds) =>
+                          write(
+                            emitAgentActivity(
+                              WAITING_FOR_TOOL_RESULT_ACTIVITY_KEY,
+                              {
+                                tool: call.toolName,
+                                service: server.label,
+                                seconds: String(elapsedSeconds),
+                              },
+                            ),
+                          ),
+                      })
+                    : live.callTool(call.toolName, args);
+                // From here the connector may have run the call, whatever
+                // happens to the answer: the unit stays charged.
+                wasSent = !!connection;
+                const result = !isBuiltin
+                  ? connection
+                    ? await budgeted(callConnector(connection))
+                    : { text: CONNECTOR_BUDGET_MESSAGE, isError: true }
                   : await budgeted(
                       (options.builtinExecutors?.[server.id] ??
                         options.builtinExecutor)!
@@ -639,15 +750,18 @@ export async function runToolLoopCore<TMessage>(
                               }),
                             ),
                         })
-                        .then((r) => ({
-                          text: r.resultText,
-                          isError: r.isError,
-                        })),
+                        .then((r: BuiltinToolResult) => {
+                          documentTranslation = r.documentTranslation;
+                          return {
+                            text: r.resultText,
+                            isError: r.isError,
+                          };
+                        }),
                     );
-                const resumedExecutor = connection
-                  ? undefined
-                  : (options.builtinExecutors?.[server.id] ??
-                    options.builtinExecutor);
+                const resumedExecutor = isBuiltin
+                  ? (options.builtinExecutors?.[server.id] ??
+                    options.builtinExecutor)
+                  : undefined;
                 write(
                   toolResultToRecordMarker(
                     call,
@@ -661,22 +775,30 @@ export async function runToolLoopCore<TMessage>(
                             {
                               resultText: result.text,
                               isError: result.isError,
+                              // The summary line of a started translation
+                              // is worded from its reference.
+                              ...(documentTranslation && {
+                                documentTranslation,
+                              }),
                             },
                           ),
                           isError: result.isError,
+                          documentTranslation,
                         }
                       : result,
                     Date.now() - startedAt,
                   ),
                 );
-                options.onToolCall?.({
-                  toolName: call.toolName,
-                  serverId: server.id,
-                  serverLabel: server.label,
-                  durationMs: Date.now() - startedAt,
-                  success: !result.isError,
-                  errorMessage: result.isError ? result.text : undefined,
-                });
+                // A call refused by the daily budget was never executed.
+                if (!budgetExhausted)
+                  options.onToolCall?.({
+                    toolName: call.toolName,
+                    serverId: server.id,
+                    serverLabel: server.label,
+                    durationMs: Date.now() - startedAt,
+                    success: !result.isError,
+                    errorMessage: result.isError ? result.text : undefined,
+                  });
                 let resultText = result.isError
                   ? `Tool failed: ${result.text}`
                   : capToolResultForModel(result.text) || '(empty result)';
@@ -684,6 +806,7 @@ export async function runToolLoopCore<TMessage>(
                 // model a single adjusted-arguments retry nudge; the step is
                 // marked so a second emptiness moves on quietly.
                 if (
+                  !budgetExhausted &&
                   turnPlan &&
                   matchedStepIndex !== null &&
                   !turnPlan.steps[matchedStepIndex].retried &&
@@ -701,6 +824,9 @@ export async function runToolLoopCore<TMessage>(
                 await connection?.close();
               }
             } catch (error) {
+              // Never sent (the connector could not be reached, or the
+              // turn was stopped first): the call costs nothing.
+              if (!wasSent) await budgetUnit?.refund?.();
               const isAuth = isMcpAuthError(error);
               const errorMessage = isAuth
                 ? `Authentication with ${server.label} expired. Reconnect it in Settings → Connectors.`
@@ -1037,7 +1163,7 @@ export async function runToolLoopCore<TMessage>(
             };
             const startedAt = Date.now();
             checkAborted();
-            const outcome = await budgeted(
+            const outcome: BuiltinToolResult = await budgeted(
               executor.callTool(resolved.toolName, immediateArgs),
             ).catch((error: unknown) => ({
               resultText:
@@ -1056,6 +1182,7 @@ export async function runToolLoopCore<TMessage>(
                     outcome,
                   ),
                   isError: outcome.isError,
+                  documentTranslation: outcome.documentTranslation,
                 },
                 Date.now() - startedAt,
               ),
@@ -1093,8 +1220,8 @@ export async function runToolLoopCore<TMessage>(
           }
           const continuationState = Object.fromEntries(
             Object.entries(options.builtinExecutors ?? {})
-              .filter(([, executor]) => executor.continuationState)
-              .map(([id, executor]) => [id, executor.continuationState!()]),
+              .map(([id, executor]) => [id, executor.continuationState?.()])
+              .filter(([, state]) => state !== undefined),
           );
           for (const call of approvalCalls) {
             const resolved = fromModelToolName(call.name, serversWithTools);
@@ -1125,13 +1252,27 @@ export async function runToolLoopCore<TMessage>(
               );
               continue;
             }
+            // A builtin may restate the call so it survives the pause: the
+            // resumed request is a different request, and what the card
+            // shows must be what then runs.
+            const heldArguments =
+              resolved.server.provenance === 'builtin'
+                ? options.builtinExecutors?.[
+                    resolved.server.id
+                  ]?.approvalArguments?.(
+                    resolved.toolName,
+                    parseToolArguments(call.argumentsJson),
+                  )
+                : undefined;
             write(
               pendingCallToConsentMarker(
                 {
                   id: call.id,
                   serverId: resolved.server.id,
                   toolName: resolved.toolName,
-                  argumentsJson: call.argumentsJson,
+                  argumentsJson: heldArguments
+                    ? JSON.stringify(heldArguments)
+                    : call.argumentsJson,
                 },
                 resolved.server.label,
                 // Proof of issuance for the resume's limits check — see

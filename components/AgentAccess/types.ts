@@ -303,6 +303,9 @@ export interface AdminConnectorView {
   oauthAuthorizationUrl?: string;
   oauthTokenUrl?: string;
   oauthRefreshUrl?: string;
+  /** The template and surface the record was created from, when it was. */
+  templateKey?: string;
+  templateSurfaceKey?: string;
   hasClientSecret: boolean;
   createdBy: string;
   createdAt: string;

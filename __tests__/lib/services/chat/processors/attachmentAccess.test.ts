@@ -1,7 +1,9 @@
 import { createTestChatContext } from '@/__tests__/lib/services/chat/testUtils';
 import {
   attachmentToolsAvailable,
+  builtinToolsRunnable,
   fullTextAccess,
+  toolServerLeavesResponsesPath,
 } from '@/lib/services/chat/processors/attachmentAccess';
 import {
   MOUNTED_FILES_INLINE_BUDGET_TOKENS,
@@ -68,6 +70,48 @@ describe('fullTextAccess', () => {
     expect(
       fullTextAccess(turn({ ...CLAUDE, isCustomSourceModel: true })),
     ).toBeNull();
+  });
+});
+
+describe('the two halves of the built-in tool gate', () => {
+  /** createTestChatContext does not carry mcpServers: spread it on. */
+  const turn = (
+    model: Record<string, unknown>,
+    extra: Record<string, unknown> = {},
+  ) => ({
+    ...createTestChatContext({
+      model,
+      interpreterMode: InterpreterMode.OFF,
+    } as never),
+    ...extra,
+  });
+  const CONNECTOR = { mcpServers: [{ id: 'builtin-m365', builtin: true }] };
+
+  it('runs built-in tools only on a streaming, tool-capable, app-hosted model', () => {
+    expect(builtinToolsRunnable(turn(CLAUDE))).toBe(true);
+    expect(builtinToolsRunnable(turn(LUNA))).toBe(true);
+    expect(builtinToolsRunnable(turn(MISTRAL))).toBe(false);
+    expect(builtinToolsRunnable(turn(CLAUDE, { stream: false }))).toBe(false);
+    expect(
+      builtinToolsRunnable(turn({ ...CLAUDE, isCustomSourceModel: true })),
+    ).toBe(false);
+  });
+
+  it('leaves the Responses path only for an Azure Responses model with no connector', () => {
+    expect(toolServerLeavesResponsesPath(turn(LUNA))).toBe(true);
+    expect(toolServerLeavesResponsesPath(turn(LUNA, CONNECTOR))).toBe(false);
+    expect(toolServerLeavesResponsesPath(turn(LUNA, { mcpServers: [] }))).toBe(
+      true,
+    );
+    expect(toolServerLeavesResponsesPath(turn(CLAUDE))).toBe(false);
+    expect(
+      toolServerLeavesResponsesPath(turn({ ...LUNA, sdk: 'openai' })),
+    ).toBe(false);
+  });
+
+  it('keeps the attachment reader off the turn that would have to move, on once it has', () => {
+    expect(attachmentToolsAvailable(turn(LUNA))).toBe(false);
+    expect(attachmentToolsAvailable(turn(LUNA, CONNECTOR))).toBe(true);
   });
 });
 

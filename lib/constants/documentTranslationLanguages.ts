@@ -197,6 +197,7 @@ export const DOCUMENT_TRANSLATION_LANGUAGES: DocumentTranslationLanguage[] = [
   {
     code: 'fr-ca',
     englishName: 'French (Canada)',
+    aliases: ['Canadian French'],
     nativeName: 'Français (Canada)',
     officiallySupported: true,
   },

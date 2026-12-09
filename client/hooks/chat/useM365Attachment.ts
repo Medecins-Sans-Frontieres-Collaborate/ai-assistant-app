@@ -105,14 +105,23 @@ export function useM365Attachment() {
    * Registers a file that already lives in upload storage — the same three
    * store writes `onFileUpload` performs after a successful local upload
    * (file field value, submit type, completed tile).
+   *
+   * @param imported - The stored upload.
+   * @param options.suggestSpeakerSeparation - Mark the tile as a recording
+   *   known to have several speakers. Speaker separation is then switched on
+   *   when the user chooses a recording language that supports it; until then
+   *   the recording is sent as any other. The user can still turn it off.
    */
   const registerImportedUpload = useCallback(
-    (imported: {
-      uri: string;
-      name: string;
-      mimeType: string;
-      webUrl?: string;
-    }) => {
+    (
+      imported: {
+        uri: string;
+        name: string;
+        mimeType: string;
+        webUrl?: string;
+      },
+      options?: { suggestSpeakerSeparation?: boolean },
+    ) => {
       const store = useChatInputStore.getState();
       const fileMessage: FileMessageContent = {
         type: 'file_url',
@@ -139,6 +148,11 @@ export function useM365Attachment() {
         previewUrl: '',
         uploadedUrl: imported.uri,
         ...(imported.webUrl && { sourceUrl: imported.webUrl }),
+        // No language is chosen yet on a fresh tile, and speaker separation
+        // cannot run without one: suggest it instead of selecting it.
+        ...(options?.suggestSpeakerSeparation && {
+          speakerSeparationSuggested: true,
+        }),
       };
       store.setFilePreviews((prev) => [...prev, tile]);
     },

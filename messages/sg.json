@@ -877,7 +877,8 @@
       "retryingModel": "Model atene — akangbi ti {seconds}s (liko ti {attempt})...",
       "resumingResponse": "Kombili na model azo — azolinga na nzoni...",
       "continuingResponse": "Mawakili ti doro ya answer azo — azolinga...",
-      "trimmingContext": "Kombili tene awa lenge na model — abakisa ti gbaza ti mo na liko..."
+      "trimmingContext": "Kombili tene awa lenge na model — abakisa ti gbaza ti mo na liko...",
+      "waitingForToolResult": "A yeke lo bâa {tool} na ndo ti {service} ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "Tool {count, plural, one {# ya kötï} other {# ya kötï}}",
@@ -945,7 +946,13 @@
       "approveAllButton": "Mângâ kõtõ",
       "denyAllButton": "Kété kõtõ",
       "applySkillTitle": "Yeke na skill \"{skill}\"?",
-      "skillConsentNote": "Admin azo kangbida skill a na mbe ti yeke fo ora na yeke ti yeke. Sê yeke ti la guidance na nginza a mo na wa ye wa na wa."
+      "skillConsentNote": "Admin azo kangbida skill a na mbe ti yeke fo ora na yeke ti yeke. Sê yeke ti la guidance na nginza a mo na wa ye wa na wa.",
+      "translateDocumentTitle": "Tî fa {file} na ndö tî {language}?",
+      "translateDocumentTitleNumbered": "Tî fa fichier so ayeke na lakûi {number} na ndö tî {language}?",
+      "translateDocumentGeneric": "Tî fa fichier ti ni?",
+      "translateDocumentNote": "Mbi tî fa PDF wala présentation ayeke lô ngbâ tî apage na ndâ tî quota tî mo tî mbeti mabé tî fini nyonso. Fichier so a fa awe ake fadé na gbe tî réponse tongana a yeke prêt.",
+      "translateDocumentNoteNoPages": "Fichier so a fa awe ake fadé na gbe tî réponse tongana a yeke prêt.",
+      "fullArgumentLabel": "Mbëtï peko ti {argument}"
     },
     "openImage": "Fungbä lo tö",
     "copyMessage": "Kopi mesajï",
@@ -1063,7 +1070,8 @@
     "savingToOneDrive": "Sêngö na OneDrive…",
     "savedToOneDrive": "Sêngö {name} na OneDrive.",
     "saveForbidden": "O kûe tî mû lângô na folder a.",
-    "saveToOneDriveFailed": "Mo kêtê na sêngö na OneDrive — mbênî sô mbênî."
+    "saveToOneDriveFailed": "Mo kêtê na sêngö na OneDrive — mbênî sô mbênî.",
+    "speakerLabel": "Wamûngö tî {number}"
   },
   "sidebar": {
     "collapseSidebar": "Zînga bêse-kötä",
@@ -2068,6 +2076,51 @@
       "name": "GPT-6.1 Sol",
       "description": "Sêrê tî GPT-6 Sol tî karê hön gbia, dokhüma, na application. Ka falâ Astra tî limê so bu ndönî kamandë ti tokens.",
       "tagline": "Limê mbutu tî Astra, ndönî limê so ddine"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "Ndeke peko ti GPT-6 ti OpenAI so a yeke malembe te na ngangu. A yeke nzoni mingi na pendere singa ti mbeti na mosala so a yeke peko, na mbongo so a yeke nduru oko na ndambo ti GPT-5.6 Luna.",
+      "tagline": "GPT-6 so a yeke malembe te na ngangu"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "Ndeke ti kati kati ti GPT-6 ti OpenAI. A yeke nzoni na ndakisa ti nyonso lazôngö, bängö, na coding na mbongo so a yeke nduru oko na ndambo ti GPT-6.1 Sol.",
+      "tagline": "GPT-6 ti nyonso lâ kwa so a yeke kati kati"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "Sol fini so a hunda, na siriri mbeni kobela so a hunda mingi koleka GPT-6.1 Sol na mbongo oko. Na mosala so a ngangu mingi na code, dokimäan, na application.",
+      "tagline": "Sol fini so a hunda, mbongo oko"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "Model principal fini ti OpenAI. A sara ti mosala so a ngangu mingi tî ngangü-fade: recherche so a zia, bängö so a yeke compliqué, software engineering, na mosala gîgî so a yeke na hatua mingi. A yeke na mbongo peko koleka GPT-6 Astra.",
+      "tagline": "GPT principal fini, mbongo peko"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Opus fini ti Anthropic. A yeke mingi nzoni na ngangü tî längö, recherche, coding, na bängö so a duti nzoni, na mbongo peko koleka Opus 5. Thinking is always on.",
+      "tagline": "Opus fini, mbongo peko"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "Claude fini so a yeke kati kati. A ngangu na längö ti gbogbo lâ kwa, bängö, na coding na tângö ti réponse so a yeke malembe te.",
+      "tagline": "Claude fini so a yeke kati kati"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "Claude so a yeke malembe mingi te, na mbongo so a yeke ndambo ti ndokua oko na zo ti Haiku 4.5. A yeke nzoni na mosala so a peko nde, ka malembe te a yeke na importance mingi koleka zia.",
+      "tagline": "Claude so a yeke malembe te, mbongo peko"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Model ti Anthropic so a yeke na ngangü mingi, na mosala tî raisonnement so a ngangü mingi, recherche, na coding, na mbongo peko koleka Fable 5.1. Thinking is always on, so na yâ tî londo ôko ôko a yeke na mbongo mingi koleka Opus.",
+      "tagline": "Model frontier ti Anthropic"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Model kubwa ti Moonshot AI, na mosala agentic so a ngangü mingi, coding, na dokimäan so a ga. A yeke na mbongo pene ti mbala use na ndambo koleka Kimi K2.6.",
+      "tagline": "Kimi so a kubwa na mosala so a ngangü mingi"
     }
   },
   "searchMode": {
@@ -2502,7 +2555,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (kati pagbabunga)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (kati tî na mbëtï)"
+    "engineAzureSpeechNative": "Azure Speech (kati tî na mbëtï)",
+    "separateSpeakersLabel": "Bûngbi awamûngö",
+    "separateSpeakersLanguageHint": "Pîka yângâ tî enregistrement na sesame. A lingbi tî bûngbi awamûngö sô tongana a seta yângâ.",
+    "speakersNotSeparatedTitle": "Awamûngö abûngbi pépe",
+    "speakersNotSeparatedWarning": "A kéngbi ape tî bûngbi awamûngö, si enregistrement ni a kiri na texte sô ayeke na étiquette tî awamûngö ape.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "Enregistrement ni a kiri na texte sô ayeke na étiquette tî awamûngö ape sababu yângâ tî enregistrement a pîka ape. Tî mû étiquette tî awamûngö, pîka yângâ ni na mo sala envoi tî enregistrement ni gêne. Tongana mo envoyé ni gêne, a bala na quota tî mo tî transcription na ngoye ôko kôzo.",
+      "unsupportedLanguage": "Enregistrement ni a kiri na texte sô ayeke na étiquette tî awamûngö ape sababu service tî bûngbi awamûngö ayeke te na yângâ tî ni. Tongana mo envoyé ni gêne, sô a changé ape.",
+      "notConfigured": "Enregistrement ni a kiri na texte sô ayeke na étiquette tî awamûngö ape sababu bûngbi awamûngö a seta ape na serveur ti ni. Tongana mo envoyé ni gêne, sô a changé ape.",
+      "tooLarge": "Enregistrement ni a kiri na texte sô ayeke na étiquette tî awamûngö ape sababu fichier ni akete mingi na ndembô tî taille pôpo tî bûngbi awamûngö. Tî mû étiquette tî awamûngö, tokua nduru kêtê tî enregistrement ni. Sô a bala na quota tî mo tî transcription gêne.",
+      "tooLong": "Enregistrement ni a kiri na texte sô ayeke na étiquette tî awamûngö ape sababu ayeke nduru mingi pôpo tî bûngbi awamûngö. Tî mû étiquette tî awamûngö, tokua nduru kêtê tî enregistrement ni. Sô a bala na quota tî mo tî transcription gêne.",
+      "serviceFailed": "Enregistrement ni a kiri na texte sô ayeke na étiquette tî awamûngö ape sababu service tî bûngbi awamûngö alingbi ape tî sala ni. Tongana mo envoyé ni gêne na peko, a lingbi tî sala, mpe a bala na quota tî mo tî transcription na ngoye ôko kôzo."
+    }
   },
   "documentTranslation": {
     "title": "Document Translation",
@@ -2543,7 +2608,7 @@
     "unofficialLanguageWarning": "Ngâ tî li ala na ndurusu. Kîrî tî mbênîngâ alï mbi vêrî. Sîngînga, bêrê na ôko gbanga tî ndimi oba orî na ngâ tî yângâ ti titî so bâa.",
     "translationSubmitted": "Sûèse yeke ti hû—PDF ayeke zûngû na ndö na mbeti.",
     "pendingTitle": "Sûèse ti {filename}…",
-    "pendingHint": "Sûèse ti PDF ayeke zûngû na ndö na mbeti na ayeke hîrî dumi. Köda mbi köngö tî ländä—kâda a yângâ sô bâ kêtê document, tö nî kpûsu reload.",
+    "pendingHint": "Mbeti sô asala na peko mpe a lingbi tî te na dakika kêtê. Mo lingbi tî gué na kusala. Carte sô akiri maboko tongana fichier ni ayeke prêt, ndapé na pekô tî reload.",
     "asyncFailed": "Sûèse ti document api: {error}",
     "jobNotFound": "Päla ti sûèse ape hî tî yângâ. Sênda kêtê mû.",
     "retryPolling": "Üssê kêtê",
@@ -2559,7 +2624,15 @@
     "saveForbidden": "O kûe tî mû lângô na folder a — pîlî ngba ngâ na \"Sêngö na OneDrive\".",
     "saveToOneDriveFailed": "Mo kêtê na sêngö na OneDrive — mbênî sô mbênî.",
     "textVersion": "Version ti texte (DOCX)",
-    "textVersionHint": "Fichier Word ti code yeke su. Texte na ape ti yeke ti mo, fala ko na fala ti source. Fichier ti traduction ape ti layout ti origine."
+    "textVersionHint": "Fichier Word ti code yeke su. Texte na ape ti yeke ti mo, fala ko na fala ti source. Fichier ti traduction ape ti layout ti origine.",
+    "translatingInto": "A fa na ndö tî {language}",
+    "cardLabel": "Mbeti tî {filename}",
+    "statusPending": "A fa {filename} na ndö tî {language}. Sô a lingbi tî te na dakika kêtê.",
+    "statusReady": "Mbeti tî {filename} ayeke prêt pôpo tî télécharger.",
+    "statusFailed": "Mbeti tî {filename} asala ape.",
+    "failedTitle": "A lingbi ape tî fa {filename}",
+    "failedJobNotFound": "Travail tî mbeti ayeke te fadé. Hûnda mbeti ni gêne.",
+    "failedNoDetail": "Service tî mbeti apé yê tî raison ape. Mo lingbi tî hûnda mbeti ni gêne."
   },
   "agentsTab": {
     "organizationAgents": {
@@ -2629,7 +2702,7 @@
     "contactUs": "Contact us immediately if you have privacy concerns:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (default)",
+    "default": "Default:",
     "cancel": "Cancel",
     "optionalSuffix": "(na mbeni ngangu pëpe)",
     "missing": "Sï ndo so ti sâra kua na komandë.",
@@ -5163,7 +5236,84 @@
     "filterPlaceholder": "Sôso connectors",
     "noMatches": "Ala connector ti matâ “{query}”.",
     "enabledLabel": "Mbênî",
-    "enabledToggle": "Mbênî {name}"
+    "enabledToggle": "Mbênî {name}",
+    "templateSelectLabel": "Kôndo ti connector",
+    "templateCustomOption": "Serveur MCP ti mo yeke kôzo (tî mo zia adêrêsi)",
+    "templateSurfaceLabel": "I yeke ga na nyen",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "A hinga tongana yeke fini",
+      "preview": "Mbi yeke fa kôzo",
+      "beta": "Beta"
+    },
+    "templateFieldRequired": "A lingbi ti {field}",
+    "templateFieldInvalid": "{field} a yeke na forme so a bâa ape",
+    "templateFieldTooLong": "{field} a ga pendere mingi",
+    "templateRejected": "Ndâ ti valeur ni a yeke nzoni ti gue adêrêsi so a yeke valide ape. Bâa ndâ ni, na peko mo mé again.",
+    "templateAddressPreview": "A connecter na {url}",
+    "templateScopesHint": "Scope ti accès so option ni a lingbi na ni: {scopes}",
+    "templateAcknowledgementRequired": "Tèné boîte ni tî confirmer mbele mo gue na gïgï.",
+    "templateFieldHostNotAllowed": "{field} a lingbi ti hûnda na ndâ ti ndê so: {endings}",
+    "templateFieldReserved": "{field} a yeke adêrêsi ti “{surface}”. Horo so na gbe “I yeke ga na nyen” àndà ape.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "Sênga {name}",
+    "disconnectNamed": "Tene na nduru ti {name}",
+    "tokenReenterNote": "Token so a kobé ni a yeke ti adêrêsi ti mbele, na a yeke lo na so ape. Zia token ti adêrêsi so.",
+    "oauthClientIdRequired": "Connector so a lingbi na client ID ti app so a tî kobé na fournisseur. Zia OAuth app ti mo na sesse, wala mo hunda administrateur ti mo atene ayeke préparé yê so.",
+    "ownAppRequiredHint": "Fournisseur so a kobé app ndâle ape, si tene ti kânga session a lingbi na client ID ti app so a kobé na fournisseur.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "NetSuite account ID",
+        "accountIdHelp": "Tongana a fa na adêrêsi ti NetSuite ti mo, par exemple 1234567, wala 1234567-sb1 tî sandbox.",
+        "surfaceAll": "Ngâ ti outil NetSuite kûê",
+        "description": "Bïanî na hônda maboko na dossier ti NetSuite.",
+        "setupHint": "Sâra integration record na NetSuite na OAuth 2.0 so a yeke ouvert na callback address ti app so (adêrêsi ti site so na peko /mcp-oauth-callback) tongana redirect URI ti lo. NetSuite a lingbi na correspondance so kûê-kûê, trailing slash a yeke mbeti na ni. Pâste client ID na secret ti record ni na sesse. Bâzo-kûê alingbi ti kânga session na rôle so a yeke Administrator ape."
+      },
+      "matomo": {
+        "hostLabel": "Host ti Matomo",
+        "hostHelp": "Iri ti host ti site Matomo ti mo, sans https://.",
+        "surfaceReports": "Buku ti analytics",
+        "description": "Bïanî buku ti analytics ti Matomo.",
+        "setupHint": "Ouvert plugin McpServer na Matomo (a yeke na Matomo Cloud, wala a installer na maboko na on-premise). Mbeni na mbeni utilisateur a pâste auth token ti lo mbeni."
+      },
+      "databricks": {
+        "description": "Hunda Genie na ndâ ti data Databricks ti mo, sâra SQL, dù search na index wala kpêlê fonction.",
+        "setupHint": "Kôzo ti mbeni zo akânga session, administrateur ti compte Databricks alingbi ti yika connexion ti OAuth app na console ti compte (Settings, App connections). A lingbi na callback address ti app so, so a yeke adêrêsi ti site so na peko /mcp-oauth-callback, na access scopes so a fa na sesse tî yê so mo connecter na ni. Console a peut-être fa scope kûê ape; mbeni so a fa ape alingbi ti zia na connexion ni na nzara ti Databricks account API. Databricks a kobé app ndâle ape, si tene ti kânga session a lingbi na client ID ti connexion ni. Connexion so a sâra fini na ngbanga nouveau a lingbi ti te tî 30 minutes mbele a sala nzoni.",
+        "notePermissions": "Mbeni na mbeni zo akânga session tongana lo mbeni, si permission ti Unity Catalog ti lo mbeni ayeke décider yê so lo lingbi ti bâa na hônda.",
+        "notePreviews": "Option so a marqué Preview wala Beta asala sô ape sauf si administrateur a yeke ouvert angbâ ti ni na Databricks.",
+        "dataNotice": "Résultat so workspace a zî ni a tokua na modèle ti chat.",
+        "bearerNote": "Databricks personal access token a duti ndâ: a continuer ti sala ti tene so a fini wala a vôndô. Kânga session a yeke sécurité mingi. Sô mo pâste token, mû na lo durée so a gbu.",
+        "workspaceHostLabel": "Host ti workspace",
+        "workspaceHostHelp": "Iri ti host na adêrêsi ti workspace ti mo. Mo lingbi ti pâste adêrêsi kûê: yâ ti host name ape a yeke sioni. Workspace ti Azure, AWS na Google Cloud a yeke maboko.",
+        "workspaceIdLabel": "Workspace ID",
+        "workspaceIdHelp": "A lingbi ape. Numerô na peko ti o= na adêrêsi ti workspace ti mo; na Azure a yeke mbeni numerô na peko ti adb- na iri ti host. Lèkè ni peko sô adêrêsi ni a yeke na o= ape.",
+        "genieAgentIdLabel": "Genie agent ID",
+        "genieAgentIdHelp": "Fungula Genie agent na Databricks na copie ID ni na onglet Settings ti lo (na kôzo a yeke space ID).",
+        "catalogLabel": "Catalog",
+        "catalogHelp": "Mbênî peko ti iri kûê, par exemple main na main.tools.lookup_customer.",
+        "schemaLabel": "Schema",
+        "indexLabel": "Lîngi tî index",
+        "functionLabel": "Lîngi tî function",
+        "serverPathLabel": "Nzönîa tî serveur",
+        "serverPathHelp": "Yângâ tî adrêsi tî serveur bâa na pekô tî workspace host, sï na slash na fängö. Na ndö tî service aîri na Unity Gateway: ai-gateway/mcp-services/ na peka lîngi na tî yânga otâ. Genie, SQL na âlaâ sô azo bâa na ndâ tî What to connect tene ti ala.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Hunda singö na yângâ so ayeke peko na workspace kûe. Âzo asâra alingbi ti dûtî EXECUTE na system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "Agent tî Genie ôko",
+        "surfaceGenieAgentHelp": "Hunda agent tî Genie ôko so aîri. Lo tâa data mpe alîngbi ape ti yeke ga na yâ. Administrateur tî workspace alingbi ti zîa Managed MCP Servers na peko na pâge tî Previews tî workspace.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "Asâra bâra SQL na ndö tî SQL warehouse. Administrateur tî compte alingbi ti zîa Enhanced Unity Gateway preview na console tî compte.",
+        "surfaceAiSearch": "Index tî AI Search",
+        "surfaceAiSearchHelp": "Ake mbênî index tî AI Search ôko (na mbênî ngoi aâla jo lo Vector Search). Administrateur tî workspace alingbi ti zîa Managed MCP Servers na peko na pâge tî Previews tî workspace.",
+        "surfaceFunction": "Function tî Unity Catalog",
+        "surfaceFunctionHelp": "Ala function ôko so aîri na Unity Catalog. Administrateur tî workspace alingbi ti zîa Managed MCP Servers na peko na pâge tî Previews tî workspace.",
+        "surfaceCustom": "MCP server mbênî na workspace",
+        "surfaceCustomHelp": "MCP server tî mo mîngi na adrêsi ôko na workspace host, sô ayeke ndâni na service so aîri na Unity Gateway. Sign-in ahunda scope tî ai-gateway. Server so aîri na ndâ tî Databricks Apps ayeke na adrêsi tî ala mîngi, mpe alingbi ape ti tânga ala ne.",
+        "sqlWarning": "Bâra SQL alingbi ti hûnda wala fâ data, sô workspace akpêla ngbanga tî sâra écriture ape. Ala asâra na ndö tî SQL warehouse tî workspace, na farângo tî workspace. Bâra ôko-ôko ahunda ndongua tî mo, mpe ala fa lo kûe kôzo, sô mo bâa ape ti mû yângâ na ngbii ti ndongua ngangu na tool.",
+        "sqlAcknowledgement": "Mbi hinga bâa bâra alingbi ti bâa data ga na mbênî lekôlô, mpe bâa ala ayeke zîa SQL warehouse tî workspace na sâra."
+      }
+    },
+    "ownAppHintRequired": "Sînga na yâ tî OAuth na compte tî {name} na URL tî callback na peko, na ndâ ape yeke kôda client ID tî lo na ndô nî. Mû na boîte-wâlî ayeke peko pepe sô lo yeke administrateur tî mo asînga kîrîngö kôzo pê na azo ôko."
   },
   "modelSources": {
     "connectButtonShort": "Bendé gbata ti model",
@@ -6414,7 +6564,8 @@
       "m365MailDeepScansPerDay": "Bê ti scan approfondi ti courrier par jour",
       "m365DigestRunsPerDay": "Zinga na mbëtï na téne na yeke pasi",
       "translationPagesPerDay": "Fala ti traduction ti document na lengo",
-      "ocrPagesPerDay": "Page ti OCR na binga"
+      "ocrPagesPerDay": "Page ti OCR na binga",
+      "mcpToolCallsPerDay": "Lîngi tî calls tî outil tî connector na bêse ôko"
     },
     "valueModeLabel": "Zoni tî nzoni",
     "valueAmountLabel": "Zöngö tî nzoni",
@@ -6498,7 +6649,8 @@
       "m365MailDeepScansPerDay": "Analiz tî mail sô gbû (digest, deep search, commitments) bï lönji. Analiz sî kötä mbi kïri ndö, tool sô na lo ape.",
       "m365DigestRunsPerDay": "Microsoft 365 zinga na mbëtï na téne na yeke pasi. Yeke pasi e lingbi kété na ndokua na Graph na yeke gbanga mo na mbînda analysis-model; mo na period picker na yeke maboko, ngangu na default na yeke ngbanga.",
       "translationPagesPerDay": "Fala PDF ti yeke soumis pour traduction ti document na lengo.",
-      "ocrPagesPerDay": "Page ti PDF ti gbɛ na OCR (text ti yeke na document ti scanné) na binga."
+      "ocrPagesPerDay": "Page ti PDF ti gbɛ na OCR (text ti yeke na document ti scanné) na binga.",
+      "mcpToolCallsPerDay": "Calls na outils tî connector na bêse ôko, na peko tî connectors kûe. Call so aguardé résulta tî lo mîngi atâra ôko. Sô ayeke na peko tî limite, outils akîri résultat tî “mû mbênî na kôzo” na esika tî kânga chat ape."
     },
     "scopeFamily": "Famili",
     "scopeModel": "Modèle",

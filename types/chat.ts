@@ -55,6 +55,12 @@ export interface FileMessageContent {
   transcriptionPrompt?: string;
   /** Chosen transcription engine. Undefined = whisper. */
   transcriptionEngine?: import('@/lib/constants/transcriptionLanguages').TranscriptionEngine;
+  /**
+   * Ask for "Speaker N: ..." paragraphs. Implies the Azure Speech engine,
+   * the only one that can tell speakers apart, whatever `transcriptionEngine`
+   * says. Undefined = no separation.
+   */
+  separateSpeakers?: boolean;
 }
 
 export interface TextMessageContent {
@@ -648,6 +654,15 @@ export interface FilePreview {
   transcriptionLanguage?: string; // Whisper token code. Undefined = auto-detect
   transcriptionPrompt?: string; // Optional context/instructions for Whisper
   transcriptionEngine?: import('@/lib/constants/transcriptionLanguages').TranscriptionEngine; // Undefined = whisper
+  separateSpeakers?: boolean; // "Speaker N: ..." paragraphs; implies azureSpeech when sent. Undefined = off
+  /**
+   * The recording is known to have several speakers (a Teams meeting
+   * recording): `separateSpeakers` is switched on for the user as soon as
+   * they choose a recording language that supports it, never before, so a
+   * recording sent without a language is transcribed exactly as usual. Cleared
+   * when the user turns the option off. Not sent to the server.
+   */
+  speakerSeparationSuggested?: boolean;
   // Original video info (when audio was extracted)
   extractedFromVideo?: {
     originalName: string;
@@ -741,6 +756,14 @@ export interface ToolRouterResponse {
    */
   codeTask?: string;
   /**
+   * Whether the user's last message asks for an attached file to be
+   * translated as a whole file (or with its formatting kept), as opposed
+   * to a question about it, a summary, or a passage to translate in chat.
+   * Only produced when the request carried `documentTranslationCandidates`
+   * and the classifier answered; absent on a failed (degraded) call.
+   */
+  wantsDocumentTranslation?: boolean;
+  /**
    * True when the classifier call itself failed and the empty tools list is
    * a FALLBACK, not a decision. Callers surface this to the user — a dead
    * router (expired credential, schema rejection) must not be
@@ -830,6 +853,24 @@ export interface ToolRouterRequest {
    * code run. Absent or false: the classifier is not told about it.
    */
   hasAccountTools?: boolean;
+  /**
+   * The chat model can translate an attached document as a whole file this
+   * turn (the `translate_document` tool is listed: see
+   * documentTranslationToolAvailable). The classifier then leaves "translate
+   * this file into French" to it, instead of sending the request to a code
+   * run or a web search. Absent or false: the classifier is not told.
+   */
+  hasDocumentTranslationTool?: boolean;
+  /**
+   * Set (and non-empty) when the `translate_document` tool is NOT listed
+   * yet and whether to list it depends on what the user asks: the names of
+   * the attached files it could translate, already made safe for a prompt
+   * (fileNameForModel). The classifier then also answers
+   * `wantsDocumentTranslation`. Never set together with
+   * `hasDocumentTranslationTool`: both come from documentTranslationRouterHint.
+   * Absent or empty: the prompt and the schema are unchanged.
+   */
+  documentTranslationCandidates?: string[];
   /**
    * The search is already decided (Search Mode ALWAYS) but the backend is a
    * keyword engine that needs PLANNED queries — the raw user prompt makes a

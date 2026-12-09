@@ -54,6 +54,31 @@ describe('DocumentTranslationService (batch)', () => {
       });
     });
 
+    it('hands a stop signal to the request, and none when none is given', async () => {
+      const fetchSpy = vi.fn(
+        async () =>
+          new Response(null, {
+            status: 202,
+            headers: {
+              'Operation-Location': `https://x.example.com/translator/document/batches/${OPERATION_ID}`,
+            },
+          }),
+      );
+      globalThis.fetch = fetchSpy as never;
+      const stop = new AbortController();
+      const links = {
+        sourceUrl: 'https://blob.example.com/src?sas',
+        targetUrl: 'https://blob.example.com/dst?sas',
+        targetLanguage: 'fr',
+      };
+
+      await service.submitBatchTranslation({ ...links, signal: stop.signal });
+      await service.submitBatchTranslation(links);
+
+      expect(fetchSpy.mock.calls[0][1]?.signal).toBe(stop.signal);
+      expect(fetchSpy.mock.calls[1][1]?.signal).toBeUndefined();
+    });
+
     it('includes a glossary entry when provided', async () => {
       const fetchSpy = vi.fn(
         async () =>
@@ -168,5 +193,38 @@ describe('DocumentTranslationService (batch)', () => {
         'Bearer mock-bearer-token',
       );
     });
+  });
+});
+
+describe('DocumentTranslationService (synchronous)', () => {
+  beforeEach(() => {
+    vi.restoreAllMocks();
+    process.env.AZURE_TRANSLATOR_ENDPOINT = 'https://translator.example.com';
+  });
+
+  it('hands a stop signal to the request and rejects with its reason when stopped', async () => {
+    // A fetch that behaves like the real one: it settles only when aborted.
+    const fetchSpy = vi.fn(
+      (_url: string, init?: RequestInit) =>
+        new Promise<Response>((_resolve, reject) => {
+          init?.signal?.addEventListener('abort', () =>
+            reject(init.signal?.reason),
+          );
+        }),
+    );
+    globalThis.fetch = fetchSpy as never;
+    const stop = new AbortController();
+    const reason = new Error('deadline passed');
+
+    const translating = new DocumentTranslationService().translateDocument(
+      Buffer.from('Rapport annuel'),
+      'report.docx',
+      { targetLanguage: 'fr', signal: stop.signal },
+    );
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalled());
+    expect(fetchSpy.mock.calls[0][1]?.signal).toBe(stop.signal);
+
+    stop.abort(reason);
+    await expect(translating).rejects.toBe(reason);
   });
 });

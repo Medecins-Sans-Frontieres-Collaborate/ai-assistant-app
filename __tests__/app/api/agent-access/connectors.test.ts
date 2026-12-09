@@ -472,6 +472,81 @@ describe('/api/agent-access/connectors', () => {
       expect(res.status).toBe(400);
     });
 
+    describe('connector template reference', () => {
+      it('records the template and surface the connector started from', async () => {
+        const res = await POST(
+          postRequest({
+            ...validBody,
+            templateKey: 'netsuite',
+            templateSurfaceKey: 'all',
+          }),
+        );
+
+        expect(res.status).toBe(200);
+        expect(writeConnector).toHaveBeenCalledWith(
+          expect.anything(),
+          expect.objectContaining({
+            templateKey: 'netsuite',
+            templateSurfaceKey: 'all',
+            // The URL is the admin's own: it is not re-derived.
+            url: VALID_URL,
+          }),
+          null,
+        );
+      });
+
+      it('keeps the admin host rules: a template does not confine the URL', async () => {
+        const res = await POST(
+          postRequest({
+            ...validBody,
+            url: 'https://mcp.partner.example/mcp',
+            templateKey: 'netsuite',
+            templateSurfaceKey: 'all',
+          }),
+        );
+
+        expect(res.status).toBe(200);
+        // Saved, but no longer as an instance of the template: what the
+        // surface declares must not act on a server it does not describe.
+        const saved = vi.mocked(writeConnector).mock.calls[0][1];
+        expect(saved.url).toBe('https://mcp.partner.example/mcp');
+        expect(saved.templateKey).toBeUndefined();
+        expect(saved.templateSurfaceKey).toBeUndefined();
+      });
+
+      it('still refuses a non-public URL whatever the template says', async () => {
+        const res = await POST(
+          postRequest({
+            ...validBody,
+            url: 'https://127.0.0.1/mcp',
+            templateKey: 'netsuite',
+            templateSurfaceKey: 'all',
+          }),
+        );
+
+        expect(res.status).toBe(400);
+        expect(writeConnector).not.toHaveBeenCalled();
+      });
+
+      it.each([
+        [
+          'an unknown template',
+          { templateKey: 'nope', templateSurfaceKey: 'all' },
+        ],
+        [
+          'an unknown surface',
+          { templateKey: 'netsuite', templateSurfaceKey: 'nope' },
+        ],
+        ['a template without a surface', { templateKey: 'netsuite' }],
+        ['a surface without a template', { templateSurfaceKey: 'all' }],
+      ])('rejects %s', async (_label, reference) => {
+        const res = await POST(postRequest({ ...validBody, ...reference }));
+
+        expect(res.status).toBe(400);
+        expect(writeConnector).not.toHaveBeenCalled();
+      });
+    });
+
     it('delegates a local admin creation to its creator', async () => {
       const config: AgentAccessConfig = {
         ...emptyConfig,
@@ -540,6 +615,72 @@ describe('/api/agent-access/connectors', () => {
 
       expect(res.status).toBe(400);
       expect(writeConnector).not.toHaveBeenCalled();
+    });
+
+    it('keeps the stored template reference when an update omits it', async () => {
+      vi.mocked(readConnector).mockResolvedValue({
+        connector: makeConnector({
+          templateKey: 'netsuite',
+          templateSurfaceKey: 'all',
+        }),
+        etag: ETAG,
+      });
+
+      const res = await PUT(putRequest({ ...validBody, id: CONNECTOR_ID }));
+
+      expect(res.status).toBe(200);
+      expect(vi.mocked(writeConnector).mock.calls[0][1]).toMatchObject({
+        templateKey: 'netsuite',
+        templateSurfaceKey: 'all',
+      });
+    });
+
+    it('drops the stored template reference when the URL is changed to another server', async () => {
+      vi.mocked(readConnector).mockResolvedValue({
+        connector: makeConnector({
+          templateKey: 'netsuite',
+          templateSurfaceKey: 'all',
+        }),
+        etag: ETAG,
+      });
+
+      const res = await PUT(
+        putRequest({
+          ...validBody,
+          id: CONNECTOR_ID,
+          url: 'https://mcp.partner.example/mcp',
+        }),
+      );
+
+      expect(res.status).toBe(200);
+      const saved = vi.mocked(writeConnector).mock.calls[0][1];
+      expect(saved.url).toBe('https://mcp.partner.example/mcp');
+      expect(saved.templateKey).toBeUndefined();
+      expect(saved.templateSurfaceKey).toBeUndefined();
+    });
+
+    it('keeps the stored template reference when the URL moves within the surface', async () => {
+      vi.mocked(readConnector).mockResolvedValue({
+        connector: makeConnector({
+          templateKey: 'netsuite',
+          templateSurfaceKey: 'all',
+        }),
+        etag: ETAG,
+      });
+
+      const res = await PUT(
+        putRequest({
+          ...validBody,
+          id: CONNECTOR_ID,
+          url: 'https://acct999-sb1.suitetalk.api.netsuite.com/services/mcp/v1/all',
+        }),
+      );
+
+      expect(res.status).toBe(200);
+      expect(vi.mocked(writeConnector).mock.calls[0][1]).toMatchObject({
+        templateKey: 'netsuite',
+        templateSurfaceKey: 'all',
+      });
     });
 
     it('keeps the stored secret when the field is omitted', async () => {

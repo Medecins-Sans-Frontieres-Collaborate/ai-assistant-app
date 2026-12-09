@@ -9,6 +9,11 @@ The transcription feature allows users to convert audio and video files into tex
 - **Real-time Voice Input**: Allows users to record voice directly in the chat interface with automatic silence detection.
 - **Large File Support**: Processes files larger than 25MB by splitting them into chunks.
 - **Multi-language Support**: Supports various languages with auto-detection or user-specified settings.
+- **Speaker Separation**: The per-file "Separate speakers" upload option asks the Azure Speech engine (fast transcription, a chosen language it covers) for diarization and returns `Speaker 1: ...` paragraphs, the same `Name: text` shape as Teams transcripts (`lib/utils/shared/transcription/speakerParagraphs.ts`). A recording with one speaker gets no labels. The option implies Azure Speech when the recording is sent and never changes the engine the user selected. A Teams recording import only suggests the option: it switches on when the user picks a covered language, so a recording sent as attached is transcribed as usual.
+  - **When it runs**: `lib/services/transcription/speakerSeparationGate.ts` decides. It needs a chosen, covered language, a configured Speech endpoint, audio within 250 MB and 2 hours (the stricter limits of the REST reference), and a recording short enough to finish inside the file stage of the chat turn (`SPEAKER_SEPARATION_ASSUMED_SPEEDUP`, a conservative, unmeasured estimate). The request is cancelled if the stage times out.
+  - **When it does not**: the recording is transcribed as plain text by the path it would have used anyway (Whisper, the chunked job, or Azure Speech if the user selected that engine), also when Azure Speech refuses or fails the separated request. The finished transcript carries a "Speakers not separated" caution worded by the recorded reason (`SpeakerSeparationUnavailableReason`); a running or failed chunked job does not show it.
+  - **Labels**: the stored text always says `Speaker N` (what the model reads). `TranscriptViewer` shows, copies and downloads the label in the interface language (`transcript.speakerLabel`).
+  - **Minutes**: transcription minutes reserved for a recording are released when nothing was transcribed (a failure, or a stage that timed out during a synchronous transcription).
 
 #### High-Level Architecture
 

@@ -793,6 +793,15 @@ export const McpConnectorSchema = z.object({
   oauthAuthorizationUrl: z.string().optional(),
   oauthTokenUrl: z.string().optional(),
   oauthRefreshUrl: z.string().optional(),
+  /**
+   * The connector template and surface this record was created from
+   * (config/mcpConnectorPresets.ts), when it was. Both or neither. Carries no
+   * authority over the URL, which the admin may have edited: it only lets
+   * generic mechanisms find the surface's metadata (maturity label,
+   * start-and-poll tool pairs).
+   */
+  templateKey: z.string().optional(),
+  templateSurfaceKey: z.string().optional(),
   createdBy: z.string(),
   createdAt: z.string(),
   updatedBy: z.string(),

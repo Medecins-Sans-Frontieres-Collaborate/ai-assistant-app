@@ -205,6 +205,104 @@ describe('connectMcpOauth', () => {
   });
 });
 
+describe('connectMcpOauth for a template instance', () => {
+  const templateEntry = {
+    id: 'lumen1',
+    name: 'My Lumenhall',
+    template: {
+      key: 'lumenhall',
+      surface: 'search',
+      fields: { workspace: 'acme.lumenhall-cloud.example' },
+    },
+    // Present on the stored config for display; must never be sent.
+    url: 'https://stale.example/mcp',
+  };
+
+  beforeEach(() => {
+    vi.restoreAllMocks();
+    // Hoisted, so restoreAllMocks leaves its call history from the suites
+    // above in place: start each test here from zero calls.
+    mockStartAuthorization.mockReset();
+  });
+
+  it('sends the template reference and no url, and stops when a client id is required', async () => {
+    const seenServers: unknown[] = [];
+    globalThis.fetch = mockFetchRoutes({
+      '/api/mcp/oauth/discover': (body) => {
+        seenServers.push(body.server);
+        return {
+          json: {
+            success: true,
+            data: {
+              authorizationEndpoint:
+                'https://acme.lumenhall-cloud.example/oidc/authorize',
+              scopesSupported: [],
+              requestScopes: ['search.read'],
+              resource: null,
+            },
+          },
+        };
+      },
+      '/api/mcp/oauth/register': (body) => {
+        seenServers.push(body.server);
+        return {
+          status: 409,
+          json: {
+            success: false,
+            error: 'This connector needs a client ID',
+            code: 'OAUTH_CLIENT_ID_REQUIRED',
+          },
+        };
+      },
+    }) as never;
+    const openSpy = vi.spyOn(window, 'open');
+
+    await expect(connectMcpOauth(templateEntry)).rejects.toThrow(
+      'oauth_client_id_required',
+    );
+
+    expect(seenServers).toEqual([
+      { id: 'lumen1', name: 'My Lumenhall', template: templateEntry.template },
+      { id: 'lumen1', name: 'My Lumenhall', template: templateEntry.template },
+    ]);
+    // Sign-in never started: no window, no authorization URL.
+    expect(openSpy).not.toHaveBeenCalled();
+    expect(mockStartAuthorization).not.toHaveBeenCalled();
+  });
+
+  it('puts the server-supplied template scopes on the authorization request', async () => {
+    mockStartAuthorization.mockRejectedValue(new Error('stop here'));
+    globalThis.fetch = mockFetchRoutes({
+      '/api/mcp/oauth/discover': () => ({
+        json: {
+          success: true,
+          data: {
+            authorizationEndpoint:
+              'https://acme.lumenhall-cloud.example/oidc/authorize',
+            scopesSupported: ['search.read', 'admin'],
+            requestScopes: ['search.read'],
+            resource: null,
+          },
+        },
+      }),
+    }) as never;
+
+    await expect(
+      connectMcpOauth(templateEntry, 'users-own-client'),
+    ).rejects.toThrow('stop here');
+
+    const [endpoint, options] = mockStartAuthorization.mock.calls[0];
+    expect(endpoint).toBe(
+      'https://acme.lumenhall-cloud.example/oidc/authorize',
+    );
+    // The configured scopes only, never everything the server advertises.
+    expect(options.scope).toBe('search.read');
+    expect(options.clientInformation).toEqual({
+      client_id: 'users-own-client',
+    });
+  });
+});
+
 describe('ensureFreshOauthToken', () => {
   beforeEach(() => {
     vi.restoreAllMocks();

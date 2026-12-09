@@ -5,10 +5,19 @@
  *                      If undefined, Whisper will auto-detect the language.
  * @property prompt - Optional context/instructions to improve transcription accuracy.
  *                    Useful for technical terms, proper nouns, or specific formatting.
+ * @property separateSpeakers - Ask for speaker-attributed paragraphs
+ *                    ("Speaker 1: ..."). Only the Azure Speech fast service
+ *                    honours it; Whisper and chunked Whisper cannot tell
+ *                    speakers apart and ignore it.
+ * @property signal - Cancels the request when aborted (a chat stage that ran
+ *                    out of time). Only the Azure Speech fast service honours
+ *                    it.
  */
 export interface TranscriptionOptions {
   language?: string;
   prompt?: string;
+  separateSpeakers?: boolean;
+  signal?: AbortSignal;
 }
 
 /**

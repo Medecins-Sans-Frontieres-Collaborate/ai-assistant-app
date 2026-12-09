@@ -342,7 +342,8 @@
       "retryingModel": "مۆدێل ئیشلادەکات — تەکراردەکات لە {seconds} چرکەدا (هەوڵ {attempt})...",
       "resumingResponse": "پەیوەندی بە مۆدێل ئەنجامی نادا — دەگەڕێتەوە لە کاتێک کە ئەوە تووەبوو...",
       "continuingResponse": "وەڵام گەیشتە سنووری درێژی — بەردەوام دەبێت...",
-      "trimmingContext": "گفتوگۆ زۆر درێژە بۆ مۆدێل — مێژووی کۆن دەکاتە سەر و دەبڕێت، پاشان تەکرار دەکات..."
+      "trimmingContext": "گفتوگۆ زۆر درێژە بۆ مۆدێل — مێژووی کۆن دەکاتە سەر و دەبڕێت، پاشان تەکرار دەکات...",
+      "waitingForToolResult": "چاوەڕوانی {tool} لە {service} ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "{count, plural, one {# ئامراز} other {# ئامراز}} بەکارهات",
@@ -410,7 +411,13 @@
       "denyAllButton": "هەمووی ڕەت بکە",
       "applySkillTitle": "تووشکردنی زانستی “{skill}”؟",
       "skillConsentNote": "بەڕێوەبەر ئەم زانستە داناوە بۆ پرسیارکردن پێش تووشکردن. پەسندکردن دەقی ڕێنمایی بۆ ئەم وەڵامە تەنها دابەزاندە.",
-      "autoApproveCountIndicator": "{count, plural, one {# ئامراز خۆکارانه‌ پەسەند دەکرێت} other {# ئامراز خۆکارانه‌ پەسەند دەکرێن}}"
+      "autoApproveCountIndicator": "{count, plural, one {# ئامراز خۆکارانه‌ پەسەند دەکرێت} other {# ئامراز خۆکارانه‌ پەسەند دەکرێن}}",
+      "translateDocumentTitle": "{file} بۆ {language} وەربگێڕدرێت؟",
+      "translateDocumentTitleNumbered": "پەڕگەی هاوپێچکراوی {number} بۆ {language} وەربگێڕدرێت؟",
+      "translateDocumentGeneric": "ئەم پەڕگەیە وەربگێڕدرێت؟",
+      "translateDocumentNote": "وەرگێڕانی PDF یان پڕێزەنتەیشن لاپەڕە لە سنووری ڕۆژانەی وەرگێڕانەکەت بەکاردەهێنێت. پەڕگەی وەرگێڕدراو لەژێر وەڵامەکە دەرکەوێت کاتێک ئامادە بوو.",
+      "translateDocumentNoteNoPages": "پەڕگەی وەرگێڕدراو لەژێر وەڵامەکە دەرکەوێت کاتێک ئامادە بوو.",
+      "fullArgumentLabel": "دەقی تەواوی {argument}"
     },
     "openImage": "وێنە بکەرەوە",
     "copyMessage": "پەیامەکە لەبەردەست بکە",
@@ -595,7 +602,8 @@
     "expandHint": "کرتە بکە بەسەر \"فراوانکردن\" بۆ بینینی نووسراوی سەرەکی",
     "listen": "گوێ‌بگرە بە نووسراو",
     "stopAudio": "وەستاندنی دەنگ",
-    "openAsDocument": "کردنەوە وەک بەڵگەنامە"
+    "openAsDocument": "کردنەوە وەک بەڵگەنامە",
+    "speakerLabel": "قسەکەر {number}"
   },
   "sidebar": {
     "expandFolder": "بوخچە {name} فراوان بکە",
@@ -1598,6 +1606,51 @@
       "name": "GPT-6.1 Sol",
       "description": "نوێکاری بۆ GPT-6 Sol بۆ کاری سنگین لە کۆد، بەڵگەنامە و ئەپلیکەیشنەکان. نزیکەی توانای Astra بە تەنها بەشێک لە نرخەکانی token.",
       "tagline": "توانای نزیک بە Astra، نرخەکانی زۆر کم‌تر"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "ئاستی سووک و خێرای نەوەی GPT-6ی OpenAI. باشترین هەڵبژاردەیە بۆ پرسیارە خێراکان و کارە سادەکان، بە نزیکەیی نیوەی نرخی GPT-5.6 Luna.",
+      "tagline": "GPT-6ی سووک و خێرا"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "ئاستی هاوسەنگی نەوەی GPT-6ی OpenAI. گونجاوە بۆ نووسینی ڕۆژانە، شیکاری، و کۆدنووسی بە نیوەی نرخی GPT-6.1 Sol.",
+      "tagline": "GPT-6ی ڕۆژانە و هاوسەنگ"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "نوێترین Sol، بە زانیارییەکی نوێتر لە GPT-6.1 Sol لە هەمان نرخدا. بۆ کاری داواکاریی زیاد لە کۆد، بەڵگەنامە، و ئەپڵیکەیشنەکاندا.",
+      "tagline": "نوێترین Sol، هەمان نرخ"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "نوێترین مۆدێلی سەرەکی OpenAI. دروستکراوە بۆ کاری تەواوی سەرەتا تا کۆتایی کە داواکاریی زۆر هەیە: توێژینەوەی قووڵ، شیکاریی ئاڵۆز، ئەندازیاریی نەرمەواڵە، و کارە درێژە چەند هەنگاوییەکان. لە GPT-6 Astra کەمتر تێچووە.",
+      "tagline": "نوێترین مۆدێلی سەرەکی GPT، بە نرخی نزمتر"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "نوێترین Opusی Anthropic. نایابە بۆ نووسینی درێژ، توێژینەوە، کۆدنووسی، و شیکاریی وریا، بە نرخیەکی نزمتر لە Opus 5. بیرکردنەوە هەمیشە چالاکە.",
+      "tagline": "نوێترین Opus، بە نرخی نزمتر"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "نوێترین Claudeی هاوسەنگ. نووسین، شیکاری، و کۆدنووسیی ڕۆژانەی بەهێز لەگەڵ وەڵامە خێراکان.",
+      "tagline": "نوێترین Claudeی هاوسەنگ"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "خێراترین Claude، بە یەک دەیەمی نرخی Haiku 4.5. گونجاوە بۆ کارە خێراکان کاتێک خێرایی لە قووڵی گرنگترە.",
+      "tagline": "Claudeی خێرا و کەم‌تێچوو"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "تواناترین مۆدێلی Anthropic، بۆ ئەستوورترین کارەکانی هۆکارمەندی، توێژینەوە، و کۆدنووسی، بە نرخیەکی نزمتر لە Fable 5.1. بیرکردنەوە هەمیشە چالاکە، بۆیە هەر خولێک تێچووی زیاتر لە Opus هەیە.",
+      "tagline": "مۆدێلی پێشڕەوی Anthropic"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "مۆدێلی گەورەتری Moonshot AI، بۆ کارە ئاگێنتییە ئەستوورترەکان، کۆدنووسی، و بەڵگەنامە درێژەکان. نزیکەی دوو و نیو هێندەی نرخی Kimi K2.6 تێچوو هەیە.",
+      "tagline": "Kimiی گەورەتر بۆ کاری ئەستوورتر"
     }
   },
   "searchMode": {
@@ -2032,14 +2085,26 @@
     "expiredOrDeleted": "ئەم نووسراوە کۆتایی پێ هات یان سڕاوە.",
     "fetchError": "نووسراو بار نەکرا. تکایە دووبارە هەوڵ بدە.",
     "transcriptExpired": "نووسراو بۆ {filename} کۆتایی پێ هات. نووسراوەکان بەخۆیەوە بعد {days} ڕۆژ سڕدرێن بۆ پشتگیری تایبەتی.",
-    "expirationWarning": "نووسراو بۆ {filename} دەکۆتە تەواو لە {days} ڕۆژدا. ناوەرۆک بکە اگر پێویستت پێیە."
+    "expirationWarning": "نووسراو بۆ {filename} دەکۆتە تەواو لە {days} ڕۆژدا. ناوەرۆک بکە اگر پێویستت پێیە.",
+    "separateSpeakersLabel": "جیاکردنەوەی قسەکەران",
+    "separateSpeakersLanguageHint": "زمانی تۆمارەکە لە سەرەوە هەڵبژێرە. قسەکەران تەنها کاتێک دەتوانرێن جیا بکرێنەوە کە ئەمە دانرابێت.",
+    "speakersNotSeparatedTitle": "قسەکەران جیا نەکراونەتەوە",
+    "speakersNotSeparatedWarning": "نەتوانرا قسەکەران جیا بکرێنەوە، بۆیە ئەم تۆمارە بەبێ ناونیشانی قسەکەر نووسراوەتەوە.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "ئەم تۆمارە بەبێ ناونیشانی قسەکەر نووسراوەتەوە، چونکە هیچ زمانی تۆمارکردن هەڵنەبژێردرا. بۆ وەرگرتنی ناونیشانی قسەکەر، زمانەکە هەڵبژێرە و تۆمارەکە دووبارە بنێرە. دووبارە ناردنی دووەم جار لە سنووری نووسینەوەکەت کەم دەکاتەوە.",
+      "unsupportedLanguage": "ئەم تۆمارە بەبێ ناونیشانی قسەکەر نووسراوەتەوە، چونکە جیاکردنەوەی قسەکەر بۆ زمانەکەی بەردەست نییە. دووبارە ناردنی هیچ گۆڕانکارییەک دروست ناکات.",
+      "notConfigured": "ئەم تۆمارە بەبێ ناونیشانی قسەکەر نووسراوەتەوە، چونکە جیاکردنەوەی قسەکەر لەم سێرڤەرەدا ڕێک نەخراوە. دووبارە ناردنی هیچ گۆڕانکارییەک دروست ناکات.",
+      "tooLarge": "ئەم تۆمارە بەبێ ناونیشانی قسەکەر نووسراوەتەوە، چونکە قەبارەی پەڕگەکە لە سنووری جیاکردنەوەی قسەکەر زیاترە. بۆ وەرگرتنی ناونیشانی قسەکەر، بەشێکی کورتتری تۆمارەکە بنێرە. ئەمە جارێکی تر لە سنووری نووسینەوەکەت کەم دەکاتەوە.",
+      "tooLong": "ئەم تۆمارە بەبێ ناونیشانی قسەکەر نووسراوەتەوە، چونکە بۆ جیاکردنەوەی قسەکەر زۆر درێژە. بۆ وەرگرتنی ناونیشانی قسەکەر، بەشێکی کورتتری تۆمارەکە بنێرە. ئەمە جارێکی تر لە سنووری نووسینەوەکەت کەم دەکاتەوە.",
+      "serviceFailed": "ئەم تۆمارە بەبێ ناونیشانی قسەکەر نووسراوەتەوە، چونکە خزمەتگوزاریی جیاکردنەوەی قسەکەر نەیتوانی پرۆسەی بکات. لە دواتر دووبارە ناردنی لەوانەیە کار بکات، و دووەم جار لە سنووری نووسینەوەکەت کەم دەکاتەوە."
+    }
   },
   "documentTranslation": {
     "unofficialBadgeLabel": "ناڕەسمی",
     "unofficialLanguageWarning": "ئەم زمانە بە شێوەی ڕەسمی پشتیوانی نەکراوە. کوالێتی وەرگێڕان دڵنیابوو نەکراوە. تکایە پێش بەشکردنەوە، ئەنجامی کارەکە لەلایەن کەسێک کە بە فڵوێنت ئامێن یاخود وڵاتییەکەیە، بکرێتەوە.",
     "translationSubmitted": "وەرگێڕان دەستی پێکرد—PDF لە پاشەوانەهەڵدەچن.",
     "pendingTitle": "وەرگێڕانی {filename}…",
-    "pendingHint": "وەرگێڕانی PDF لە پاشەوانەدا دەڕوات و دەکرێت چەند خولەکێک بخایە. دەتوانیت بە کارت بەردەوام بیت—ئەم کارتەتە هەڵنوسراوەکە نوێ دەکات هەرکاتە بلگەکە ئامادە بێت، هەتا دووبارە بارکردنیش.",
+    "pendingHint": "ئەم وەرگێڕانە لە پاشبنەما کار دەکات و دەکرێت چەند خولەکێک بخایەنێت. دەتوانیت بە کارکردن بەردەوام بیت. ئەم کارتە نوێ دەبێتەوە کاتێک پەڕگەکە ئامادە بوو، تەنانەت دوای نوێکردنەوەی پەڕەکەش.",
     "asyncFailed": "وەرگێڕانی بەڵگە سەرکەوتوو نەبوو: {error}",
     "jobNotFound": "ئیشی وەرگێڕان دۆزرایەوە. تکایە دووبارە هەوڵبدە.",
     "retryPolling": "دووبارە پشکنین",
@@ -2089,7 +2154,15 @@
     "expires": "بەردەستە بۆ {days} ڕۆژ",
     "pickFromOneDrive": "فایلێک دیاربکە لە OneDrive / SharePoint",
     "textVersion": "وەشانى دەق (DOCX)",
-    "textVersionHint": "فایلی Word بۆ دەستکاری وەک دەقێکی وەرگێراو، هەر پەڕەیەک بۆ سەرچاوەیەک. فایلە وەرگێراوەکە خێرا لە شێوەی سەرەکی دەماوێت."
+    "textVersionHint": "فایلی Word بۆ دەستکاری وەک دەقێکی وەرگێراو، هەر پەڕەیەک بۆ سەرچاوەیەک. فایلە وەرگێراوەکە خێرا لە شێوەی سەرەکی دەماوێت.",
+    "translatingInto": "وەردەگێڕدرێت بۆ {language}",
+    "cardLabel": "وەرگێڕانی {filename}",
+    "statusPending": "{filename} بۆ {language} وەردەگێڕدرێت. ئەمە دەکرێت چەند خولەکێک بخایەنێت.",
+    "statusReady": "وەرگێڕانی {filename} ئامادەیە بۆ دابەزاندن.",
+    "statusFailed": "وەرگێڕانی {filename} سەرکەوتوو نەبوو.",
+    "failedTitle": "نەتوانرا {filename} وەربگێڕدرێت",
+    "failedJobNotFound": "کاری وەرگێڕانەکە ئیتر بەردەست نییە. داوای وەرگێڕانەکە دووبارە بکە.",
+    "failedNoDetail": "خزمەتگوزاریی وەرگێڕان هیچ هۆکارێکی نەدا. دەتوانیت دووبارە داوای وەرگێڕان بکەیت."
   },
   "agentsTab": {
     "organizationAgents": {
@@ -2159,7 +2232,7 @@
     "contactUs": "ئێمە پەیوەندیمان پێوە بکە فەرمانی تایبەتمەندی هەبیت:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (بنەڕەت)",
+    "default": "بنەڕەت:",
     "cancel": "پاشگەزبوونەوە",
     "optionalSuffix": "(vebijarkî)",
     "missing": "Ji bo bikaranîna fermanê vê dagire.",
@@ -4693,7 +4766,84 @@
     "enabledLabel": "چالاککراو",
     "enabledToggle": "چالاک بکە {name}",
     "toolCount": "{count, plural, =1 {١ ئامراز دەستەبەرە} other {# ئامراز دەستەبەرە}}",
-    "clientSecretLabel": "نهێنی کلایەنت (ئەگەر بەرنامەکەت هەیە)"
+    "clientSecretLabel": "نهێنی کلایەنت (ئەگەر بەرنامەکەت هەیە)",
+    "templateSelectLabel": "جۆری کۆنێکتەر",
+    "templateCustomOption": "سێرڤەری MCP ی تایبەت (ناونیشانێک بنووسە)",
+    "templateSurfaceLabel": "چی پەیوەست بکرێت",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "بە شێوەی گشتی بەردەستە",
+      "preview": "پێشبینین",
+      "beta": "بێتا"
+    },
+    "templateFieldRequired": "{field} پێویستە",
+    "templateFieldInvalid": "{field} لە فۆرماتی چاوەڕوانکراودا نییە",
+    "templateFieldTooLong": "{field} زۆر درێژە",
+    "templateRejected": "نەتوانرا ئەم نرخانە بگۆڕدرێن بۆ ناونیشانێکی دروست. پشکنینیان بکە و دووبارە هەوڵ بدەوە.",
+    "templateAddressPreview": "پەیوەست دەبێت بە {url}",
+    "templateScopesHint": "مەودای دەستگەیشتن کە ئەم هەڵبژاردنە پێویستی پێی هەیە: {scopes}",
+    "templateAcknowledgementRequired": "بۆکسەکە نیشانە بکە بۆ پشتڕاستکردنەوە پێش بەردەوامبوون.",
+    "templateFieldHostNotAllowed": "{field} دەبێت بە یەکێک لەمانە کۆتایی بێت: {endings}",
+    "templateFieldReserved": "{field} ناونیشانی “{surface}” ـە. لەبری ئەوە لەژێر “چی پەیوەست بکرێت” هەڵیبژێرە.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "دەستکاریکردنی {name}",
+    "disconnectNamed": "جیاکردنەوەی {name}",
+    "tokenReenterNote": "تۆکنی پاشەکەوتکراو بۆ ناونیشانی پێشوە و بۆ ئەمە بەکاردەهێنرێت. تۆکنی ئەم ناونیشانە بنووسە.",
+    "oauthClientIdRequired": "ئەم کۆنێکتەرە پێویستی بە client ID ـێک هەیە لە application ـێک کە لەلایەن دابینکەرەوە تۆمارکراوە. OAuth app ی خۆت لە خوارەوە بنووسە، یان داوا لە بەڕێوەبەرەکەت بکە یەکێک ئامادە بکات.",
+    "ownAppRequiredHint": "ئەم دابینکەرە application بە شێوەی خۆکار تۆمار ناکات، بۆیە چوونەژوورەوە پێویستی بە client ID ـی application ـێکی تۆمارکراو لەلایەن دابینکەرەوە هەیە.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "ناسنامەی ئەکاونتی NetSuite",
+        "accountIdHelp": "وەک لە ناونیشانی NetSuite ـەکەتدا دەردەکەوێت، بۆ نموونە 1234567، یان 1234567-sb1 بۆ sandbox.",
+        "surfaceAll": "هەموو ئامرازەکانی NetSuite",
+        "description": "پرسیار لە تۆمارەکانی NetSuite بکە و نوێکارییان بکە.",
+        "setupHint": "لە NetSuite تۆمارێکی integration دروست بکە بە OAuth 2.0 چالاککراو و ناونیشانی callback ی ئەم application ـە (ناونیشانی ئەم site ـە پاشکۆی /mcp-oauth-callback) وەک redirect URI. NetSuite هاوتاکردنێکی تەواو دەوێت، slash ـی کۆتایی لەگەڵدا. client ID و secret ـی ئەو تۆمارە لە خوارەوە دابنێ. بەکارهێنەران دەبێت بە role ـێکی جگە لە Administrator بچنەژوورەوە."
+      },
+      "matomo": {
+        "hostLabel": "host ـی Matomo",
+        "hostHelp": "ناوی host ـی site ـی Matomo ـەکەت، بەبێ https://.",
+        "surfaceReports": "ڕاپۆرتەکانی analytics",
+        "description": "پرسیار لە ڕاپۆرتەکانی analytics ی Matomo بکە.",
+        "setupHint": "لە Matomo plugin ـی McpServer چالاک بکە (لە Matomo Cloud هاوبەشکراوە، لە on-premise بە دەستی دادەمەزرێت). هەر بەکارهێنەرێک auth token ـی خۆی دەلکێنێت."
+      },
+      "databricks": {
+        "description": "لە Genie پرسیار بکە دەربارەی داتاکانی Databricks ـەکەت، SQL بەڕێوەببە، index بگەڕێ یان function ـێک بانگ بکە.",
+        "setupHint": "پێش ئەوەی هەرکەسێک بتوانێت بچێتەژوورەوە، دەبێت بەڕێوەبەری account ی Databricks پەیوەندییەکی OAuth app لە account console زیاد بکات (Settings, App connections). پێویستی بە ناونیشانی callback ی ئەم application ـە هەیە، کە ناونیشانی ئەم site ـەیە بە پاشکۆی /mcp-oauth-callback، و ئەو access scope ـانەی لە خوارەوە پیشان دراون بەپێی ئەوەی پەیوەستی پێ دەکەیت. لەوانەیە console هەموو scope ـەکان پیشان نەدات؛ یەکێک لەوانەی پیشانی نادات دەبێت لە ڕێگەی Databricks account API لەسەر ئەو پەیوەندییە دابنرێت. Databricks application بە شێوەی خۆکار تۆمار ناکات، بۆیە چوونەژوورەوە پێویستی بە client ID ـی ئەو پەیوەندییە هەیە. پەیوەندییەکی نوێ دەتوانێت تا 30 خولەک کات بخات تا کار بکات.",
+        "notePermissions": "هەر کەسێک وەک خۆی دەچێتەژوورەوە، بۆیە مۆڵەتەکانی Unity Catalog ـی خۆی بڕیار دەدەن چی دەبینێت و چی دەگۆڕێت.",
+        "notePreviews": "ئەو هەڵبژاردنانەی بە Preview یان Beta نیشانکراون تەنها کاتێک کار دەکەن کە بەڕێوەبەرێک لە Databricks چالاکی کردبن.",
+        "dataNotice": "ئەنجامەکانی گەڕاوە لەلایەن workspace ـەوە بۆ chat model نێردرێن.",
+        "bearerNote": "personal access token ـی Databricks ماوەدرێژە: تا کاتی بەسەرچوون یان هەڵوەشاندنەوەی کار دەکات. چوونەژوورەوە پارێزراوترە. ئەگەر token دەلکێنیت، ماوەیەکی کورتی پێ بدە.",
+        "workspaceHostLabel": "host ـی workspace",
+        "workspaceHostHelp": "ناوی host لە ناونیشانی workspace ـەکەتدا. دەتوانیت تەواوی ناونیشانەکە دابنێیت: هەموو شتێک جگە لە ناوی host لابردراو دەبێت. workspace ـەکانی Azure، AWS و Google Cloud قبوڵ دەکرێن.",
+        "workspaceIdLabel": "ناسنامەی workspace",
+        "workspaceIdHelp": "ئارەزوومەندانەیە. ئەو ژمارەیەی دوای o= لە ناونیشانی workspace ـەکەتدا؛ لە Azure هەروەها ئەو ژمارەیەیە دوای adb- لە ناوی host. ئەگەر ناونیشانەکە o= نییە، بەتاڵی جێبهێڵە.",
+        "genieAgentIdLabel": "ناسنامەی ئاژەنتی Genie",
+        "genieAgentIdHelp": "لە Databricks ئاژەنتی Genie بکەرەوە و ناسنامەکەی لە tab ـی Settings کۆپی بکە (پێشتر space ID بوو).",
+        "catalogLabel": "کاتەلۆگ",
+        "catalogHelp": "بەشی یەکەمی ناوی تەواو، بۆ نموونە main لە main.tools.lookup_customer.",
+        "schemaLabel": "سکیما",
+        "indexLabel": "ناوی ئیندێکس",
+        "functionLabel": "ناوی فانکشن",
+        "serverPathLabel": "ڕێڕەوی سێرڤەر",
+        "serverPathHelp": "ئەو بەشەی ناونیشانی سێرڤەرە کە دوای خانەی کار host دێت، بەبێ / لە سەرەتا. بۆ خزمەتگوزارییەک کە لە Unity Gateway تۆمار کراوە: ai-gateway/mcp-services/ و پاشان ناوی سێ بەشییەکەی. Genie، SQL و هەڵبژاردە تۆمارکراوەکانی دیکە هەریەک هەڵبژاردەی تایبەتی خۆیان هەیە لە What to connect.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "بە زمانی ئاسایی پرسیار لە سەرانسەری خانەی کار بکە. پێویستە خەڵک EXECUTE هەبێت بۆ system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "یەک ئەجێنتی Genie",
+        "surfaceGenieAgentHelp": "یەک ئەجێنتی هەڵبژێردراوی Genie بپرسە. داتا دەخوێنێتەوە و گۆڕانکاریی تێدا ناکات. بەڕێوەبەری خانەی کار دەبێت Managed MCP Servers لە پەڕەی Previews ی خانەی کار چالاک بکات.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "ڕستەکانی SQL لەسەر SQL warehouse جێبەجێ دەکات. بەڕێوەبەری ئەکاونت دەبێت Enhanced Unity Gateway preview لە console ی ئەکاونت چالاک بکات.",
+        "surfaceAiSearch": "ئیندێکسی AI Search",
+        "surfaceAiSearchHelp": "یەک ئیندێکسی AI Search دەگەڕێت (پێشتر Vector Search بوو). بەڕێوەبەری خانەی کار دەبێت Managed MCP Servers لە پەڕەی Previews ی خانەی کار چالاک بکات.",
+        "surfaceFunction": "فانکشنی Unity Catalog",
+        "surfaceFunctionHelp": "یەک فانکشن کە لە Unity Catalog تۆمار کراوە بانگ دەکات. بەڕێوەبەری خانەی کار دەبێت Managed MCP Servers لە پەڕەی Previews ی خانەی کار چالاک بکات.",
+        "surfaceCustom": "MCP server یەکی دیکە لەسەر خانەی کار",
+        "surfaceCustomHelp": "MCP server ی خۆت لە ناونیشانێک لەسەر host ی خانەی کار، وەک خزمەتگوزارییەک کە لە Unity Gateway تۆمار کراوە. چوونەژوورەوە داوای scope ی ai-gateway دەکات. ئەو سێرڤەرانەی وەک Databricks Apps میوانداری دەکرێن ناونیشانی خۆیان هەیە و لێرە ناتوانرێت پەیوەندییان پێوە بکرێت.",
+        "sqlWarning": "ڕستەکانی SQL دەتوانن داتا بگۆڕن یان بسڕنەوە مەگەر خانەی کار نوسین بلۆک بکات. ئەوان لەسەر SQL warehouse ی خانەی کار جێبەجێ دەبن، بە خەرجی خانەی کار. هەر ڕستەیەک داوای ڕەزامەندی تۆ دەکات و پێشتر بە تەواوی پیشان دەدرێت، مەگەر ئەوەی هەڵبژێریت هەمیشە ئەم ئامرازە پەسەند بکەیت.",
+        "sqlAcknowledgement": "تێدەگەم کە ڕستەکان دەتوانن داتا بگۆڕن و ئەوەش SQL warehouse ی خانەی کار بەکاردێنێت."
+      }
+    },
+    "ownAppHintRequired": "لە هەژماری {name} ـی خۆتدا ئەپی OAuth تۆمار بکە بە callback URL ـی خوارەوە، پاشان client ID ـی ئەو لێرە دابنێ. تەنها ئەگەر بەڕێوەبەری سیستەمەکەت پێشتر بۆ هەمووان یەکێکی ئامادە کردووە، ئەم خانانە بەتاڵ بهێڵەوە."
   },
   "modelSources": {
     "connectButtonShort": "گرێبەستکردنی سەرچاوەی مۆدێل",
@@ -5942,7 +6092,8 @@
       "m365MailDeepScansPerDay": "تاقیکردنەوەی گەورەی نامە بۆ هەروەهاک",
       "m365DigestRunsPerDay": "ژمارەی کار کردنی کۆگەی ڕۆژانە بە ڕۆژێک",
       "translationPagesPerDay": "ژمارەی پەڕەکانی وەرگێرانی بەڵگەنامە لە ڕۆژ",
-      "ocrPagesPerDay": "پەڕەی OCR بۆ هەروەڕۆ"
+      "ocrPagesPerDay": "پەڕەی OCR بۆ هەروەڕۆ",
+      "mcpToolCallsPerDay": "بانگکردنی ئامرازی کۆنێکتەر لە ڕۆژێکدا"
     },
     "valueModeLabel": "جۆری سنووردارکردن",
     "valueAmountLabel": "بڕی سنووردارکردن",
@@ -6026,7 +6177,8 @@
       "m365MailDeepScansPerDay": "توێژینەوەی كۆمەڵەیی ئیمەیڵ (پوختە، گەڕانی تەواو، پەیوەندیەکان) لە ڕۆژێکدا. هەریەک توێژینەوە یەک یەکەی بودجەیە، پێویست بە ژمارەی خوێندنەوەکانی ناوخۆیەکان نابێت.",
       "m365DigestRunsPerDay": "کار کردنی کۆگەی ڕۆژانەی Microsoft 365 بە ڕۆژێک. یەک کارکردن چەندین خوێندنەوەی Graph بەلاوی دوو بانگکردن بە مۆدێلی ڕاپرسیە؛ هەڵبژاردنی ماوە کارکردنی دووبارە بە ئاسان دەکات، بۆیە بەڕێزێکی کەم بەڕێوەدەچێت.",
       "translationPagesPerDay": "پەڕەکانی PDF کە بۆ وەرگێرانی بەڵگەنامە نێردراوە لە ڕۆژ.",
-      "ocrPagesPerDay": "پەڕەکانی PDF کە بە OCR (نەناسینی دەق بۆ بەڵگەنامەیەکانی ئەسکەنکراو) خوێندرایەوە بۆ هەروەڕۆ."
+      "ocrPagesPerDay": "پەڕەکانی PDF کە بە OCR (نەناسینی دەق بۆ بەڵگەنامەیەکانی ئەسکەنکراو) خوێندرایەوە بۆ هەروەڕۆ.",
+      "mcpToolCallsPerDay": "بانگکردن بۆ ئامرازەکانی کۆنێکتەر لە ڕۆژێکدا، لە سەرانسەری هەموو کۆنێکتەرەکاندا. بانگکردنێک کە چاوەڕێی ئەنجامی خۆی دەکات تەنها یەک جار هەژمار دەکرێت. لە سەرووی سنوورەکەوە، ئامرازەکان لەبری شکستاندنی چات ئەنجامی “سبەی دووبارە هەوڵ بدەوە” دەگەڕێننەوە."
     },
     "scopeFamily": "خێزان",
     "scopeModel": "مۆدێل",

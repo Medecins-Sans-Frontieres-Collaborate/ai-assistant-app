@@ -29,6 +29,7 @@ export const M365_GROUPS = [
   'triage',
   'mail',
   'calendar',
+  'meetings',
   'chats',
   'files',
   'people',
@@ -41,18 +42,31 @@ const GROUP_LINES: Record<M365Group, string> = {
     'what needs their reply or attention over a period, what is waiting on others, spam, suspicious messages',
   mail: 'find and read their email',
   calendar: 'their meetings, free time, colleagues availability',
+  meetings:
+    'what was said, decided or promised in a past Teams meeting or call, from its transcript',
   chats: 'their Teams chats and channels',
   files: 'find and read their OneDrive and SharePoint files',
   people: 'colleagues: who someone is, contact, manager',
   tasks: 'their To Do tasks',
 };
 
+/** Name prefixes of the Teams chat and channel tools. */
+const CHATS_TOOL_PREFIXES = ['chats_', 'teams_', 'channels_', 'channel_'];
+
 export function isM365Group(value: unknown): value is M365Group {
   return (M365_GROUPS as readonly unknown[]).includes(value);
 }
 
-/** The group a tool is listed under. */
-export function groupOfTool(toolName: string): M365Group {
+/**
+ * The group a tool name is routed to by an explicit rule, or undefined when
+ * no rule covers it. Every catalog tool must have a rule (a test checks
+ * this): a new tool with a new prefix then fails that test instead of
+ * landing silently in the fallback group of {@link groupOfTool}.
+ *
+ * @param toolName - A raw tool name such as `meetings_find`.
+ * @returns The group, or undefined for a name no rule routes.
+ */
+export function explicitGroupOfTool(toolName: string): M365Group | undefined {
   if (
     toolName === 'comms_triage' ||
     toolName === 'mail_digest' ||
@@ -63,10 +77,29 @@ export function groupOfTool(toolName: string): M365Group {
   }
   if (toolName.startsWith('mail_')) return 'mail';
   if (toolName.startsWith('calendar_')) return 'calendar';
+  if (toolName.startsWith('meetings_')) return 'meetings';
   if (toolName.startsWith('person_')) return 'people';
   if (toolName.startsWith('tasks_')) return 'tasks';
   if (toolName.startsWith('files_')) return 'files';
-  return 'chats';
+  if (CHATS_TOOL_PREFIXES.some((prefix) => toolName.startsWith(prefix))) {
+    return 'chats';
+  }
+  return undefined;
+}
+
+/**
+ * The group a tool is listed under.
+ *
+ * A name no rule routes falls back to `chats`. That keeps this function
+ * total for names that are not in the catalog (a resumed turn passes the
+ * names of its pending calls), but it is never the intended route for a
+ * catalog tool: see {@link explicitGroupOfTool}.
+ *
+ * @param toolName - A raw tool name.
+ * @returns The tool's group.
+ */
+export function groupOfTool(toolName: string): M365Group {
+  return explicitGroupOfTool(toolName) ?? 'chats';
 }
 
 /** The groups that have at least one of `toolNames`, in list order. */
@@ -79,6 +112,7 @@ export function groupsWithTools(toolNames: readonly string[]): M365Group[] {
 const GROUP_EXAMPLES: Partial<Record<M365Group, string>> = {
   mail: '"did Ana reply?"',
   calendar: '"when am I free?"',
+  meetings: '"what did we decide on yesterday\'s call?"',
   files: '"find the deck Sam shared"',
 };
 
@@ -108,15 +142,22 @@ export const M365_LISTED_GROUPS: readonly M365Group[] = groupsWithTools(
 );
 
 /**
- * The only Microsoft 365 text a turn carries until a group is opened. It
- * offers the catalog's groups; a group the user's consent does not cover
- * is answered by m365_open, which keeps this text identical for everyone.
+ * The Microsoft 365 section for a user who can use every group of the
+ * catalog. A turn carries the section of the groups it actually offers
+ * (offeredM365Groups in groupOpener.ts, placed by mcpSystemContext.ts);
+ * this constant is that text at full consent, for evals and for callers
+ * that do not know the user's consent.
  */
 export const M365_INDEX_SECTION = m365IndexSection(M365_LISTED_GROUPS);
 
 /**
- * The m365_open declaration, offering only groups that have tools for
- * this user.
+ * The m365_open declaration. Its choices must be the groups the turn's
+ * section lists (offeredM365Groups): a group named in the prompt but
+ * missing here could not be opened, and one offered here but not
+ * described would never be.
+ *
+ * @param groups - The groups to offer, in list order.
+ * @returns The tool definition, with `groups` as the only allowed values.
  */
 export function openToolDefinition(groups: readonly M365Group[]): {
   name: string;

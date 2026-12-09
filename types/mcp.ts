@@ -11,6 +11,24 @@
 export const MCP_SERVER_ID_PATTERN = /^[a-zA-Z0-9_-]{1,64}$/;
 
 /**
+ * A connector made from a template (config/mcpConnectorPresets.ts): which
+ * template, which of its surfaces, and the values the user typed.
+ *
+ * This is ALL the client says about where such a server lives. The server
+ * rebuilds the URL, the OAuth endpoints and the scopes from the template and
+ * validates every value, so nothing here can point a credential at a host
+ * the template does not allow.
+ */
+export interface McpTemplateReference {
+  /** McpConnectorTemplate.key */
+  key: string;
+  /** McpConnectorTemplateSurface.key */
+  surface: string;
+  /** Field key to the value the user entered. Untrusted. */
+  fields: Record<string, string>;
+}
+
+/**
  * One MCP server entry as sent by the client with a chat request.
  *
  * For curated servers `catalogKey` is set and `url` is ignored server-side
@@ -36,6 +54,13 @@ export interface McpServerRequestEntry {
    */
   connectorId?: string;
   url?: string;
+  /**
+   * Present for a server the user made from a connector template. Like
+   * `catalogKey`, any client-sent `url` is then ignored: the server derives
+   * the address from the template. Still a user-added server, so it stays
+   * behind the same gates as an arbitrary URL.
+   */
+  template?: McpTemplateReference;
   authToken?: string;
   /**
    * First-party builtin toolset marker (currently only the Microsoft 365

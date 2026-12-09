@@ -209,3 +209,51 @@ describe('useM365Attachment — same-named files (M10)', () => {
     expect(downloadDriveItemMock).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('useM365Attachment: server-imported uploads', () => {
+  const recording = {
+    uri: '/api/file/3f2c9a7e1b5d4c8fa6e0b1d2c3f4a5b6.mp4',
+    name: 'Weekly sync (2026-11-30).mp4',
+    mimeType: 'video/mp4',
+  };
+
+  it('suggests speaker separation without selecting it or an engine', () => {
+    const { result } = renderHook(() => useM365Attachment());
+    act(() => {
+      result.current.attachImportedUpload(recording, {
+        suggestSpeakerSeparation: true,
+      });
+    });
+    // No language is chosen on a fresh tile and separation cannot run
+    // without one: sent as is, the recording must go out exactly like any
+    // other upload (no separateSpeakers, no engine).
+    expect(previews()).toEqual([
+      {
+        name: recording.name,
+        type: 'video/mp4',
+        status: 'completed',
+        previewUrl: '',
+        uploadedUrl: recording.uri,
+        speakerSeparationSuggested: true,
+      },
+    ]);
+    expect(previews()[0]).not.toHaveProperty('separateSpeakers');
+    expect(previews()[0]).not.toHaveProperty('transcriptionEngine');
+  });
+
+  it('leaves an ordinary import on the default engine', () => {
+    const { result } = renderHook(() => useM365Attachment());
+    act(() => {
+      result.current.attachImportedUpload(recording);
+      result.current.attachImportedUpload(
+        { ...recording, name: 'second.mp4' },
+        { suggestSpeakerSeparation: false },
+      );
+    });
+    for (const tile of previews()) {
+      expect(tile).not.toHaveProperty('speakerSeparationSuggested');
+      expect(tile).not.toHaveProperty('separateSpeakers');
+      expect(tile).not.toHaveProperty('transcriptionEngine');
+    }
+  });
+});

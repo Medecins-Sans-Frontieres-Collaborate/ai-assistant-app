@@ -776,6 +776,37 @@ export function getAzureSpeechLocales(code?: string): string[] {
 }
 
 /**
+ * Whether speaker separation can be offered for a recording-language choice.
+ * It runs only on Azure Speech, which needs a language it covers.
+ *
+ * @param code - The chosen Whisper token code; undefined = automatic detection.
+ * @returns True for automatic detection (a covered language can still be
+ *   chosen, and must be before sending) and for a covered language; false for
+ *   a language Azure Speech has no locale for.
+ */
+export function isSpeakerSeparationOffered(code?: string): boolean {
+  return !code || getAzureSpeechLocales(code).length > 0;
+}
+
+/**
+ * The upload-option fields that switch speaker separation on.
+ *
+ * Only the choice itself: the engine selection stays the user's own. Speaker
+ * separation implies Azure Speech when the recording is sent (the server
+ * derives it), so turning the option off again leaves the engine exactly as
+ * the user had it.
+ *
+ * @param code - The chosen Whisper token code; undefined = automatic detection.
+ * @returns The fields to merge into a file preview, or an empty object when
+ *   separation cannot be offered for that language.
+ */
+export function speakerSeparationSelection(code?: string): {
+  separateSpeakers?: true;
+} {
+  return isSpeakerSeparationOffered(code) ? { separateSpeakers: true } : {};
+}
+
+/**
  * How a requested language is actually sent to an Azure Whisper deployment.
  *
  * Azure rejects every experimental (non-baseline) hint with HTTP 400
@@ -810,6 +841,48 @@ export function toAzureWhisperLanguageRequest(
   return { language: code, autoDetectFallback: false };
 }
 
+/**
+ * Why a recording sent with "Separate speakers" was transcribed without
+ * speaker labels. Each reason has its own caution text
+ * (`transcription.speakersNotSeparatedReasons.*`), because only some of them
+ * can be solved by sending the recording again.
+ *
+ * - `noLanguage`: no recording language was chosen.
+ * - `unsupportedLanguage`: Azure Speech has no locale for the language.
+ * - `notConfigured`: the server has no Azure Speech endpoint.
+ * - `tooLarge`: the audio is over the size limit of a separated request.
+ * - `tooLong`: the audio is over the duration limit, or too long to finish
+ *   within the time a chat turn allows.
+ * - `serviceFailed`: Azure Speech refused or failed the separated request.
+ */
+export const SPEAKER_SEPARATION_UNAVAILABLE_REASONS = [
+  'noLanguage',
+  'unsupportedLanguage',
+  'notConfigured',
+  'tooLarge',
+  'tooLong',
+  'serviceFailed',
+] as const;
+
+export type SpeakerSeparationUnavailableReason =
+  (typeof SPEAKER_SEPARATION_UNAVAILABLE_REASONS)[number];
+
+/**
+ * Narrows a stored notice value to a known reason.
+ *
+ * @param value - `speakerSeparationUnavailable` as read from stored metadata,
+ *   which may predate the reasons or come from a newer build.
+ * @returns The reason when it is one this build knows, otherwise undefined
+ *   (the caution then uses its general wording).
+ */
+export function toSpeakerSeparationUnavailableReason(
+  value: unknown,
+): SpeakerSeparationUnavailableReason | undefined {
+  return SPEAKER_SEPARATION_UNAVAILABLE_REASONS.find(
+    (reason) => reason === value,
+  );
+}
+
 /** Snapshot of the requested language, kept separately from spoken transcript text. */
 export interface TranscriptionLanguageMetadata {
   language: string;
@@ -817,6 +890,65 @@ export interface TranscriptionLanguageMetadata {
   officiallySupported: boolean;
   /** Engine that produced the transcript. Absent = whisper (legacy records). */
   engine?: TranscriptionEngine;
+  /**
+   * Why the user asked for speaker separation and did not get it: the
+   * transcript came from a path that cannot provide it. The transcript
+   * caution picks its wording from the reason. Absent = nothing to report.
+   */
+  speakerSeparationUnavailable?: SpeakerSeparationUnavailableReason;
+}
+
+/**
+ * `TranscriptionLanguageMetadata.language` for a recording sent with automatic
+ * language detection. Only used when the metadata exists for another reason
+ * (a speaker-separation notice); plain auto-detect has no metadata at all.
+ */
+export const AUTO_DETECT_LANGUAGE = '';
+
+/**
+ * Marks a transcript's metadata with "speakers could not be separated".
+ *
+ * @param metadata - The metadata of the engine that actually transcribed, or
+ *   undefined for automatic language detection.
+ * @param reason - Why separation did not happen.
+ * @returns A copy carrying `speakerSeparationUnavailable: reason`. For
+ *   automatic detection the copy makes no claim about language support
+ *   (`officiallySupported: true` raises no language caution).
+ */
+export function withSpeakerSeparationUnavailable(
+  metadata: TranscriptionLanguageMetadata | undefined,
+  reason: SpeakerSeparationUnavailableReason,
+): TranscriptionLanguageMetadata {
+  return {
+    ...(metadata ?? {
+      language: AUTO_DETECT_LANGUAGE,
+      officiallySupported: true,
+    }),
+    speakerSeparationUnavailable: reason,
+  };
+}
+
+/**
+ * Chooses the metadata of a finished asynchronous transcription, keeping the
+ * speaker-separation notice recorded when the job was requested: the job's own
+ * metadata describes only the language.
+ *
+ * @param completed - Metadata reported by the finished job, if any.
+ * @param requested - Metadata recorded with the pending job, if any.
+ * @returns `completed`, else `requested`; marked with the notice and its
+ *   reason when `requested` carried one. Undefined when neither exists.
+ */
+export function resolveCompletedTranscriptionMetadata(
+  completed?: TranscriptionLanguageMetadata,
+  requested?: TranscriptionLanguageMetadata,
+): TranscriptionLanguageMetadata | undefined {
+  const metadata = completed ?? requested;
+  return requested?.speakerSeparationUnavailable
+    ? withSpeakerSeparationUnavailable(
+        metadata,
+        requested.speakerSeparationUnavailable,
+      )
+    : metadata;
 }
 
 export function getTranscriptionLanguageMetadata(

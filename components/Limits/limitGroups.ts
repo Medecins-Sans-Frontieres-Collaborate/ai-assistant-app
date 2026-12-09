@@ -78,6 +78,7 @@ export const LIMIT_GROUPS: readonly LimitGroup[] = [
     gateKey: 'feature.mcp.enabled',
     memberKeys: [
       'feature.mcp.roundsPerRequest',
+      'feature.mcp.toolCallsPerDay',
       'feature.m365.toolCallsPerDay',
       'feature.m365.mail.readsPerDay',
       'feature.m365.mail.draftsPerDay',

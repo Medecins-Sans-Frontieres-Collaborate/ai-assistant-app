@@ -787,7 +787,8 @@
       "retryingModel": "Model sedang sibuk — mencoba ulang dalam {seconds}s (percobaan ke-{attempt})…",
       "resumingResponse": "Koneksi ke model terputus — melanjutkan dari posisi terakhir…",
       "continuingResponse": "Jawaban mencapai batas panjang — melanjutkan…",
-      "trimmingContext": "Percakapan terlalu panjang untuk model — memangkas riwayat lama dan mencoba ulang…"
+      "trimmingContext": "Percakapan terlalu panjang untuk model — memangkas riwayat lama dan mencoba ulang…",
+      "waitingForToolResult": "Menunggu {tool} di {service} ({seconds} dtk)…"
     },
     "toolSummary": {
       "usedTools": "Digunakan {count, plural, one {# alat} other {# alat}}",
@@ -855,7 +856,13 @@
       "approveAllButton": "Izinkan semua",
       "denyAllButton": "Tolak semua",
       "applySkillTitle": "Terapkan keterampilan \"{skill}\"?",
-      "skillConsentNote": "Seorang admin menetapkan keterampilan ini untuk meminta persetujuan sebelum diterapkan. Jika disetujui, panduannya akan digunakan hanya untuk jawaban ini."
+      "skillConsentNote": "Seorang admin menetapkan keterampilan ini untuk meminta persetujuan sebelum diterapkan. Jika disetujui, panduannya akan digunakan hanya untuk jawaban ini.",
+      "translateDocumentTitle": "Terjemahkan {file} ke dalam {language}?",
+      "translateDocumentTitleNumbered": "Terjemahkan file terlampir {number} ke dalam {language}?",
+      "translateDocumentGeneric": "Terjemahkan file ini?",
+      "translateDocumentNote": "Menerjemahkan PDF atau presentasi menggunakan halaman dari jatah terjemahan harian Anda. File terjemahan akan muncul di bawah balasan saat sudah siap.",
+      "translateDocumentNoteNoPages": "File terjemahan akan muncul di bawah balasan saat sudah siap.",
+      "fullArgumentLabel": "Teks lengkap dari {argument}"
     },
     "openImage": "Buka gambar",
     "copyMessage": "Salin pesan",
@@ -1517,7 +1524,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (eksperimental)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (dukungan asli)"
+    "engineAzureSpeechNative": "Azure Speech (dukungan asli)",
+    "separateSpeakersLabel": "Pisahkan pembicara",
+    "separateSpeakersLanguageHint": "Pilih bahasa rekaman di atas. Pembicara hanya dapat dipisahkan jika bahasa sudah diatur.",
+    "speakersNotSeparatedTitle": "Pembicara tidak dipisahkan",
+    "speakersNotSeparatedWarning": "Pembicara tidak dapat dipisahkan, jadi rekaman ini ditranskripsikan tanpa label pembicara.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "Rekaman ini ditranskripsikan tanpa label pembicara karena bahasa rekaman belum dipilih. Untuk mendapatkan label pembicara, pilih bahasanya lalu kirim ulang rekaman. Mengirim ulang akan dihitung lagi terhadap jatah transkripsi Anda.",
+      "unsupportedLanguage": "Rekaman ini ditranskripsikan tanpa label pembicara karena pemisahan pembicara tidak tersedia untuk bahasanya. Mengirim ulang tidak akan mengubah hal ini.",
+      "notConfigured": "Rekaman ini ditranskripsikan tanpa label pembicara karena pemisahan pembicara belum disiapkan di server ini. Mengirim ulang tidak akan mengubah hal ini.",
+      "tooLarge": "Rekaman ini ditranskripsikan tanpa label pembicara karena ukuran file melebihi batas untuk pemisahan pembicara. Untuk mendapatkan label pembicara, kirim bagian rekaman yang lebih pendek. Itu akan dihitung lagi terhadap jatah transkripsi Anda.",
+      "tooLong": "Rekaman ini ditranskripsikan tanpa label pembicara karena durasinya terlalu panjang untuk pemisahan pembicara. Untuk mendapatkan label pembicara, kirim bagian rekaman yang lebih pendek. Itu akan dihitung lagi terhadap jatah transkripsi Anda.",
+      "serviceFailed": "Rekaman ini ditranskripsikan tanpa label pembicara karena layanan pemisahan pembicara tidak dapat memprosesnya. Mengirim ulang nanti mungkin berhasil, dan akan dihitung lagi terhadap jatah transkripsi Anda."
+    }
   },
   "transcriptionComplete": "Transkripsi selesai! Teks telah ditambahkan ke input chat.",
   "importBackupParseError": "Gagal mengurai file cadangan. Pastikan itu adalah JSON yang valid.",
@@ -2058,6 +2077,51 @@
       "name": "GPT-6.1 Sol",
       "description": "Peningkatan dari GPT-6 Sol untuk pekerjaan berat di kode, dokumen, dan aplikasi. Mendekati kemampuan Astra dengan harga token yang jauh lebih rendah.",
       "tagline": "Kemampuan hampir setara Astra, biaya jauh lebih rendah"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "Tingkat ringan dan cepat dari generasi GPT-6 OpenAI. Paling cocok untuk pertanyaan cepat dan tugas sederhana, dengan biaya sekitar setengah dari GPT-5.6 Luna.",
+      "tagline": "GPT-6 yang ringan dan cepat"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "Tingkat seimbang dari generasi GPT-6 OpenAI. Cocok untuk menulis, analisis, dan coding sehari-hari dengan biaya setengah dari GPT-6.1 Sol.",
+      "tagline": "GPT-6 seimbang untuk penggunaan sehari-hari"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "Sol terbaru, dengan pengetahuan yang lebih mutakhir daripada GPT-6.1 Sol dengan harga yang sama. Untuk pekerjaan berat di bidang kode, dokumen, dan aplikasi.",
+      "tagline": "Sol terbaru, harga sama"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "Flagship terbaru OpenAI. Dibuat untuk pekerjaan end-to-end yang berat: riset mendalam, analisis kompleks, rekayasa perangkat lunak, dan tugas panjang dengan banyak langkah. Biayanya lebih rendah daripada GPT-6 Astra.",
+      "tagline": "Flagship GPT terbaru, biaya lebih rendah"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Opus terbaru dari Anthropic. Sangat baik untuk penulisan panjang, riset, coding, dan analisis yang cermat, dengan biaya lebih rendah daripada Opus 5. Thinking selalu aktif.",
+      "tagline": "Opus terbaru, biaya lebih rendah"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "Claude seimbang terbaru. Kuat untuk penulisan, analisis, dan coding sehari-hari dengan respons cepat.",
+      "tagline": "Claude seimbang terbaru"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "Claude tercepat, dengan biaya sepersepuluh dari Haiku 4.5. Cocok untuk tugas cepat saat kecepatan lebih penting daripada kedalaman.",
+      "tagline": "Claude cepat, berbiaya rendah"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Model paling mumpuni dari Anthropic, untuk tugas penalaran, riset, dan coding yang paling sulit, dengan biaya lebih rendah daripada Fable 5.1. Thinking selalu aktif, jadi setiap giliran biayanya lebih tinggi daripada Opus.",
+      "tagline": "Model frontier Anthropic"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Model Moonshot AI yang lebih besar, untuk tugas agentic yang lebih sulit, coding, dan dokumen panjang. Biayanya sekitar dua setengah kali lebih mahal daripada Kimi K2.6.",
+      "tagline": "Kimi yang lebih besar untuk pekerjaan lebih berat"
     }
   },
   "searchMode": {
@@ -2335,7 +2399,8 @@
     "savingToOneDrive": "Menyimpan ke OneDrive…",
     "savedToOneDrive": "{name} disimpan ke OneDrive.",
     "saveForbidden": "Anda tidak memiliki izin untuk menulis ke folder tersebut.",
-    "saveToOneDriveFailed": "Gagal menyimpan ke OneDrive — silakan coba lagi."
+    "saveToOneDriveFailed": "Gagal menyimpan ke OneDrive — silakan coba lagi.",
+    "speakerLabel": "Pembicara {number}"
   },
   "userMessage": {
     "open": "Buka",
@@ -2545,7 +2610,7 @@
     "unofficialLanguageWarning": "Bahasa ini tidak didukung secara resmi. Kualitas terjemahan belum diverifikasi. Mohon hasilnya diperiksa oleh penutur lancar atau penutur asli sebelum dibagikan.",
     "translationSubmitted": "Terjemahan dimulai — PDF diproses di latar belakang.",
     "pendingTitle": "Menerjemahkan {filename}…",
-    "pendingHint": "Terjemahan PDF berjalan di latar belakang dan bisa memakan waktu beberapa menit. Anda dapat terus bekerja — kartu ini akan diperbarui saat dokumen siap, meskipun setelah memuat ulang.",
+    "pendingHint": "Terjemahan ini berjalan di latar belakang dan dapat memerlukan beberapa menit. Anda dapat tetap bekerja. Kartu ini akan diperbarui saat file siap, bahkan setelah dimuat ulang.",
     "asyncFailed": "Terjemahan dokumen gagal: {error}",
     "jobNotFound": "pekerjaan terjemahan sudah tidak tersedia. Silakan coba lagi.",
     "retryPolling": "Cek lagi",
@@ -2561,7 +2626,15 @@
     "saveForbidden": "Anda tidak memiliki izin menulis ke folder tersebut — pilih folder lain dengan 'Simpan ke OneDrive'.",
     "saveToOneDriveFailed": "Tidak dapat menyimpan ke OneDrive — silakan coba lagi.",
     "textVersion": "Versi teks (DOCX)",
-    "textVersionHint": "File Word yang dapat diedit dengan teks terjemahan, satu halaman untuk setiap halaman sumber. File terjemahan tetap mempertahankan tata letak asli."
+    "textVersionHint": "File Word yang dapat diedit dengan teks terjemahan, satu halaman untuk setiap halaman sumber. File terjemahan tetap mempertahankan tata letak asli.",
+    "translatingInto": "Menerjemahkan ke dalam {language}",
+    "cardLabel": "Terjemahan {filename}",
+    "statusPending": "Menerjemahkan {filename} ke dalam {language}. Ini mungkin memerlukan beberapa menit.",
+    "statusReady": "Terjemahan {filename} siap untuk diunduh.",
+    "statusFailed": "Terjemahan {filename} gagal.",
+    "failedTitle": "{filename} tidak dapat diterjemahkan",
+    "failedJobNotFound": "Tugas terjemahan sudah tidak tersedia. Minta terjemahannya lagi.",
+    "failedNoDetail": "Layanan terjemahan tidak memberikan alasan. Anda dapat meminta terjemahannya lagi."
   },
   "terms": {
     "officialLanguages": "Versi resmi:",
@@ -2645,7 +2718,7 @@
     "contactUs": "Hubungi kami segera jika Anda memiliki kekhawatiran privasi:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (default)",
+    "default": "Default:",
     "cancel": "Batal",
     "optionalSuffix": "(opsional)",
     "missing": "Isi ini untuk menggunakan prompt.",
@@ -5179,7 +5252,84 @@
     "filterPlaceholder": "Cari konektor",
     "noMatches": "Tidak ada konektor yang cocok dengan “{query}”.",
     "enabledLabel": "Diaktifkan",
-    "enabledToggle": "Aktifkan {name}"
+    "enabledToggle": "Aktifkan {name}",
+    "templateSelectLabel": "Jenis connector",
+    "templateCustomOption": "Server MCP kustom (masukkan alamat)",
+    "templateSurfaceLabel": "Apa yang akan dihubungkan",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "Tersedia secara umum",
+      "preview": "Pratinjau",
+      "beta": "Beta"
+    },
+    "templateFieldRequired": "{field} wajib diisi",
+    "templateFieldInvalid": "{field} tidak dalam format yang diharapkan",
+    "templateFieldTooLong": "{field} terlalu panjang",
+    "templateRejected": "Nilai-nilai ini tidak dapat diubah menjadi alamat yang valid. Periksa kembali lalu coba lagi.",
+    "templateAddressPreview": "Terhubung ke {url}",
+    "templateScopesHint": "Cakupan akses yang diperlukan opsi ini: {scopes}",
+    "templateAcknowledgementRequired": "Centang kotak untuk mengonfirmasi sebelum melanjutkan.",
+    "templateFieldHostNotAllowed": "{field} harus diakhiri dengan salah satu dari: {endings}",
+    "templateFieldReserved": "{field} adalah alamat “{surface}”. Sebagai gantinya, pilih itu di bawah “Apa yang akan dihubungkan”.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "Edit {name}",
+    "disconnectNamed": "Putuskan {name}",
+    "tokenReenterNote": "Token yang disimpan milik alamat sebelumnya dan tidak digunakan untuk alamat ini. Masukkan token untuk alamat ini.",
+    "oauthClientIdRequired": "Connector ini memerlukan client ID dari aplikasi yang terdaftar pada penyedia. Masukkan aplikasi OAuth Anda sendiri di bawah ini, atau minta administrator Anda untuk menyiapkannya.",
+    "ownAppRequiredHint": "Penyedia ini tidak mendaftarkan aplikasi secara otomatis, jadi sign-in memerlukan client ID dari aplikasi yang terdaftar pada penyedia.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "ID akun NetSuite",
+        "accountIdHelp": "Seperti yang muncul di alamat NetSuite Anda, misalnya 1234567, atau 1234567-sb1 untuk sandbox.",
+        "surfaceAll": "Semua alat NetSuite",
+        "description": "Kueri dan perbarui catatan NetSuite.",
+        "setupHint": "Buat catatan integrasi di NetSuite dengan OAuth 2.0 diaktifkan dan alamat callback aplikasi ini (alamat situs ini diikuti dengan /mcp-oauth-callback) sebagai redirect URI-nya. NetSuite memerlukan kecocokan yang persis, termasuk garis miring penutup. Tempelkan client ID dan secret catatan tersebut di bawah ini. Pengguna harus sign in dengan peran non-Administrator."
+      },
+      "matomo": {
+        "hostLabel": "Host Matomo",
+        "hostHelp": "Nama host situs Matomo Anda, tanpa https://.",
+        "surfaceReports": "Laporan analitik",
+        "description": "Kueri laporan analitik Matomo.",
+        "setupHint": "Aktifkan plugin McpServer di Matomo (sudah disertakan di Matomo Cloud, dipasang secara manual untuk on-premise). Setiap pengguna menempelkan token autentikasi mereka sendiri."
+      },
+      "databricks": {
+        "description": "Tanyakan Genie tentang data Databricks Anda, jalankan SQL, cari indeks, atau panggil fungsi.",
+        "setupHint": "Sebelum siapa pun dapat sign in, admin akun Databricks harus menambahkan koneksi aplikasi OAuth di konsol akun (Settings, App connections). Koneksi tersebut memerlukan alamat callback aplikasi ini, yaitu alamat situs ini diikuti dengan /mcp-oauth-callback, serta cakupan akses yang ditampilkan di bawah untuk apa yang Anda hubungkan. Konsol mungkin tidak mencantumkan setiap cakupan; satu cakupan yang tidak dicantumkan harus diatur pada koneksi melalui Databricks account API. Databricks tidak mendaftarkan aplikasi secara otomatis, jadi sign-in memerlukan client ID dari koneksi tersebut. Koneksi baru dapat memerlukan waktu hingga 30 menit untuk berfungsi.",
+        "notePermissions": "Setiap orang sign in sebagai diri mereka sendiri, jadi izin Unity Catalog mereka sendiri menentukan apa yang dapat mereka lihat dan ubah.",
+        "notePreviews": "Opsi yang ditandai Pratinjau atau Beta hanya berfungsi setelah admin mengaktifkannya di Databricks.",
+        "dataNotice": "Hasil yang dikembalikan oleh workspace dikirim ke model chat.",
+        "bearerNote": "Personal access token Databricks berlaku lama: token ini tetap berfungsi sampai kedaluwarsa atau dicabut. Sign in lebih aman. Jika Anda menempelkan token, berikan masa berlaku yang singkat.",
+        "workspaceHostLabel": "Host workspace",
+        "workspaceHostHelp": "Nama host di alamat workspace Anda. Anda dapat menempelkan seluruh alamat: semua bagian selain nama host akan dihapus. Workspace Azure, AWS, dan Google Cloud didukung.",
+        "workspaceIdLabel": "ID workspace",
+        "workspaceIdHelp": "Opsional. Angka setelah o= di alamat workspace Anda; di Azure juga merupakan angka setelah adb- di nama host. Biarkan kosong jika alamat tidak memiliki o=.",
+        "genieAgentIdLabel": "ID agen Genie",
+        "genieAgentIdHelp": "Buka agen Genie di Databricks dan salin ID dari tab Settings-nya (sebelumnya ID space).",
+        "catalogLabel": "Katalog",
+        "catalogHelp": "Bagian pertama dari nama lengkap, misalnya main pada main.tools.lookup_customer.",
+        "schemaLabel": "Skema",
+        "indexLabel": "Nama indeks",
+        "functionLabel": "Nama fungsi",
+        "serverPathLabel": "Jalur server",
+        "serverPathHelp": "Bagian alamat server setelah host workspace, tanpa garis miring di awal. Untuk layanan yang terdaftar di Unity Gateway: ai-gateway/mcp-services/ diikuti nama tiga bagiannya. Genie, SQL, dan opsi lain yang tercantum memiliki pilihannya sendiri di bagian Apa yang akan dihubungkan.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Ajukan pertanyaan dalam bahasa biasa di seluruh workspace. Pengguna memerlukan izin EXECUTE pada system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "Satu agen Genie",
+        "surfaceGenieAgentHelp": "Ajukan pertanyaan ke satu agen Genie yang telah dikurasi. Agen ini membaca data dan tidak mengubahnya. Admin workspace harus mengaktifkan Managed MCP Servers di halaman Previews workspace.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "Menjalankan pernyataan SQL pada gudang SQL. Admin akun harus mengaktifkan pratinjau Enhanced Unity Gateway di konsol akun.",
+        "surfaceAiSearch": "Indeks AI Search",
+        "surfaceAiSearchHelp": "Menelusuri satu indeks AI Search (sebelumnya Vector Search). Admin workspace harus mengaktifkan Managed MCP Servers di halaman Previews workspace.",
+        "surfaceFunction": "Fungsi Unity Catalog",
+        "surfaceFunctionHelp": "Memanggil satu fungsi yang terdaftar di Unity Catalog. Admin workspace harus mengaktifkan Managed MCP Servers di halaman Previews workspace.",
+        "surfaceCustom": "Server MCP lain di workspace",
+        "surfaceCustomHelp": "Server MCP Anda sendiri pada alamat di host workspace, seperti layanan yang terdaftar di Unity Gateway. Masuk meminta cakupan ai-gateway. Server yang dihosting sebagai Databricks Apps memiliki alamatnya sendiri dan tidak dapat dihubungkan di sini.",
+        "sqlWarning": "Pernyataan SQL dapat mengubah atau menghapus data kecuali workspace memblokir penulisan. Pernyataan dijalankan pada gudang SQL workspace, dengan biaya workspace. Setiap pernyataan meminta persetujuan Anda dan ditampilkan sepenuhnya terlebih dahulu, kecuali Anda memilih untuk selalu menyetujui alat ini.",
+        "sqlAcknowledgement": "Saya memahami bahwa pernyataan dapat mengubah data dan menggunakan gudang SQL workspace."
+      }
+    },
+    "ownAppHintRequired": "Daftarkan aplikasi OAuth di akun {name} Anda dengan callback URL di bawah ini, lalu tempel client ID-nya di sini. Biarkan kotak-kotak ini kosong hanya jika administrator Anda telah menyiapkannya untuk semua orang."
   },
   "modelSources": {
     "connectButtonShort": "Hubungkan sumber model",
@@ -6430,7 +6580,8 @@
       "m365MailDeepScansPerDay": "Deep scan email per hari",
       "m365DigestRunsPerDay": "Ringkasan harian per hari",
       "translationPagesPerDay": "Halaman terjemahan dokumen per hari",
-      "ocrPagesPerDay": "Halaman OCR per hari"
+      "ocrPagesPerDay": "Halaman OCR per hari",
+      "mcpToolCallsPerDay": "Panggilan alat konektor per hari"
     },
     "valueModeLabel": "Jenis batas",
     "valueAmountLabel": "Jumlah batas",
@@ -6514,7 +6665,8 @@
       "m365MailDeepScansPerDay": "Analisis email komposit (ringkasan, pencarian mendalam, komitmen) per hari. Setiap pemindaian dihitung satu unit anggaran tanpa melihat jumlah pembacaan di dalamnya.",
       "m365DigestRunsPerDay": "Microsoft 365 ringkasan harian per hari. Satu jalankan terdiri dari puluhan pembacaan Graph dan dua panggilan model analisis; pemilih periode membuat permintaan ulang menjadi mudah, sehingga batas default ketat.",
       "translationPagesPerDay": "Halaman PDF yang dikirim untuk terjemahan dokumen per hari.",
-      "ocrPagesPerDay": "Halaman PDF yang dibaca dengan OCR (pengenalan teks untuk dokumen hasil scan) per hari."
+      "ocrPagesPerDay": "Halaman PDF yang dibaca dengan OCR (pengenalan teks untuk dokumen hasil scan) per hari.",
+      "mcpToolCallsPerDay": "Panggilan ke alat konektor per hari, di semua konektor. Panggilan yang menunggu hasilnya sendiri dihitung satu kali. Jika melebihi batas, alat mengembalikan hasil “coba lagi besok” alih-alih membuat chat gagal."
     },
     "scopeFamily": "Keluarga",
     "scopeModel": "Model",

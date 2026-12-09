@@ -15,6 +15,14 @@ import {
   restrictQueriesToSites,
 } from '@/lib/services/chat/routing/agentSearchGuidance';
 import {
+  DOCUMENT_TRANSLATION_CALL_TOKENS,
+  DOCUMENT_TRANSLATION_DECISION_TIMEOUT_MS,
+  DOCUMENT_TRANSLATION_DECISION_TOKENS,
+  WANTS_DOCUMENT_TRANSLATION_FIELD,
+  WANTS_DOCUMENT_TRANSLATION_SCHEMA,
+  documentTranslationIntentPrompt,
+} from '@/lib/services/chat/routing/documentTranslationIntent';
+import {
   STRUCTURED_DECISION_FALLBACK_TIMEOUT_MS,
   type StructuredDecisionFallback,
 } from '@/lib/services/chat/routing/structuredDecisionFallback';
@@ -255,10 +263,13 @@ export class ToolRouterService {
 
   /**
    * Accepts a decision response only when it is a JSON object of the
-   * requested shape: the schema (minus the skills field, which may degrade
-   * on its own for 'tools') and the operation's required booleans. Shared
-   * by the auxiliary chain and the chat-model fallback so both are held to
-   * the same contract.
+   * requested shape: the schema and the operation's required booleans.
+   * For 'tools', two fields may degrade on their own without cancelling
+   * the rest of the reply: the skills field is left out of the check
+   * altogether, and the whole-file translation answer may be absent when
+   * it only rides along (omittableToolFields). Shared by the auxiliary
+   * chain and the chat-model fallback so both are held to the same
+   * contract.
    *
    * @returns The response, or undefined when it must be rejected.
    */
@@ -284,8 +295,9 @@ export class ToolRouterService {
             ...(schema.properties as Record<string, unknown>),
           };
           delete properties.relevantSkills;
+          const omittable = ToolRouterService.omittableToolFields(params);
           const required = (schema.required as string[]).filter(
-            (key) => key !== 'relevantSkills',
+            (key) => key !== 'relevantSkills' && !omittable.includes(key),
           );
           if (
             !matchesAuxiliarySchema(value, {
@@ -299,7 +311,14 @@ export class ToolRouterService {
       }
       if (operation === 'skills' && !Array.isArray(parsed.relevantSkills))
         return undefined;
-      if (operation === 'tools' && typeof parsed.needsWebSearch !== 'boolean')
+      // A 'tools' call that asks only whether the turn wants a whole-file
+      // translation (classifyDocumentTranslation) declares no search field;
+      // its one boolean is already held by the schema check above.
+      if (
+        operation === 'tools' &&
+        ToolRouterService.decidesWebSearch(params) &&
+        typeof parsed.needsWebSearch !== 'boolean'
+      )
         return undefined;
       if (
         operation === 'trim' &&
@@ -311,6 +330,41 @@ export class ToolRouterService {
     } catch {
       return undefined;
     }
+  }
+
+  /**
+   * The fields a 'tools' reply may leave out without being rejected. The
+   * whole-file translation answer is one when it rides along with the
+   * search decision (determineTool): it is read on its own afterwards, and
+   * a reply without it carries no translation answer while its search and
+   * code decisions stand. A value that is present must still be a boolean.
+   * In the one-field call (classifyDocumentTranslation) the field is the
+   * decision, and stays required.
+   *
+   * @param params - The decision call as sent.
+   * @returns The names of the fields whose absence is accepted.
+   */
+  private static omittableToolFields(
+    params: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming,
+  ): string[] {
+    return ToolRouterService.decidesWebSearch(params)
+      ? [WANTS_DOCUMENT_TRANSLATION_FIELD]
+      : [];
+  }
+
+  /**
+   * Whether a decision call asks for `needsWebSearch`: every call without
+   * a schema, and every schema that declares the field.
+   */
+  private static decidesWebSearch(
+    params: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming,
+  ): boolean {
+    if (params.response_format?.type !== 'json_schema') return true;
+    const properties = params.response_format.json_schema.schema?.properties;
+    return (
+      !properties ||
+      Object.hasOwn(properties as Record<string, unknown>, 'needsWebSearch')
+    );
   }
 
   private warnedUsFallback = false;
@@ -432,6 +486,103 @@ export class ToolRouterService {
         degradedReason: failure.reason,
         degradedRegion: request.region,
       };
+    }
+  }
+
+  /**
+   * Decides ONE thing for a turn on which the tool router does not
+   * otherwise run: whether the user's last message asks for an attached
+   * file to be translated as a whole file. Same wording and same schema
+   * field as determineTool asks with `documentTranslationCandidates`
+   * (documentTranslationIntent.ts), so the two cannot drift apart.
+   *
+   * One helper-model call on the routing chain ('tools' operation), and
+   * best-effort: a short deadline (DOCUMENT_TRANSLATION_DECISION_TIMEOUT_MS)
+   * and no second chance on the user's chat model. These are turns that
+   * asked for no tool, and a failure only means the tool is not offered,
+   * so the turn is not held back for a full chat-model call to decide it.
+   *
+   * @param request.messages - The conversation; only the last few messages
+   *   are sent, and the last one is replaced by `currentMessage`.
+   * @param request.currentMessage - The text of the user's last message.
+   * @param request.candidates - The files the tool could translate, made
+   *   safe for a prompt (fileNameForModel). Empty: no call is made.
+   * @returns True or false as the model decided; null when there was
+   *   nothing to ask, or the call failed or timed out. A failure is logged
+   *   with its kind only (no message text) and never thrown: the caller
+   *   treats null as "not asked".
+   */
+  async classifyDocumentTranslation(request: {
+    onUsage?: AuxiliaryUsageSink;
+    messages: Message[];
+    currentMessage: string;
+    candidates: readonly string[];
+    region?: 'US' | 'EU';
+    signal?: AbortSignal;
+  }): Promise<boolean | null> {
+    if (request.candidates.length === 0) return null;
+    try {
+      const recentMessages = this.getRecentMessages(request.messages, 6);
+      const lastIndex = recentMessages.length - 1;
+      const response = await this.complete(
+        request.region,
+        'tools',
+        {
+          model: AUXILIARY_ROUTER_MODEL,
+          messages: [
+            {
+              role: 'system' as const,
+              content: `You decide one thing about the user's LAST message.\n\n${documentTranslationIntentPrompt(request.candidates)}`,
+            },
+            ...recentMessages.map((msg, index) => ({
+              role: msg.role as 'user' | 'assistant' | 'system',
+              content:
+                index === lastIndex
+                  ? request.currentMessage
+                  : typeof msg.content === 'string'
+                    ? msg.content
+                    : this.extractTextContent(msg.content),
+            })),
+            ...(recentMessages.length === 0
+              ? [{ role: 'user' as const, content: request.currentMessage }]
+              : []),
+          ],
+          reasoning_effort: 'minimal',
+          max_completion_tokens: DOCUMENT_TRANSLATION_CALL_TOKENS,
+          response_format: {
+            type: 'json_schema',
+            json_schema: {
+              name: 'document_translation_intent',
+              strict: true,
+              schema: {
+                type: 'object',
+                properties: {
+                  [WANTS_DOCUMENT_TRANSLATION_FIELD]:
+                    WANTS_DOCUMENT_TRANSLATION_SCHEMA,
+                },
+                required: [WANTS_DOCUMENT_TRANSLATION_FIELD],
+                additionalProperties: false,
+              },
+            },
+          },
+        },
+        {
+          signal: request.signal,
+          timeout: DOCUMENT_TRANSLATION_DECISION_TIMEOUT_MS,
+          onUsage: request.onUsage,
+        },
+      );
+      const parsed = JSON.parse(response.choices[0]?.message?.content || '{}');
+      const wanted = parsed?.[WANTS_DOCUMENT_TRANSLATION_FIELD];
+      return typeof wanted === 'boolean' ? wanted : null;
+    } catch (error) {
+      // The turn goes on without the tool. The failure kind names the
+      // remedy; the message text is left out so no user content is logged.
+      const failure = describeAuxiliaryFailure(error, request.region);
+      console.error(
+        `[ToolRouterService] Whole-file translation decision unavailable (${failure.reason}); the tool is not offered this turn`,
+      );
+      return null;
     }
   }
 
@@ -628,6 +779,8 @@ When either is true: set targetValue and targetUnit. When both are false: target
             hasPriorSearchState,
             hasUserProvidedContent,
             hasAccountTools,
+            hasDocumentTranslationTool,
+            documentTranslationCandidates,
             searchDecided,
             searchFanOut,
             agentGuidance,
@@ -637,6 +790,10 @@ When either is true: set targetValue and targetUnit. When both are false: target
           const judgesKnowledge = agentGuidance?.knowledge !== undefined;
           const considerCodeExecution =
             request.considerCodeExecution || forceCodeInterpreter;
+          // Asked only when the tool is not listed yet and a translatable
+          // file is in reach: otherwise the prompt and schema are unchanged.
+          const asksDocumentTranslation =
+            (documentTranslationCandidates?.length ?? 0) > 0;
 
           // Forced modes skip the AI decision entirely. Both tools can be
           // forced at once (search ALWAYS + interpreter ALWAYS) — return
@@ -715,7 +872,23 @@ CRITICAL: The user supplied their own source material this turn (uploaded files 
             const accountToolsPromptSection = hasAccountTools
               ? `
 
-The assistant can itself look things up in the user's own Microsoft 365 account this turn: their email, calendar, Teams chats, OneDrive and SharePoint files, colleagues and tasks. A request to find, read, check or summarise something of theirs there ("find the deck I edited last week", "did Ana reply?", "what's on my calendar?") needs NEITHER tool: needsWebSearch=false${considerCodeExecution ? ' and needsCodeExecution=false' : ''}. Decide as usual only for a part of the message that separately asks for web information${considerCodeExecution ? ' or for a computation, chart or file to be produced' : ''}.`
+The assistant can itself look things up in the user's own Microsoft 365 account this turn: their email, calendar, Teams meeting transcripts, Teams chats, OneDrive and SharePoint files, colleagues and tasks. A request to find, read, check or summarise something of theirs there ("find the deck I edited last week", "did Ana reply?", "what's on my calendar?") needs NEITHER tool: needsWebSearch=false${considerCodeExecution ? ' and needsCodeExecution=false' : ''}. Decide as usual only for a part of the message that separately asks for web information${considerCodeExecution ? ' or for a computation, chart or file to be produced' : ''}.`
+              : '';
+
+            const documentTranslationPromptSection = hasDocumentTranslationTool
+              ? `
+
+The assistant can itself translate an attached document as a whole file this turn, keeping its layout (Word, Excel, PowerPoint, PDF and similar), and hand the user the translated file. A request to translate an attached file or document into another language ("translate this report into French", "I need this deck in Spanish") needs NEITHER tool: needsWebSearch=false${considerCodeExecution ? ' and needsCodeExecution=false, even though the result is a file' : ''}. Decide as usual only for a part of the message that separately asks for web information${considerCodeExecution ? ' or for a computation, a chart or another kind of file' : ''}.`
+              : '';
+
+            const documentTranslationIntentSection = asksDocumentTranslation
+              ? `\n\n${documentTranslationIntentPrompt(
+                  documentTranslationCandidates ?? [],
+                  {
+                    decidesWebSearch: true,
+                    decidesCodeExecution: considerCodeExecution,
+                  },
+                )}`
               : '';
 
             const followUpPromptSection = hasPriorSearchCitations
@@ -781,7 +954,7 @@ Also tune the search when needsWebSearch is true:
 - searchRecency: "day" for breaking news/live data, "week" or "month" for recent developments, "none" when age doesn't matter
 - searchComprehensive: true for research-style questions wanting breadth (comparisons, overviews, "what are my options"), false for single-fact lookups
 - searchCategory: which kind of source answers best — "news" for current events, recent developments and open-ended "what is happening in/with X" questions; "science" for medical, clinical, public-health and academic research questions (journals, studies, MSF research publications); "it" for programming, software and technical documentation; "humanitarian" for humanitarian crises, operations and datasets (displacement, outbreaks, country situations); "general" for everything else or when unsure
-${fanOutInstruction}${followUpPromptSection}${continuePromptSection}${codeExecutionPromptSection}${accountToolsPromptSection}${catalog.length ? skillRoutingPrompt(catalog) : ''}${agentGuidance ? agentSearchGuidancePrompt(agentGuidance) : ''}`;
+${fanOutInstruction}${followUpPromptSection}${continuePromptSection}${codeExecutionPromptSection}${accountToolsPromptSection}${documentTranslationPromptSection}${documentTranslationIntentSection}${catalog.length ? skillRoutingPrompt(catalog) : ''}${agentGuidance ? agentSearchGuidancePrompt(agentGuidance) : ''}`;
 
             // Include recent conversation history for context-aware decisions
             // Take last 3 message pairs (6 messages max) to keep it efficient
@@ -844,6 +1017,14 @@ ${fanOutInstruction}${followUpPromptSection}${continuePromptSection}${codeExecut
                     },
                   }
                 : {}),
+              // Before the tool decisions: a whole-file translation is
+              // neither a search nor a code run, and they read this first.
+              ...(asksDocumentTranslation
+                ? {
+                    [WANTS_DOCUMENT_TRANSLATION_FIELD]:
+                      WANTS_DOCUMENT_TRANSLATION_SCHEMA,
+                  }
+                : {}),
               needsWebSearch: {
                 type: 'boolean',
                 description: 'Whether web search is needed for this query',
@@ -897,6 +1078,9 @@ ${fanOutInstruction}${followUpPromptSection}${continuePromptSection}${codeExecut
               ...(judgesKnowledge ? ['knowledgeBaseAnswers'] : []),
               ...(agentGuidance
                 ? ['instructionsAllowSearch', 'searchSites']
+                : []),
+              ...(asksDocumentTranslation
+                ? [WANTS_DOCUMENT_TRANSLATION_FIELD]
                 : []),
               'needsWebSearch',
               'searchQuery',
@@ -960,6 +1144,9 @@ ${fanOutInstruction}${followUpPromptSection}${continuePromptSection}${codeExecut
                   // An agent's site limits can need one query per site,
                   // plus the knowledgeBaseAnswers flag.
                   (agentGuidance ? 100 : 0) +
+                  (asksDocumentTranslation
+                    ? DOCUMENT_TRANSLATION_DECISION_TOKENS
+                    : 0) +
                   (catalog.length ? 256 : 0),
                 response_format: {
                   type: 'json_schema',
@@ -1005,6 +1192,14 @@ ${fanOutInstruction}${followUpPromptSection}${continuePromptSection}${codeExecut
               judgesKnowledge &&
               typeof result.knowledgeBaseAnswers === 'boolean'
                 ? { knowledgeBaseAnswers: result.knowledgeBaseAnswers }
+                : {};
+            const documentTranslationDecision =
+              asksDocumentTranslation &&
+              typeof result[WANTS_DOCUMENT_TRANSLATION_FIELD] === 'boolean'
+                ? {
+                    wantsDocumentTranslation:
+                      result[WANTS_DOCUMENT_TRANSLATION_FIELD] === true,
+                  }
                 : {};
             if (skillSelectionDegraded) {
               console.warn(
@@ -1106,6 +1301,7 @@ ${fanOutInstruction}${followUpPromptSection}${continuePromptSection}${codeExecut
                 relevantSkills,
                 ...(skillSelectionDegraded ? { skillSelectionDegraded } : {}),
                 ...knowledgeBaseAnswers,
+                ...documentTranslationDecision,
                 ...(searchSites.length ? { searchSites } : {}),
                 searchQuery: searchQueries?.[0] ?? primaryQuery,
                 searchQueries,
@@ -1139,6 +1335,7 @@ ${fanOutInstruction}${followUpPromptSection}${continuePromptSection}${codeExecut
               relevantSkills,
               ...(skillSelectionDegraded ? { skillSelectionDegraded } : {}),
               ...knowledgeBaseAnswers,
+              ...documentTranslationDecision,
               reasoning: 'No tools needed',
             };
           } catch (error) {

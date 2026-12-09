@@ -5,6 +5,36 @@ export const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 /**
+ * Whether a press landed on the scrollbar of the element it hit: inside the
+ * element but outside its client box. Scrolling a tall dialog by its
+ * scrollbar is a press on the overlay, which is not a press "outside".
+ *
+ * @param event - The mouse event.
+ * @returns True only for an element that scrolls; false for any other target.
+ */
+export const isScrollbarPress = (event: MouseEvent): boolean => {
+  const target = event.target;
+  if (!(target instanceof Element)) return false;
+  const scrolls =
+    target.scrollHeight > target.clientHeight ||
+    target.scrollWidth > target.clientWidth;
+  // An inline element has no client box; it has no scrollbar either.
+  if (!scrolls || target.clientWidth === 0 || target.clientHeight === 0) {
+    return false;
+  }
+  const box = target.getBoundingClientRect();
+  // clientLeft covers the border and, in right-to-left, a scrollbar on the left.
+  const left = box.left + target.clientLeft;
+  const top = box.top + target.clientTop;
+  return (
+    event.clientX < left ||
+    event.clientX >= left + target.clientWidth ||
+    event.clientY < top ||
+    event.clientY >= top + target.clientHeight
+  );
+};
+
+/**
  * useModal
  *
  * A comprehensive hook for modal behavior that handles:
@@ -37,7 +67,8 @@ const useModal = (
       // Check if the click was outside the modal content
       if (
         modalRef.current &&
-        !modalRef.current.contains(event.target as Node)
+        !modalRef.current.contains(event.target as Node) &&
+        !isScrollbarPress(event)
       ) {
         event.preventDefault();
         event.stopPropagation();

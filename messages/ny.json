@@ -877,7 +877,8 @@
       "retryingModel": "Chitsanzo chachitika — chiyesedwanso mu {seconds}s (chiyeso {attempt})…",
       "resumingResponse": "Kulumikizana ndi chitsanzo kwatayika — kusiya pomwe kunatsiriza…",
       "continuingResponse": "Yankho lafika malire a utali — likupitilira…",
-      "trimmingContext": "Kukambirana kwatalika kwambiri kwa chitsanzo — kuchotsa mbiri yakale ndikuyesedwanso…"
+      "trimmingContext": "Kukambirana kwatalika kwambiri kwa chitsanzo — kuchotsa mbiri yakale ndikuyesedwanso…",
+      "waitingForToolResult": "Kudikirira {tool} pa {service} ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "Zida zogwiritsidwa ntchito {count, plural, one {# chida} other {# zida}}",
@@ -945,7 +946,13 @@
       "approveAllButton": "Vomerani zonse",
       "denyAllButton": "Khana zonse",
       "applySkillTitle": "Mugwiritsa ntchito luso “{skill}”?",
-      "skillConsentNote": "Admin anakhazikitsa luso ili kuti lipemphe chilolezo musanagwiritse ntchito. Kuvomera kwanu kudzawonetsa malangizo ake pa yankho lino okha."
+      "skillConsentNote": "Admin anakhazikitsa luso ili kuti lipemphe chilolezo musanagwiritse ntchito. Kuvomera kwanu kudzawonetsa malangizo ake pa yankho lino okha.",
+      "translateDocumentTitle": "Tanthauzirani {file} m'chinenero cha {language}?",
+      "translateDocumentTitleNumbered": "Tanthauzirani fayilo yolumikizidwa {number} m'chinenero cha {language}?",
+      "translateDocumentGeneric": "Tanthauzirani fayilo iyi?",
+      "translateDocumentNote": "Kutanthauzira PDF kapena presentation kumagwiritsa ntchito masamba kuchokera pa malire anu a tsiku ndi tsiku a kumasulira. Fayilo yomasuliridwa idzaoneka pansi pa yankho ikakonzeka.",
+      "translateDocumentNoteNoPages": "Fayilo yomasuliridwa idzaoneka pansi pa yankho ikakonzeka.",
+      "fullArgumentLabel": "Mawu onse a {argument}"
     },
     "openImage": "Tsegulani chithunzichi",
     "copyMessage": "Kopera uthengawu",
@@ -1063,7 +1070,8 @@
     "savingToOneDrive": "Kusunga ku OneDrive…",
     "savedToOneDrive": "Zasungidwa {name} ku OneDrive.",
     "saveForbidden": "Simulolezedwa kulemba mu chikwatu chimenecho.",
-    "saveToOneDriveFailed": "Zalephera kusunga ku OneDrive — chonde yesaninso."
+    "saveToOneDriveFailed": "Zalephera kusunga ku OneDrive — chonde yesaninso.",
+    "speakerLabel": "Wolankhula {number}"
   },
   "sidebar": {
     "collapseSidebar": "Pangani gawo lakumbali laing'ono",
@@ -2068,6 +2076,51 @@
       "name": "GPT-6.1 Sol",
       "description": "Kusintha ku GPT-6 Sol kwa ntchito zofunika kwambiri mu code, zikalata, ndi mapulogalamu. Zili pafupi ndi mphamvu za Astra ndi mtengo wotsika wa token poyerekeza.",
       "tagline": "Mphamvu zoyandikana ndi Astra, mtengo wotsika kwambiri"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "Gawo lopepuka komanso lofulumira la m'badwo wa GPT-6 wa OpenAI. Labwino pa mafunso ofulumira ndi ntchito zosavuta, pa mtengo wa pafupifupi theka la GPT-5.6 Luna.",
+      "tagline": "GPT-6 yopepuka, yofulumira"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "Gawo loyenerera bwino la m'badwo wa GPT-6 wa OpenAI. Labwino pa kulemba kwa tsiku ndi tsiku, kusanthula, ndi coding pa theka la mtengo wa GPT-6.1 Sol.",
+      "tagline": "GPT-6 yoyenerera tsiku ndi tsiku"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "Sol yatsopano kwambiri, yokhala ndi chidziwitso chatsopano kuposa GPT-6.1 Sol pa mtengo womwewo. Ya ntchito zovuta pa code, zikalata, ndi mapulogalamu.",
+      "tagline": "Sol yatsopano kwambiri, mtengo womwewo"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "Flagship yatsopano kwambiri ya OpenAI. Yapangidwira ntchito zovuta zomaliza mpaka kumapeto: kafukufuku wakuya, kusanthula kovuta, software engineering, ndi ntchito zazitali za magawo ambiri. Imawononga ndalama zochepa kuposa GPT-6 Astra.",
+      "tagline": "Flagship yatsopano ya GPT, mtengo wotsika"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Opus yatsopano kwambiri ya Anthropic. Yabwino kwambiri pa kulemba kotalika, kafukufuku, coding, ndi kusanthula mosamala, pa mtengo wotsika kuposa Opus 5. Thinking imakhala yoyatsidwa nthawi zonse.",
+      "tagline": "Opus yatsopano kwambiri, mtengo wotsika"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "Claude yatsopano yoyenerera bwino. Yamphamvu pa kulemba kwa tsiku ndi tsiku, kusanthula, ndi coding ndi mayankho ofulumira.",
+      "tagline": "Claude yatsopano yoyenerera bwino"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "Claude yofulumira kwambiri, pa gawo limodzi mwa magawo khumi a mtengo wa Haiku 4.5. Yabwino pa ntchito zofulumira pamene liwiro ndilofunika kuposa kuya.",
+      "tagline": "Claude yofulumira, yotsika mtengo"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Model yamphamvu kwambiri ya Anthropic, ya ntchito zovuta kwambiri za reasoning, kafukufuku, ndi coding, pa mtengo wotsika kuposa Fable 5.1. Thinking imakhala yoyatsidwa nthawi zonse, choncho kusinthana kulikonse kumawononga kuposa Opus.",
+      "tagline": "Model ya frontier ya Anthropic"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Model yayikulu ya Moonshot AI, ya ntchito zovuta za agentic, coding, ndi zikalata zazitali. Imawononga pafupifupi kawiri ndi theka kuposa Kimi K2.6.",
+      "tagline": "Kimi yayikulu ya ntchito zovuta"
     }
   },
   "searchMode": {
@@ -2502,7 +2555,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (mayesedwe)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (thandizo lomwelo)"
+    "engineAzureSpeechNative": "Azure Speech (thandizo lomwelo)",
+    "separateSpeakersLabel": "Siyanitsani olankhula",
+    "separateSpeakersLanguageHint": "Sankhani chinenero cha chojambulidwa pamwambapa. Olankhula angasiyanitsidwe kokha ngati chakhazikitsidwa.",
+    "speakersNotSeparatedTitle": "Olankhula sanasiyanitsidwe",
+    "speakersNotSeparatedWarning": "Olankhula sanathe kusiyanitsidwa, choncho chojambulirachi chinalembedwa popanda zolemba za olankhula.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "Chojambulirachi chinalembedwa popanda zolemba za olankhula chifukwa palibe chinenero cha chojambulidwa chomwe chinasankhidwa. Kuti mupeze zolemba za olankhula, sankhani chinenero ndi kutumizanso chojambuliracho. Kuchitumizanso kudzawerengedwa kachiwiri pa malire anu a transcription.",
+      "unsupportedLanguage": "Chojambulirachi chinalembedwa popanda zolemba za olankhula chifukwa kusiyanitsa olankhula sikupezeka pa chinenero chake. Kuchitumizanso sikusintha izi.",
+      "notConfigured": "Chojambulirachi chinalembedwa popanda zolemba za olankhula chifukwa kusiyanitsa olankhula sikunakonzedwe pa seva iyi. Kuchitumizanso sikusintha izi.",
+      "tooLarge": "Chojambulirachi chinalembedwa popanda zolemba za olankhula chifukwa fayiloyo ndi yayikulu kuposa malire a kukula kwa kusiyanitsa olankhula. Kuti mupeze zolemba za olankhula, tumizani gawo lalifupi la chojambuliracho. Izi zidzawerengedwanso pa malire anu a transcription.",
+      "tooLong": "Chojambulirachi chinalembedwa popanda zolemba za olankhula chifukwa ndi chachitali kwambiri kuti chisiyanitse olankhula. Kuti mupeze zolemba za olankhula, tumizani gawo lalifupi la chojambuliracho. Izi zidzawerengedwanso pa malire anu a transcription.",
+      "serviceFailed": "Chojambulirachi chinalembedwa popanda zolemba za olankhula chifukwa ntchito yosiyanitsa olankhula sinathe kuchikonza. Kuchitumizanso mtsogolo kungagwire ntchito, ndipo kudzawerengedwanso kachiwiri pa malire anu a transcription."
+    }
   },
   "documentTranslation": {
     "title": "Kumasulira Zikalata",
@@ -2543,7 +2608,7 @@
     "unofficialLanguageWarning": "Chilankhuli ichi sichithandizidwa mwalamulo. Ubwino wa kumasulira uku sunatsimikizidwe. Chonde mupemphe munthu wodziwa bwino kapena wokha chilankhuli ichi awunikenso musanagawire.",
     "translationSubmitted": "Kumasulira kwayamba — ma PDF akukonzedwa m’mbuyo.",
     "pendingTitle": "Kumasulira {filename}…",
-    "pendingHint": "Kumasulira ma PDF kumachitika m’mbuyo ndikutenga mphindi zochepa. Mutha kupitiriza kugwira ntchito — khadi ili lidzasintha ngati chikalata chakonzeka, ngakhale mutatsegula tsambalo kachiwiri.",
+    "pendingHint": "Kumasulira uku kumachitika kumbuyo ndipo kungatenge mphindi zochepa. Mutha kupitiriza kugwira ntchito. Khadi ili lidzasinthidwa fayilo ikakonzeka, ngakhale mutatsegulanso.",
     "asyncFailed": "Kumasulira chikalata kwalephera: {error}",
     "jobNotFound": "ntchito yokhudza kumasulira ilipo. Chonde yesaninso.",
     "retryPolling": "Onaninso",
@@ -2559,7 +2624,15 @@
     "saveForbidden": "Simulolezedwa kulemba mu chikwatu chimenecho — sankhani china ndi “Sungani ku OneDrive”.",
     "saveToOneDriveFailed": "Zalephera kusunga ku OneDrive — chonde yesaninso.",
     "textVersion": "Mavuto a Mawu (DOCX)",
-    "textVersionHint": "Fayilo ya Word yosinthika yokhala ndi zomasulira, tsamba lililonse likugwirizana ndi tsamba loyamba. Fayilo yosinthidwa imasunga mawonekedwe a choyambirira."
+    "textVersionHint": "Fayilo ya Word yosinthika yokhala ndi zomasulira, tsamba lililonse likugwirizana ndi tsamba loyamba. Fayilo yosinthidwa imasunga mawonekedwe a choyambirira.",
+    "translatingInto": "Kumasulira m'chinenero cha {language}",
+    "cardLabel": "Kumasulira kwa {filename}",
+    "statusPending": "Kumasulira {filename} m'chinenero cha {language}. Izi zingatenge mphindi zochepa.",
+    "statusReady": "Kumasulira kwa {filename} kwakonzeka kutsitsidwa.",
+    "statusFailed": "Kumasulira kwa {filename} kwalephera.",
+    "failedTitle": "{filename} silinathe kumasuliridwa",
+    "failedJobNotFound": "Ntchito yomasulira sikukupezekanso. Pemphani kumasulira kachiwiri.",
+    "failedNoDetail": "Ntchito yomasulira sinapereke chifukwa. Mutha kupempha kumasulira kachiwiri."
   },
   "agentsTab": {
     "organizationAgents": {
@@ -2629,7 +2702,7 @@
     "contactUs": "Lumikizanani nafe nthawi yomweyo ngati muli ndi nkhawa za chinsinsi:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (choyamba)",
+    "default": "Choyamba:",
     "cancel": "Letsani",
     "optionalSuffix": "(mwa kufuna)",
     "missing": "Lembani apa kuti mugwiritse ntchito lamulo.",
@@ -5163,7 +5236,84 @@
     "filterPlaceholder": "Fufuzani ma connectors",
     "noMatches": "Palibe connectors amene akufanana ndi “{query}”.",
     "enabledLabel": "Yatsegulidwa",
-    "enabledToggle": "Tsegulani {name}"
+    "enabledToggle": "Tsegulani {name}",
+    "templateSelectLabel": "Mtundu wa cholumikizira",
+    "templateCustomOption": "Seva ya MCP ya makonda anu (lowetsani adilesi)",
+    "templateSurfaceLabel": "Zoti mulumikize",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "Chopezeka kwa onse",
+      "preview": "Chiwonetsero choyambirira",
+      "beta": "Beta"
+    },
+    "templateFieldRequired": "{field} ikufunika",
+    "templateFieldInvalid": "{field} siyili m’kapangidwe koyembekezeredwa",
+    "templateFieldTooLong": "{field} ndi yaitali kwambiri",
+    "templateRejected": "Miyeso iyi sinathe kusandulika kukhala adilesi yoyenera. Yang’anani kenako yesaninso.",
+    "templateAddressPreview": "Imalumikiza ku {url}",
+    "templateScopesHint": "Malo ololedwa omwe njira iyi ikufuna: {scopes}",
+    "templateAcknowledgementRequired": "Chongani bokosilo kuti mutsimikize musanapitirize.",
+    "templateFieldHostNotAllowed": "{field} iyenera kutha ndi chimodzi mwa izi: {endings}",
+    "templateFieldReserved": "{field} ndi adilesi ya “{surface}”. M’malo mwake sankhani chimenecho pansi pa “Zoti mulumikize”.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "Sinthani {name}",
+    "disconnectNamed": "Dulani kulumikizana kwa {name}",
+    "tokenReenterNote": "Token yosungidwa ndi ya adilesi yapitayo ndipo sigwiritsidwa ntchito pa iyi. Lowetsani token ya adilesi iyi.",
+    "oauthClientIdRequired": "Cholumikizira ichi chikufuna client ID kuchokera ku app yolembetsedwa ndi provider. Lowetsani OAuth app yanu pansipa, kapena pemphani administrator wanu akukhazikitsireni imodzi.",
+    "ownAppRequiredHint": "Provider uyu salembetsa ma app zokha, choncho kulowa kumafuna client ID ya app yolembetsedwa ndi provider.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "ID ya akaunti ya NetSuite",
+        "accountIdHelp": "Monga momwe ikuonekera mu adilesi yanu ya NetSuite, mwachitsanzo 1234567, kapena 1234567-sb1 pa sandbox.",
+        "surfaceAll": "Zida zonse za NetSuite",
+        "description": "Funsani ndi kusintha marekodi a NetSuite.",
+        "setupHint": "Pangani integration record mu NetSuite yokhala ndi OAuth 2.0 yoyatsidwa ndi callback address ya app iyi (adilesi ya site iyi yotsatiridwa ndi /mcp-oauth-callback) ngati redirect URI yake. NetSuite imafuna kufanana ndendende, kuphatikiza trailing slash. Matani client ID ndi secret za recordyo pansipa. Ogwiritsa ntchito ayenera kulowa ndi udindo wosakhala Administrator."
+      },
+      "matomo": {
+        "hostLabel": "Host ya Matomo",
+        "hostHelp": "Dzina la host la site yanu ya Matomo, popanda https://.",
+        "surfaceReports": "Malipoti a analytics",
+        "description": "Funsani malipoti a analytics a Matomo.",
+        "setupHint": "Yatsani plugin ya McpServer mu Matomo (imabwera mu Matomo Cloud, imayikidwa pamanja pa on-premise). Wogwiritsa aliyense amatira auth token yake."
+      },
+      "databricks": {
+        "description": "Funsani Genie za data yanu ya Databricks, thamangitsani SQL, fufuzani index kapena itanani function.",
+        "setupHint": "Asanthu aliyense alowe, admin wa akaunti ya Databricks ayenera kuwonjezera OAuth app connection mu account console (Settings, App connections). Imafuna callback address ya app iyi, yomwe ndi adilesi ya site iyi yotsatiridwa ndi /mcp-oauth-callback, ndi access scopes omwe asonyezedwa pansipa pa zimene mukulumikiza. Console mwina singasonyeze scope iliyonse; imodzi yomwe sisonyeza iyenera kukhazikitsidwa pa connection kudzera mu Databricks account API. Databricks salembetsa ma app zokha, choncho kulowa kumafuna client ID ya connectionyo. Connection yatsopano ingatenge mpaka mphindi 30 kuti iyambe kugwira ntchito.",
+        "notePermissions": "Munthu aliyense amalowa ngati iyemwini, choncho zilolezo zake za Unity Catalog ndi zimene zimatsimikiza zomwe angawone ndi kusintha.",
+        "notePreviews": "Njira zolembedwa kuti Preview kapena Beta zimangogwira ntchito ngati admin wayatsa mu Databricks.",
+        "dataNotice": "Zotsatira zobwezedwa ndi workspace zimatumizidwa ku chat model.",
+        "bearerNote": "Databricks personal access token imakhala nthawi yaitali: imapitiriza kugwira ntchito mpaka itatha kapena kuchotsedwa. Kulowa ndi kotetezeka kwambiri. Ngati mutamati token, ipatseni nthawi yaifupi.",
+        "workspaceHostLabel": "Host ya workspace",
+        "workspaceHostHelp": "Dzina la host mu adilesi ya workspace yanu. Mutha kumata adilesi yonse: chilichonse kupatula dzina la host chidzachotsedwa. Ma workspace a Azure, AWS ndi Google Cloud amavomerezedwa.",
+        "workspaceIdLabel": "ID ya workspace",
+        "workspaceIdHelp": "Ngati mukufuna. Nambala yomwe ili pambuyo pa o= mu adilesi ya workspace yanu; pa Azure ilinso nambala yomwe ili pambuyo pa adb- mu dzina la host. Siyani yopanda kanthu ngati adilesiyo ilibe o=.",
+        "genieAgentIdLabel": "ID ya Genie agent",
+        "genieAgentIdHelp": "Tsegulani Genie agent mu Databricks ndipo koperani ID kuchokera pa tabu yake ya Settings (kale inkatchedwa space ID).",
+        "catalogLabel": "Catalog",
+        "catalogHelp": "Gawo loyamba la dzina lonse, mwachitsanzo main mu main.tools.lookup_customer.",
+        "schemaLabel": "Schema",
+        "indexLabel": "Dzina la index",
+        "functionLabel": "Dzina la function",
+        "serverPathLabel": "Njira ya seva",
+        "serverPathHelp": "Gawo la adiresi ya seva pambuyo pa workspace host, popanda slash yoyambira. Pa service yolembetsedwa mu Unity Gateway: ai-gateway/mcp-services/ yotsatiridwa ndi dzina lake la magawo atatu. Genie, SQL ndi zosankha zina zomwe zalembedwa zili ndi kusankha kwawo pansi pa What to connect.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Funsani mafunso m’chilankhulo chosavuta mu workspace yonse. Anthu ayenera kukhala ndi EXECUTE pa system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "Genie agent m'modzi",
+        "surfaceGenieAgentHelp": "Funsani Genie agent m'modzi wosankhidwa bwino. Amawerenga data ndipo sasinthasintha. Workspace admin ayenera kuyatsa Managed MCP Servers patsamba la workspace Previews.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "Imayendetsa mawu a SQL pa SQL warehouse. Account admin ayenera kuyatsa Enhanced Unity Gateway preview mu account console.",
+        "surfaceAiSearch": "Index ya AI Search",
+        "surfaceAiSearchHelp": "Imasaka index imodzi ya AI Search (yomwe kale inali Vector Search). Workspace admin ayenera kuyatsa Managed MCP Servers patsamba la workspace Previews.",
+        "surfaceFunction": "Function ya Unity Catalog",
+        "surfaceFunctionHelp": "Imayitana function imodzi yolembetsedwa mu Unity Catalog. Workspace admin ayenera kuyatsa Managed MCP Servers patsamba la workspace Previews.",
+        "surfaceCustom": "Seva ina ya MCP pa workspace",
+        "surfaceCustomHelp": "MCP server yanu pa adiresi ya workspace host, monga service yolembetsedwa mu Unity Gateway. Kulowa kumapempha scope ya ai-gateway. Ma server omwe akuchititsidwa ngati Databricks Apps ali ndi adiresi yawo ndipo sangathe kulumikizidwa pano.",
+        "sqlWarning": "Mawu a SQL angasinthe kapena kuchotsa data pokhapokha ngati workspace yatseka kulemba. Amayendera pa SQL warehouse ya workspace, pa mtengo wa workspace. Mawu aliwonse amapempha chivomerezo chanu ndipo amawonetsedwa onse kaye, pokhapokha mutasankha kuvomereza chida nthawi zonse.",
+        "sqlAcknowledgement": "Ndikumvetsa kuti mawu angasinthe data komanso kuti amagwiritsa ntchito SQL warehouse ya workspace."
+      }
+    },
+    "ownAppHintRequired": "Lembetsani pulogalamu ya OAuth mu akaunti yanu ya {name} pogwiritsa ntchito callback URL ili pansipa, kenako ikani client ID yake apa. Siyani mabokosi awa opanda kanthu kokha ngati woyang'anira wanu wayikhazikitsa kale kwa aliyense."
   },
   "modelSources": {
     "connectButtonShort": "Lumikizani gwero la chitsanzo",
@@ -6414,7 +6564,8 @@
       "m365MailDeepScansPerDay": "Mail deep scans pa tsiku",
       "m365DigestRunsPerDay": "Digest yatsiku ndi yatsiku",
       "translationPagesPerDay": "Masamba a kutembenuza chikalata patsiku",
-      "ocrPagesPerDay": "Masamba a OCR pa tsiku"
+      "ocrPagesPerDay": "Masamba a OCR pa tsiku",
+      "mcpToolCallsPerDay": "Kuyitana kwa zida za connector patsiku"
     },
     "valueModeLabel": "Mtundu wa malire",
     "valueAmountLabel": "Kuchuluka kwa malire",
@@ -6498,7 +6649,8 @@
       "m365MailDeepScansPerDay": "Ma composite mail analyses (digests, deep search, commitments) patsiku. Scan iliyonse ndi budget unit imodzi, mosasamala za ma reads ake.",
       "m365DigestRunsPerDay": "Microsoft 365 digest yatsiku ndi yatsiku. Run imodzi imaphatikizapo ma Graph reads ambiri ndi kuitana ku analysis-model kawiri; kusankha nthawi kumapangitsa kuti run izipemphedwa zotsika mtengo, choncho default ndi yokhuta.",
       "translationPagesPerDay": "Masamba a PDF omwe ayikidwa kuti atembenuzidwe akalembu patsiku.",
-      "ocrPagesPerDay": "Masamba a PDF omwe awerengedwa ndi OCR (kuzindikira malemba pamabuku osindikizidwa) patsiku."
+      "ocrPagesPerDay": "Masamba a PDF omwe awerengedwa ndi OCR (kuzindikira malemba pamabuku osindikizidwa) patsiku.",
+      "mcpToolCallsPerDay": "Kuyitana kwa zida za connector patsiku, kudutsa ma connector onse. Kuyitana komwe kumadikira zotsatira zake zokha kumawerengedwa kamodzi. Mukapitirira malire, zida zimabweza zotsatira za “yesaninso mawa” m'malo molephera chat."
     },
     "scopeFamily": "Banja",
     "scopeModel": "Mtundu",

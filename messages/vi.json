@@ -821,7 +821,8 @@
       "retryingModel": "Mô hình đang bận — sẽ thử lại sau {seconds}s (lần thử {attempt})…",
       "resumingResponse": "Kết nối với mô hình bị ngắt — sẽ tiếp tục từ chỗ dừng…",
       "continuingResponse": "Câu trả lời đã đạt giới hạn độ dài — đang tiếp tục…",
-      "trimmingContext": "Cuộc trò chuyện quá dài với mô hình — đang cắt bớt lịch sử cũ và thử lại…"
+      "trimmingContext": "Cuộc trò chuyện quá dài với mô hình — đang cắt bớt lịch sử cũ và thử lại…",
+      "waitingForToolResult": "Đang chờ {tool} trên {service} ({seconds} giây)…"
     },
     "toolSummary": {
       "usedTools": "Đã sử dụng {count, plural, one {# công cụ} other {# công cụ}}",
@@ -889,7 +890,13 @@
       "approveAllButton": "Chấp thuận tất cả",
       "denyAllButton": "Từ chối tất cả",
       "applySkillTitle": "Áp dụng kỹ năng “{skill}”?",
-      "skillConsentNote": "Quản trị viên đã thiết lập kỹ năng này yêu cầu xác nhận trước khi áp dụng. Nếu đồng ý, hướng dẫn sẽ chỉ được sử dụng cho câu trả lời này."
+      "skillConsentNote": "Quản trị viên đã thiết lập kỹ năng này yêu cầu xác nhận trước khi áp dụng. Nếu đồng ý, hướng dẫn sẽ chỉ được sử dụng cho câu trả lời này.",
+      "translateDocumentTitle": "Dịch {file} sang {language}?",
+      "translateDocumentTitleNumbered": "Dịch tệp đính kèm {number} sang {language}?",
+      "translateDocumentGeneric": "Dịch tệp này?",
+      "translateDocumentNote": "Việc dịch PDF hoặc bản trình bày sẽ sử dụng số trang trong hạn mức dịch hằng ngày của bạn. Tệp đã dịch sẽ xuất hiện bên dưới câu trả lời khi sẵn sàng.",
+      "translateDocumentNoteNoPages": "Tệp đã dịch sẽ xuất hiện bên dưới câu trả lời khi sẵn sàng.",
+      "fullArgumentLabel": "Toàn bộ văn bản của {argument}"
     },
     "openImage": "Mở hình ảnh",
     "copyMessage": "Sao chép tin nhắn",
@@ -1578,7 +1585,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (thử nghiệm)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (hỗ trợ gốc)"
+    "engineAzureSpeechNative": "Azure Speech (hỗ trợ gốc)",
+    "separateSpeakersLabel": "Tách người nói",
+    "separateSpeakersLanguageHint": "Chọn ngôn ngữ bản ghi ở trên. Chỉ có thể tách người nói khi đã đặt ngôn ngữ.",
+    "speakersNotSeparatedTitle": "Chưa tách người nói",
+    "speakersNotSeparatedWarning": "Không thể tách người nói, nên bản ghi này đã được chép lời mà không có nhãn người nói.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "Bản ghi này đã được chép lời mà không có nhãn người nói vì chưa chọn ngôn ngữ bản ghi. Để có nhãn người nói, hãy chọn ngôn ngữ và gửi lại bản ghi. Việc gửi lại sẽ tiếp tục tính vào hạn mức chép lời của bạn thêm một lần nữa.",
+      "unsupportedLanguage": "Bản ghi này đã được chép lời mà không có nhãn người nói vì tính năng tách người nói không khả dụng cho ngôn ngữ này. Gửi lại cũng sẽ không thay đổi điều này.",
+      "notConfigured": "Bản ghi này đã được chép lời mà không có nhãn người nói vì tính năng tách người nói chưa được thiết lập trên máy chủ này. Gửi lại cũng sẽ không thay đổi điều này.",
+      "tooLarge": "Bản ghi này đã được chép lời mà không có nhãn người nói vì tệp vượt quá giới hạn kích thước cho tính năng tách người nói. Để có nhãn người nói, hãy gửi một phần ngắn hơn của bản ghi. Việc đó sẽ tiếp tục tính vào hạn mức chép lời của bạn thêm một lần nữa.",
+      "tooLong": "Bản ghi này đã được chép lời mà không có nhãn người nói vì quá dài để tách người nói. Để có nhãn người nói, hãy gửi một phần ngắn hơn của bản ghi. Việc đó sẽ tiếp tục tính vào hạn mức chép lời của bạn thêm một lần nữa.",
+      "serviceFailed": "Bản ghi này đã được chép lời mà không có nhãn người nói vì dịch vụ tách người nói không thể xử lý. Việc gửi lại sau có thể sẽ hoạt động, và sẽ tiếp tục tính vào hạn mức chép lời của bạn thêm một lần nữa."
+    }
   },
   "transcriptionComplete": "Phiên âm hoàn tất! Văn bản đã được thêm vào ô nhập trò chuyện.",
   "importBackupParseError": "Không thể phân tích tệp sao lưu. Vui lòng đảm bảo tệp ở định dạng JSON hợp lệ.",
@@ -2097,6 +2116,51 @@
       "name": "GPT-6.1 Sol",
       "description": "Phiên bản nâng cấp của GPT-6 Sol cho công việc đòi hỏi cao về mã nguồn, tài liệu và ứng dụng. Gần đạt trình độ Astra nhưng với chi phí token thấp hơn nhiều.",
       "tagline": "Năng lực gần Astra, chi phí thấp hơn nhiều"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "Tầng nhẹ, nhanh của thế hệ GPT-6 của OpenAI. Phù hợp nhất cho các câu hỏi nhanh và tác vụ đơn giản, với chi phí khoảng bằng một nửa GPT-5.6 Luna.",
+      "tagline": "GPT-6 nhẹ, nhanh"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "Tầng cân bằng của thế hệ GPT-6 của OpenAI. Phù hợp cho viết lách, phân tích và lập trình hằng ngày với chi phí bằng một nửa GPT-6.1 Sol.",
+      "tagline": "GPT-6 hằng ngày cân bằng"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "Sol mới nhất, với kiến thức cập nhật hơn GPT-6.1 Sol ở cùng mức giá. Dành cho công việc đòi hỏi cao trên nhiều lĩnh vực như code, tài liệu và ứng dụng.",
+      "tagline": "Sol mới nhất, cùng mức giá"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "Mẫu flagship mới nhất của OpenAI. Được xây dựng cho công việc end-to-end đòi hỏi cao: nghiên cứu chuyên sâu, phân tích phức tạp, kỹ thuật phần mềm và các tác vụ dài nhiều bước. Chi phí thấp hơn GPT-6 Astra.",
+      "tagline": "Flagship GPT mới nhất, chi phí thấp hơn"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Opus mới nhất của Anthropic. Rất tốt cho viết dài, nghiên cứu, lập trình và phân tích cẩn trọng, với chi phí thấp hơn Opus 5. Tư duy luôn được bật.",
+      "tagline": "Opus mới nhất, chi phí thấp hơn"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "Claude cân bằng mới nhất. Mạnh về viết lách, phân tích và lập trình hằng ngày với phản hồi nhanh.",
+      "tagline": "Claude cân bằng mới nhất"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "Claude nhanh nhất, với chi phí chỉ bằng một phần mười Haiku 4.5. Phù hợp cho các tác vụ nhanh khi tốc độ quan trọng hơn chiều sâu.",
+      "tagline": "Claude nhanh, chi phí thấp"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Mô hình mạnh nhất của Anthropic, dành cho các tác vụ suy luận, nghiên cứu và lập trình khó nhất, với chi phí thấp hơn Fable 5.1. Tư duy luôn được bật, vì vậy mỗi lượt sẽ tốn hơn Opus.",
+      "tagline": "Mô hình frontier của Anthropic"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Mô hình lớn hơn của Moonshot AI, dành cho các tác vụ agentic khó hơn, lập trình và tài liệu dài. Chi phí khoảng gấp hai rưỡi Kimi K2.6.",
+      "tagline": "Kimi lớn hơn cho công việc khó hơn"
     }
   },
   "searchMode": {
@@ -2366,7 +2430,8 @@
     "savingToOneDrive": "Đang lưu vào OneDrive…",
     "savedToOneDrive": "Đã lưu {name} vào OneDrive.",
     "saveForbidden": "Bạn không có quyền ghi vào thư mục đó.",
-    "saveToOneDriveFailed": "Không thể lưu vào OneDrive — vui lòng thử lại."
+    "saveToOneDriveFailed": "Không thể lưu vào OneDrive — vui lòng thử lại.",
+    "speakerLabel": "Người nói {number}"
   },
   "userMessage": {
     "open": "Mở",
@@ -2576,7 +2641,7 @@
     "unofficialLanguageWarning": "Ngôn ngữ này không được hỗ trợ chính thức. Chất lượng bản dịch chưa được xác minh. Vui lòng nhờ người thành thạo hoặc bản ngữ kiểm tra lại trước khi chia sẻ.",
     "translationSubmitted": "Đã bắt đầu dịch — Các tập tin PDF được xử lý ở chế độ nền.",
     "pendingTitle": "Đang dịch {filename}…",
-    "pendingHint": "Việc dịch PDF sẽ chạy nền và có thể mất vài phút. Bạn có thể tiếp tục làm việc — thẻ này sẽ cập nhật khi tài liệu sẵn sàng, ngay cả sau khi tải lại trang.",
+    "pendingHint": "Bản dịch này chạy ở chế độ nền và có thể mất vài phút. Bạn có thể tiếp tục làm việc. Thẻ này sẽ cập nhật khi tệp sẵn sàng, kể cả sau khi tải lại.",
     "asyncFailed": "Dịch tài liệu thất bại: {error}",
     "jobNotFound": "công việc dịch không còn tồn tại. Vui lòng thử lại.",
     "retryPolling": "Kiểm tra lại",
@@ -2592,7 +2657,15 @@
     "saveForbidden": "Bạn không có quyền ghi vào thư mục đó — hãy chọn thư mục khác bằng “Lưu vào OneDrive”.",
     "saveToOneDriveFailed": "Không thể lưu vào OneDrive — vui lòng thử lại.",
     "textVersion": "Phiên bản văn bản (DOCX)",
-    "textVersionHint": "Tập tin Word có thể chỉnh sửa với văn bản đã dịch, mỗi trang tương ứng với một trang gốc. Tập tin đã dịch giữ nguyên bố cục gốc."
+    "textVersionHint": "Tập tin Word có thể chỉnh sửa với văn bản đã dịch, mỗi trang tương ứng với một trang gốc. Tập tin đã dịch giữ nguyên bố cục gốc.",
+    "translatingInto": "Đang dịch sang {language}",
+    "cardLabel": "Bản dịch của {filename}",
+    "statusPending": "Đang dịch {filename} sang {language}. Quá trình này có thể mất vài phút.",
+    "statusReady": "Bản dịch của {filename} đã sẵn sàng để tải xuống.",
+    "statusFailed": "Dịch {filename} thất bại.",
+    "failedTitle": "Không thể dịch {filename}",
+    "failedJobNotFound": "Yêu cầu dịch không còn khả dụng. Hãy yêu cầu dịch lại.",
+    "failedNoDetail": "Dịch vụ dịch không đưa ra lý do. Bạn có thể yêu cầu dịch lại."
   },
   "terms": {
     "officialLanguages": "Phiên bản chính thức:",
@@ -2676,7 +2749,7 @@
     "contactUs": "Liên hệ ngay với chúng tôi nếu bạn có lo ngại về quyền riêng tư:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (mặc định)",
+    "default": "Mặc định:",
     "cancel": "Hủy",
     "optionalSuffix": "(không bắt buộc)",
     "missing": "Điền vào đây để dùng lời nhắc.",
@@ -5210,7 +5283,84 @@
     "filterPlaceholder": "Tìm kiếm kết nối",
     "noMatches": "Không có kết nối nào phù hợp với \"{query}\".",
     "enabledLabel": "Đã bật",
-    "enabledToggle": "Bật {name}"
+    "enabledToggle": "Bật {name}",
+    "templateSelectLabel": "Loại connector",
+    "templateCustomOption": "Máy chủ MCP tùy chỉnh (nhập địa chỉ)",
+    "templateSurfaceLabel": "Nội dung cần kết nối",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "Phát hành chính thức",
+      "preview": "Xem trước",
+      "beta": "Beta"
+    },
+    "templateFieldRequired": "{field} là bắt buộc",
+    "templateFieldInvalid": "{field} không đúng định dạng mong đợi",
+    "templateFieldTooLong": "{field} quá dài",
+    "templateRejected": "Không thể chuyển các giá trị này thành một địa chỉ hợp lệ. Hãy kiểm tra lại và thử lại.",
+    "templateAddressPreview": "Kết nối tới {url}",
+    "templateScopesHint": "Phạm vi truy cập mà tùy chọn này cần: {scopes}",
+    "templateAcknowledgementRequired": "Hãy tích vào ô để xác nhận trước khi tiếp tục.",
+    "templateFieldHostNotAllowed": "{field} phải kết thúc bằng một trong các giá trị sau: {endings}",
+    "templateFieldReserved": "{field} là địa chỉ của “{surface}”. Thay vào đó, hãy chọn mục đó trong “Nội dung cần kết nối”.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "Chỉnh sửa {name}",
+    "disconnectNamed": "Ngắt kết nối {name}",
+    "tokenReenterNote": "Token đã lưu thuộc về địa chỉ trước đó và không được dùng cho địa chỉ này. Hãy nhập token cho địa chỉ này.",
+    "oauthClientIdRequired": "Connector này cần client ID từ một ứng dụng đã được đăng ký với nhà cung cấp. Hãy nhập ứng dụng OAuth của riêng bạn bên dưới, hoặc nhờ quản trị viên thiết lập.",
+    "ownAppRequiredHint": "Nhà cung cấp này không tự động đăng ký ứng dụng, vì vậy việc đăng nhập cần client ID của một ứng dụng đã được đăng ký với nhà cung cấp.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "ID tài khoản NetSuite",
+        "accountIdHelp": "Như xuất hiện trong địa chỉ NetSuite của bạn, ví dụ 1234567, hoặc 1234567-sb1 cho môi trường sandbox.",
+        "surfaceAll": "Tất cả công cụ NetSuite",
+        "description": "Truy vấn và cập nhật bản ghi NetSuite.",
+        "setupHint": "Tạo một integration record trong NetSuite với OAuth 2.0 được bật và địa chỉ callback của ứng dụng này (địa chỉ của trang này theo sau bởi /mcp-oauth-callback) làm redirect URI. NetSuite yêu cầu khớp chính xác, bao gồm cả dấu gạch chéo ở cuối. Dán client ID và secret của record bên dưới. Người dùng phải đăng nhập bằng vai trò không phải Administrator."
+      },
+      "matomo": {
+        "hostLabel": "Host Matomo",
+        "hostHelp": "Tên host của trang Matomo của bạn, không bao gồm https://.",
+        "surfaceReports": "Báo cáo phân tích",
+        "description": "Truy vấn báo cáo phân tích Matomo.",
+        "setupHint": "Bật plugin McpServer trong Matomo (được tích hợp sẵn trên Matomo Cloud, cài đặt thủ công với bản on-premise). Mỗi người dùng sẽ dán auth token của riêng mình."
+      },
+      "databricks": {
+        "description": "Hỏi Genie về dữ liệu Databricks của bạn, chạy SQL, tìm kiếm chỉ mục hoặc gọi một hàm.",
+        "setupHint": "Trước khi bất kỳ ai có thể đăng nhập, quản trị viên tài khoản Databricks phải thêm một kết nối ứng dụng OAuth trong account console (Settings, App connections). Kết nối này cần địa chỉ callback của ứng dụng này, tức là địa chỉ của trang này theo sau bởi /mcp-oauth-callback, và các phạm vi truy cập được hiển thị bên dưới cho nội dung bạn kết nối. Console có thể không liệt kê mọi phạm vi; một phạm vi không được liệt kê phải được thiết lập trên kết nối thông qua Databricks account API. Databricks không tự động đăng ký ứng dụng, vì vậy việc đăng nhập cần client ID của kết nối đó. Một kết nối mới có thể mất tới 30 phút mới hoạt động.",
+        "notePermissions": "Mỗi người đăng nhập bằng chính tài khoản của mình, vì vậy quyền Unity Catalog của họ sẽ quyết định họ có thể xem và thay đổi những gì.",
+        "notePreviews": "Các tùy chọn được đánh dấu là Xem trước hoặc Beta chỉ hoạt động khi quản trị viên đã bật chúng trong Databricks.",
+        "dataNotice": "Kết quả do workspace trả về sẽ được gửi tới mô hình chat.",
+        "bearerNote": "Personal access token của Databricks có thời hạn dài: nó tiếp tục hoạt động cho đến khi hết hạn hoặc bị thu hồi. Đăng nhập sẽ an toàn hơn. Nếu bạn dán token, hãy đặt thời hạn ngắn.",
+        "workspaceHostLabel": "Host workspace",
+        "workspaceHostHelp": "Tên host trong địa chỉ workspace của bạn. Bạn có thể dán toàn bộ địa chỉ: mọi thứ ngoài tên host sẽ bị loại bỏ. Chấp nhận workspace trên Azure, AWS và Google Cloud.",
+        "workspaceIdLabel": "ID workspace",
+        "workspaceIdHelp": "Tùy chọn. Số đứng sau o= trong địa chỉ workspace của bạn; trên Azure, đó cũng là số đứng sau adb- trong tên host. Để trống nếu địa chỉ không có o=.",
+        "genieAgentIdLabel": "ID tác nhân Genie",
+        "genieAgentIdHelp": "Mở tác nhân Genie trong Databricks và sao chép ID từ tab Settings của nó (trước đây là space ID).",
+        "catalogLabel": "Catalog",
+        "catalogHelp": "Phần đầu tiên của tên đầy đủ, ví dụ main trong main.tools.lookup_customer.",
+        "schemaLabel": "Schema",
+        "indexLabel": "Tên chỉ mục",
+        "functionLabel": "Tên hàm",
+        "serverPathLabel": "Đường dẫn máy chủ",
+        "serverPathHelp": "Phần của địa chỉ máy chủ sau host của workspace, không có dấu gạch chéo ở đầu. Với dịch vụ được đăng ký trong Unity Gateway: ai-gateway/mcp-services/ theo sau là tên gồm ba phần của dịch vụ. Genie, SQL và các tùy chọn khác được liệt kê có lựa chọn riêng trong mục Cần kết nối gì.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Đặt câu hỏi bằng ngôn ngữ tự nhiên trong toàn bộ workspace. Người dùng cần quyền EXECUTE trên system.ai.genie_one_mcp.",
+        "surfaceGenieAgent": "Một tác nhân Genie",
+        "surfaceGenieAgentHelp": "Đặt câu hỏi cho một tác nhân Genie được tuyển chọn. Tác nhân này đọc dữ liệu và không thay đổi dữ liệu. Quản trị viên workspace phải bật Managed MCP Servers trên trang Previews của workspace.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "Chạy câu lệnh SQL trên một SQL warehouse. Quản trị viên tài khoản phải bật bản xem trước Enhanced Unity Gateway trong bảng điều khiển tài khoản.",
+        "surfaceAiSearch": "Chỉ mục AI Search",
+        "surfaceAiSearchHelp": "Tìm kiếm trong một chỉ mục AI Search (trước đây là Vector Search). Quản trị viên workspace phải bật Managed MCP Servers trên trang Previews của workspace.",
+        "surfaceFunction": "Hàm Unity Catalog",
+        "surfaceFunctionHelp": "Gọi một hàm được đăng ký trong Unity Catalog. Quản trị viên workspace phải bật Managed MCP Servers trên trang Previews của workspace.",
+        "surfaceCustom": "Máy chủ MCP khác trên workspace",
+        "surfaceCustomHelp": "Máy chủ MCP của riêng bạn tại một địa chỉ trên host của workspace, chẳng hạn như dịch vụ được đăng ký trong Unity Gateway. Khi đăng nhập sẽ yêu cầu phạm vi ai-gateway. Các máy chủ được lưu trữ dưới dạng Databricks Apps có địa chỉ riêng và không thể kết nối tại đây.",
+        "sqlWarning": "Các câu lệnh SQL có thể thay đổi hoặc xóa dữ liệu trừ khi workspace chặn ghi dữ liệu. Chúng chạy trên SQL warehouse của workspace, với chi phí do workspace chịu. Mỗi câu lệnh đều cần bạn phê duyệt và sẽ được hiển thị đầy đủ trước, trừ khi bạn chọn luôn phê duyệt công cụ.",
+        "sqlAcknowledgement": "Tôi hiểu rằng các câu lệnh có thể thay đổi dữ liệu và chúng sử dụng SQL warehouse của workspace."
+      }
+    },
+    "ownAppHintRequired": "Đăng ký một ứng dụng OAuth trong tài khoản {name} của bạn với URL callback bên dưới, sau đó dán client ID của ứng dụng đó vào đây. Chỉ để trống các ô này nếu quản trị viên của bạn đã thiết lập sẵn cho mọi người."
   },
   "modelSources": {
     "connectButtonShort": "Kết nối nguồn mô hình",
@@ -6461,7 +6611,8 @@
       "m365MailDeepScansPerDay": "Quét sâu thư mỗi ngày",
       "m365DigestRunsPerDay": "Số lần chạy tổng hợp mỗi ngày",
       "translationPagesPerDay": "Số trang dịch tài liệu mỗi ngày",
-      "ocrPagesPerDay": "Số trang OCR mỗi ngày"
+      "ocrPagesPerDay": "Số trang OCR mỗi ngày",
+      "mcpToolCallsPerDay": "Số lần gọi công cụ trình kết nối mỗi ngày"
     },
     "valueModeLabel": "Loại giới hạn",
     "valueAmountLabel": "Giá trị giới hạn",
@@ -6545,7 +6696,8 @@
       "m365MailDeepScansPerDay": "Số lượt phân tích thư tổng hợp (tóm tắt, tìm kiếm sâu, cam kết) mỗi ngày. Mỗi lượt quét tính là một đơn vị ngân sách, bất kể số lần đọc bên trong.",
       "m365DigestRunsPerDay": "Số lần chạy tổng hợp Microsoft 365 mỗi ngày. Một lần chạy gồm hàng chục lượt đọc Graph cùng hai lần gọi phân tích; bộ chọn khoảng thời gian giúp dễ yêu cầu chạy lại, do đó giới hạn mặc định khá chặt.",
       "translationPagesPerDay": "Số trang PDF nộp để dịch tài liệu mỗi ngày.",
-      "ocrPagesPerDay": "Số trang PDF được đọc bằng OCR (nhận diện văn bản cho tài liệu quét) mỗi ngày."
+      "ocrPagesPerDay": "Số trang PDF được đọc bằng OCR (nhận diện văn bản cho tài liệu quét) mỗi ngày.",
+      "mcpToolCallsPerDay": "Số lần gọi công cụ trình kết nối mỗi ngày, trên tất cả trình kết nối. Một lệnh gọi chờ kết quả của chính nó được tính một lần. Khi vượt quá giới hạn, công cụ sẽ trả về kết quả “hãy thử lại vào ngày mai” thay vì làm cuộc trò chuyện bị lỗi."
     },
     "scopeFamily": "Nhóm",
     "scopeModel": "Mô hình",

@@ -1,5 +1,6 @@
 import {
   M365_ALWAYS_CONFIRM_TOOLS,
+  M365_ASK_BY_DEFAULT_TOOLS,
   M365_BUILTIN_SERVER_ID,
 } from '@/lib/services/m365/tools/toolCatalog';
 
@@ -105,6 +106,16 @@ export function evaluateToolApprovalRules(
  * are not covered here; they confirm on every call (isAlwaysConfirmTool).
  * Every other connector's tools ask.
  *
+ * A Microsoft 365 tool marked `askByDefault` in the catalog also asks:
+ * `files_translate` writes nothing to Microsoft 365, but it spends the
+ * user's daily translation allowance. The rule is decided by tool name
+ * alone (this function never sees a call's arguments), so it cannot ask
+ * only for the formats charged by the page, as `translate_document` does
+ * for attachments; asking for every file is the safer of the two. The
+ * user's own "always approve" rule still silences it.
+ *
+ * @param serverId - The call's `server_id`.
+ * @param toolName - The call's raw tool name.
  * @returns 'approve' for a Microsoft 365 read tool, otherwise 'ask'.
  */
 export function defaultToolApproval(
@@ -113,7 +124,8 @@ export function defaultToolApproval(
 ): 'approve' | 'ask' {
   return serverId === M365_BUILTIN_SERVER_ID &&
     !!toolName &&
-    !M365_ALWAYS_CONFIRM_TOOLS.has(toolName)
+    !M365_ALWAYS_CONFIRM_TOOLS.has(toolName) &&
+    !M365_ASK_BY_DEFAULT_TOOLS.has(toolName)
     ? 'approve'
     : 'ask';
 }

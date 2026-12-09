@@ -819,7 +819,8 @@
       "retryingModel": "모델이 바쁩니다 — {seconds}초 후에 다시 시도 중입니다 (시도 {attempt})…",
       "resumingResponse": "모델과의 연결이 끊어졌습니다 — 이어서 계속 진행합니다…",
       "continuingResponse": "답변이 길이 제한에 도달했습니다 — 계속 진행합니다…",
-      "trimmingContext": "대화가 모델에 너무 깁니다 — 이전 기록을 줄이고 다시 시도합니다…"
+      "trimmingContext": "대화가 모델에 너무 깁니다 — 이전 기록을 줄이고 다시 시도합니다…",
+      "waitingForToolResult": "{service}에서 {tool} 대기 중 ({seconds}초)…"
     },
     "toolSummary": {
       "usedTools": "{count, plural, one {#개 도구 사용} other {#개 도구 사용}}",
@@ -887,7 +888,13 @@
       "approveAllButton": "모두 허용",
       "denyAllButton": "모두 거부",
       "applySkillTitle": "“{skill}” 스킬을 적용하시겠습니까?",
-      "skillConsentNote": "관리자가 이 스킬을 적용 전에 확인하도록 설정했습니다. 승인하면 이 답변에만 가이드가 로드됩니다."
+      "skillConsentNote": "관리자가 이 스킬을 적용 전에 확인하도록 설정했습니다. 승인하면 이 답변에만 가이드가 로드됩니다.",
+      "translateDocumentTitle": "{file}을(를) {language}(으)로 번역하시겠습니까?",
+      "translateDocumentTitleNumbered": "첨부 파일 {number}을(를) {language}(으)로 번역하시겠습니까?",
+      "translateDocumentGeneric": "이 파일을 번역하시겠습니까?",
+      "translateDocumentNote": "PDF 또는 프레젠테이션을 번역하면 일일 번역 허용량에서 페이지가 차감됩니다. 번역된 파일은 준비되면 답변 아래에 표시됩니다.",
+      "translateDocumentNoteNoPages": "번역된 파일은 준비되면 답변 아래에 표시됩니다.",
+      "fullArgumentLabel": "{argument}의 전체 텍스트"
     },
     "openImage": "이미지 열기",
     "copyMessage": "메시지 복사",
@@ -1914,6 +1921,51 @@
       "name": "GPT-6.1 Sol",
       "description": "코드, 문서, 애플리케이션 등 다양한 작업을 위한 GPT-6 Sol의 업그레이드 버전입니다. 토큰 가격은 낮으면서 Astra에 근접한 성능을 제공합니다.",
       "tagline": "Astra급 성능, 훨씬 낮은 비용"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "OpenAI GPT-6 세대의 가볍고 빠른 등급입니다. GPT-5.6 Luna의 약 절반 비용으로 빠른 질문과 간단한 작업에 가장 적합합니다.",
+      "tagline": "가볍고 빠른 GPT-6"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "OpenAI GPT-6 세대의 균형 잡힌 등급입니다. GPT-6.1 Sol의 절반 비용으로 일상적인 글쓰기, 분석, 코딩에 적합합니다.",
+      "tagline": "균형 잡힌 일상용 GPT-6"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "최신 Sol로, 같은 가격에 GPT-6.1 Sol보다 더 최근의 지식을 제공합니다. 코드, 문서, 애플리케이션 전반의 까다로운 작업에 적합합니다.",
+      "tagline": "최신 Sol, 같은 가격"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "OpenAI의 최신 플래그십입니다. 심층 연구, 복잡한 분석, 소프트웨어 엔지니어링, 긴 다단계 작업 등 까다로운 엔드투엔드 작업을 위해 설계되었습니다. GPT-6 Astra보다 비용이 더 낮습니다.",
+      "tagline": "최신 GPT 플래그십, 더 낮은 비용"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Anthropic의 최신 Opus입니다. 긴 글쓰기, 연구, 코딩, 신중한 분석에 뛰어나며, Opus 5보다 더 낮은 비용으로 사용할 수 있습니다. Thinking은 항상 활성화되어 있습니다.",
+      "tagline": "최신 Opus, 더 낮은 비용"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "최신 균형형 Claude입니다. 빠른 응답과 함께 일상적인 글쓰기, 분석, 코딩에 강합니다.",
+      "tagline": "최신 균형형 Claude"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "가장 빠른 Claude로, Haiku 4.5의 10분의 1 비용입니다. 깊이보다 속도가 더 중요한 빠른 작업에 적합합니다.",
+      "tagline": "빠르고 저렴한 Claude"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Anthropic의 가장 강력한 모델로, 가장 어려운 추론, 연구, 코딩 작업에 적합하며 Fable 5.1보다 더 낮은 비용으로 사용할 수 있습니다. Thinking은 항상 활성화되어 있어 매 턴마다 Opus보다 비용이 더 듭니다.",
+      "tagline": "Anthropic의 프론티어 모델"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Moonshot AI의 더 큰 모델로, 더 어려운 에이전트형 작업, 코딩, 긴 문서에 적합합니다. Kimi K2.6보다 비용이 약 2.5배 높습니다.",
+      "tagline": "더 어려운 작업을 위한 더 큰 Kimi"
     }
   },
   "searchMode": {
@@ -2107,7 +2159,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (실험적)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (네이티브 지원)"
+    "engineAzureSpeechNative": "Azure Speech (네이티브 지원)",
+    "separateSpeakersLabel": "화자 분리",
+    "separateSpeakersLanguageHint": "위에서 녹음 언어를 선택하세요. 설정된 경우에만 화자를 분리할 수 있습니다.",
+    "speakersNotSeparatedTitle": "화자가 분리되지 않음",
+    "speakersNotSeparatedWarning": "화자를 분리할 수 없어 이 녹음은 화자 라벨 없이 전사되었습니다.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "녹음 언어가 선택되지 않아 이 녹음은 화자 라벨 없이 전사되었습니다. 화자 라벨을 받으려면 언어를 선택한 뒤 녹음을 다시 보내세요. 다시 보내면 전사 허용량이 한 번 더 차감됩니다.",
+      "unsupportedLanguage": "이 언어에서는 화자 분리를 사용할 수 없어 이 녹음은 화자 라벨 없이 전사되었습니다. 다시 보내도 달라지지 않습니다.",
+      "notConfigured": "이 서버에서 화자 분리가 설정되어 있지 않아 이 녹음은 화자 라벨 없이 전사되었습니다. 다시 보내도 달라지지 않습니다.",
+      "tooLarge": "파일 크기가 화자 분리 크기 제한을 초과하여 이 녹음은 화자 라벨 없이 전사되었습니다. 화자 라벨을 받으려면 녹음의 더 짧은 부분을 보내세요. 그러면 전사 허용량이 다시 차감됩니다.",
+      "tooLong": "화자 분리를 하기에는 너무 길어 이 녹음은 화자 라벨 없이 전사되었습니다. 화자 라벨을 받으려면 녹음의 더 짧은 부분을 보내세요. 그러면 전사 허용량이 다시 차감됩니다.",
+      "serviceFailed": "화자 분리 서비스가 이 녹음을 처리할 수 없어 화자 라벨 없이 전사되었습니다. 나중에 다시 보내면 작동할 수 있으며, 전사 허용량이 한 번 더 차감됩니다."
+    }
   },
   "migration": {
     "status": {
@@ -2335,7 +2399,8 @@
     "savingToOneDrive": "OneDrive에 저장 중…",
     "savedToOneDrive": "{name}을(를) OneDrive에 저장했습니다.",
     "saveForbidden": "해당 폴더에 쓸 수 있는 권한이 없습니다.",
-    "saveToOneDriveFailed": "OneDrive에 저장할 수 없습니다 — 다시 시도해주세요."
+    "saveToOneDriveFailed": "OneDrive에 저장할 수 없습니다 — 다시 시도해주세요.",
+    "speakerLabel": "화자 {number}"
   },
   "userMessage": {
     "open": "열기",
@@ -2545,7 +2610,7 @@
     "unofficialLanguageWarning": "이 언어는 공식 지원되지 않습니다. 번역 품질이 검증되지 않았으니, 결과를 공유하기 전에 유창하거나 원어민인 분에게 검토를 받으시기 바랍니다.",
     "translationSubmitted": "번역이 시작되었습니다 — PDF는 백그라운드에서 처리됩니다.",
     "pendingTitle": "{filename} 번역 중…",
-    "pendingHint": "PDF 번역은 백그라운드에서 실행되며 몇 분이 걸릴 수 있습니다. 계속 작업하셔도 됩니다 — 문서가 준비되면(새로고침 후에도) 이 카드가 업데이트됩니다.",
+    "pendingHint": "이 번역은 백그라운드에서 실행되며 몇 분 정도 걸릴 수 있습니다. 계속 작업하셔도 됩니다. 파일이 준비되면 이 카드는 새로고침 후에도 업데이트됩니다.",
     "asyncFailed": "문서 번역 실패: {error}",
     "jobNotFound": "번역 작업을 더 이상 사용할 수 없습니다. 다시 시도해 주세요.",
     "retryPolling": "다시 확인",
@@ -2561,7 +2626,15 @@
     "saveForbidden": "해당 폴더에 쓸 수 있는 권한이 없습니다 — “OneDrive에 저장”으로 다른 폴더를 선택하세요.",
     "saveToOneDriveFailed": "OneDrive에 저장할 수 없습니다 — 다시 시도해주세요.",
     "textVersion": "텍스트 버전 (DOCX)",
-    "textVersionHint": "번역된 텍스트가 포함된 수정 가능한 Word 파일입니다. 한 페이지에 원본의 각 페이지가 매핑되며, 번역 파일은 원본 레이아웃을 유지합니다."
+    "textVersionHint": "번역된 텍스트가 포함된 수정 가능한 Word 파일입니다. 한 페이지에 원본의 각 페이지가 매핑되며, 번역 파일은 원본 레이아웃을 유지합니다.",
+    "translatingInto": "{language}(으)로 번역 중",
+    "cardLabel": "{filename} 번역",
+    "statusPending": "{filename}을(를) {language}(으)로 번역하는 중입니다. 몇 분 정도 걸릴 수 있습니다.",
+    "statusReady": "{filename} 번역이 다운로드할 준비가 되었습니다.",
+    "statusFailed": "{filename} 번역에 실패했습니다.",
+    "failedTitle": "{filename}을(를) 번역할 수 없습니다",
+    "failedJobNotFound": "번역 작업을 더 이상 사용할 수 없습니다. 번역을 다시 요청하세요.",
+    "failedNoDetail": "번역 서비스에서 이유를 제공하지 않았습니다. 번역을 다시 요청할 수 있습니다."
   },
   "terms": {
     "officialLanguages": "공식 버전:",
@@ -2645,7 +2718,7 @@
     "contactUs": "개인정보 보호에 대한 우려가 있으시면 즉시 연락주세요:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (기본값)",
+    "default": "기본값:",
     "cancel": "취소",
     "optionalSuffix": "(선택 사항)",
     "missing": "프롬프트를 사용하려면 입력하세요.",
@@ -5179,7 +5252,84 @@
     "filterPlaceholder": "커넥터 검색",
     "noMatches": "“{query}”와(과) 일치하는 커넥터가 없습니다.",
     "enabledLabel": "활성화됨",
-    "enabledToggle": "{name} 활성화"
+    "enabledToggle": "{name} 활성화",
+    "templateSelectLabel": "커넥터 유형",
+    "templateCustomOption": "사용자 지정 MCP 서버(주소 입력)",
+    "templateSurfaceLabel": "연결할 항목",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "정식 제공",
+      "preview": "미리보기",
+      "beta": "베타"
+    },
+    "templateFieldRequired": "{field}은(는) 필수입니다",
+    "templateFieldInvalid": "{field}의 형식이 올바르지 않습니다",
+    "templateFieldTooLong": "{field}이(가) 너무 깁니다",
+    "templateRejected": "이 값들로는 올바른 주소를 만들 수 없습니다. 값을 확인한 후 다시 시도하세요.",
+    "templateAddressPreview": "{url}에 연결",
+    "templateScopesHint": "이 옵션에 필요한 액세스 범위: {scopes}",
+    "templateAcknowledgementRequired": "계속하기 전에 확인하려면 체크박스를 선택하세요.",
+    "templateFieldHostNotAllowed": "{field}은(는) 다음 중 하나로 끝나야 합니다: {endings}",
+    "templateFieldReserved": "{field}은(는) “{surface}”의 주소입니다. 대신 “연결할 항목”에서 선택하세요.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "{name} 편집",
+    "disconnectNamed": "{name} 연결 해제",
+    "tokenReenterNote": "저장된 토큰은 이전 주소에 속하므로 이 주소에는 사용되지 않습니다. 이 주소의 토큰을 입력하세요.",
+    "oauthClientIdRequired": "이 커넥터는 공급자에 등록된 앱의 클라이언트 ID가 필요합니다. 아래에 직접 OAuth 앱을 입력하거나 관리자에게 설정을 요청하세요.",
+    "ownAppRequiredHint": "이 공급자는 앱을 자동으로 등록하지 않으므로 로그인하려면 공급자에 등록된 앱의 클라이언트 ID가 필요합니다.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "NetSuite 계정 ID",
+        "accountIdHelp": "NetSuite 주소에 표시되는 값입니다. 예: 1234567 또는 샌드박스의 경우 1234567-sb1.",
+        "surfaceAll": "모든 NetSuite 도구",
+        "description": "NetSuite 레코드를 조회하고 업데이트합니다.",
+        "setupHint": "NetSuite에서 OAuth 2.0이 활성화된 통합 레코드를 만들고, 이 앱의 콜백 주소(이 사이트 주소 뒤에 /mcp-oauth-callback 추가)를 리디렉션 URI로 설정하세요. NetSuite는 후행 슬래시를 포함해 정확히 일치해야 합니다. 아래에 해당 레코드의 클라이언트 ID와 secret을 붙여 넣으세요. 사용자는 Administrator가 아닌 역할로 로그인해야 합니다."
+      },
+      "matomo": {
+        "hostLabel": "Matomo 호스트",
+        "hostHelp": "https://를 제외한 Matomo 사이트의 호스트 이름입니다.",
+        "surfaceReports": "분석 보고서",
+        "description": "Matomo 분석 보고서를 조회합니다.",
+        "setupHint": "Matomo에서 McpServer 플러그인을 활성화하세요(Matomo Cloud에는 포함되어 있고, 온프레미스에서는 수동 설치 필요). 각 사용자는 자신의 auth token을 붙여 넣어야 합니다."
+      },
+      "databricks": {
+        "description": "Databricks 데이터에 대해 Genie에 질문하고, SQL을 실행하고, 인덱스를 검색하거나 함수를 호출합니다.",
+        "setupHint": "누구든 로그인하기 전에 Databricks 계정 관리자가 계정 콘솔(Settings, App connections)에서 OAuth 앱 연결을 추가해야 합니다. 여기에 필요한 것은 이 앱의 콜백 주소(이 사이트 주소 뒤에 /mcp-oauth-callback 추가)와, 연결할 항목에 따라 아래에 표시된 액세스 범위입니다. 콘솔에 모든 범위가 표시되지 않을 수 있으며, 표시되지 않는 범위 하나는 Databricks account API를 통해 연결에 설정해야 합니다. Databricks는 앱을 자동으로 등록하지 않으므로 로그인하려면 해당 연결의 클라이언트 ID가 필요합니다. 새 연결이 작동하기까지 최대 30분이 걸릴 수 있습니다.",
+        "notePermissions": "각 사용자는 본인 계정으로 로그인하므로, 무엇을 보고 변경할 수 있는지는 자신의 Unity Catalog 권한에 따라 결정됩니다.",
+        "notePreviews": "Preview 또는 Beta로 표시된 옵션은 관리자가 Databricks에서 활성화한 경우에만 작동합니다.",
+        "dataNotice": "워크스페이스가 반환한 결과는 채팅 모델로 전송됩니다.",
+        "bearerNote": "Databricks personal access token은 장기간 유효합니다. 만료되거나 취소될 때까지 계속 작동합니다. 로그인하는 방식이 더 안전합니다. 토큰을 붙여 넣는다면 유효 기간을 짧게 설정하세요.",
+        "workspaceHostLabel": "워크스페이스 호스트",
+        "workspaceHostHelp": "워크스페이스 주소에 있는 호스트 이름입니다. 전체 주소를 붙여 넣어도 됩니다. 호스트 이름을 제외한 나머지는 제거됩니다. Azure, AWS, Google Cloud 워크스페이스를 지원합니다.",
+        "workspaceIdLabel": "워크스페이스 ID",
+        "workspaceIdHelp": "선택 사항입니다. 워크스페이스 주소에서 o= 뒤에 오는 숫자이며, Azure에서는 호스트 이름의 adb- 뒤에 오는 숫자이기도 합니다. 주소에 o=가 없으면 비워 두세요.",
+        "genieAgentIdLabel": "Genie 에이전트 ID",
+        "genieAgentIdHelp": "Databricks에서 Genie 에이전트를 열고 Settings 탭에서 ID를 복사하세요(이전의 space ID).",
+        "catalogLabel": "카탈로그",
+        "catalogHelp": "전체 이름의 첫 번째 부분입니다. 예: main.tools.lookup_customer에서 main.",
+        "schemaLabel": "스키마",
+        "indexLabel": "인덱스 이름",
+        "functionLabel": "함수 이름",
+        "serverPathLabel": "서버 경로",
+        "serverPathHelp": "워크스페이스 호스트 뒤에 오는 서버 주소 부분으로, 앞에 슬래시 없이 입력합니다. Unity Gateway에 등록된 서비스의 경우: ai-gateway/mcp-services/ 뒤에 해당 서비스의 세 부분 이름을 입력합니다. Genie, SQL 및 기타 나열된 옵션은 연결 대상에서 각각 별도의 선택 항목이 있습니다.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "워크스페이스 전반에 걸쳐 자연어로 질문합니다. 사용자에게는 system.ai.genie_one_mcp에 대한 EXECUTE 권한이 필요합니다.",
+        "surfaceGenieAgent": "Genie 에이전트 1개",
+        "surfaceGenieAgentHelp": "선별된 Genie 에이전트 1개에 질문합니다. 이 에이전트는 데이터를 읽기만 하며 변경하지 않습니다. 워크스페이스 관리자는 워크스페이스 Previews 페이지에서 Managed MCP Servers를 활성화해야 합니다.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "SQL 웨어하우스에서 SQL 문을 실행합니다. 계정 관리자는 계정 콘솔에서 Enhanced Unity Gateway preview를 활성화해야 합니다.",
+        "surfaceAiSearch": "AI Search 인덱스",
+        "surfaceAiSearchHelp": "AI Search 인덱스 1개(이전 명칭: Vector Search)를 검색합니다. 워크스페이스 관리자는 워크스페이스 Previews 페이지에서 Managed MCP Servers를 활성화해야 합니다.",
+        "surfaceFunction": "Unity Catalog 함수",
+        "surfaceFunctionHelp": "Unity Catalog에 등록된 함수 1개를 호출합니다. 워크스페이스 관리자는 워크스페이스 Previews 페이지에서 Managed MCP Servers를 활성화해야 합니다.",
+        "surfaceCustom": "워크스페이스의 다른 MCP 서버",
+        "surfaceCustomHelp": "Unity Gateway에 등록된 서비스와 같이, 워크스페이스 호스트의 주소에 있는 자체 MCP 서버입니다. 로그인 시 ai-gateway 범위를 요청합니다. Databricks Apps로 호스팅되는 서버는 자체 주소를 가지므로 여기에서 연결할 수 없습니다.",
+        "sqlWarning": "워크스페이스에서 쓰기가 차단되지 않은 경우 SQL 문은 데이터를 변경하거나 삭제할 수 있습니다. 이 문은 워크스페이스의 SQL 웨어하우스에서 실행되며, 비용도 워크스페이스에 청구됩니다. 도구를 항상 승인하도록 선택하지 않는 한, 각 문은 실행 전에 전체 내용이 먼저 표시되고 승인을 요청합니다.",
+        "sqlAcknowledgement": "문이 데이터를 변경할 수 있으며 워크스페이스의 SQL 웨어하우스를 사용한다는 점을 이해했습니다."
+      }
+    },
+    "ownAppHintRequired": "아래의 콜백 URL로 {name} 계정에 OAuth 앱을 등록한 다음, 해당 클라이언트 ID를 여기에 붙여넣으세요. 관리자가 이미 모든 사용자를 위해 설정해 둔 경우에만 이 입력란을 비워 두세요."
   },
   "modelSources": {
     "connectButtonShort": "모델 소스 연결",
@@ -6430,7 +6580,8 @@
       "m365MailDeepScansPerDay": "메일 일일 심층 검사 수",
       "m365DigestRunsPerDay": "일일 다이제스트 실행 횟수",
       "translationPagesPerDay": "하루당 문서 번역 페이지 수",
-      "ocrPagesPerDay": "일일 OCR 페이지 수"
+      "ocrPagesPerDay": "일일 OCR 페이지 수",
+      "mcpToolCallsPerDay": "하루당 커넥터 도구 호출 수"
     },
     "valueModeLabel": "제한 유형",
     "valueAmountLabel": "제한 수량",
@@ -6514,7 +6665,8 @@
       "m365MailDeepScansPerDay": "종합 메일 분석(다이제스트, 심층 검색, 약속 확인) 일일 제한입니다. 각 분석은 내부 읽기 횟수와 관계없이 1회로 계산됩니다.",
       "m365DigestRunsPerDay": "Microsoft 365의 일일 다이제스트 실행 횟수입니다. 한 번 실행하면 여러 번의 Graph 읽기와 두 번의 분석 모델 호출이 이루어집니다. 기간 선택기를 통해 재실행 요청이 쉽게 이루어질 수 있으므로 기본값이 엄격하게 설정되어 있습니다.",
       "translationPagesPerDay": "하루에 문서 번역을 위해 제출된 PDF 페이지 수.",
-      "ocrPagesPerDay": "하루에 OCR(스캔 문서의 텍스트 인식)로 읽을 수 있는 PDF 페이지 수입니다."
+      "ocrPagesPerDay": "하루에 OCR(스캔 문서의 텍스트 인식)로 읽을 수 있는 PDF 페이지 수입니다.",
+      "mcpToolCallsPerDay": "모든 커넥터에서 하루당 커넥터 도구 호출 수입니다. 자체 결과를 기다리는 호출은 1회로 계산됩니다. 한도를 초과하면 도구는 채팅을 실패시키는 대신 “내일 다시 시도하세요” 결과를 반환합니다."
     },
     "scopeFamily": "패밀리",
     "scopeModel": "모델",

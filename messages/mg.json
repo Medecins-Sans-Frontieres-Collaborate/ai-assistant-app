@@ -877,7 +877,8 @@
       "retryingModel": "Modely mandeha be — hanandrana indray ao anatin'ny {seconds}s (fiezahana faha-{attempt})…",
       "resumingResponse": "Tapaka ny fifandraisana amin'ny modely — manohy avy amin'izay nijanona…",
       "continuingResponse": "Tafahoatra ny halavan'ny valiny — manohy…",
-      "trimmingContext": "Lava loatra ny resaka ho an'ny modely — manaisotra tantara taloha sy manandrana indray…"
+      "trimmingContext": "Lava loatra ny resaka ho an'ny modely — manaisotra tantara taloha sy manandrana indray…",
+      "waitingForToolResult": "Miandry {tool} ao amin’ny {service} ({seconds} s)…"
     },
     "toolSummary": {
       "usedTools": "Fitaovana nampiasaina {count, plural, one {#} other {#}}",
@@ -945,7 +946,13 @@
       "approveAllButton": "Ekeo rehetra",
       "denyAllButton": "Lavina rehetra",
       "applySkillTitle": "Hampihatra ny fahaiza-manao “{skill}” ve?",
-      "skillConsentNote": "Nanamboatra ity fahaiza-manao ity ho mangataka fanekena aloha ny tompon'andraikitra. Raha ekena dia ho ampiasaina amin'ity valiny ity ihany ny torolàlàny."
+      "skillConsentNote": "Nanamboatra ity fahaiza-manao ity ho mangataka fanekena aloha ny tompon'andraikitra. Raha ekena dia ho ampiasaina amin'ity valiny ity ihany ny torolàlàny.",
+      "translateDocumentTitle": "Hadika ho {language} ve ny {file}?",
+      "translateDocumentTitleNumbered": "Hadika ho {language} ve ny rakitra nampiarahina {number}?",
+      "translateDocumentGeneric": "Hadika ve ity rakitra ity?",
+      "translateDocumentNote": "Ny fandikana PDF na fampisehoana iray dia mampiasa pejy avy amin'ny fetran'ny fandikanao isan'andro. Hiseho eo ambanin'ny valiny ilay rakitra voadika rehefa vonona.",
+      "translateDocumentNoteNoPages": "Hiseho eo ambanin'ny valiny ilay rakitra voadika rehefa vonona.",
+      "fullArgumentLabel": "Lahatsoratra feno an’ny {argument}"
     },
     "openImage": "Sokafy sary",
     "copyMessage": "Adikao hafatra",
@@ -1063,7 +1070,8 @@
     "savingToOneDrive": "Mitahirizana ao amin’ny OneDrive…",
     "savedToOneDrive": "Voatahiry {name} ao amin’ny OneDrive.",
     "saveForbidden": "Tsy manana alalana hanoratra amin’io lahatahiry io ianao.",
-    "saveToOneDriveFailed": "Tsy afaka nitahiry tao amin’ny OneDrive — andramo indray azafady."
+    "saveToOneDriveFailed": "Tsy afaka nitahiry tao amin’ny OneDrive — andramo indray azafady.",
+    "speakerLabel": "Mpiteny {number}"
   },
   "sidebar": {
     "collapseSidebar": "Ahitsio ny sisiny",
@@ -2068,6 +2076,51 @@
       "name": "GPT-6.1 Sol",
       "description": "Fanavaozana an’i GPT-6 Sol ho an’ny asa mitaky ezaka amin’ny kaody, rakitra, ary rindranasa. Manakaiky ny fahaizan’i Astra amin’ny vidin’ny token ambany kokoa.",
       "tagline": "Saika mitovy amin’i Astra, ambany vidy lavitra"
+    },
+    "gpt_6_luna": {
+      "name": "GPT-6 Luna",
+      "description": "Ny ambaratonga maivana sy haingan'ny taranaka GPT-6 an'i OpenAI. Tsara indrindra ho an'ny fanontaniana haingana sy asa tsotra, amin'ny vidiny manodidina ny antsasaky ny GPT-5.6 Luna.",
+      "tagline": "GPT-6 maivana sy haingana"
+    },
+    "gpt_6_1_terra": {
+      "name": "GPT-6.1 Terra",
+      "description": "Ny ambaratonga voalanjalanja amin'ny taranaka GPT-6 an'i OpenAI. Tsara ho an'ny fanoratana andavanandro, famakafakana, ary fanoratana kaody amin'ny antsasaky ny vidin'ny GPT-6.1 Sol.",
+      "tagline": "GPT-6 voalanjalanja ho an'ny andavanandro"
+    },
+    "gpt_6_2_sol": {
+      "name": "GPT-6.2 Sol",
+      "description": "Ny Sol farany indrindra, manana fahalalana vao haingana kokoa noho ny GPT-6.1 Sol amin'io vidiny io ihany. Ho an'ny asa mitaky ezaka amin'ny kaody, antontan-taratasy, ary rindranasa.",
+      "tagline": "Sol farany indrindra, vidiny mitovy"
+    },
+    "gpt_6_2_astra": {
+      "name": "GPT-6.2 Astra",
+      "description": "Ny maodely sangany farany indrindra an'i OpenAI. Namboarina ho an'ny asa mitaky dingana manontolo: fikarohana lalina, famakafakana sarotra, injeniera rindrankajy, ary asa lava misy dingana maro. Mora kokoa noho ny GPT-6 Astra.",
+      "tagline": "Maodely sangany GPT farany indrindra, vidiny ambany kokoa"
+    },
+    "claude_opus_5_5": {
+      "name": "Claude Opus 5.5",
+      "description": "Ny Opus farany indrindra an'i Anthropic. Tena tsara ho an'ny fanoratana lava, fikarohana, fanoratana kaody, ary famakafakana amim-pitandremana, amin'ny vidiny ambany kokoa noho ny Opus 5. Mandeha foana ny thinking.",
+      "tagline": "Opus farany indrindra, vidiny ambany kokoa"
+    },
+    "claude_sonnet_5_5": {
+      "name": "Claude Sonnet 5.5",
+      "description": "Ny Claude voalanjalanja farany indrindra. Mahery amin'ny fanoratana andavanandro, famakafakana, ary fanoratana kaody miaraka amin'ny valiny haingana.",
+      "tagline": "Claude voalanjalanja farany indrindra"
+    },
+    "claude_haiku_5_5": {
+      "name": "Claude Haiku 5.5",
+      "description": "Ny Claude haingana indrindra, amin'ny ampahafolon'ny vidin'ny Haiku 4.5. Tsara ho an'ny asa haingana rehefa zava-dehibe kokoa noho ny halalina ny hafainganana.",
+      "tagline": "Claude haingana sy mora"
+    },
+    "claude_fable_5_2": {
+      "name": "Claude Fable 5.2",
+      "description": "Ny maodely mahavita indrindra an'i Anthropic, ho an'ny asa sarotra indrindra amin'ny fandinihana lojika, fikarohana, ary fanoratana kaody, amin'ny vidiny ambany kokoa noho ny Fable 5.1. Mandeha foana ny thinking, ka lafo kokoa noho ny Opus ny fihodinana tsirairay.",
+      "tagline": "Maodely lohalaharana an'i Anthropic"
+    },
+    "kimi_k3_1_pro": {
+      "name": "Kimi K3.1 Pro",
+      "description": "Ny maodely lehibe kokoa an'i Moonshot AI, ho an'ny asa agentika sarotra kokoa, fanoratana kaody, ary antontan-taratasy lava. Mitentina eo amin'ny roa sy sasany heny noho ny Kimi K2.6.",
+      "tagline": "Kimi lehibe kokoa ho an'ny asa sarotra kokoa"
     }
   },
   "searchMode": {
@@ -2502,7 +2555,19 @@
     "engineWhisper": "OpenAI Whisper",
     "engineWhisperExperimental": "OpenAI Whisper (andrana)",
     "engineAzureSpeech": "Azure Speech",
-    "engineAzureSpeechNative": "Azure Speech (fanohanana teratany)"
+    "engineAzureSpeechNative": "Azure Speech (fanohanana teratany)",
+    "separateSpeakersLabel": "Saraho ny mpiteny",
+    "separateSpeakersLanguageHint": "Safidio etsy ambony ny fitenin'ny firaketana. Tsy azo sarahina ny mpiteny raha tsy voafaritra izany.",
+    "speakersNotSeparatedTitle": "Tsy voasaraka ny mpiteny",
+    "speakersNotSeparatedWarning": "Tsy azo nosarahina ny mpiteny, ka naadika an-tsoratra tsy misy marika mpiteny ity firaketana ity.",
+    "speakersNotSeparatedReasons": {
+      "noLanguage": "Naadika an-tsoratra tsy misy marika mpiteny ity firaketana ity satria tsy nisy fitenin'ny firaketana voafidy. Raha te hahazo marika mpiteny dia fidio ny fiteny ary alefaso indray ilay firaketana. Ny fandefasana azy indray dia hanisa fanindroany amin'ny fetran'ny fandikana an-tsoratra anananao.",
+      "unsupportedLanguage": "Naadika an-tsoratra tsy misy marika mpiteny ity firaketana ity satria tsy misy ny fanasarahana mpiteny ho an'io fiteny io. Tsy hanova izany ny fandefasana azy indray.",
+      "notConfigured": "Naadika an-tsoratra tsy misy marika mpiteny ity firaketana ity satria tsy napetraka amin'ity server ity ny fanasarahana mpiteny. Tsy hanova izany ny fandefasana azy indray.",
+      "tooLarge": "Naadika an-tsoratra tsy misy marika mpiteny ity firaketana ity satria mihoatra ny fetran'ny haben'ny rakitra ho an'ny fanasarahana mpiteny izy. Raha te hahazo marika mpiteny dia alefaso ampahany fohy kokoa amin'ilay firaketana. Hanisa indray amin'ny fetran'ny fandikana an-tsoratra anananao izany.",
+      "tooLong": "Naadika an-tsoratra tsy misy marika mpiteny ity firaketana ity satria lava loatra ho an'ny fanasarahana mpiteny izy. Raha te hahazo marika mpiteny dia alefaso ampahany fohy kokoa amin'ilay firaketana. Hanisa indray amin'ny fetran'ny fandikana an-tsoratra anananao izany.",
+      "serviceFailed": "Naadika an-tsoratra tsy misy marika mpiteny ity firaketana ity satria tsy afaka nikarakara azy ny tolotra fanasarahana mpiteny. Mety hahomby raha alefa indray any aoriana, ary hanisa fanindroany amin'ny fetran'ny fandikana an-tsoratra anananao izany."
+    }
   },
   "documentTranslation": {
     "title": "Fandikan-tahirin-kevitra",
@@ -2543,7 +2608,7 @@
     "unofficialLanguageWarning": "Tsy tohanana amin'ny fomba ofisialy ity fiteny ity. Tsy nankatoavina ny kalitaon'ny fandikan-teny. Azafady mba ampanaovy olona mahay na teratany hijery ny vokatra alohan'ny hizara izany.",
     "translationSubmitted": "Nanomboka ny fandikan-teny — vita anaty ‘background’ ny PDFs.",
     "pendingTitle": "Mandika an'i {filename}…",
-    "pendingHint": "Atao ao anaty fitsinjarana ny fandikàna PDF, ary mety haharitra minitra vitsivitsy. Azonao tohizana ny asa — havaozina ho azy ity karatra ity rehefa vonona ny antontan-taratasy, na dia avy averina aza.",
+    "pendingHint": "Mandeha any ambadika ity fandikana ity ary mety haharitra minitra vitsivitsy. Afaka manohy miasa ianao. Havaozina ity karatra ity rehefa vonona ilay rakitra, na dia aorian'ny famerenana mamaky aza.",
     "asyncFailed": "Nisy tsy mety ny fandikan-teny amin'ny antontan-taratasy: {error}",
     "jobNotFound": "tsy hita intsony ilay asa fandikan-teny. Andramo indray azafady.",
     "retryPolling": "Hamarino indray",
@@ -2559,7 +2624,15 @@
     "saveForbidden": "Tsy manana alalana hanoratra ao amin'io lahatahiry io ianao — mifidiana hafa amin'ny 'Tehirizo ao amin’ny OneDrive'.",
     "saveToOneDriveFailed": "Tsy afaka nitahiry tao amin’ny OneDrive — andramo indray azafady.",
     "textVersion": "Dikan-teny lahatsoratra (DOCX)",
-    "textVersionHint": "Rakitra Word azo ovaina misy dikan-teny amin’ny pejy tsirairay avy amin’ny loharano. Mitazona ny endrika tany am-boalohany ny rakitra nadika."
+    "textVersionHint": "Rakitra Word azo ovaina misy dikan-teny amin’ny pejy tsirairay avy amin’ny loharano. Mitazona ny endrika tany am-boalohany ny rakitra nadika.",
+    "translatingInto": "Mandika ho {language}",
+    "cardLabel": "Fandikana ny {filename}",
+    "statusPending": "Mandika ny {filename} ho {language}. Mety haharitra minitra vitsivitsy izany.",
+    "statusReady": "Vonona alaina ny fandikana ny {filename}.",
+    "statusFailed": "Tsy nahomby ny fandikana ny {filename}.",
+    "failedTitle": "Tsy azo nadika ny {filename}",
+    "failedJobNotFound": "Tsy misy intsony ilay asa fandikana. Angataho indray ny fandikana.",
+    "failedNoDetail": "Tsy nanome antony ny tolotra fandikana. Afaka mangataka ny fandikana indray ianao."
   },
   "agentsTab": {
     "organizationAgents": {
@@ -2629,7 +2702,7 @@
     "contactUs": "Mifandraisa aminay avy hatrany raha manana ahiahy momba ny fiainam-pirenena ianao:"
   },
   "variableModal": {
-    "defaultPlaceholder": "{defaultValue} (tsy miovaova)",
+    "default": "Tsy miovaova:",
     "cancel": "Ajanony",
     "optionalSuffix": "(tsy voatery)",
     "missing": "Fenoy ity hampiasana ny baiko.",
@@ -5163,7 +5236,84 @@
     "filterPlaceholder": "Karohy connector",
     "noMatches": "Tsy misy connector mifanaraka amin'ny “{query}”.",
     "enabledLabel": "Ampandeha",
-    "enabledToggle": "Atsangano {name}"
+    "enabledToggle": "Atsangano {name}",
+    "templateSelectLabel": "Karazana connector",
+    "templateCustomOption": "MCP server manokana (ampidiro adiresy)",
+    "templateSurfaceLabel": "Izay hampifandraisina",
+    "templateSurfaceOption": "{surface} ({maturity})",
+    "templateMaturity": {
+      "ga": "Efa azo ampiasaina amin’ny ankapobeny",
+      "preview": "Topimaso",
+      "beta": "Beta"
+    },
+    "templateFieldRequired": "Tsy maintsy fenoina ny {field}",
+    "templateFieldInvalid": "Tsy amin’ny endrika andrasana ny {field}",
+    "templateFieldTooLong": "Lava loatra ny {field}",
+    "templateRejected": "Tsy azo novaina ho adiresy manankery ireo sanda ireo. Hamarino izy ireo dia andramo indray.",
+    "templateAddressPreview": "Mifandray amin’ny {url}",
+    "templateScopesHint": "Fetra fidirana ilain’ity safidy ity: {scopes}",
+    "templateAcknowledgementRequired": "Asio marika ao anaty boaty hanamafisana alohan’ny hanohizana.",
+    "templateFieldHostNotAllowed": "Ny {field} dia tsy maintsy mifarana amin’ny iray amin’ireto: {endings}",
+    "templateFieldReserved": "Ny {field} dia ny adiresin’ny “{surface}”. Fidio eo ambanin’ny “Izay hampifandraisina” izany fa tsy eto.",
+    "templateInstanceName": "{template} {surface}",
+    "templateRowKind": "{template}: {surface}",
+    "editServerNamed": "Hanova {name}",
+    "disconnectNamed": "Hanapaka ny fifandraisana amin’i {name}",
+    "tokenReenterNote": "An’ilay adiresy teo aloha ny token voatahiry ka tsy ampiasaina amin’ity adiresy ity. Ampidiro ny token ho an’ity adiresy ity.",
+    "oauthClientIdRequired": "Mila client ID avy amin’ny app voasoratra amin’ilay mpamatsy ity connector ity. Ampidiro etsy ambany ny OAuth app anao, na angataho ny mpandrindra anao hanomana izany.",
+    "ownAppRequiredHint": "Tsy misoratra ho azy ny apps amin’ity mpamatsy ity, ka mila ny client ID an’ny app voasoratra amin’ilay mpamatsy ny fidirana.",
+    "templates": {
+      "netsuite": {
+        "accountIdLabel": "NetSuite account ID",
+        "accountIdHelp": "Araka ny isehoany ao amin’ny adiresy NetSuite-nao, ohatra 1234567, na 1234567-sb1 ho an’ny sandbox.",
+        "surfaceAll": "Fitaovana NetSuite rehetra",
+        "description": "Manontany sy manavao firaketana NetSuite.",
+        "setupHint": "Mamoròna integration record ao amin’ny NetSuite ka alefaso ny OAuth 2.0 sy ny callback address an’ity app ity (adiresin’ity tranonkala ity arahin’ny /mcp-oauth-callback) ho redirect URI-ny. Mitaky fifanarahana tanteraka i NetSuite, anisan’izany ny slash farany. Apetaho etsy ambany ny client ID sy secret an’ilay record. Tsy maintsy miditra amin’ny role tsy Administrator ny mpampiasa."
+      },
+      "matomo": {
+        "hostLabel": "Matomo host",
+        "hostHelp": "Ny anaran’ny host an’ny tranonkalanao Matomo, tsy asiana https://.",
+        "surfaceReports": "Tatitra analytics",
+        "description": "Manontany tatitra analytics Matomo.",
+        "setupHint": "Alefaso ao amin’ny Matomo ny plugin McpServer (efa tafiditra ao amin’ny Matomo Cloud, apetraka tanana raha on-premise). Ny mpampiasa tsirairay dia mametaka ny auth token-ny manokana."
+      },
+      "databricks": {
+        "description": "Anontanio i Genie momba ny angon-drakitrao Databricks, alefaso ny SQL, tadiavo ny index iray na antsoy ny function iray.",
+        "setupHint": "Alohan’ny hahafahan’ny olona miditra, ny admin kaonty Databricks dia tsy maintsy manampy OAuth app connection ao amin’ny account console (Settings, App connections). Mila ny callback address an’ity app ity izany, dia ny adiresin’ity tranonkala ity arahin’ny /mcp-oauth-callback, sy ny access scopes aseho etsy ambany arakaraka izay ampifandraisinao. Mety tsy hiseho ao amin’ny console ny scope rehetra; ny iray tsy hita ao dia tsy maintsy apetraka amin’ilay connection amin’ny alalan’ny Databricks account API. Tsy misoratra ho azy ny apps ao amin’ny Databricks, ka mila ny client ID an’io connection io ny fidirana. Mety haharitra hatramin’ny 30 minitra vao mandeha ny connection vaovao.",
+        "notePermissions": "Ny olona tsirairay dia miditra amin’ny kaontiny manokana, ka ny fahazoan-dàlana Unity Catalog ananany no mamaritra izay hitany sy azony ovaina.",
+        "notePreviews": "Ny safidy voamarika hoe Preview na Beta dia miasa ihany rehefa navelan’ny admin ao amin’ny Databricks.",
+        "dataNotice": "Ny valiny averin’ny workspace dia alefa any amin’ny chat model.",
+        "bearerNote": "Ny Databricks personal access token dia maharitra ela: mbola miasa izy mandra-pahatapitry ny fe-potoany na hanafoanana azy. Azo antoka kokoa ny miditra amin’ny alalan’ny sign-in. Raha mametaka token ianao, omeo fe-potoana fohy izy.",
+        "workspaceHostLabel": "Workspace host",
+        "workspaceHostHelp": "Ny anaran’ny host ao amin’ny adiresin’ny workspace-nao. Azonao apetaka ny adiresy manontolo: esorina avokoa izay rehetra tsy anaran’ny host. Ekena ny workspaces Azure, AWS ary Google Cloud.",
+        "workspaceIdLabel": "Workspace ID",
+        "workspaceIdHelp": "Tsy voatery. Ilay isa aorian’ny o= ao amin’ny adiresin’ny workspace-nao; ao amin’ny Azure dia ilay isa aorian’ny adb- ao amin’ny anaran’ny host koa io. Avelao ho banga raha tsy misy o= ny adiresy.",
+        "genieAgentIdLabel": "Genie agent ID",
+        "genieAgentIdHelp": "Sokafy ao amin’ny Databricks ny Genie agent dia adikao avy amin’ny tabilao Settings ny ID-ny (talohan’izay dia space ID).",
+        "catalogLabel": "Catalog",
+        "catalogHelp": "Ny ampahany voalohany amin’ny anarana feno, ohatra main ao amin’ny main.tools.lookup_customer.",
+        "schemaLabel": "Schema",
+        "indexLabel": "Anaran'ny index",
+        "functionLabel": "Anaran'ny function",
+        "serverPathLabel": "Lalan'ny server",
+        "serverPathHelp": "Ny ampahan'ny adiresin'ny server aorian'ny workspace host, tsy misy slash eo aloha. Ho an'ny service iray voasoratra ao amin'ny Unity Gateway: ai-gateway/mcp-services/ arahin'ilay anarana misy fizarana telo. Genie, SQL ary ireo safidy hafa voatanisa dia samy manana ny safidiny ao ambanin'ny What to connect.",
+        "surfaceGenie": "Genie",
+        "surfaceGenieHelp": "Mametraha fanontaniana amin'ny fiteny tsotra manerana ny workspace. Mila fahazoan-dàlana EXECUTE amin'ny system.ai.genie_one_mcp ny olona.",
+        "surfaceGenieAgent": "Agent Genie iray",
+        "surfaceGenieAgentHelp": "Manontania agent Genie iray voafantina. Mamaky angona izy ary tsy manova izany. Tsy maintsy alefan'ny admin an'ny workspace ny Managed MCP Servers ao amin'ny pejin'ny Previews an'ny workspace.",
+        "surfaceSql": "SQL",
+        "surfaceSqlHelp": "Mampandeha fanambarana SQL amin'ny SQL warehouse. Tsy maintsy alefan'ny admin an'ny kaonty ny Enhanced Unity Gateway preview ao amin'ny account console.",
+        "surfaceAiSearch": "Index AI Search",
+        "surfaceAiSearchHelp": "Mikaroka index AI Search iray (antsoina taloha hoe Vector Search). Tsy maintsy alefan'ny admin an'ny workspace ny Managed MCP Servers ao amin'ny pejin'ny Previews an'ny workspace.",
+        "surfaceFunction": "Function Unity Catalog",
+        "surfaceFunctionHelp": "Miantso function iray voasoratra ao amin'ny Unity Catalog. Tsy maintsy alefan'ny admin an'ny workspace ny Managed MCP Servers ao amin'ny pejin'ny Previews an'ny workspace.",
+        "surfaceCustom": "MCP server hafa ao amin'ny workspace",
+        "surfaceCustomHelp": "Ny MCP server-nao manokana amin'ny adiresy iray ao amin'ny workspace host, toy ny service voasoratra ao amin'ny Unity Gateway. Ny fidirana dia mangataka ny scope ai-gateway. Ireo server ampiantranoina ho Databricks Apps dia manana ny adiresiny manokana ary tsy azo ampifandraisina eto.",
+        "sqlWarning": "Ny fanambarana SQL dia mety hanova na hamafa angona raha tsy sakanan'ny workspace ny fanoratana. Mandeha amin'ny SQL warehouse an'ny workspace izy ireo, ary ny workspace no miantoka ny vidiny. Ny fanambarana tsirairay dia mangataka ny fankatoavanao ary aseho manontolo aloha, raha tsy misafidy ianao ny hankatoa hatrany ilay tool.",
+        "sqlAcknowledgement": "Takatro fa mety hanova angona ny fanambarana ary mampiasa ny SQL warehouse an'ny workspace izy ireo."
+      }
+    },
+    "ownAppHintRequired": "Soraty anarana ao amin’ny kaonty {name} anao ny app OAuth iray miaraka amin’ny callback URL etsy ambany, avy eo apetaho eto ny client ID-ny. Avelao ho banga ireo boaty ireo raha efa nametraka izany ho an’ny rehetra ny mpitantana anao."
   },
   "modelSources": {
     "connectButtonShort": "Ampifandraiso ny loharano modely",
@@ -6414,7 +6564,8 @@
       "m365MailDeepScansPerDay": "Famotopotorana lalina mailaka isan'andro",
       "m365DigestRunsPerDay": "Famintinana isan'andro isan'andro",
       "translationPagesPerDay": "Isan'ny pejy azo adika isan’andro",
-      "ocrPagesPerDay": "Isan'ny pejy OCR isan'andro"
+      "ocrPagesPerDay": "Isan'ny pejy OCR isan'andro",
+      "mcpToolCallsPerDay": "Antso tool connector isan'andro"
     },
     "valueModeLabel": "Karazan'ny fetra",
     "valueAmountLabel": "Habetsahan'ny fetra",
@@ -6498,7 +6649,8 @@
       "m365MailDeepScansPerDay": "Fanadihadiana mailaka mifangaro (famintinana, fikarohana lalina, fanoloran-tena) isan'andro. Isaky ny scan iray dia iray ny teti-bola, na firy na firy ny famakiana anatiny.",
       "m365DigestRunsPerDay": "Famintinana isan'andro Microsoft 365 isan'andro. Ny famintinana iray dia ahitana famakiana Graph maromaro sy antso modely fanadihadiana roa; mora atao indray ny fangatahana amin'ny alàlan'ny safidy vanim-potoana, ka tery ny fatra mahazatra.",
       "translationPagesPerDay": "Pejy PDF nalefa adika rehetra isan’andro.",
-      "ocrPagesPerDay": "Isan'ny pejin'ny PDF vakiana amin'ny OCR (fahafantarana soratra ho an'ny taratasy noskanina) isan'andro."
+      "ocrPagesPerDay": "Isan'ny pejin'ny PDF vakiana amin'ny OCR (fahafantarana soratra ho an'ny taratasy noskanina) isan'andro.",
+      "mcpToolCallsPerDay": "Antso amin'ny tool connector isan'andro, manerana ny connector rehetra. Antso iray miandry ny valiny manokana dia isaina indray mandeha. Rehefa mihoatra ny fetra, ny tool dia mamerina valiny hoe “andramo rahampitso indray” fa tsy mampitsahatra ny chat."
     },
     "scopeFamily": "Fianakaviana",
     "scopeModel": "Modely",
